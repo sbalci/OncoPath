@@ -2,6 +2,10 @@
 
 export("%>%")
 export("%||%")
+export(diagnosticmeta)
+export(diagnosticmetaClass)
+export(ihcheterogeneity)
+export(pathagreement)
 export(swimmerplot)
 export(waterfall)
 import(jmvcore)
@@ -20,11 +24,29 @@ importFrom(dplyr,
 )
 importFrom(ggplot2,
   aes,
+  coord_cartesian,
   element_blank,
   element_text,
+  geom_rect,
+  geom_segment,
+  geom_text,
+  geom_tile,
   ggplot,
   labs,
-  theme
+  margin,
+  scale_fill_gradient2,
+  scale_fill_manual,
+  scale_fill_viridis_c,
+  scale_x_continuous,
+  scale_x_discrete,
+  scale_y_continuous,
+  scale_y_discrete,
+  theme,
+  theme_classic,
+  theme_minimal,
+  theme_void,
+  xlim,
+  ylim
 )
 importFrom(ggrepel,geom_text_repel)
 importFrom(ggswim,
@@ -35,8 +57,19 @@ importFrom(ggswim,
   theme_ggswim,
   theme_ggswim_dark
 )
+importFrom(glue,glue)
 importFrom(grDevices,colorRampPalette)
-importFrom(grid,viewport)
+importFrom(grid,
+  pushViewport,
+  viewport
+)
+importFrom(htmlTable,htmlTable)
+importFrom(htmltools,tagList)
+importFrom(irr,
+  agree,
+  kappa2,
+  kappam.fleiss
+)
 importFrom(jmvcore,.)
 importFrom(lubridate,
   dmy,
@@ -49,18 +82,37 @@ importFrom(lubridate,
   ymd,
   ymd_hms
 )
+importFrom(mada,
+  phm,
+  reitsma
+)
 importFrom(magrittr,"%>%")
+importFrom(metafor,rma)
 importFrom(patchwork,wrap_plots)
-importFrom(rlang,sym)
+importFrom(psych,ICC)
+importFrom(reshape2,melt)
+importFrom(rlang,
+  .data,
+  sym
+)
+importFrom(scales,
+  percent,
+  percent_format
+)
 importFrom(stats,
   binomial,
   cov,
   glm,
+  pnorm,
   predict,
+  pt,
   qbeta,
+  qnorm,
+  qt,
   quantile,
   var
 )
+importFrom(stringr,str_to_title)
 importFrom(survival,survfit)
 importFrom(tibble,tibble)
 importFrom(utils,

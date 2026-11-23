@@ -56,6 +56,56 @@ analyses:
       adds markers to the plot; to count confirmed responses, supply confirmed
       categories through the category override). If your data list each lesion
       separately, sum the target lesions per patient and visit first.
+  - title: Diagnostic Test Meta-Analysis for Pathology
+    name: diagnosticmeta
+    ns: OncoPath
+    category: analyses
+    menuGroup: OncoPath
+    menuSubgroup: Meta-Analysis
+    menuTitle: Diagnostic Test Meta-Analysis for Pathology
+    description: >
+      Comprehensive meta-analysis of diagnostic test accuracy studies designed
+      for pathology research. Performs bivariate random-effects modeling,
+      proportional-hazards SROC analysis, meta-regression, and publication bias
+      assessment for AI algorithm validation and biomarker diagnostic accuracy
+      synthesis.
+  - title: IHC Heterogeneity Analysis
+    name: ihcheterogeneity
+    ns: OncoPath
+    category: analyses
+    menuGroup: OncoPath
+    menuSubgroup: IHC Analysis
+    menuTitle: IHC Heterogeneity Analysis
+    description: >
+      Quantifies how well regional IHC measurements (biopsies, cores, fields)
+      represent a case. With a reference measurement (whole section, hotspot or
+      overall score) it reports the Spearman correlation of each region with the
+      reference, the absolute-agreement ICC(2,1), the per-case coefficient of
+      variation, and, for each region, the mean difference from the reference
+      with its 95 percent CI and Bland-Altman limits of agreement. Without a
+      reference it compares the regions with one another. Each difference is
+      judged against a margin set by the user (bias_margin, default 5 percent of
+      the comparison mean): ruled out when its 90 percent CI lies inside the
+      margin (two one-sided tests), shown to be material when a
+      Bonferroni-adjusted CI lies entirely beyond it, and inconclusive
+      otherwise. Optional variance components, sample-size planning for ICC
+      precision (Bonett 2002) and comparisons between spatial compartments.
+  - title: Pathology Interrater Reliability
+    name: pathagreement
+    ns: OncoPath
+    category: analyses
+    menuGroup: OncoPath
+    menuSubgroup: Agreement
+    menuTitle: Pathology Interrater Reliability
+    menuSubtitle: Agreement on Categorical and Ordinal Data
+    description: |
+      Interrater reliability analysis including Cohen's kappa (2 raters),
+      Fleiss' kappa (3+ raters), Krippendorff's alpha, and consensus analysis.
+      Provides agreement statistics, visualization, and clinical
+      interpretation for categorical rating data. Optional independent-reader
+      workflows report disease-positive accuracy and binary, ordinal or numeric
+      cutoff disagreement with explicit case populations and exploratory cluster
+      intervals. The default retains standard categorical agreement.
 datasets:
   - name: Swimmer Plot Analysis
     path: swimmerplot_sample.omv

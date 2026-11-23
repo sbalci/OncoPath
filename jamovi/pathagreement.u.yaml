@@ -1,0 +1,682 @@
+title: Pathology Interrater Reliability
+name: pathagreement
+jus: '3.0'
+stage: 0
+compilerMode: tame
+children:
+  - type: ComboBox
+    name: readerWorkflow
+  - type: CollapseBox
+    label: Reference interpretation and reader study design
+    collapsed: false
+    children:
+    - type: ComboBox
+      name: readerFormat
+      enable: (!readerWorkflow:off)
+    - type: ComboBox
+      name: referenceType
+    - type: TextBox
+      name: referenceDescription
+      format: string
+    - type: TextBox
+      name: targetDefinition
+      format: string
+    - type: VariableSupplier
+      persistentItems: false
+      stretchFactor: 1
+      children:
+      - type: TargetLayoutBox
+        label: Reader ID (long input)
+        children:
+        - type: VariablesListBox
+          name: readerID
+          maxItemCount: 1
+          isTarget: true
+          enable: (readerFormat:long && !readerWorkflow:off)
+      - type: TargetLayoutBox
+        label: Modality (long input)
+        children:
+        - type: VariablesListBox
+          name: modality
+          maxItemCount: 1
+          isTarget: true
+          enable: (readerFormat:long && !readerWorkflow:off)
+      - type: TargetLayoutBox
+        label: Rating (long input)
+        children:
+        - type: VariablesListBox
+          name: rating
+          maxItemCount: 1
+          isTarget: true
+          enable: (readerFormat:long && !readerWorkflow:off)
+    - type: TextBox
+      name: baselineModality
+      format: string
+      enable: (readerFormat:long && !readerWorkflow:off)
+    - type: TextBox
+      name: comparisonModality
+      format: string
+      enable: (readerFormat:long && !readerWorkflow:off)
+    - type: CheckBox
+      name: readerNondiagnostic
+      enable: (!readerWorkflow:off)
+    - type: CheckBox
+      name: readerAllObservedAgreement
+      enable: (readerNondiagnostic || readerFormat:long)
+    - type: CheckBox
+      name: readerModalityComparison
+      enable: (readerFormat:long && !readerWorkflow:off)
+    - type: CheckBox
+      name: readerTransitions
+      enable: (readerWorkflow:ordinal_cutoff)
+    - type: TextBox
+      name: readerNondiagnosticLevel
+      format: string
+      enable: (readerNondiagnostic)
+    - type: ComboBox
+      name: modalityPopulation
+      enable: (readerFormat:long && readerModalityComparison)
+    - type: TextBox
+      name: transitionBaseline
+      format: string
+      enable: (readerTransitions && readerFormat:wide)
+    - type: TextBox
+      name: transitionComparison
+      format: string
+      enable: (readerTransitions && readerFormat:wide)
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+    - type: TargetLayoutBox
+      label: Numeric reader scores
+      children:
+      - type: VariablesListBox
+        name: readerScores
+        isTarget: true
+        enable: (readerWorkflow:numeric_cutoff)
+    - type: TargetLayoutBox
+      label: Patient/cluster ID (optional)
+      children:
+      - type: VariablesListBox
+        name: readerCluster
+        isTarget: true
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+        maxItemCount: 1
+  - type: VariableSupplier
+    persistentItems: false
+    stretchFactor: 1
+    children:
+      - type: TargetLayoutBox
+        label: Categorical reader variables
+        children:
+          - type: VariablesListBox
+            name: vars
+            enable: (readerWorkflow:off || readerWorkflow:binary || readerWorkflow:ordinal_cutoff)
+            isTarget: true
+            itemDropBehaviour: emptyspace
+      - type: TargetLayoutBox
+        label: Case ID variable (optional)
+        children:
+          - type: VariablesListBox
+            name: caseID
+            maxItemCount: 1
+            isTarget: true
+      - type: TargetLayoutBox
+        label: Reference/expert standard (optional)
+        children:
+          - type: VariablesListBox
+            name: referenceStandard
+            maxItemCount: 1
+            isTarget: true
+            enable: (performClustering || categoryAnalysis || pathologyContext || readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TargetLayoutBox
+        label: Trend sequence variable (optional)
+        children:
+          - type: VariablesListBox
+            name: sequenceVariable
+            maxItemCount: 1
+            isTarget: true
+            enable: (readerWorkflow:off && (agreementTrendAnalysis))
+  - type: CollapseBox
+    label: Reader Accuracy and Cutoff Agreement
+    collapsed: true
+    children:
+    - type: LayoutBox
+      margin: large
+      children:
+      - type: TextBox
+        name: readerPositive
+        enable: (readerWorkflow:binary)
+        format: string
+      - type: TextBox
+        name: readerNegative
+        enable: (readerWorkflow:binary)
+        format: string
+      - type: CheckBox
+        name: referenceAccuracy
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: referencePositive
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+        format: string
+      - type: TextBox
+        name: referenceNegative
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+        format: string
+      - type: ComboBox
+        name: readerPopulation
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: clinicalCutoff
+        enable: (readerWorkflow:numeric_cutoff)
+        format: string
+      - type: ComboBox
+        name: positiveRule
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: nearCutoffWidth
+        enable: (readerWorkflow:numeric_cutoff)
+        format: string
+      - type: TextBox
+        name: ordinalCutoff
+        enable: (readerWorkflow:ordinal_cutoff)
+        format: string
+      - type: TextBox
+        name: nearCutoffLevels
+        enable: (readerWorkflow:ordinal_cutoff)
+        format: string
+      - type: ComboBox
+        name: readerPairs
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: readerPair1
+        enable: (readerPairs:selected)
+        format: string
+      - type: TextBox
+        name: readerPair2
+        enable: (readerPairs:selected)
+        format: string
+      - type: TextBox
+        name: readerCaseLimit
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+        format: number
+      - type: CheckBox
+        name: readerIntervals
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: CheckBox
+        name: readerBootstrap
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: readerConfidence
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+        format: number
+      - type: CheckBox
+        name: showKappaBalanced
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: TextBox
+        name: compositeReader
+        enable: (showKappaBalanced)
+        format: string
+      - type: CheckBox
+        name: readerCode
+        enable: (readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+  - type: CollapseBox
+    label: 'Step 1: Core agreement analysis'
+    collapsed: false
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Statistical method selection
+          - type: ComboBox
+            name: multiraterMethod
+            enable: (readerWorkflow:off)
+            label: Primary analysis method
+            options:
+              - title: Automatic (recommended for most users)
+                name: auto
+              - title: Cohen's Kappa (exactly 2 raters)
+                name: cohen
+              - title: Fleiss' Kappa (3 or more raters)
+                name: fleiss
+              - title: Krippendorff's Alpha (universal method)
+                name: krippendorff
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Data type and weighting
+          - type: ComboBox
+            name: wght
+            enable: (readerWorkflow:off || readerWorkflow:ordinal_cutoff)
+            label: Weighting scheme
+            options:
+              - title: Unweighted (nominal/categorical data)
+                name: unweighted
+              - title: Linear Weighted (ordinal data, equal steps)
+                name: equal
+              - title: Quadratic Weighted (ordinal data, penalize distant errors)
+                name: squared
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Statistical options
+          - type: CheckBox
+            name: fleissCI
+            enable: (readerWorkflow:off)
+            label: Confidence intervals (recommended)
+          - type: CheckBox
+            name: exct
+            enable: (readerWorkflow:off)
+            label: Conger's exact kappa (rater-specific marginals)
+  - type: CollapseBox
+    label: 'Step 2: Clinical output and interpretation'
+    collapsed: false
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Clinical reports
+          - type: CheckBox
+            name: showClinicalSummary
+            enable: (readerWorkflow:off)
+            label: Clinical summary
+          - type: CheckBox
+            name: sft
+            enable: (readerWorkflow:off)
+            label: Frequency tables for each rater
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Educational content
+          - type: CheckBox
+            name: showAboutAnalysis
+            enable: (readerWorkflow:off)
+            label: About this analysis
+          - type: CheckBox
+            name: showAssumptions
+            enable: (readerWorkflow:off)
+            label: Assumptions and caveats
+          - type: CheckBox
+            name: showStatisticalGlossary
+            enable: (readerWorkflow:off)
+            label: Glossary of statistical terms
+          - type: CheckBox
+            name: showWeightedKappaGuide
+            label: Weighted kappa guide
+            enable: (readerWorkflow:off && (!wght:unweighted))
+  - type: CollapseBox
+    label: 'Step 3: Visualization (optional)'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Agreement visualization
+          - type: CheckBox
+            name: heatmap
+            enable: (readerWorkflow:off)
+            label: Agreement heatmap
+          - type: CheckBox
+            name: heatmapDetails
+            label: Statistical details in heatmap
+            enable: (readerWorkflow:off && (heatmap))
+          - type: ComboBox
+            name: heatmapTheme
+            label: Color theme
+            enable: (readerWorkflow:off && (heatmap))
+            options:
+              - title: Viridis (colorblind-safe, recommended)
+                name: viridis
+              - title: Plasma (colorblind-safe)
+                name: plasma
+              - title: Cividis (colorblind-safe)
+                name: cividis
+              - title: Blue-White-Red
+                name: bwr
+              - title: Red-Yellow-Green (classic)
+                name: ryg
+  - type: CollapseBox
+    label: 'Advanced: Consensus analysis'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: consensus
+            enable: (readerWorkflow:off)
+            label: Consensus scoring
+          - type: ComboBox
+            name: consensus_method
+            label: Consensus threshold
+            enable: (readerWorkflow:off && (consensus))
+            options:
+              - title: Simple Majority (>50% agreement)
+                name: majority
+              - title: Supermajority (>=67% agreement)
+                name: super_majority
+              - title: Unanimous Agreement (100%)
+                name: unanimous
+          - type: ComboBox
+            name: tie_breaking
+            label: Handle ties by
+            enable: (readerWorkflow:off && (consensus))
+            options:
+              - title: Excluding tied cases from analysis
+                name: exclude
+              - title: Flagging for expert arbitration
+                name: arbitration
+              - title: Using global most frequent category
+                name: global_mode
+          - type: CheckBox
+            name: show_consensus_table
+            label: Case-by-case consensus results
+            enable: (readerWorkflow:off && (consensus))
+  - type: CollapseBox
+    label: 'Advanced: Statistical methods (Krippendorff, ICC, Gwet, etc.)'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Alternative agreement coefficients
+          - type: CheckBox
+            name: kripp
+            enable: (readerWorkflow:off)
+            label: Krippendorff's alpha (allows partial ratings)
+          - type: ComboBox
+            name: krippMethod
+            label: Data measurement level
+            enable: (readerWorkflow:off && (kripp))
+            options:
+              - title: Nominal (unordered categories)
+                name: nominal
+              - title: Ordinal (ranked categories)
+                name: ordinal
+              - title: Interval (equal intervals)
+                name: interval
+              - title: Ratio (true zero point)
+                name: ratio
+          - type: CheckBox
+            name: icc
+            enable: (readerWorkflow:off)
+            label: Intraclass correlation coefficient (ICC)
+          - type: CheckBox
+            name: gwetAC
+            enable: (readerWorkflow:off)
+            label: Gwet's AC1/AC2 coefficients (prevalence-robust)
+          - type: CheckBox
+            name: pabak
+            enable: (readerWorkflow:off)
+            label: PABAK (prevalence- and bias-adjusted kappa)
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Bootstrap analysis
+          - type: CheckBox
+            name: bootstrap
+            enable: (readerWorkflow:off)
+            label: Bootstrap confidence intervals
+          - type: TextBox
+            name: bootstrapSamples
+            label: Bootstrap samples (100-5000)
+            enable: (bootstrap || agreementStabilityAnalysis || readerBootstrap)
+            format: number
+          - type: TextBox
+            name: seed
+            label: Random seed
+            enable: (bootstrap || agreementStabilityAnalysis || readerBootstrap)
+            format: number
+          - type: ComboBox
+            name: bootstrapCIType
+            label: Interval method
+            enable: (readerWorkflow:off && (bootstrap || agreementStabilityAnalysis))
+            options:
+              - title: Bias-corrected and accelerated (BCa)
+                name: bca
+              - title: Percentile
+                name: percentile
+  - type: CollapseBox
+    label: 'Advanced: Diagnostic style clustering (Usubutun method)'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: >
+              Identify diagnostic style groups (e.g., conservative vs.
+              aggressive)
+
+              among raters based on their diagnosis patterns.
+
+
+              Reference: Usubutun et al. (2012) Modern Pathology 25:877-884
+          - type: CheckBox
+            name: performClustering
+            enable: (readerWorkflow:off)
+            label: Rater clustering (diagnostic styles)
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Clustering settings
+          - type: ComboBox
+            name: clusteringMethod
+            label: Linkage method
+            enable: (readerWorkflow:off && (performClustering))
+            options:
+              - title: Ward's method (minimize variance, recommended)
+                name: ward
+              - title: Complete linkage (furthest neighbor)
+                name: complete
+              - title: Average linkage (mean distance)
+                name: average
+              - title: Single linkage (nearest neighbor)
+                name: single
+          - type: ComboBox
+            name: styleDistanceMetric
+            label: Distance metric
+            enable: (readerWorkflow:off && (performClustering))
+            options:
+              - title: Percentage Agreement (recommended)
+                name: agreement
+              - title: Correlation
+                name: correlation
+              - title: Euclidean Distance
+                name: euclidean
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Number of style groups
+          - type: CheckBox
+            name: autoSelectGroups
+            label: Choose the number of groups automatically (silhouette)
+            enable: (readerWorkflow:off && (performClustering))
+          - type: TextBox
+            name: nStyleGroups
+            label: Number of groups (if manual, 2-10)
+            format: number
+            enable: (readerWorkflow:off && (performClustering && !autoSelectGroups))
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Discordant case analysis
+          - type: CheckBox
+            name: identifyDiscordant
+            label: High-disagreement cases
+            enable: (readerWorkflow:off && (performClustering))
+          - type: TextBox
+            name: discordantThreshold
+            label: Disagreement threshold (0.2-0.8)
+            format: number
+            enable: (readerWorkflow:off && (performClustering && identifyDiscordant))
+          - type: CheckBox
+            name: identifyDiscordantCases
+            label: Cases distinguishing diagnostic styles
+            enable: (readerWorkflow:off && (performClustering))
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Visualization
+          - type: CheckBox
+            name: showClusteringHeatmap
+            label: Clustering heatmap
+            enable: (readerWorkflow:off && (performClustering))
+          - type: ComboBox
+            name: heatmapColorScheme
+            label: Heatmap color scheme
+            enable: (readerWorkflow:off && (performClustering && showClusteringHeatmap))
+            options:
+              - title: Diagnostic categories (blue-green-gold)
+                name: diagnostic
+              - title: Viridis (colorblind-safe)
+                name: viridis
+              - title: Red-Yellow-Blue (diverging)
+                name: RdYlBu
+          - type: CheckBox
+            name: showClusteringInterpretation
+            label: Clustering interpretation guide
+            enable: (readerWorkflow:off && (performClustering))
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Rater characteristics (optional, for association testing)
+          - type: CheckBox
+            name: raterCharacteristics
+            label: Association with rater characteristics
+            enable: (readerWorkflow:off && (performClustering))
+          - type: Label
+            label: Rater characteristics are read from META_ rows in the dataset (see guide below).
+          - type: CheckBox
+            name: useMetadataRows
+            label: Metadata rows in the dataset (see guide below)
+            enable: (performClustering && raterCharacteristics || readerWorkflow:binary || readerWorkflow:ordinal_cutoff || readerWorkflow:numeric_cutoff)
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: >
+              Metadata Rows Method Guide:
+
+
+              If you checked "Use metadata rows" above, your dataset should
+              include special rows:
+
+
+              1. Add rows at the bottom of your data
+
+              2. Set case_id to: META_experience, META_specialty,
+                 META_institution, or META_volume
+              3. Fill rater columns with corresponding values
+
+
+              Example:
+
+              case_id          | Rater_A | Rater_B | Rater_C
+
+              1                | EIN     | Benign  | EIN
+
+              2                | Benign  | Benign  | Adenoca
+
+              META_experience  | 25      | 13      | 8
+
+              META_specialty   | GYN     | GYN     | GEN
+  - type: CollapseBox
+    label: 'Advanced: Detailed analysis (pairwise, bias, trends)'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Rater-level analysis
+          - type: CheckBox
+            name: pairwiseAnalysis
+            enable: (readerWorkflow:off)
+            label: Pairwise rater comparisons
+          - type: CheckBox
+            name: raterBiasAnalysis
+            enable: (readerWorkflow:off)
+            label: Rater disagreement with consensus
+          - type: CheckBox
+            name: agreementTrendAnalysis
+            enable: (readerWorkflow:off)
+            label: Agreement trend over case sequence
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Case-level analysis
+          - type: CheckBox
+            name: categoryAnalysis
+            enable: (readerWorkflow:off)
+            label: Category-specific agreement
+          - type: CheckBox
+            name: outlierAnalysis
+            enable: (readerWorkflow:off)
+            label: Cases with poor agreement
+          - type: CheckBox
+            name: caseDifficultyScoring
+            enable: (readerWorkflow:off)
+            label: Case difficulty
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Clinical context analysis
+          - type: CheckBox
+            name: pathologyContext
+            enable: (readerWorkflow:off)
+            label: Diagnostic accuracy metrics (requires reference standard)
+          - type: CheckBox
+            name: agreementStabilityAnalysis
+            enable: (readerWorkflow:off)
+            label: Agreement stability (bootstrap)
+  - type: CollapseBox
+    label: 'Planning: Study design and sample size'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: CheckBox
+            name: sampleSizePlanning
+            enable: (readerWorkflow:off)
+            label: Sample size planning
+          - type: TextBox
+            name: targetKappa
+            label: Target kappa value (0.02-0.98)
+            format: number
+            enable: (readerWorkflow:off && (sampleSizePlanning))
+          - type: TextBox
+            name: targetPrecision
+            label: Target precision (95% CI half-width, e.g., 0.1)
+            format: number
+            enable: (readerWorkflow:off && (sampleSizePlanning))
+  - type: CollapseBox
+    label: 'Technical: System options'
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        children:
+          - type: Label
+            label: Additional output
+          - type: CheckBox
+            name: showInlineComments
+            enable: (readerWorkflow:off)
+            label: Inline statistical comments
