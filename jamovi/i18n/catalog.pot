@@ -1888,8 +1888,8 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - [(i - j) / "
-"(k - 1)]\\u{00B2}</p>"
+"<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - ((i - j) / "
+"(k - 1))<sup>2</sup></p>"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -4401,7 +4401,7 @@ msgstr ""
 
 #: pathagreement/options/heatmapTheme/bwr.title
 #: pathagreement/ui[7][0]/heatmapTheme/bwr.title
-msgid "Blue-White-Red"
+msgid "Blue-white-red"
 msgstr ""
 
 #: pathagreement/ui[9][1][0].label
@@ -4923,11 +4923,6 @@ msgstr ""
 msgid "CI upper"
 msgstr ""
 
-#: pathagreement/options/heatmapTheme/cividis.title
-#: pathagreement/ui[7][0]/heatmapTheme/cividis.title
-msgid "Cividis (colorblind-safe)"
-msgstr ""
-
 #: waterfall/options/spiderColorScheme/classic.title
 msgid "Classic (teal/orange)"
 msgstr ""
@@ -5203,11 +5198,28 @@ msgstr ""
 msgid "Color-blind safe"
 msgstr ""
 
+#: pathagreement/options/heatmapTheme/cividis.title
+#: pathagreement/ui[7][0]/heatmapTheme/cividis.title
+msgid "Color-blind safe (cividis)"
+msgstr ""
+
 #: waterfall/options/colorScheme/colorblind.title
 #: waterfall/options/spiderColorScheme/colorblind.title
 msgid "Color-blind safe (Okabe-Ito)"
 msgstr ""
 
+#: pathagreement/options/heatmapTheme/plasma.title
+#: pathagreement/ui[7][0]/heatmapTheme/plasma.title
+msgid "Color-blind safe (plasma)"
+msgstr ""
+
+#: pathagreement/ui[7][0]/heatmapTheme/viridis.title
+msgid "Color-blind safe (viridis, recommended)"
+msgstr ""
+
+#: pathagreement/options/heatmapTheme/viridis.title
+#: pathagreement/options/heatmapColorScheme/viridis.title
+#: pathagreement/ui[10][4]/heatmapColorScheme/viridis.title
 #: swimmerplot/options/colorPalette/viridis.title
 msgid "Color-blind safe (viridis)"
 msgstr ""
@@ -6645,10 +6657,9 @@ msgid "Epidemiological metrics and follow-up analysis"
 msgstr ""
 
 #: pathagreement/options/wght/equal.title
-msgid "Equal/Linear"
+msgid "Equal/linear"
 msgstr ""
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Error"
 msgstr ""
@@ -6755,11 +6766,8 @@ msgstr ""
 msgid "Euclidean (equally spaced ordinal ratings)"
 msgstr ""
 
-#: pathagreement/ui[10][1]/styleDistanceMetric/euclidean.title
-msgid "Euclidean Distance"
-msgstr ""
-
 #: R/pathagreement.b.R
+#: pathagreement/ui[10][1]/styleDistanceMetric/euclidean.title
 msgid "Euclidean distance"
 msgstr ""
 
@@ -8060,10 +8068,6 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "Info"
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid "Information"
 msgstr ""
 
 #: pathagreement/ui[13][0]/showInlineComments.label
@@ -11195,11 +11199,11 @@ msgid ""
 msgstr ""
 
 #: pathagreement/options/styleDistanceMetric/agreement.title
-msgid "Percentage Agreement"
+msgid "Percentage agreement"
 msgstr ""
 
 #: pathagreement/ui[10][1]/styleDistanceMetric/agreement.title
-msgid "Percentage Agreement (recommended)"
+msgid "Percentage agreement (recommended)"
 msgstr ""
 
 #: waterfall/options/inputType/percentage.title
@@ -11346,11 +11350,6 @@ msgstr ""
 
 #: pathagreement/ui[12].label
 msgid "Planning: Study design and sample size"
-msgstr ""
-
-#: pathagreement/options/heatmapTheme/plasma.title
-#: pathagreement/ui[7][0]/heatmapTheme/plasma.title
-msgid "Plasma (colorblind-safe)"
 msgstr ""
 
 #: diagnosticmeta/options/color_palette/plasma.title
@@ -14013,7 +14012,6 @@ msgstr ""
 msgid "Strong evidence FOR disease when test positive"
 msgstr ""
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Strong warning"
 msgstr ""
@@ -14160,12 +14158,12 @@ msgid "Summary Statistics:"
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Super Majority"
+msgid "Super majority"
 msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/options/consensus_method/super_majority.title
-msgid "Super Majority (>=2/3)"
+msgid "Super majority (>=2/3)"
 msgstr ""
 
 #: pathagreement/ui[8][0]/consensus_method/super_majority.title
@@ -16111,7 +16109,7 @@ msgid "Unanimous Agreement (100%)"
 msgstr ""
 
 #: pathagreement/options/consensus_method/unanimous.title
-msgid "Unanimous Only"
+msgid "Unanimous only"
 msgstr ""
 
 #: pathagreement/results/readerReferenceExclusions.title
@@ -16483,16 +16481,6 @@ msgstr ""
 msgid "Viridis (blue-purple)"
 msgstr ""
 
-#: pathagreement/ui[7][0]/heatmapTheme/viridis.title
-msgid "Viridis (colorblind-safe, recommended)"
-msgstr ""
-
-#: pathagreement/options/heatmapTheme/viridis.title
-#: pathagreement/options/heatmapColorScheme/viridis.title
-#: pathagreement/ui[10][4]/heatmapColorScheme/viridis.title
-msgid "Viridis (colorblind-safe)"
-msgstr ""
-
 #: pathagreement/ui[10][4][0].label
 #: waterfall/ui[2][2][0].label
 msgid "Visualization"
@@ -16527,7 +16515,6 @@ msgstr ""
 msgid "Ward's method (minimize variance)"
 msgstr ""
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Warning"
 msgstr ""

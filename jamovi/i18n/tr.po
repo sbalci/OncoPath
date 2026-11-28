@@ -2203,15 +2203,19 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - [(i - j) / "
-"(k - 1)]\\u{00B2}</p>"
+"<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - ((i - j) / "
+"(k - 1))<sup>2</sup></p>"
 msgstr ""
+"<p style='margin: 0 0 6px 0;'><strong>Formül:</strong> w = 1 - ((i - j) / (k "
+"- 1))<sup>2</sup></p>"
 
 #: R/pathagreement.b.R
 msgid ""
 "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - |i - j| / (k "
 "- 1)</p>"
 msgstr ""
+"<p style='margin: 0 0 6px 0;'><strong>Formül:</strong> w = 1 - |i - j| / (k "
+"- 1)</p>"
 
 #: R/pathagreement.b.R
 msgid "<p style='margin: 0 0 6px 0;'><strong>When to use:</strong></p>"
@@ -5151,8 +5155,8 @@ msgstr "İki değişkenli rastgele etkiler modeli"
 
 #: pathagreement/options/heatmapTheme/bwr.title
 #: pathagreement/ui[7][0]/heatmapTheme/bwr.title
-msgid "Blue-White-Red"
-msgstr "Mavi-Beyaz-Kırmızı"
+msgid "Blue-white-red"
+msgstr "Mavi-beyaz-kırmızı"
 
 #: pathagreement/ui[9][1][0].label
 msgid "Bootstrap analysis"
@@ -5712,11 +5716,6 @@ msgstr "GA Üst"
 msgid "CI upper"
 msgstr "GA üst"
 
-#: pathagreement/options/heatmapTheme/cividis.title
-#: pathagreement/ui[7][0]/heatmapTheme/cividis.title
-msgid "Cividis (colorblind-safe)"
-msgstr ""
-
 #: waterfall/options/spiderColorScheme/classic.title
 msgid "Classic (teal/orange)"
 msgstr "Klasik (petrol mavisi/turuncu)"
@@ -6002,11 +6001,28 @@ msgstr ""
 msgid "Color-blind safe"
 msgstr "Renk körü için güvenli"
 
+#: pathagreement/options/heatmapTheme/cividis.title
+#: pathagreement/ui[7][0]/heatmapTheme/cividis.title
+msgid "Color-blind safe (cividis)"
+msgstr "Renk körü güvenli (cividis)"
+
 #: waterfall/options/colorScheme/colorblind.title
 #: waterfall/options/spiderColorScheme/colorblind.title
 msgid "Color-blind safe (Okabe-Ito)"
 msgstr "Renk körü güvenli (Okabe-Ito)"
 
+#: pathagreement/options/heatmapTheme/plasma.title
+#: pathagreement/ui[7][0]/heatmapTheme/plasma.title
+msgid "Color-blind safe (plasma)"
+msgstr "Renk körü güvenli (plasma)"
+
+#: pathagreement/ui[7][0]/heatmapTheme/viridis.title
+msgid "Color-blind safe (viridis, recommended)"
+msgstr "Renk körü güvenli (viridis, önerilen)"
+
+#: pathagreement/options/heatmapTheme/viridis.title
+#: pathagreement/options/heatmapColorScheme/viridis.title
+#: pathagreement/ui[10][4]/heatmapColorScheme/viridis.title
 #: swimmerplot/options/colorPalette/viridis.title
 msgid "Color-blind safe (viridis)"
 msgstr "Renk körü güvenli (viridis)"
@@ -7613,10 +7629,9 @@ msgid "Epidemiological metrics and follow-up analysis"
 msgstr "Epidemiyolojik metrikler ve takip analizi"
 
 #: pathagreement/options/wght/equal.title
-msgid "Equal/Linear"
-msgstr ""
+msgid "Equal/linear"
+msgstr "Eşit/doğrusal"
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Error"
 msgstr "Hata"
@@ -7730,11 +7745,8 @@ msgstr "Tahmin yöntemi"
 msgid "Euclidean (equally spaced ordinal ratings)"
 msgstr ""
 
-#: pathagreement/ui[10][1]/styleDistanceMetric/euclidean.title
-msgid "Euclidean Distance"
-msgstr "Öklid Uzaklığı"
-
 #: R/pathagreement.b.R
+#: pathagreement/ui[10][1]/styleDistanceMetric/euclidean.title
 msgid "Euclidean distance"
 msgstr "Öklid Uzaklığı"
 
@@ -9176,10 +9188,6 @@ msgstr ""
 msgid "Info"
 msgstr "Bilgi"
 
-#: R/pathagreement.b.R
-msgid "Information"
-msgstr "Bilgi"
-
 #: pathagreement/ui[13][0]/showInlineComments.label
 msgid "Inline statistical comments"
 msgstr ""
@@ -9743,7 +9751,7 @@ msgstr "Ana katkı sağlayıcı"
 
 #: R/pathagreement.b.R
 msgid "Majority"
-msgstr ""
+msgstr "Çoğunluk"
 
 #: R/pathagreement.b.R
 msgid "Majority (more than half)"
@@ -9751,7 +9759,7 @@ msgstr ""
 
 #: pathagreement/options/consensus_method/majority.title
 msgid "Majority rule (more than 50 percent)"
-msgstr ""
+msgstr "Çoğunluk kuralı (yüzde 50'den fazla)"
 
 #: R/ihcheterogeneity.b.R
 msgid "Margin finer than the recorded values"
@@ -12711,12 +12719,12 @@ msgstr ""
 "elde edenlerin yüzdesi. Yalnızca keşif amaçlı bir sonlanım noktasıdır."
 
 #: pathagreement/options/styleDistanceMetric/agreement.title
-msgid "Percentage Agreement"
-msgstr ""
+msgid "Percentage agreement"
+msgstr "Yüzde uyum"
 
 #: pathagreement/ui[10][1]/styleDistanceMetric/agreement.title
-msgid "Percentage Agreement (recommended)"
-msgstr ""
+msgid "Percentage agreement (recommended)"
+msgstr "Yüzde uyum (önerilen)"
 
 #: waterfall/options/inputType/percentage.title
 msgid "Percentage changes"
@@ -12892,11 +12900,6 @@ msgstr "Planlanan ICC 0.90 (mükemmel güvenilirliğin alt sınırı)"
 
 #: pathagreement/ui[12].label
 msgid "Planning: Study design and sample size"
-msgstr ""
-
-#: pathagreement/options/heatmapTheme/plasma.title
-#: pathagreement/ui[7][0]/heatmapTheme/plasma.title
-msgid "Plasma (colorblind-safe)"
 msgstr ""
 
 #: diagnosticmeta/options/color_palette/plasma.title
@@ -15624,7 +15627,7 @@ msgstr ""
 
 #: pathagreement/options/wght/squared.title
 msgid "Squared"
-msgstr ""
+msgstr "Karesel"
 
 #: R/diagnosticmeta.b.R
 msgid "SROC curve over the observed false-positive range only"
@@ -15885,7 +15888,6 @@ msgstr "Test negatifken hastalık ALEYHİNE güçlü kanıt"
 msgid "Strong evidence FOR disease when test positive"
 msgstr "Test pozitifken hastalık LEHİNE güçlü kanıt"
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Strong warning"
 msgstr "Güçlü uyarı"
@@ -16034,13 +16036,13 @@ msgid "Summary Statistics:"
 msgstr "Özet istatistikler:"
 
 #: R/pathagreement.b.R
-msgid "Super Majority"
-msgstr ""
+msgid "Super majority"
+msgstr "Nitelikli çoğunluk"
 
 #: R/pathagreement.b.R
 #: pathagreement/options/consensus_method/super_majority.title
-msgid "Super Majority (>=2/3)"
-msgstr ""
+msgid "Super majority (>=2/3)"
+msgstr "Nitelikli çoğunluk (>=2/3)"
 
 #: pathagreement/ui[8][0]/consensus_method/super_majority.title
 msgid "Supermajority (>=67% agreement)"
@@ -18518,7 +18520,7 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Unanimous"
-msgstr ""
+msgstr "Oy birliği"
 
 #: R/pathagreement.b.R
 msgid "Unanimous Agreement"
@@ -18529,8 +18531,8 @@ msgid "Unanimous Agreement (100%)"
 msgstr ""
 
 #: pathagreement/options/consensus_method/unanimous.title
-msgid "Unanimous Only"
-msgstr ""
+msgid "Unanimous only"
+msgstr "Yalnızca oy birliği"
 
 #: pathagreement/results/readerReferenceExclusions.title
 msgid "Unavailable Reference Classifications"
@@ -18937,16 +18939,6 @@ msgstr "Çok geniş güven aralığı"
 msgid "Viridis (blue-purple)"
 msgstr "Viridis (mavi-mor)"
 
-#: pathagreement/ui[7][0]/heatmapTheme/viridis.title
-msgid "Viridis (colorblind-safe, recommended)"
-msgstr ""
-
-#: pathagreement/options/heatmapTheme/viridis.title
-#: pathagreement/options/heatmapColorScheme/viridis.title
-#: pathagreement/ui[10][4]/heatmapColorScheme/viridis.title
-msgid "Viridis (colorblind-safe)"
-msgstr ""
-
 #: pathagreement/ui[10][4][0].label
 #: waterfall/ui[2][2][0].label
 msgid "Visualization"
@@ -18981,7 +18973,6 @@ msgstr ""
 msgid "Ward's method (minimize variance)"
 msgstr ""
 
-#: R/pathagreement.b.R
 #: R/utils-notices.R
 msgid "Warning"
 msgstr "Uyarı"

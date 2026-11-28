@@ -1,3 +1,35 @@
+# OncoPath 1.1.6 (development version)
+
+This build adds the `pathagreement` analysis (interrater agreement for pathology ratings), which
+was not part of 1.1.4.
+
+## Fixed
+
+- **`pathagreement`: the agreement trend plot keeps the chosen case order when exported or
+  reopened.** With a Trend Sequence Variable selected, the plot grouped cases in that order while
+  the analysis ran, but a resized, exported or reopened plot grouped them in row order, so it no
+  longer matched the agreement-trend table. The order is now saved with the plot.
+- **`pathagreement`: the quadratic-weight formula shows in full.** The formula text was cut short
+  where it contained a square bracket. It now reads w = 1 - ((i - j) / (k - 1))<sup>2</sup>, and it
+  is translated into Turkish, as is the linear-weight formula.
+
+## Changed
+
+- **`pathagreement` messages look like the rest of OncoPath.** Its "Analysis Messages" panel uses
+  the same banners as `waterfall`, `swimmerplot`, `diagnosticmeta` and `ihcheterogeneity`: one
+  per message, most severe first, with the severity named in words.
+- **`pathagreement` option labels follow OncoPath's style.** Choices are in sentence case
+  ("Super majority (>=2/3)", "Percentage agreement"), and the color-blind safe palettes say so
+  first: "Color-blind safe (viridis)". The consensus table uses the same wording. These labels,
+  and the consensus levels, now have Turkish translations.
+
+## Dependencies
+
+- OncoPath no longer depends on `stringr`, `glue`, `htmlTable` or `scales`. `pathagreement`
+  declared them but called only `stringr`, once per Krippendorff's alpha label, and that is now
+  done in base R with the same output. `stringr` had been removed in an earlier release for the
+  same reason.
+
 # OncoPath 1.1.4 (2026-11-08)
 
 ## Correct patient identity in treatment-response analyses

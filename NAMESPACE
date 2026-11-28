@@ -57,13 +57,11 @@ importFrom(ggswim,
   theme_ggswim,
   theme_ggswim_dark
 )
-importFrom(glue,glue)
 importFrom(grDevices,colorRampPalette)
 importFrom(grid,
   pushViewport,
   viewport
 )
-importFrom(htmlTable,htmlTable)
 importFrom(htmltools,tagList)
 importFrom(irr,
   agree,
@@ -95,10 +93,6 @@ importFrom(rlang,
   .data,
   sym
 )
-importFrom(scales,
-  percent,
-  percent_format
-)
 importFrom(stats,
   binomial,
   cov,
@@ -112,7 +106,6 @@ importFrom(stats,
   quantile,
   var
 )
-importFrom(stringr,str_to_title)
 importFrom(survival,survfit)
 importFrom(tibble,tibble)
 importFrom(utils,

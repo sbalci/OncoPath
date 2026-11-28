@@ -1003,7 +1003,7 @@
             "<li>Validating diagnostic consistency between pathologists</li>": [
                 ""
             ],
-            "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - [(i - j) / (k - 1)]\\u{00B2}</p>": [
+            "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - ((i - j) / (k - 1))<sup>2</sup></p>": [
                 ""
             ],
             "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - |i - j| / (k - 1)</p>": [
@@ -2419,7 +2419,7 @@
             "Bivariate random-effects model": [
                 ""
             ],
-            "Blue-White-Red": [
+            "Blue-white-red": [
                 ""
             ],
             "Bootstrap analysis": [
@@ -2746,9 +2746,6 @@
             "CI upper": [
                 ""
             ],
-            "Cividis (colorblind-safe)": [
-                ""
-            ],
             "Classic (teal/orange)": [
                 ""
             ],
@@ -2932,7 +2929,16 @@
             "Color-blind safe": [
                 ""
             ],
+            "Color-blind safe (cividis)": [
+                ""
+            ],
             "Color-blind safe (Okabe-Ito)": [
+                ""
+            ],
+            "Color-blind safe (plasma)": [
+                ""
+            ],
+            "Color-blind safe (viridis, recommended)": [
                 ""
             ],
             "Color-blind safe (viridis)": [
@@ -3832,7 +3838,7 @@
             "Epidemiological metrics and follow-up analysis": [
                 ""
             ],
-            "Equal/Linear": [
+            "Equal/linear": [
                 ""
             ],
             "Error": [
@@ -3890,9 +3896,6 @@
                 ""
             ],
             "Euclidean (equally spaced ordinal ratings)": [
-                ""
-            ],
-            "Euclidean Distance": [
                 ""
             ],
             "Euclidean distance": [
@@ -4721,9 +4724,6 @@
                 ""
             ],
             "Info": [
-                ""
-            ],
-            "Information": [
                 ""
             ],
             "Inline statistical comments": [
@@ -6607,10 +6607,10 @@
             "Percentage achieving threshold-based response or stable disease (CR + PR + SD) without confirmation. Exploratory endpoint only.": [
                 ""
             ],
-            "Percentage Agreement": [
+            "Percentage agreement": [
                 ""
             ],
-            "Percentage Agreement (recommended)": [
+            "Percentage agreement (recommended)": [
                 ""
             ],
             "Percentage changes": [
@@ -6695,9 +6695,6 @@
                 ""
             ],
             "Planning: Study design and sample size": [
-                ""
-            ],
-            "Plasma (colorblind-safe)": [
                 ""
             ],
             "Plasma (purple-pink)": [
@@ -8485,10 +8482,10 @@
             "Summary Statistics:": [
                 ""
             ],
-            "Super Majority": [
+            "Super majority": [
                 ""
             ],
-            "Super Majority (>=2/3)": [
+            "Super majority (>=2/3)": [
                 ""
             ],
             "Supermajority (>=67% agreement)": [
@@ -9496,7 +9493,7 @@
             "Unanimous Agreement (100%)": [
                 ""
             ],
-            "Unanimous Only": [
+            "Unanimous only": [
                 ""
             ],
             "Unavailable Reference Classifications": [
@@ -9719,12 +9716,6 @@
                 ""
             ],
             "Viridis (blue-purple)": [
-                ""
-            ],
-            "Viridis (colorblind-safe, recommended)": [
-                ""
-            ],
-            "Viridis (colorblind-safe)": [
                 ""
             ],
             "Visualization": [

@@ -1003,11 +1003,11 @@
             "<li>Validating diagnostic consistency between pathologists</li>": [
                 ""
             ],
-            "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - [(i - j) / (k - 1)]\\u{00B2}</p>": [
-                ""
+            "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - ((i - j) / (k - 1))<sup>2</sup></p>": [
+                "<p style='margin: 0 0 6px 0;'><strong>Formül:</strong> w = 1 - ((i - j) / (k - 1))<sup>2</sup></p>"
             ],
             "<p style='margin: 0 0 6px 0;'><strong>Formula:</strong> w = 1 - |i - j| / (k - 1)</p>": [
-                ""
+                "<p style='margin: 0 0 6px 0;'><strong>Formül:</strong> w = 1 - |i - j| / (k - 1)</p>"
             ],
             "<p style='margin: 0 0 6px 0;'><strong>When to use:</strong></p>": [
                 ""
@@ -2419,8 +2419,8 @@
             "Bivariate random-effects model": [
                 "İki değişkenli rastgele etkiler modeli"
             ],
-            "Blue-White-Red": [
-                "Mavi-Beyaz-Kırmızı"
+            "Blue-white-red": [
+                "Mavi-beyaz-kırmızı"
             ],
             "Bootstrap analysis": [
                 ""
@@ -2746,9 +2746,6 @@
             "CI upper": [
                 "GA üst"
             ],
-            "Cividis (colorblind-safe)": [
-                ""
-            ],
             "Classic (teal/orange)": [
                 "Klasik (petrol mavisi/turuncu)"
             ],
@@ -2932,8 +2929,17 @@
             "Color-blind safe": [
                 "Renk körü için güvenli"
             ],
+            "Color-blind safe (cividis)": [
+                "Renk körü güvenli (cividis)"
+            ],
             "Color-blind safe (Okabe-Ito)": [
                 "Renk körü güvenli (Okabe-Ito)"
+            ],
+            "Color-blind safe (plasma)": [
+                "Renk körü güvenli (plasma)"
+            ],
+            "Color-blind safe (viridis, recommended)": [
+                "Renk körü güvenli (viridis, önerilen)"
             ],
             "Color-blind safe (viridis)": [
                 "Renk körü güvenli (viridis)"
@@ -3832,8 +3838,8 @@
             "Epidemiological metrics and follow-up analysis": [
                 "Epidemiyolojik metrikler ve takip analizi"
             ],
-            "Equal/Linear": [
-                ""
+            "Equal/linear": [
+                "Eşit/doğrusal"
             ],
             "Error": [
                 "Hata"
@@ -3891,9 +3897,6 @@
             ],
             "Euclidean (equally spaced ordinal ratings)": [
                 ""
-            ],
-            "Euclidean Distance": [
-                "Öklid Uzaklığı"
             ],
             "Euclidean distance": [
                 "Öklid Uzaklığı"
@@ -4723,9 +4726,6 @@
             "Info": [
                 "Bilgi"
             ],
-            "Information": [
-                "Bilgi"
-            ],
             "Inline statistical comments": [
                 ""
             ],
@@ -5066,13 +5066,13 @@
                 "Ana katkı sağlayıcı"
             ],
             "Majority": [
-                ""
+                "Çoğunluk"
             ],
             "Majority (more than half)": [
                 ""
             ],
             "Majority rule (more than 50 percent)": [
-                ""
+                "Çoğunluk kuralı (yüzde 50'den fazla)"
             ],
             "Margin finer than the recorded values": [
                 "Sınır kaydedilen değerlerden daha ince"
@@ -6607,11 +6607,11 @@
             "Percentage achieving threshold-based response or stable disease (CR + PR + SD) without confirmation. Exploratory endpoint only.": [
                 "Doğrulama olmaksızın eşik tabanlı yanıt veya kararlı hastalık (CR + PR + SD) elde edenlerin yüzdesi. Yalnızca keşif amaçlı bir sonlanım noktasıdır."
             ],
-            "Percentage Agreement": [
-                ""
+            "Percentage agreement": [
+                "Yüzde uyum"
             ],
-            "Percentage Agreement (recommended)": [
-                ""
+            "Percentage agreement (recommended)": [
+                "Yüzde uyum (önerilen)"
             ],
             "Percentage changes": [
                 "Yüzde değişimleri"
@@ -6695,9 +6695,6 @@
                 "Planlanan ICC 0.90 (mükemmel güvenilirliğin alt sınırı)"
             ],
             "Planning: Study design and sample size": [
-                ""
-            ],
-            "Plasma (colorblind-safe)": [
                 ""
             ],
             "Plasma (purple-pink)": [
@@ -8225,7 +8222,7 @@
                 ""
             ],
             "Squared": [
-                ""
+                "Karesel"
             ],
             "SROC curve over the observed false-positive range only": [
                 "SROC eğrisi yalnızca gözlenen yanlış pozitif aralığında"
@@ -8485,11 +8482,11 @@
             "Summary Statistics:": [
                 "Özet istatistikler:"
             ],
-            "Super Majority": [
-                ""
+            "Super majority": [
+                "Nitelikli çoğunluk"
             ],
-            "Super Majority (>=2/3)": [
-                ""
+            "Super majority (>=2/3)": [
+                "Nitelikli çoğunluk (>=2/3)"
             ],
             "Supermajority (>=67% agreement)": [
                 ""
@@ -9488,7 +9485,7 @@
                 "Korelasyon veya değişkenlik tahmin edilemediğinden örnekleme kalitesi değerlendirilemedi; nedeni Tekrarlanabilirlik Değerlendirmesi tablosunun altındaki notlarda belirtilmiştir."
             ],
             "Unanimous": [
-                ""
+                "Oy birliği"
             ],
             "Unanimous Agreement": [
                 ""
@@ -9496,8 +9493,8 @@
             "Unanimous Agreement (100%)": [
                 ""
             ],
-            "Unanimous Only": [
-                ""
+            "Unanimous only": [
+                "Yalnızca oy birliği"
             ],
             "Unavailable Reference Classifications": [
                 ""
@@ -9720,12 +9717,6 @@
             ],
             "Viridis (blue-purple)": [
                 "Viridis (mavi-mor)"
-            ],
-            "Viridis (colorblind-safe, recommended)": [
-                ""
-            ],
-            "Viridis (colorblind-safe)": [
-                ""
             ],
             "Visualization": [
                 "Görselleştirme"
