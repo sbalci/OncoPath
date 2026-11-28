@@ -5,6 +5,9 @@ was not part of 1.1.4.
 
 ## Fixed
 
+- **`pathagreement`: removed an unreachable rater-count check from the PABAK calculation.** The
+  analysis already stops with "Agreement analysis requires at least 2 raters" before any
+  sub-analysis runs; the duplicate check sat inside an error handler that would have hidden it.
 - **`pathagreement`: the agreement trend plot keeps the chosen case order when exported or
   reopened.** With a Trend Sequence Variable selected, the plot grouped cases in that order while
   the analysis ran, but a resized, exported or reopened plot grouped them in row order, so it no

@@ -4137,10 +4137,10 @@ pathagreementClass <- if (requireNamespace("jmvcore")) {
             # while labelling the row "Overall Agreement". irrCAC::bp.coeff.raw
             # is the published Brennan-Prediger estimator and handles any number
             # of raters and categories, with a real standard error.
+            # No rater-count guard: .run() rejects fewer than 2 raters before
+            # any sub-analysis, and a reject() here sat inside the catch-all
+            # of .performPABAKAnalysis().
             .calculatePABAK = function() {
-                if (ncol(private$.data_matrix) < 2) {
-                    jmvcore::reject(.("PABAK requires at least 2 raters."))
-                }
                 res <- irrCAC::bp.coeff.raw(private$.data_matrix)$est
                 list(
                     observed_agreement = as.numeric(res$pa),
