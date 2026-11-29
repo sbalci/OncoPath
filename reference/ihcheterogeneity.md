@@ -113,8 +113,8 @@ ihcheterogeneity(
 
   Primary focus of the heterogeneity analysis. (The former 'bias' level
   was merged into 'reproducibility': the two were computationally
-  identical - the bias table is always computed when a reference is
-  supplied.)
+  identical - the bias table is always computed in both reference-based
+  and inter-regional designs.)
 
 - sampling_strategy:
 

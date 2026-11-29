@@ -16,7 +16,7 @@ Besides the plot, the analysis reports:
   intervals, over every patient in the analysis;
 - median follow-up: the reverse Kaplan-Meier estimate (Schemper and
   Smith 1996) when you supply a censoring status, otherwise the plain
-  median of the observed durations, labelled as such;
+  median of the observed durations, labeled as such;
 - person-time by best response, a milestone summary and an event-marker
   summary.
 
@@ -148,7 +148,7 @@ follow-up status; recode such a column first. Every reading is stated in
 a notice.
 
 `swimmerplot_sample` has no status column. The example below adds one
-for illustration only (1 = died, 0 = alive at the data cut-off):
+for illustration only (1 = died, 0 = alive at the data cutoff):
 
 ``` r
 

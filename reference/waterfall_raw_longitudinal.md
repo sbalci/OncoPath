@@ -24,7 +24,7 @@ A data frame with 60 rows and 3 variables:
 
 - Measurement:
 
-  Tumour burden at that visit, in mm (for example a sum of diameters), 0
+  Tumor burden at that visit, in mm (for example a sum of diameters), 0
   to 90
 
 ## Source

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -22,6 +22,7 @@
     <li><a class="dropdown-item" href="../articles/06-function-waterfall.html">Treatment Response (Waterfall)</a></li>
     <li><a class="dropdown-item" href="../articles/diagnosticmeta-comprehensive.html">Diagnostic Test Meta-Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/ihcheterogeneity-comprehensive.html">IHC Heterogeneity</a></li>
+    <li><a class="dropdown-item" href="../articles/pathagreement-comprehensive.html">Pathology Interrater Reliability</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -40,6 +41,60 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.6" id="oncopath-116-2026-11-29">OncoPath 1.1.6 (2026-11-29)<a class="anchor" aria-label="anchor" href="#oncopath-116-2026-11-29"></a></h2>
+<p>This release adds the <strong><code>pathagreement</code></strong> analysis (Pathology Interrater Reliability), ships two new bundled example datasets and a comprehensive vignette for it, and resolves logical, mathematical, statistical, and clinical-reporting defects found during a full pre-release audit across all five analyses. <strong>Re-run saved analyses before relying on stored results.</strong></p>
+<div class="section level3">
+<h3 id="new-analysis-and-example-datasets-1-1-6">New Analysis and Example Datasets<a class="anchor" aria-label="anchor" href="#new-analysis-and-example-datasets-1-1-6"></a></h3>
+<ul><li>
+<strong><code>pathagreement</code> (Pathology Interrater Reliability)</strong> joins OncoPath under <strong>OncoPath -&gt; Agreement</strong>: supports Cohen’s (unweighted, linear, and quadratic weighted), Fleiss’, and Conger’s kappa; Krippendorff’s alpha (allowing partial ratings); Gwet’s AC1/AC2; PABAK; consensus scoring; Usubutun diagnostic style clustering; and independent-reader clinical-cutoff workflows (wide binary, ordinal-cutoff, and numeric-cutoff modes, near-cutoff discordance, nondiagnostic call tracking, long-format paired-modality contrasts, and patient-cluster bootstrap intervals).</li>
+<li>Added two synthetic example datasets (<code>pathagreement_clustering</code> and <code>ihc_reader_reproducibility</code>, in <code>.rda</code>, <code>.csv</code>, and jamovi <code>.omv</code> formats) and a new comprehensive vignette (<code>vignettes/pathagreement-comprehensive.Rmd</code>).</li>
+</ul></div>
+<div class="section level3">
+<h3 id="statistical-mathematical-and-clinical-fixes-1-1-6">Statistical, Mathematical, and Clinical Fixes<a class="anchor" aria-label="anchor" href="#statistical-mathematical-and-clinical-fixes-1-1-6"></a></h3>
+<div class="section level4">
+<h4 id="pathology-interrater-reliability-pathagreement-1-1-6">Pathology Interrater Reliability (<code>pathagreement</code>)<a class="anchor" aria-label="anchor" href="#pathology-interrater-reliability-pathagreement-1-1-6"></a></h4>
+<ul><li>
+<strong>Preserved declared ordinal scales when intermediate levels are unobserved.</strong> Weighted Cohen’s kappa (<code><a href="https://rdrr.io/pkg/vcd/man/Kappa.html" class="external-link">vcd::Kappa</a></code>), Gwet’s AC2, PABAK, and Euclidean style distances now keep the full declared ordered category set rather than collapsing unobserved intermediate grades (for example an unused <code>1+</code> category in a <code>0/1+/2+/3+</code> scale).</li>
+<li>
+<strong>Safer Fleiss’/Conger’s intervals, bootstrap, and Krippendorff reporting.</strong> Fleiss’/Conger’s confidence intervals use <code>t</code> critical values (<code>df = n - 1</code>) with an explicit SE footnote; BCa bootstrap checks denominator positivity and half-tie continuity; Krippendorff <code>interval</code>/<code>ratio</code> downgrades to <code>ordinal</code> for factor inputs before level-order checks and reports the actual measurement level consistently across tables; <code>stabilityTable</code> honors selected weighting, Conger’s kappa, and Krippendorff’s alpha.</li>
+<li>
+<strong>Degenerate-data, clustering, trend, and category-table fixes.</strong> Constant complete-case ratings no longer crash Fleiss/Gwet; clustering tables clear rows before repopulation so live option changes never duplicate rows; Usubutun combined dendrogram/heatmap aligns the rotated case dendrogram cleanly and uses neutral group labels (<code>Group 1</code>, …) instead of hardcoded colors; agreement trend analysis excludes missing sequence values with a notice and correlates against actual sequence values; category-specific agreement retains gold-standard-only categories without producing <code>NaN</code> PPV; global-mode tie-breaking applies only under simple majority when a true plurality tie exists.</li>
+<li>
+<strong>Independent-reader workflow hardening.</strong> Prevented 32-bit integer overflow in 2x2 agreement metrics at large sample sizes (n &gt;= 46,341); fixed <code>modifyList</code> partial matching when <code>modality</code> is unset; fixed IEEE 754 edge cases in exact <code>.x5</code> half-up rounding, <code>nearCutoffWidth</code> inclusion, and numeric nondiagnostic label matching; isolated long-format modality comparisons from unselected third modalities; excluded ineligible clusters prior to cluster bootstrap in <code>readerObservedAgreement</code>; eliminated blank <code>NA</code> placeholder rows in pending/no-reference states; hid wide-only reader tables in long format and hid <code>pathReferenceDefinition</code> in default no-reference mode; removed redundant <code>.u.yaml</code> ComboBox option overrides.</li>
+<li>Removed an unreachable rater-count check from PABAK, saved trend sequence order for plot resize/export/reopen, fixed quadratic-weight formula truncation, unified banner styling, and aligned option labels with OncoPath conventions.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="ihc-heterogeneity-analysis-ihcheterogeneity-1-1-6">IHC Heterogeneity Analysis (<code>ihcheterogeneity</code>)<a class="anchor" aria-label="anchor" href="#ihc-heterogeneity-analysis-ihcheterogeneity-1-1-6"></a></h4>
+<ul><li>
+<strong>Consistent two-sided materiality (minimal-effect) testing.</strong> Showing bias beyond <code>bias_margin</code> now uses a two-sided Bonferroni-adjusted CI (<code>1 - 0.05 / m</code>, 95% for one comparison and 98.3% for three) and matching two-sided sign-test threshold, keeping family-wise Type I error at or below 5% and aligning the judgment with the reported 95% CI and p-value (TOST equivalence remains at 90% CI).</li>
+<li>
+<strong>Degenerate ICC and correlation guards.</strong> Near-zero between-case mean square (<code>msr</code>) and zero-width or inverted ICC intervals now yield <code>NA</code> bounds with an explicit instability note rather than spurious zero-width CIs; exact Spearman r = -1 is properly counted as shown below threshold without printing <code>"95% CI NA to NA"</code>.</li>
+<li>
+<strong>Ordinal detection, Krouwer slope, and note escaping.</strong> Pooled ordinal detection ignores all-NA columns and no longer misclassifies small-n continuous H-scores as ordinal; Krouwer proportional-bias slopes run down to 2 distinct values; ordinal mode suppresses CV grading across tables, plots, and summaries; table notes neutralize special characters cleanly without raw HTML entity leakage (<code>&amp;lt;</code>); added <code>BlandAltman1995</code> and <code>Krouwer2008</code> references.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="diagnostic-test-meta-analysis-diagnosticmeta-1-1-6">Diagnostic Test Meta-Analysis (<code>diagnosticmeta</code>)<a class="anchor" aria-label="anchor" href="#diagnostic-test-meta-analysis-diagnosticmeta-1-1-6"></a></h4>
+<ul><li>
+<strong>Identical-DOR, convergence, and state-clearing guards.</strong> Deeks’ test and funnel plot handle identical diagnostic odds ratios across studies without crashing; <code><a href="https://wviechtb.github.io/metafor/reference/rma.uni.html" class="external-link">metafor::rma()</a></code> retries with damped Fisher scoring and falls back to closed-form Cochran’s Q/df/p with a warning notice if convergence fails; clearing computed results preserves the <code>prevalence</code> column; <code>asSource()</code> produces valid <code>list(...)</code> syntax; SROC plot notes explain when the summary curve is unavailable; blank covariate strings are treated as <code>NA</code>.</li>
+</ul></div>
+<div class="section level4">
+<h4 id="treatment-response-waterfall-1-1-6">Treatment Response (<code>waterfall</code>)<a class="anchor" aria-label="anchor" href="#treatment-response-waterfall-1-1-6"></a></h4>
+<ul><li>
+<strong>Longitudinal visit window, category override, and reserved ID fixes.</strong> Pre-baseline visits (<code>t &lt; 0</code>) are excluded from follow-up end time and response derivation; per-visit response categories override numeric <code>-30%</code> for TTR and DoR calculations; reserved patient identifiers such as <code>"df"</code> or <code>"labels"</code> no longer cause plotting failures; <code>-100%</code> classification applies floating-point tolerance (<code>RECIST_TOL</code>).</li>
+</ul></div>
+<div class="section level4">
+<h4 id="swimmer-plot-swimmerplot-1-1-6">Swimmer Plot (<code>swimmerplot</code>)<a class="anchor" aria-label="anchor" href="#swimmer-plot-swimmerplot-1-1-6"></a></h4>
+<ul><li>
+<strong>Censoring, missing-ID, datetime, and multi-episode fixes.</strong> Reverse Kaplan-Meier median follow-up excludes <code>NA</code> and non-binary censoring codes instead of treating them as terminal events; blank <code>patientID</code> values are treated as missing; relative datetime mode preserves <code>no_anchor_both</code> when start and end dates are missing; multi-episode milestone and sort-variable ordering follows chronological start time and surfaces explicit notices for censoring conflicts and carry-forward; stale table notes and advanced metrics clear cleanly on re-run.</li>
+</ul></div>
+</div>
+<div class="section level3">
+<h3 id="documentation-and-dependencies-1-1-6">Documentation and Dependencies<a class="anchor" aria-label="anchor" href="#documentation-and-dependencies-1-1-6"></a></h3>
+<ul><li>Updated all vignettes, <code>README.md</code>, <code>DESCRIPTION</code>, <code>jamovi/0000.yaml</code>, <code>CITATION.cff</code>, <code>_pkgdown.yml</code>, and Turkish translations (<code>jamovi/i18n/tr.po</code>).</li>
+<li>Added explicit <code>@importFrom</code> declarations in <code>R/zzz_imports.R</code> for R6-scoped <code>pathagreement</code> dependencies (<code>cluster</code>, <code>ggdendro</code>, <code>gridExtra</code>, <code>irrCAC</code>, <code>kappaSize</code>, <code>pheatmap</code>, <code>vcd</code>, <code>viridisLite</code>), removed unused <code>stringr</code>, <code>glue</code>, <code>htmlTable</code>, <code>scales</code>, and <code>ICC</code> references, and verified <code>R CMD check</code> with 0 errors, 0 warnings, and 0 notes.</li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.4" id="oncopath-114-2026-11-08">OncoPath 1.1.4 (2026-11-08)<a class="anchor" aria-label="anchor" href="#oncopath-114-2026-11-08"></a></h2>
 <div class="section level3">
 <h3 id="correct-patient-identity-in-treatment-response-analyses-1-1-4">Correct patient identity in treatment-response analyses<a class="anchor" aria-label="anchor" href="#correct-patient-identity-in-treatment-response-analyses-1-1-4"></a></h3>
@@ -53,6 +108,7 @@
 <li>Fixed-effect guidance no longer claims its confidence intervals are always narrower than random-effects intervals. A non-significant heterogeneity test does not justify the common-effect assumption; REML remains the default.</li>
 <li>Updated the corresponding Turkish translations and removed the IHC source literal that caused the R package portability warning.</li>
 <li>Retained the clinical and endpoint limitations added in the preceding documentation review.</li>
+<li>Wrapped and left-aligned the spider-plot progression caption so its first letter is not clipped in the results pane or PDF/HTML exports.</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -467,7 +523,7 @@
 <li>
 <strong>The Kruskal-Wallis compartment test treated 4-5 measurements per patient as independent observations,</strong> inflating its sample size roughly k-fold and biasing the p-value anticonservatively. It now compares one per-case summary value per patient and says so in a note.</li>
 <li>
-<strong>One biopsy against the whole section is allowed again.</strong> The reference + single-region design – the classic agreement question – was rejected by a gate written for inter-regional studies, and the ICC gate counted regions rather than measurement columns, so even when allowed it would have fallen back to a correlation. ICC(2,1) for this design now matches <code>psych::ICC</code> exactly.</li>
+<strong>One biopsy against the whole section is allowed again.</strong> The reference + single-region design – the classic agreement question – was rejected by a gate written for inter-regional studies, and the ICC gate counted regions rather than measurement columns, so even when allowed it would have fallen back to a correlation. ICC(2,1) for this design now matches <code><a href="https://rdrr.io/pkg/psych/man/ICC.html" class="external-link">psych::ICC</a></code> exactly.</li>
 <li>
 <strong>Every panel grades variability and correlation against the thresholds you set.</strong> The Key Findings line, the spatial table and plot, the plain-language summary and the variability plot’s reference lines each carried their own hard-coded bands (15/30, 0.80/0.60), so one run could call the same CV “Low” in one place and “Moderate” or “High” in another – including at the default threshold. All now use the configured CV and correlation thresholds, with the bands stated in a note.</li>
 <li>The required sample size for the observed-effect power row omitted the Spearman variance inflation its own power calculation applied (about 6% understated); the “stratified” sampling note falsely claimed “results are adjusted for sampling design effects” when no adjustment exists anywhere in the analysis.</li>
@@ -492,7 +548,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="testing-1-0-6-04">Testing<a class="anchor" aria-label="anchor" href="#testing-1-0-6-04"></a></h3>
-<p>Each analysis ships with a release-review test file that pins the defects above against independent references (<code><a href="https://rdrr.io/pkg/mada/man/reitsma.html" class="external-link">mada::reitsma</a></code>, <code><a href="https://rdrr.io/pkg/mada/man/phm.html" class="external-link">mada::phm</a></code>, <code><a href="https://wviechtb.github.io/metafor/reference/rma.uni.html" class="external-link">metafor::rma</a></code>, <code>psych::ICC</code>, <code>irr::icc</code>, <code><a href="https://rdrr.io/r/stats/kruskal.test.html" class="external-link">stats::kruskal.test</a></code>, hand-coded Deeks 2005 and Fisher-z formulas). Combined suites at release: <code>diagnosticmeta</code> 266, <code>ihcheterogeneity</code> 215 assertions, 0 failures, 0 errors. Every option panel was rendered headlessly in jamovi’s own client with no swallowed exception.</p>
+<p>Each analysis ships with a release-review test file that pins the defects above against independent references (<code><a href="https://rdrr.io/pkg/mada/man/reitsma.html" class="external-link">mada::reitsma</a></code>, <code><a href="https://rdrr.io/pkg/mada/man/phm.html" class="external-link">mada::phm</a></code>, <code><a href="https://wviechtb.github.io/metafor/reference/rma.uni.html" class="external-link">metafor::rma</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/ICC.html" class="external-link">psych::ICC</a></code>, <code><a href="https://rdrr.io/pkg/irr/man/icc.html" class="external-link">irr::icc</a></code>, <code><a href="https://rdrr.io/r/stats/kruskal.test.html" class="external-link">stats::kruskal.test</a></code>, hand-coded Deeks 2005 and Fisher-z formulas). Combined suites at release: <code>diagnosticmeta</code> 266, <code>ihcheterogeneity</code> 215 assertions, 0 failures, 0 errors. Every option panel was rendered headlessly in jamovi’s own client with no swallowed exception.</p>
 </div>
 </div>
     <div class="section level2">
@@ -616,7 +672,7 @@
 <ul><li>
 <strong>The variance decomposition reported quantities that were not components of a common total.</strong> On a 20-case example the between-case row read 102.3% of total and the three percentages summed to 107.5%, under a row explicitly labelled “Sum of all variance components”. Replaced with a balanced two-way random-effects model – sigma^2case = (MScase - MSerror)/k, sigma^2method = (MSmethod - MSerror)/n, sigma^2error = MSerror – fitted on the cases measured by every method, with that number reported and any negative estimate truncated at zero and disclosed.</li>
 <li>
-<strong>The intraclass correlation was not computed by the route the output claimed.</strong> The table reported ICC(2,1) absolute agreement; the calculation did not match that definition. Now computed with <code>psych::ICC</code>, with the consistency form reported alongside absolute agreement – the two differ exactly when there is a systematic offset between methods, which is the case worth seeing.</li>
+<strong>The intraclass correlation was not computed by the route the output claimed.</strong> The table reported ICC(2,1) absolute agreement; the calculation did not match that definition. Now computed with <code><a href="https://rdrr.io/pkg/psych/man/ICC.html" class="external-link">psych::ICC</a></code>, with the consistency form reported alongside absolute agreement – the two differ exactly when there is a systematic offset between methods, which is the case worth seeing.</li>
 <li>
 <strong>Reliability rows were labelled with a statistic that had not necessarily been computed.</strong> Five fallback paths return the mean Spearman correlation, and that value was printed under the ICC heading and graded against ICC reliability cut-offs. The label now names the statistic actually used.</li>
 <li>

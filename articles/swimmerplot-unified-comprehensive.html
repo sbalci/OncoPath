@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,6 +36,7 @@
     <li><a class="dropdown-item" href="../articles/06-function-waterfall.html">Treatment Response (Waterfall)</a></li>
     <li><a class="dropdown-item" href="../articles/diagnosticmeta-comprehensive.html">Diagnostic Test Meta-Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/ihcheterogeneity-comprehensive.html">IHC Heterogeneity</a></li>
+    <li><a class="dropdown-item" href="../articles/pathagreement-comprehensive.html">Pathology Interrater Reliability</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
@@ -62,7 +63,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-11-08</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/swimmerplot-unified-comprehensive.Rmd" class="external-link"><code>vignettes/swimmerplot-unified-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>swimmerplot-unified-comprehensive.Rmd</code></div>
@@ -85,7 +86,7 @@ jamovi the analysis is under <strong>OncoPath → Patient Follow-Up Plots
 intervals, over every patient in the analysis;</li>
 <li>median follow-up: the reverse Kaplan-Meier estimate (Schemper and
 Smith 1996) when you supply a censoring status, otherwise the plain
-median of the observed durations, labelled as such;</li>
+median of the observed durations, labeled as such;</li>
 <li>person-time by best response, a milestone summary and an
 event-marker summary.</li>
 </ul>
@@ -236,7 +237,7 @@ follow-up status; recode such a column first. Every reading is stated in
 a notice.</p>
 <p><code>swimmerplot_sample</code> has no status column. The example
 below adds one for illustration only (1 = died, 0 = alive at the data
-cut-off):</p>
+cutoff):</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sw</span> <span class="op">&lt;-</span> <span class="va">swimmerplot_sample</span></span>
 <span><span class="va">sw</span><span class="op">$</span><span class="va">Status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">sw</span><span class="op">$</span><span class="va">PatientID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PT003"</span>, <span class="st">"PT004"</span>, <span class="st">"PT010"</span>, <span class="st">"PT011"</span>, <span class="st">"PT015"</span>, <span class="st">"PT019"</span><span class="op">)</span><span class="op">)</span></span>

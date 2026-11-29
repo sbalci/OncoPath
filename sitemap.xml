@@ -4,6 +4,7 @@
 <url><loc>https://www.serdarbalci.com/OncoPath/articles/diagnosticmeta-comprehensive.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/articles/ihcheterogeneity-comprehensive.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/articles/index.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/articles/pathagreement-comprehensive.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/articles/swimmerplot-unified-comprehensive.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/authors.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/index.html</loc></url>
@@ -12,6 +13,8 @@
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/diagnosticmeta.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/diagnosticmetaClass.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/diagnosticmeta_test_categorical.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-defineEventIndicator.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-describeEventIndicator.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-fmt.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-fmtTimeLabel.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-medianFollowUp.html</loc></url>
@@ -20,10 +23,14 @@
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-medianFollowUpText.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/dot-quietly.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/histopathology.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/ihc_reader_reproducibility.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity_test.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/index.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/null_coalescing.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/pathagreement.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/pathagreementClass.html</loc></url>
+<url><loc>https://www.serdarbalci.com/OncoPath/reference/pathagreement_clustering.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/pipe.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/swimmerplot.html</loc></url>
 <url><loc>https://www.serdarbalci.com/OncoPath/reference/swimmerplotClass.html</loc></url>

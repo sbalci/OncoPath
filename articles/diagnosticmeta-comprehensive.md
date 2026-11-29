@@ -225,7 +225,7 @@ Investigates heterogeneity sources:
 
 The call below uses the bundled `diagnosticmeta_test_categorical`
 dataset (20 synthetic studies, also available as a jamovi example) and
-shows the numbers OncoPath 1.1.3 returns for it.
+shows the numbers OncoPath 1.1.6 returns for it.
 
 ``` r
 
@@ -671,7 +671,9 @@ clinical decision-making. Key takeaways:
 
 1.  **Use bivariate models** for sensitivity and specificity analysis
 2.  **Investigate heterogeneity** through meta-regression and subgroups
-3.  **Assess publication bias** for unbiased estimates  
+3.  **Assess funnel-plot asymmetry** with Deeks’ test, recognizing that
+    asymmetry can reflect heterogeneity or threshold effects and
+    non-significance does not rule out publication bias
 4.  **Consider clinical context** when interpreting pooled results
 5.  **Follow reporting guidelines** for transparent communication
 
@@ -685,18 +687,22 @@ PRISMA-DTA.
     produces informative summary measures in diagnostic reviews. *J Clin
     Epidemiol*. 2005;58(10):982-990.
 
-2.  Rutter CM, Gatsonis CA. A hierarchical regression approach to
+2.  Holling H, Böhning W, Böhning D. Meta-analysis of diagnostic studies
+    based upon SROC-curves: a mixed model approach using the Lehmann
+    family. *Stat Methods Med Res*. 2012;21(5):479-495.
+
+3.  Rutter CM, Gatsonis CA. A hierarchical regression approach to
     meta-analysis of diagnostic test accuracy evaluations. *Stat Med*.
     2001;20(19):2865-2884.
 
-3.  Deeks JJ, et al. The performance of tests of publication bias and
+4.  Deeks JJ, et al. The performance of tests of publication bias and
     other sample size effects in systematic reviews of diagnostic test
     accuracy. *J Clin Epidemiol*. 2005;58(9):882-893.
 
-4.  Whiting PF, et al. QUADAS-2: a revised tool for quality assessment
+5.  Whiting PF, et al. QUADAS-2: a revised tool for quality assessment
     of diagnostic accuracy studies. *Ann Intern Med*.
     2011;155(8):529-536.
 
-5.  McInnes MDF, et al. Preferred Reporting Items for Systematic Review
+6.  McInnes MDF, et al. Preferred Reporting Items for Systematic Review
     and Meta-analysis of Diagnostic Test Accuracy Studies: PRISMA-DTA
     Statement. *JAMA*. 2018;319(4):388-396.

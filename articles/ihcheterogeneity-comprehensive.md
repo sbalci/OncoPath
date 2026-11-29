@@ -19,7 +19,7 @@ and how much of the total variance is sampling rather than real
 between-case difference.
 
 This matters clinically wherever a threshold is applied to a single
-sample: Ki-67 cut-offs in neuroendocrine tumors and breast cancer, PD-L1
+sample: Ki-67 cutoffs in neuroendocrine tumors and breast cancer, PD-L1
 scoring, quantitative (image-analysis) HER2 scores. A marker with high
 within-tumor variability crossing a threshold on one core is not the
 same finding as one that sits comfortably on one side of it.
@@ -136,11 +136,13 @@ the per-case CVs, it does not fall when a case has fewer measurements.
 `clinical_impact` is the column to read, not `p_value`. Each difference
 is judged against `bias_margin`, here 5% of the reference mean. It is
 ruled out when its 90% CI lies inside the margin (two one-sided tests),
-shown to be material when a Bonferroni-adjusted CI lies entirely beyond
-it, and inconclusive otherwise. All four rows are inconclusive. The
-estimates are small (0.3% to 3.6%), but with 40 cases the 90% CIs still
-reach past 5% (Biopsy3 up to 13.7%), so a non-significant p-value here
-does not show that the regions are unbiased.
+shown to be material when a two-sided Bonferroni-adjusted CI (95% for
+one comparison, 98.3% for three comparisons, keeping family-wise Type I
+error at or below 5%) lies entirely beyond it, and inconclusive
+otherwise. All four rows are inconclusive. The estimates are small (0.3%
+to 3.6%), but with 40 cases the 90% CIs still reach past 5% (Biopsy3 up
+to 13.7%), so a non-significant p-value here does not show that the
+regions are unbiased.
 
 The limits of agreement say how far a single case can differ: for
 Biopsy3 between -27.7 and +30.5 points. The table also gives the 95% CI
@@ -253,7 +255,9 @@ paired spatial evidence.
 - Scores that take only a few whole-number values (HER2 0 to 3+, an
   Allred score, or a percentage recorded in coarse steps) are not
   graded: the CV and the percentage margin assume a finely measured
-  continuous scale. Assess an ordinal score with weighted kappa instead.
+  continuous scale. Assess an ordinal score with weighted kappa using
+  the **Pathology Interrater Reliability** (`pathagreement`) analysis
+  instead.
 
 ## Limitations
 
