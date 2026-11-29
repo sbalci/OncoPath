@@ -11,6 +11,18 @@ refs:
         pages: 307-310
         pmid: 2868172
         url: "https://pubmed.ncbi.nlm.nih.gov/2868172/"
+    BlandAltman1995:
+        type: article
+        author: "Bland, J. M., & Altman, D. G."
+        year: 1995
+        title: "Comparing methods of measurement: why plotting difference against standard method is misleading"
+        publisher: Lancet
+        volume: 346
+        issue: 8982
+        pages: 1085-1087
+        pmid: 7564793
+        doi: 10.1016/S0140-6736(95)91748-9
+        url: "https://pubmed.ncbi.nlm.nih.gov/7564793/"
     BlandAltman1999:
         type: article
         author: "Bland, J. M., & Altman, D. G."
@@ -104,14 +116,6 @@ refs:
         doi: 10.1177/1471082X1201200403
         url: "https://doi.org/10.1177/1471082X1201200403"
 
-    ICC:
-        type: software
-        author: Matthew Wolak
-        year: 2022
-        title: "ICC: R package"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=ICC"
-        url: "https://CRAN.R-project.org/package=ICC"
-
     Koo2016:
         type: article
         author: "Koo, T. K., & Li, M. Y."
@@ -123,6 +127,19 @@ refs:
         pages: 155-163
         doi: 10.1016/j.jcm.2016.02.012
         url: "https://doi.org/10.1016/j.jcm.2016.02.012"
+
+    Krouwer2008:
+        type: article
+        author: "Krouwer, J. S."
+        year: 2008
+        title: Why Bland-Altman plots should use X, not (Y+X)/2 when X is a reference method
+        publisher: Statistics in Medicine
+        volume: 27
+        issue: 5
+        pages: 778-780
+        pmid: 17907247
+        doi: 10.1002/sim.3086
+        url: "https://pubmed.ncbi.nlm.nih.gov/17907247/"
 
     Krippendorff2004:
         type: article
@@ -418,22 +435,6 @@ refs:
         doi: 10.1016/j.jclinepi.2011.10.019
         url: "https://doi.org/10.1016/j.jclinepi.2011.10.019"
 
-    scales:
-        type: software
-        author: Hadley Wickham
-        year: 2025
-        title: "scales: Scale Functions for Visualization"
-        publisher: "[R package version 1.4.0]. Retrieved from https://CRAN.R-project.org/package=scales"
-        url: "https://CRAN.R-project.org/package=scales"
-
-    stringr:
-        type: software
-        author: Hadley Wickham
-        year: 2025
-        title: "stringr: R package"
-        publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=stringr"
-        url: "https://CRAN.R-project.org/package=stringr"
-
     survival:
         type: software
         author: Terry M Therneau
@@ -472,10 +473,11 @@ refs:
 
     viridisLite:
         type: software
-        author: Simon Garnier
+        author: "Simon Garnier, Noam Ross, Robert Rudis, Antônio P. Camargo, Marco Sciaini, Cédric Scherer"
         year: 2026
-        title: "viridisLite: R package"
+        title: "viridis(Lite) - Colorblind-Friendly Color Maps for R"
         publisher: "[R package]. Retrieved from https://CRAN.R-project.org/package=viridisLite"
+        doi: 10.5281/zenodo.4678326
         url: "https://CRAN.R-project.org/package=viridisLite"
 
 ...

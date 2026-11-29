@@ -19,25 +19,26 @@ Module](https://img.shields.io/badge/jamovi-module-brightgreen.svg?logo=jamovi)]
 **OncoPath** is a [jamovi](https://www.jamovi.org) module and R package
 for oncology and pathology research. It is one of the modules of the
 [ClinicoPath](https://github.com/sbalci/ClinicoPathJamoviModule) project
-and adds four analyses under the **OncoPath** menu in jamovi: patient
+and adds five analyses under the **OncoPath** menu in jamovi: patient
 timelines, tumor burden response, diagnostic test accuracy
-meta-analysis, and regional heterogeneity of an immunohistochemistry
-(IHC) marker.
+meta-analysis, regional heterogeneity of an immunohistochemistry (IHC)
+marker, and pathology interrater reliability.
 
 The results are for research and exploratory description. They are not a
 substitute for a protocol-specified trial analysis or for clinical
-judgement.
+judgment.
 
 ------------------------------------------------------------------------
 
-## Analyses (4)
+## Analyses (5)
 
 | Analysis (jamovi menu) | R function | Menu subgroup | What it does |
 |:---|:---|:---|:---|
 | **Swimmer Plot** | `swimmerplot` | Patient Follow-Up Plots | One lane per patient from start and end times (numbers or dates), colored by response; optional censoring status, up to five milestones, event markers and a grouping variable. Reports ORR and DCR with exact CIs, median follow-up (reverse Kaplan-Meier when a censoring status is given) and person-time by best response. |
 | **Treatment Response: Patient-Level Burden** | `waterfall` | Patient Follow-Up Plots | Waterfall and spider plots from one tumor burden value per patient (a percent change) or per visit (a raw measurement). Assigns CR/PR/SD/PD with thresholds adapted from RECIST v1.1, measures progression against the nadir, and reports ORR and DCR with exact CIs, group comparisons, time to response and duration of response. |
 | **Diagnostic Test Meta-Analysis for Pathology** | `diagnosticmeta` | Meta-Analysis | Pools 2x2 tables (TP, FP, FN, TN) from independent studies: bivariate random-effects model (Reitsma), proportional-hazards SROC model (Holling), heterogeneity, meta-regression on one study-level covariate, Deeks’ funnel-plot test, and forest, SROC and funnel plots. |
-| **IHC Heterogeneity Analysis** | `ihcheterogeneity` | IHC Analysis | For one continuous IHC measurement (for example percent positive cells or an H-score) taken in several regions of the same case: how well regions (biopsies, cores, fields) agree with a reference measurement or with one another. Spearman correlation, ICC(2,1) and ICC(3,1), per-case CV, Bland-Altman limits of agreement, equivalence-margin judgements, and optional variance components, sample-size planning and spatial-compartment comparisons. |
+| **IHC Heterogeneity Analysis** | `ihcheterogeneity` | IHC Analysis | For one continuous IHC measurement (for example percent positive cells or an H-score) taken in several regions of the same case: how well regions (biopsies, cores, fields) agree with a reference measurement or with one another. Spearman correlation, ICC(2,1) and ICC(3,1), per-case CV, Bland-Altman limits of agreement, equivalence-margin judgments, and optional variance components, sample-size planning and spatial-compartment comparisons. |
+| **Pathology Interrater Reliability** | `pathagreement` | Agreement | Categorical and ordinal agreement across two or more pathologists: Cohen’s (unweighted, linear, quadratic weighted), Fleiss’ and Conger’s kappa, Krippendorff’s alpha, Gwet’s AC1/AC2, PABAK, consensus scoring, Usubutun diagnostic style clustering, and independent-reader clinical-cutoff workflows (overall and near-cutoff disagreement, nondiagnostic tracking, paired-modality long-format comparisons, and patient-cluster bootstrap intervals). |
 
 ### What the analyses do not do
 
@@ -48,11 +49,17 @@ judgement.
 - **Swimmer Plot** reads the response categories you supply. It shows
   ORR and DCR only when every response value is a RECIST category (CR,
   PR, SD, PD or NE).
-- **IHC Heterogeneity** analyses one marker at a time and measures
+- **IHC Heterogeneity** analyzes one marker at a time and measures
   regional (sampling) variability within each case. It does not measure
-  agreement between observers.
+  agreement between observers; use **Pathology Interrater Reliability**
+  (`pathagreement`) for rater agreement or ordinal scoring scales.
+- **Pathology Interrater Reliability** evaluates categorical or ordinal
+  rater agreement and fixed selected readers; reader-workflow intervals
+  do not generalize to untested readers, and agreement against a
+  consensus or method comparator reports PPA/NPA rather than disease
+  sensitivity and specificity.
 - **Diagnostic Test Meta-Analysis** expects one 2x2 table per
-  independent study. Several readers, cut-offs or algorithms applied to
+  independent study. Several readers, cutoffs or algorithms applied to
   the same cohort are not independent studies.
 
 ------------------------------------------------------------------------
@@ -70,13 +77,18 @@ judgement.
 - Regional IHC differences include biological and technical variation. A
   high correlation, an ICC band or a small average bias does not
   validate interchangeability at a clinical cutoff.
+- Kappa values are prevalence-dependent; read observed agreement, Gwet’s
+  AC1/AC2, PABAK, and near-cutoff discordance alongside kappa, and treat
+  percentile cluster bootstrap intervals and the exploratory
+  kappa-balanced score as exploratory.
 - Diagnostic pooling does not remove bias, cohort overlap or differences
   in threshold and case mix. Predictive values use pooled point
   estimates at an assumed prevalence, without uncertainty propagation.
 
-Version 1.1.4 fixes a patient-identity defect caused by column names
-that matched internal waterfall fields. Re-run saved analyses before
-using their results. See NEWS.md for details.
+Version 1.1.6 adds **Pathology Interrater Reliability**
+(`pathagreement`) and addresses logical, statistical, and edge-case
+findings across all five analyses. Re-run saved analyses before using
+their results. See `NEWS.md` for details.
 
 ## Installation
 
@@ -163,6 +175,38 @@ Each function takes a data frame and column names as strings.
 `  spatial_id   ``=`` ``"spatial_id"`\
 `)`\
 \
+`# 6. Pathology interrater reliability: 12 raters and diagnostic style clustering`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"pathagreement_clustering"``, package ``=`` ``"OncoPath"``)`\
+`pa`` ``<-`` `[`pathagreement`](https://www.serdarbalci.com/OncoPath/reference/pathagreement.md)`(`\
+`  data              ``=`` ``pathagreement_clustering``,`\
+`  vars              ``=`` ``LETTERS``[``1``:``12``]``,`\
+`  caseID            ``=`` ``"Case_ID"``,`\
+`  referenceStandard ``=`` ``"Reference"``,`\
+`  kripp             ``=`` ``TRUE``,`\
+`  krippMethod       ``=`` ``"ordinal"``,`\
+`  performClustering ``=`` ``TRUE``,`\
+`  nStyleGroups      ``=`` ``3`\
+`)`\
+\
+`# 7. Independent-reader clinical-cutoff workflow with patient-cluster bootstrap`\
+[`data`](https://rdrr.io/r/utils/data.html)`(``"ihc_reader_reproducibility"``, package ``=`` ``"OncoPath"``)`\
+`pa_cutoff`` ``<-`` `[`pathagreement`](https://www.serdarbalci.com/OncoPath/reference/pathagreement.md)`(`\
+`  data              ``=`` ``ihc_reader_reproducibility``,`\
+`  readerWorkflow    ``=`` ``"numeric_cutoff"``,`\
+`  readerScores      ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"score1"``, ``"score2"``, ``"score3"``)``,`\
+`  clinicalCutoff    ``=`` ``"50"``,`\
+`  positiveRule      ``=`` ``"ge"``,`\
+`  nearCutoffWidth   ``=`` ``"5"``,`\
+`  referenceStandard ``=`` ``"reference"``,`\
+`  referencePositive ``=`` ``"Present"``,`\
+`  referenceNegative ``=`` ``"Absent"``,`\
+`  caseID            ``=`` ``"case_id"``,`\
+`  readerCluster     ``=`` ``"patient_id"``,`\
+`  readerBootstrap   ``=`` ``TRUE``,`\
+`  bootstrapSamples  ``=`` ``500``,`\
+`  seed              ``=`` ``42`\
+`)`\
+\
 `# Results are jmvcore objects: print one, or read a table as a data frame`\
 `wf``$``summaryTable``$``asDF`
 
@@ -174,8 +218,7 @@ All example datasets are **synthetic**. They were generated to
 demonstrate the analyses and do not come from patients.
 
 In jamovi, open them from the main menu (**☰**) → **Open** → **Data
-Library** → **OncoPath**. Each file opens with the analysis already set
-up:
+Library** → **OncoPath**:
 
 | jamovi example | Analysis | Contents |
 |:---|:---|:---|
@@ -184,11 +227,13 @@ up:
 | `waterfall_raw_longitudinal.omv` | Treatment Response | 15 patients: tumor measurements at months 0, 2, 4 and 6 |
 | `diagnosticmeta_test_categorical.omv` | Diagnostic Test Meta-Analysis | 20 studies: 2x2 counts, year, a quality score and imaging modality (CT 5, MRI 9, ultrasound 6) |
 | `ihcheterogeneity_test.omv` | IHC Heterogeneity | 50 cases: whole-section reference, four biopsies and a spatial compartment |
+| `pathagreement_clustering.omv` | Pathology Interrater Reliability | 80 endometrial cases: 12 pathologists (A through L) plus reference diagnosis for multi-rater kappa, consensus and style clustering |
+| `ihc_reader_reproducibility.omv` | Pathology Interrater Reliability | 180 specimens from 90 clustered patients: three readers’ numeric scores, ordered grades and binary/indeterminate calls with binary reference |
 
 The R datasets and saved jamovi examples are separate teaching fixtures
 and may contain different values and analysis setups; use the output
-belonging to the fixture you ran. In R, datasets are available with
-[`data()`](https://rdrr.io/r/utils/data.html), together with
+belonging to the fixture you ran. In R, all seven datasets are available
+with [`data()`](https://rdrr.io/r/utils/data.html), together with
 `diagnostic_studies` (five 2x2 tables) and `histopathology` (a
 general-purpose clinicopathological data frame from the ClinicoPath
 project, not used by an OncoPath analysis).
@@ -215,7 +260,7 @@ If you use OncoPath in your research or publications, please cite:
   title  = {OncoPath: Oncology and Pathology Analyses for jamovi},
   author = {Serdar Balci},
   year   = {2026},
-  note   = {R package and jamovi module version 1.1.4},
+  note   = {R package and jamovi module version 1.1.6},
   url    = {https://www.serdarbalci.com/OncoPath/}
 }
 ```

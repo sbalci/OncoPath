@@ -19,7 +19,7 @@ A data frame with 20 rows and 3 variables:
 
 - Response:
 
-  Best percent change in tumour burden from baseline (negative =
+  Best percent change in tumor burden from baseline (negative =
   shrinkage; -100 = complete disappearance)
 
 - Treatment:

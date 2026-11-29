@@ -8,7 +8,7 @@
 A data frame with 20 rows and 3 variables:
 \describe{
 \item{PatientID}{Patient identifier, PT01 to PT20}
-\item{Response}{Best percent change in tumour burden from baseline
+\item{Response}{Best percent change in tumor burden from baseline
 (negative = shrinkage; -100 = complete disappearance)}
 \item{Treatment}{Treatment arm: Drug A or Drug B (10 patients each)}
 }

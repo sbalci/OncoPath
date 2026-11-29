@@ -1,5 +1,143 @@
 # Changelog
 
+## OncoPath 1.1.6 (2026-11-29)
+
+This release adds the **`pathagreement`** analysis (Pathology Interrater
+Reliability), ships two new bundled example datasets and a comprehensive
+vignette for it, and resolves logical, mathematical, statistical, and
+clinical-reporting defects found during a full pre-release audit across
+all five analyses. **Re-run saved analyses before relying on stored
+results.**
+
+### New Analysis and Example Datasets
+
+- **`pathagreement` (Pathology Interrater Reliability)** joins OncoPath
+  under **OncoPath -\> Agreement**: supports Cohen’s (unweighted,
+  linear, and quadratic weighted), Fleiss’, and Conger’s kappa;
+  Krippendorff’s alpha (allowing partial ratings); Gwet’s AC1/AC2;
+  PABAK; consensus scoring; Usubutun diagnostic style clustering; and
+  independent-reader clinical-cutoff workflows (wide binary,
+  ordinal-cutoff, and numeric-cutoff modes, near-cutoff discordance,
+  nondiagnostic call tracking, long-format paired-modality contrasts,
+  and patient-cluster bootstrap intervals).
+- Added two synthetic example datasets (`pathagreement_clustering` and
+  `ihc_reader_reproducibility`, in `.rda`, `.csv`, and jamovi `.omv`
+  formats) and a new comprehensive vignette
+  (`vignettes/pathagreement-comprehensive.Rmd`).
+
+### Statistical, Mathematical, and Clinical Fixes
+
+#### Pathology Interrater Reliability (`pathagreement`)
+
+- **Preserved declared ordinal scales when intermediate levels are
+  unobserved.** Weighted Cohen’s kappa
+  ([`vcd::Kappa`](https://rdrr.io/pkg/vcd/man/Kappa.html)), Gwet’s AC2,
+  PABAK, and Euclidean style distances now keep the full declared
+  ordered category set rather than collapsing unobserved intermediate
+  grades (for example an unused `1+` category in a `0/1+/2+/3+` scale).
+- **Safer Fleiss’/Conger’s intervals, bootstrap, and Krippendorff
+  reporting.** Fleiss’/Conger’s confidence intervals use `t` critical
+  values (`df = n - 1`) with an explicit SE footnote; BCa bootstrap
+  checks denominator positivity and half-tie continuity; Krippendorff
+  `interval`/`ratio` downgrades to `ordinal` for factor inputs before
+  level-order checks and reports the actual measurement level
+  consistently across tables; `stabilityTable` honors selected
+  weighting, Conger’s kappa, and Krippendorff’s alpha.
+- **Degenerate-data, clustering, trend, and category-table fixes.**
+  Constant complete-case ratings no longer crash Fleiss/Gwet; clustering
+  tables clear rows before repopulation so live option changes never
+  duplicate rows; Usubutun combined dendrogram/heatmap aligns the
+  rotated case dendrogram cleanly and uses neutral group labels
+  (`Group 1`, …) instead of hardcoded colors; agreement trend analysis
+  excludes missing sequence values with a notice and correlates against
+  actual sequence values; category-specific agreement retains
+  gold-standard-only categories without producing `NaN` PPV; global-mode
+  tie-breaking applies only under simple majority when a true plurality
+  tie exists.
+- **Independent-reader workflow hardening.** Prevented 32-bit integer
+  overflow in 2x2 agreement metrics at large sample sizes (n \>=
+  46,341); fixed `modifyList` partial matching when `modality` is unset;
+  fixed IEEE 754 edge cases in exact `.x5` half-up rounding,
+  `nearCutoffWidth` inclusion, and numeric nondiagnostic label matching;
+  isolated long-format modality comparisons from unselected third
+  modalities; excluded ineligible clusters prior to cluster bootstrap in
+  `readerObservedAgreement`; eliminated blank `NA` placeholder rows in
+  pending/no-reference states; hid wide-only reader tables in long
+  format and hid `pathReferenceDefinition` in default no-reference mode;
+  removed redundant `.u.yaml` ComboBox option overrides.
+- Removed an unreachable rater-count check from PABAK, saved trend
+  sequence order for plot resize/export/reopen, fixed quadratic-weight
+  formula truncation, unified banner styling, and aligned option labels
+  with OncoPath conventions.
+
+#### IHC Heterogeneity Analysis (`ihcheterogeneity`)
+
+- **Consistent two-sided materiality (minimal-effect) testing.** Showing
+  bias beyond `bias_margin` now uses a two-sided Bonferroni-adjusted CI
+  (`1 - 0.05 / m`, 95% for one comparison and 98.3% for three) and
+  matching two-sided sign-test threshold, keeping family-wise Type I
+  error at or below 5% and aligning the judgment with the reported 95%
+  CI and p-value (TOST equivalence remains at 90% CI).
+- **Degenerate ICC and correlation guards.** Near-zero between-case mean
+  square (`msr`) and zero-width or inverted ICC intervals now yield `NA`
+  bounds with an explicit instability note rather than spurious
+  zero-width CIs; exact Spearman r = -1 is properly counted as shown
+  below threshold without printing `"95% CI NA to NA"`.
+- **Ordinal detection, Krouwer slope, and note escaping.** Pooled
+  ordinal detection ignores all-NA columns and no longer misclassifies
+  small-n continuous H-scores as ordinal; Krouwer proportional-bias
+  slopes run down to 2 distinct values; ordinal mode suppresses CV
+  grading across tables, plots, and summaries; table notes neutralize
+  special characters cleanly without raw HTML entity leakage (`&lt;`);
+  added `BlandAltman1995` and `Krouwer2008` references.
+
+#### Diagnostic Test Meta-Analysis (`diagnosticmeta`)
+
+- **Identical-DOR, convergence, and state-clearing guards.** Deeks’ test
+  and funnel plot handle identical diagnostic odds ratios across studies
+  without crashing;
+  [`metafor::rma()`](https://wviechtb.github.io/metafor/reference/rma.uni.html)
+  retries with damped Fisher scoring and falls back to closed-form
+  Cochran’s Q/df/p with a warning notice if convergence fails; clearing
+  computed results preserves the `prevalence` column; `asSource()`
+  produces valid `list(...)` syntax; SROC plot notes explain when the
+  summary curve is unavailable; blank covariate strings are treated as
+  `NA`.
+
+#### Treatment Response (`waterfall`)
+
+- **Longitudinal visit window, category override, and reserved ID
+  fixes.** Pre-baseline visits (`t < 0`) are excluded from follow-up end
+  time and response derivation; per-visit response categories override
+  numeric `-30%` for TTR and DoR calculations; reserved patient
+  identifiers such as `"df"` or `"labels"` no longer cause plotting
+  failures; `-100%` classification applies floating-point tolerance
+  (`RECIST_TOL`).
+
+#### Swimmer Plot (`swimmerplot`)
+
+- **Censoring, missing-ID, datetime, and multi-episode fixes.** Reverse
+  Kaplan-Meier median follow-up excludes `NA` and non-binary censoring
+  codes instead of treating them as terminal events; blank `patientID`
+  values are treated as missing; relative datetime mode preserves
+  `no_anchor_both` when start and end dates are missing; multi-episode
+  milestone and sort-variable ordering follows chronological start time
+  and surfaces explicit notices for censoring conflicts and
+  carry-forward; stale table notes and advanced metrics clear cleanly on
+  re-run.
+
+### Documentation and Dependencies
+
+- Updated all vignettes, `README.md`, `DESCRIPTION`, `jamovi/0000.yaml`,
+  `CITATION.cff`, `_pkgdown.yml`, and Turkish translations
+  (`jamovi/i18n/tr.po`).
+- Added explicit `@importFrom` declarations in `R/zzz_imports.R` for
+  R6-scoped `pathagreement` dependencies (`cluster`, `ggdendro`,
+  `gridExtra`, `irrCAC`, `kappaSize`, `pheatmap`, `vcd`, `viridisLite`),
+  removed unused `stringr`, `glue`, `htmlTable`, `scales`, and `ICC`
+  references, and verified `R CMD check` with 0 errors, 0 warnings, and
+  0 notes.
+
 ## OncoPath 1.1.4 (2026-11-08)
 
 ### Correct patient identity in treatment-response analyses
@@ -992,9 +1130,10 @@ against the bundled datasets before being written down.
 - **The waterfall article demonstrated
   nothing.**`06-function-waterfall.Rmd` pulled a dataset from
   `ClinicoPathDescriptives`, called
-  [`library(ClinicoPath)`](https://rdrr.io/r/base/library.html) rather
-  than [`library(OncoPath)`](https://www.serdarbalci.com/OncoPath/), and
-  its three code chunks printed placeholder strings with
+  [`library(ClinicoPath)`](https://www.serdarbalci.com/ClinicoPathJamoviModule)
+  rather than
+  [`library(OncoPath)`](https://www.serdarbalci.com/OncoPath/), and its
+  three code chunks printed placeholder strings with
   [`cat()`](https://rdrr.io/r/base/cat.html) instead of calling
   [`waterfall()`](https://www.serdarbalci.com/OncoPath/reference/waterfall.md).
   It has been rewritten around the bundled `waterfall_percentage_basic`

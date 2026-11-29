@@ -28,7 +28,7 @@ Besides the plot, the analysis reports:
 - the objective response rate (ORR, CR + PR) and disease control rate (DCR, CR + PR + SD) with
   exact (Clopper-Pearson) 95% confidence intervals, over every patient in the analysis;
 - median follow-up: the reverse Kaplan-Meier estimate (Schemper and Smith 1996) when you supply a
-  censoring status, otherwise the plain median of the observed durations, labelled as such;
+  censoring status, otherwise the plain median of the observed durations, labeled as such;
 - person-time by best response, a milestone summary and an event-marker summary.
 
 The swimmer plot is descriptive. Response rates are only as good as the response categories you
@@ -146,7 +146,7 @@ coding, no arrows are drawn. Words such as "Completed", "Progressed" or "Active"
 or disease, not follow-up status; recode such a column first. Every reading is stated in a notice.
 
 `swimmerplot_sample` has no status column. The example below adds one for illustration only
-(1 = died, 0 = alive at the data cut-off):
+(1 = died, 0 = alive at the data cutoff):
 
 ```{r censoring}
 sw <- swimmerplot_sample

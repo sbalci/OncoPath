@@ -6,17 +6,20 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-23'
+date: '2026-11-29'
 type: R
 description: >-
   Oncology and pathology analyses from the ClinicoPath project: swimmer plots of
   patient timelines with response rates and follow-up; waterfall and spider
   plots of tumor burden response (thresholds adapted from RECIST v1.1, not a
   lesion-level RECIST assessment); diagnostic test accuracy meta-analysis with
-  bivariate and proportional-hazards SROC models; and regional heterogeneity of
-  an immunohistochemistry marker, against a reference or between regions. For
-  comments, suggestions, feature requests or reporting bugs, please open an
-  issue at <https://github.com/sbalci/OncoPath/issues/>.
+  bivariate and proportional-hazards SROC models; regional heterogeneity of an
+  immunohistochemistry marker against a reference or between regions; and
+  pathology interrater reliability including categorical/ordinal agreement,
+  consensus scoring, diagnostic style clustering, and independent-reader
+  clinical-cutoff workflows. For comments, suggestions, feature requests or
+  reporting bugs, please open an issue at
+  <https://github.com/sbalci/OncoPath/issues/>.
 analyses:
   - title: Swimmer Plot
     name: swimmerplot
@@ -98,13 +101,13 @@ analyses:
     menuSubgroup: Agreement
     menuTitle: Pathology Interrater Reliability
     menuSubtitle: Agreement on Categorical and Ordinal Data
-    description: |
+    description: >
       Interrater reliability analysis including Cohen's kappa (2 raters),
       Fleiss' kappa (3+ raters), Krippendorff's alpha, and consensus analysis.
-      Provides agreement statistics, visualization, and clinical
-      interpretation for categorical rating data. Optional independent-reader
-      workflows report disease-positive accuracy and binary, ordinal or numeric
-      cutoff disagreement with explicit case populations and exploratory cluster
+      Provides agreement statistics, visualization, and clinical interpretation
+      for categorical rating data. Optional independent-reader workflows report
+      disease-positive accuracy and binary, ordinal or numeric cutoff
+      disagreement with explicit case populations and exploratory cluster
       intervals. The default retains standard categorical agreement.
 datasets:
   - name: Swimmer Plot Analysis
@@ -160,6 +163,30 @@ datasets:
       - Immunohistochemistry
       - Oncology
       - Pathology
+  - name: Pathology Interrater Style Clustering
+    path: pathagreement_clustering.omv
+    description: >-
+      Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A
+      through L) plus an expert reference diagnosis (Benign, EIN,
+      Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic
+      style clustering.
+    tags:
+      - Interrater Reliability
+      - Agreement
+      - Pathology
+      - Oncology
+  - name: IHC Reader Reproducibility (Clinical Cutoff)
+    path: ihc_reader_reproducibility.omv
+    description: >-
+      Synthetic data, 180 specimens from 90 clustered patients scored by three
+      readers (numeric scores, ordered grades, binary and indeterminate calls)
+      with a binary reference for clinical-cutoff agreement and accuracy.
+    tags:
+      - Interrater Reliability
+      - Agreement
+      - Immunohistochemistry
+      - Pathology
+      - Oncology
 usesNative: true
 minApp: 2.7.27
 

@@ -13,7 +13,8 @@ home:
   description: >
     OncoPath is a jamovi module and R package for oncology and pathology
     research: swimmer plots, treatment response (waterfall and spider) plots,
-    diagnostic test accuracy meta-analysis and IHC heterogeneity analysis.
+    diagnostic test accuracy meta-analysis, IHC heterogeneity analysis, and
+    pathology interrater reliability.
 
 navbar:
   structure:
@@ -37,6 +38,8 @@ navbar:
         href: articles/diagnosticmeta-comprehensive.html
       - text: "IHC Heterogeneity"
         href: articles/ihcheterogeneity-comprehensive.html
+      - text: "Pathology Interrater Reliability"
+        href: articles/pathagreement-comprehensive.html
     news:
       text: News
       href: news/index.html
@@ -68,6 +71,8 @@ reference:
     - diagnosticmeta
     - diagnosticmetaClass
     - ihcheterogeneity
+    - pathagreement
+    - pathagreementClass
 
   - title: "Datasets"
     desc: "Bundled example datasets"
@@ -75,7 +80,9 @@ reference:
     - diagnostic_studies
     - diagnosticmeta_test_categorical
     - histopathology
+    - ihc_reader_reproducibility
     - ihcheterogeneity_test
+    - pathagreement_clustering
     - swimmerplot_sample
     - waterfall_percentage_basic
     - waterfall_raw_longitudinal

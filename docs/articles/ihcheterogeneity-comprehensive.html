@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.4</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,6 +37,7 @@
     <li><a class="dropdown-item" href="../articles/06-function-waterfall.html">Treatment Response (Waterfall)</a></li>
     <li><a class="dropdown-item" href="../articles/diagnosticmeta-comprehensive.html">Diagnostic Test Meta-Analysis</a></li>
     <li><a class="dropdown-item" href="../articles/ihcheterogeneity-comprehensive.html">IHC Heterogeneity</a></li>
+    <li><a class="dropdown-item" href="../articles/pathagreement-comprehensive.html">Pathology Interrater Reliability</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
@@ -63,7 +64,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-11-08</h4>
+            <h4 data-toc-skip class="date">2026-11-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/ihcheterogeneity-comprehensive.Rmd" class="external-link"><code>vignettes/ihcheterogeneity-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>ihcheterogeneity-comprehensive.Rmd</code></div>
@@ -89,7 +90,7 @@ regions reproduce the reference, whether they do so with a systematic
 offset, and how much of the total variance is sampling rather than real
 between-case difference.</p>
 <p>This matters clinically wherever a threshold is applied to a single
-sample: Ki-67 cut-offs in neuroendocrine tumors and breast cancer, PD-L1
+sample: Ki-67 cutoffs in neuroendocrine tumors and breast cancer, PD-L1
 scoring, quantitative (image-analysis) HER2 scores. A marker with high
 within-tumor variability crossing a threshold on one core is not the
 same finding as one that sits comfortably on one side of it.</p>
@@ -200,11 +201,13 @@ measurements.</p>
 <code>p_value</code>. Each difference is judged against
 <code>bias_margin</code>, here 5% of the reference mean. It is ruled out
 when its 90% CI lies inside the margin (two one-sided tests), shown to
-be material when a Bonferroni-adjusted CI lies entirely beyond it, and
-inconclusive otherwise. All four rows are inconclusive. The estimates
-are small (0.3% to 3.6%), but with 40 cases the 90% CIs still reach past
-5% (Biopsy3 up to 13.7%), so a non-significant p-value here does not
-show that the regions are unbiased.</p>
+be material when a two-sided Bonferroni-adjusted CI (95% for one
+comparison, 98.3% for three comparisons, keeping family-wise Type I
+error at or below 5%) lies entirely beyond it, and inconclusive
+otherwise. All four rows are inconclusive. The estimates are small (0.3%
+to 3.6%), but with 40 cases the 90% CIs still reach past 5% (Biopsy3 up
+to 13.7%), so a non-significant p-value here does not show that the
+regions are unbiased.</p>
 <p>The limits of agreement say how far a single case can differ: for
 Biopsy3 between -27.7 and +30.5 points. The table also gives the 95% CI
 of each limit (Bland &amp; Altman 1999; for Biopsy3, -35.9 to -19.5 and
@@ -323,7 +326,9 @@ output is going to a tumor board rather than a statistician.</li>
 <li>Scores that take only a few whole-number values (HER2 0 to 3+, an
 Allred score, or a percentage recorded in coarse steps) are not graded:
 the CV and the percentage margin assume a finely measured continuous
-scale. Assess an ordinal score with weighted kappa instead.</li>
+scale. Assess an ordinal score with weighted kappa using the
+<strong>Pathology Interrater Reliability</strong>
+(<code>pathagreement</code>) analysis instead.</li>
 </ul>
 </div>
 <div class="section level2">

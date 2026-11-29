@@ -12,7 +12,7 @@ authors:
     family-names: Balci
     email: serdarbalci@serdarbalci.com
     orcid: 'https://orcid.org/0000-0002-7852-3851'
-date-released: '2026-11-23'
+date-released: '2026-11-29'
 version: "1.1.6"
 identifiers:
   - type: doi
@@ -53,8 +53,10 @@ url: 'https://www.serdarbalci.com/OncoPath/'
 abstract: >-
   OncoPath is a jamovi module for oncological and pathological research. It
   provides waterfall and swimmer plots, immunohistochemistry heterogeneity
-  analysis, and diagnostic-test meta-analysis with bivariate and Holling
-  proportional-hazards summary ROC models.
+  analysis, diagnostic-test meta-analysis with bivariate and Holling
+  proportional-hazards summary ROC models, and pathology interrater reliability
+  with categorical/ordinal agreement, diagnostic style clustering, and
+  independent-reader clinical-cutoff workflows.
 keywords:
   - jamovi
   - module
@@ -66,5 +68,7 @@ keywords:
   - oncology
   - diagnostic-meta-analysis
   - immunohistochemistry
+  - interrater-reliability
+  - kappa
   - visualization
 license: GPL-2.0-or-later

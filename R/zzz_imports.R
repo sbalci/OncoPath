@@ -19,12 +19,20 @@
 #
 # library-audit 2026-09-22 OncoPath [LOW] DONE: stringr removed from Imports and zzz_imports.R
 #   after ihcheterogeneity rework eliminated its last str_to_title call (guide section 10)
+#' @importFrom cluster silhouette
+#' @importFrom ggdendro dendro_data
 #' @importFrom ggrepel geom_text_repel
 #' @importFrom grDevices colorRampPalette
 #' @importFrom grid viewport
+#' @importFrom gridExtra arrangeGrob
+#' @importFrom irrCAC gwet.ac1.raw
+#' @importFrom kappaSize CIBinary
 #' @importFrom magrittr %>%
 #' @importFrom patchwork wrap_plots
+#' @importFrom pheatmap pheatmap
 #' @importFrom rlang sym
 #' @importFrom survival survfit
 #' @importFrom utils packageName
+#' @importFrom vcd Kappa
+#' @importFrom viridisLite viridis
 NULL

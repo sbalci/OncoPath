@@ -11,6 +11,7 @@ export(waterfall)
 import(jmvcore)
 importFrom(R6,R6Class)
 importFrom(RColorBrewer,brewer.pal)
+importFrom(cluster,silhouette)
 importFrom(data.table,as.data.table)
 importFrom(dplyr,
   arrange,
@@ -22,6 +23,7 @@ importFrom(dplyr,
   n,
   summarize
 )
+importFrom(ggdendro,dendro_data)
 importFrom(ggplot2,
   aes,
   coord_cartesian,
@@ -62,13 +64,16 @@ importFrom(grid,
   pushViewport,
   viewport
 )
+importFrom(gridExtra,arrangeGrob)
 importFrom(htmltools,tagList)
 importFrom(irr,
   agree,
   kappa2,
   kappam.fleiss
 )
+importFrom(irrCAC,gwet.ac1.raw)
 importFrom(jmvcore,.)
+importFrom(kappaSize,CIBinary)
 importFrom(lubridate,
   dmy,
   dym,
@@ -87,6 +92,7 @@ importFrom(mada,
 importFrom(magrittr,"%>%")
 importFrom(metafor,rma)
 importFrom(patchwork,wrap_plots)
+importFrom(pheatmap,pheatmap)
 importFrom(psych,ICC)
 importFrom(reshape2,melt)
 importFrom(rlang,
@@ -113,4 +119,6 @@ importFrom(utils,
   sessionInfo,
   tail
 )
+importFrom(vcd,Kappa)
+importFrom(viridisLite,viridis)
 importFrom(withr,local_seed)

@@ -57,7 +57,7 @@
 #' @format A data frame with 20 rows and 3 variables:
 #' \describe{
 #'   \item{PatientID}{Patient identifier, PT01 to PT20}
-#'   \item{Response}{Best percent change in tumour burden from baseline
+#'   \item{Response}{Best percent change in tumor burden from baseline
 #'     (negative = shrinkage; -100 = complete disappearance)}
 #'   \item{Treatment}{Treatment arm: Drug A or Drug B (10 patients each)}
 #' }
@@ -74,9 +74,45 @@
 #' \describe{
 #'   \item{PatientID}{Patient identifier, PT01 to PT15}
 #'   \item{Time}{Visit time in months (0 = baseline, then 2, 4 and 6)}
-#'   \item{Measurement}{Tumour burden at that visit, in mm (for example a sum
+#'   \item{Measurement}{Tumor burden at that visit, in mm (for example a sum
 #'     of diameters), 0 to 90}
 #' }
 #' @source Synthetic data generated for the ClinicoPath project
 #'   (\code{data-raw/waterfall_comprehensive_test_data.R}).
 "waterfall_raw_longitudinal"
+
+#' Synthetic IHC Reader Reproducibility Dataset
+#'
+#' Three fictional readers score 180 specimens from 90 fictional patients for
+#' the \code{pathagreement} independent-reader workflows. Numeric scores,
+#' ordinal grades, and binary calls illustrate clinical-cutoff disagreement,
+#' reader-specific accuracy, missing observations, indeterminate calls, and
+#' repeated specimens clustered by patient.
+#'
+#' @format A data frame with 180 rows and 12 variables:
+#' \describe{
+#'   \item{case_id}{Unique fictional specimen identifier}
+#'   \item{patient_id}{Fictional patient identifier (two specimens per patient)}
+#'   \item{reference}{Reference classification: Absent or Present}
+#'   \item{score1, score2, score3}{Numeric scores between 0 and 100, including missing readings}
+#'   \item{grade1, grade2, grade3}{Ordered grades: Absent, Weak, Moderate, Strong (cutoffs at 25, 50, and 75)}
+#'   \item{call1, call2, call3}{Binary calls (Negative below 50, Positive at or above 50) plus Indeterminate and missing readings}
+#' }
+#' @source Synthetic data generated for the ClinicoPath project.
+"ihc_reader_reproducibility"
+
+#' Pathology Interrater Diagnostic Style Clustering Dataset
+#'
+#' Eighty synthetic endometrial pathology cases rated by twelve pathologists
+#' (\code{A} through \code{L}) plus an expert reference diagnosis for the
+#' \code{pathagreement} analysis (Fleiss' and Conger's kappa, Krippendorff's
+#' alpha, consensus scoring, and Usubutun diagnostic style clustering).
+#'
+#' @format A data frame with 80 rows and 14 variables:
+#' \describe{
+#'   \item{Case_ID}{Case identifier, EIN_001 to EIN_080}
+#'   \item{Reference}{Ordered reference diagnosis: Benign, EIN, or Adenocarcinoma}
+#'   \item{A, B, C, D, E, F, G, H, I, J, K, L}{Ordered diagnostic ratings from twelve pathologists}
+#' }
+#' @source Synthetic data generated for the ClinicoPath project.
+"pathagreement_clustering"

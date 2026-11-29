@@ -9,7 +9,7 @@ A data frame with 60 rows and 3 variables:
 \describe{
 \item{PatientID}{Patient identifier, PT01 to PT15}
 \item{Time}{Visit time in months (0 = baseline, then 2, 4 and 6)}
-\item{Measurement}{Tumour burden at that visit, in mm (for example a sum
+\item{Measurement}{Tumor burden at that visit, in mm (for example a sum
 of diameters), 0 to 90}
 }
 }

@@ -2,7 +2,7 @@
 
 ## What a Waterfall Plot Is For
 
-One bar per patient, sorted, showing the change in tumour burden from
+One bar per patient, sorted, showing the change in tumor burden from
 baseline. It is the standard first figure of a response-evaluable trial
 cohort because it shows the whole distribution rather than a single
 response rate — you can see at a glance whether a 35% response rate came
@@ -72,7 +72,7 @@ this is exactly the figure that ends up in a slide deck.
 
 The interpretation text that accompanies these figures is deliberately
 hedged (“There is no universal benchmark: compare them with the response
-rate expected in your tumour type and treatment setting”). A 35% ORR
+rate expected in your tumor type and treatment setting”). A 35% ORR
 means something different in pancreatic cancer than in melanoma, and the
 analysis has no way to know which you are looking at.
 
@@ -127,7 +127,7 @@ With a time variable, best response is the smallest change up to and
 including the first progression, and progression is measured against the
 nadir (the smallest burden so far). Stating `measurementUnit` adds the
 RECIST v1.1 requirement of an absolute increase of at least 5 mm over
-the nadir; without a unit, small tumours are called progressive more
+the nadir; without a unit, small tumors are called progressive more
 often than RECIST would.
 
 `showResponseDuration` needs the time variable. Time to first response
