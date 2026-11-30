@@ -1,9 +1,11 @@
 # Swimmer Plot
 
-Creates comprehensive swimmer plots using the ggswim package to
-visualize patient timelines, clinical events, milestones, and treatment
-responses. Features enhanced data validation and complete ggswim
-integration for professional clinical visualization.
+Draws one lane per patient from start and end times (numbers or dates),
+colored by best response, with optional censoring status, up to five
+milestones, event markers and a grouping variable (ggswim). Reports ORR
+and DCR with exact confidence intervals, median follow-up (reverse
+Kaplan-Meier when a censoring status is given) and person-time by best
+response. Response categories are read as supplied, not derived.
 
 ## Usage
 

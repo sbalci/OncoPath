@@ -72,11 +72,17 @@ judgment.
   represents a randomized intention-to-treat population.
 - Waterfall DCR is based on best response, with no minimum
   stable-disease duration. Its response duration is progression-based,
-  censoring at the last measured assessment; there is no separate death
-  input. Time to response is summarized among responders.
+  censoring at the last adequate assessment; there is no separate death
+  input, so deaths without progression are censored. A RECIST complete
+  response with nodal target lesions appears as PR. Time to response is
+  summarized among responders.
 - Regional IHC differences include biological and technical variation. A
   high correlation, an ICC band or a small average bias does not
   validate interchangeability at a clinical cutoff.
+- Ordinal coefficients (weighted kappa, Gwet’s AC2, ordinal
+  Krippendorff’s alpha) need the rating variables set to the Ordinal
+  measure type with levels in clinical order; on unordered text
+  categories OncoPath reports the nominal coefficient instead.
 - Kappa values are prevalence-dependent; read observed agreement, Gwet’s
   AC1/AC2, PABAK, and near-cutoff discordance alongside kappa, and treat
   percentile cluster bootstrap intervals and the exploratory
@@ -85,9 +91,13 @@ judgment.
   in threshold and case mix. Predictive values use pooled point
   estimates at an assumed prevalence, without uncertainty propagation.
 
-Version 1.1.6 adds **Pathology Interrater Reliability**
-(`pathagreement`) and addresses logical, statistical, and edge-case
-findings across all five analyses. Re-run saved analyses before using
+Version 1.1.7 corrects findings from a second independent review that
+checked every displayed statistic against independent implementations.
+The fixes cover a missing agreement-trend p-value, style-group
+discordance and ordinal Krippendorff’s alpha that depended on category
+spelling, duration of response lengthened by NE visits, and several
+clinical caveats. Version 1.1.6 added **Pathology Interrater
+Reliability** (`pathagreement`). Re-run saved analyses before using
 their results. See `NEWS.md` for details.
 
 ## Installation
@@ -264,7 +274,7 @@ If you use OncoPath in your research or publications, please cite:
   title  = {OncoPath: Oncology and Pathology Analyses for jamovi},
   author = {Serdar Balci},
   year   = {2026},
-  note   = {R package and jamovi module version 1.1.6},
+  note   = {R package and jamovi module version 1.1.7},
   url    = {https://www.serdarbalci.com/OncoPath/}
 }
 ```

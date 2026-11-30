@@ -71,7 +71,7 @@ res_multi <- pathagreement(
 )
 ```
 
-With these data (`OncoPath` 1.1.6):
+With these data (`OncoPath` 1.1.7):
 
 - **Complete unanimous agreement** across all 12 pathologists occurs on
   `13.8%` (11/80) of cases, yet **majority consensus** (\>50% agreement)
