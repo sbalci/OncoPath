@@ -38,3 +38,4 @@ i18n-plans
 ^TODO.*\.md$
 ^sonograph_log\.md$
 ^development-LLM
+^DESCRIPTION\.backup\.

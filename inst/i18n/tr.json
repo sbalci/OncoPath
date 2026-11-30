@@ -76,6 +76,9 @@
             "{interpretation} (unweighted: identical to AC1 for nominal ratings)": [
                 ""
             ],
+            "{levels} (only without recurrence/progression)": [
+                "{levels} (yalnızca nüks/progresyon yoksa)"
+            ],
             "{n} competing event(s) did occur; these are a separate terminal state, not censoring, and the target-event cumulative incidence is estimated as 0 throughout. The median time to the target event is not reached, and the numbers at risk and the follow-up duration are still reportable.": [
                 ""
             ],
@@ -159,6 +162,9 @@
             ],
             "%d excluded rows had a recorded response that is not used: %s. Best response, ORR and DCR for these patients come from their remaining rows only. An ongoing line with a blank end time is a common cause: enter the data cutoff as its end to keep it.": [
                 "Hariç tutulan %d satırda kullanılmayan kayıtlı bir yanıt vardı: %s. Bu hastaların en iyi yanıtı, ORR ve DCR yalnızca kalan satırlarından elde edilir. Bitiş zamanı boş bırakılmış, devam eden bir tedavi basamağı sık bir nedendir: korumak için bitişi olarak veri kesim tarihini girin."
+            ],
+            "%d excluded rows had an event marker that is not drawn or counted: %s.": [
+                "Dışlanan %d satır, çizilmeyen ve sayılmayan bir olay işaretçisi içeriyordu: %s."
             ],
             "%d fall after the patient's last end.": [
                 "%d işaret hastanın son bitişinden sonra."
@@ -1963,13 +1969,13 @@
             "Agreement Across Sequential Case Groups": [
                 ""
             ],
+            "Agreement among two or more pathologists on categorical or ordinal ratings: Cohen's kappa (unweighted, linear or quadratic weights), Fleiss' and Conger's kappa, Krippendorff's alpha, Gwet's AC1/AC2, PABAK, ICC, consensus scoring and Usubutun diagnostic style clustering. Optional independent-reader workflows report accuracy against a reference and binary, ordinal or numeric cutoff disagreement, including near-cutoff discordance, nondiagnostic calls, paired-modality comparisons and patient-cluster bootstrap intervals.": [
+                "İki veya daha fazla patoloğun kategorik ya da sıralı değerlendirmeleri arasındaki uyum: Cohen kappa (ağırlıksız, doğrusal veya karesel ağırlıklı), Fleiss ve Conger kappa, Krippendorff alfa, Gwet AC1/AC2, PABAK, ICC, uzlaşı puanlaması ve Usubutun tanısal stil kümelemesi. İsteğe bağlı bağımsız okuyucu iş akışları, bir referansa göre doğruluğu ve ikili, sıralı veya sayısal eşik uyumsuzluğunu; eşiğe yakın uyumsuzluk, tanısal olmayan sonuçlar, eşleştirilmiş modalite karşılaştırmaları ve hasta kümesi bootstrap aralıkları ile birlikte raporlar."
+            ],
             "Agreement analysis requires at least 2 cases (observations).": [
                 ""
             ],
             "Agreement analysis requires at least 2 categories across all raters.": [
-                ""
-            ],
-            "Agreement analysis requires at least 2 raters.": [
                 ""
             ],
             "Agreement Analysis Summary": [
@@ -3130,9 +3136,6 @@
             "Comprehensive analysis": [
                 "Kapsamlı Analiz"
             ],
-            "Comprehensive meta-analysis of diagnostic test accuracy studies designed for pathology research. Performs bivariate random-effects modeling, proportional-hazards SROC analysis, meta-regression, and publication bias assessment for AI algorithm validation and biomarker diagnostic accuracy synthesis.": [
-                "Patoloji araştırmaları için tasarlanmış kapsamlı tanısal test doğruluğu meta-analizi. Yapay zekâ algoritması doğrulaması ve biyobelirteç tanısal doğruluğu sentezi için iki değişkenli rastgele etkiler modellemesi, orantılı tehlikeler SROC analizi, meta-regresyon ve yayın yanlılığı değerlendirmesi yapar."
-            ],
             "Conditional CI Lower": [
                 "Koşullu GA Alt Sınırı"
             ],
@@ -3355,14 +3358,11 @@
             "CR (Complete Response):": [
                 "TY (Tam Yanıt):"
             ],
-            "CR: best change of -100% (the measured burden disappeared). Threshold-based; not a RECIST v1.1 complete response.": [
-                "CR: -%100 en iyi değişim (ölçülen yük kayboldu). Eşik tabanlıdır; RECIST v1.1 tam yanıtı değildir."
+            "CR: best change of -100% (the measured burden disappeared). Threshold-based; not a RECIST v1.1 complete response. A RECIST complete response with nodal target lesions keeps their short axes (<10 mm) in the sum, so it appears here as PR.": [
+                "CR: -%100 en iyi değişim (ölçülen yük kayboldu). Eşik tabanlıdır; RECIST v1.1 tam yanıtı değildir. Nodal hedef lezyonları olan bir RECIST tam yanıtında bu lezyonların kısa eksenleri (<10 mm) toplamda kalır, bu nedenle burada PR olarak görünür."
             ],
             "Create comprehensive swimmer plots for visualizing patient timelines, treatments, and clinical events using the advanced ggswim package.": [
                 "Gelişmiş ggswim paketini kullanarak hasta zaman çizelgelerini, tedavilerini ve klinik olayları görselleştirmek için kapsamlı yüzücü grafikleri oluşturun."
-            ],
-            "Creates comprehensive swimmer plots using the ggswim package to visualize patient timelines, clinical events, milestones, and treatment responses. Features enhanced data validation and complete ggswim integration for professional clinical visualization.": [
-                "Hasta zaman çizelgelerini, klinik olayları, kilometre taşlarını ve tedavi yanıtlarını görselleştirmek için ggswim paketini kullanarak kapsamlı yüzücü grafikleri oluşturur. Profesyonel klinik görselleştirme için gelişmiş veri doğrulama ve eksiksiz ggswim entegrasyonu sunar."
             ],
             "Cross-population comparison of diagnostic test performance": [
                 "Tanısal test performansının topluluklar arası karşılaştırılması"
@@ -3787,8 +3787,8 @@
             "DONE": [
                 "TAMAM"
             ],
-            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
-                "DoR, ilk yanıttan nadire göre progresyona kadar ölçülür (tam yanıt sonrası yeniden ortaya çıkış progresyon olarak sayılır); halen yanıtta olan hastalar son ölçülen değerlendirmelerinde sansürlenir. Kaplan-Meier medyanı bu sansürlemeyi hesaba katar ve tercih edilen özettir."
+            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
+                "DoR, ilk yanıttan nadire göre progresyona kadar ölçülür (tam yanıt sonrası yeniden ortaya çıkış progresyon olarak sayılır); halen yanıtta olan hastalar son ölçülen değerlendirmelerinde sansürlenir. Ölüm girdisi olmadığından progresyonsuz ölümler olay olarak sayılmaz, sansürlenir; bu nedenle DoR, standart progresyon veya ölüm tanımına göre daha uzun olabilir. Kaplan-Meier medyanı bu sansürlemeyi hesaba katar ve tercih edilen özettir."
             ],
             "Draw a horizontal reference line at 0% change to mark the baseline.": [
                 "Başlangıcı işaretlemek için %0 değişimde yatay bir referans çizgisi çizin."
@@ -3798,6 +3798,9 @@
             ],
             "Drawn with print-safe geometric symbols that render correctly in PDF/Word exports and regulatory documents.": [
                 "PDF/Word dışa aktarımlarında ve ruhsatlandırma belgelerinde doğru şekilde işlenen baskı için güvenli geometrik sembollerle çizilmiştir."
+            ],
+            "Draws one lane per patient from start and end times (numbers or dates), colored by best response, with optional censoring status, up to five milestones, event markers and a grouping variable (ggswim). Reports ORR and DCR with exact confidence intervals, median follow-up (reverse Kaplan-Meier when a censoring status is given) and person-time by best response. Response categories are read as supplied, not derived.": [
+                "Başlangıç ve bitiş zamanlarından (sayı veya tarih) her hasta için bir şerit çizer; şeritler en iyi yanıta göre renklendirilir; isteğe bağlı sansür durumu, en fazla beş kilometre taşı, olay işaretçileri ve bir gruplama değişkeni eklenebilir (ggswim). Kesin güven aralıklarıyla ORR ve DCR, medyan takip süresi (sansür durumu verildiğinde ters Kaplan-Meier) ve en iyi yanıta göre kişi-zaman raporlanır. Yanıt kategorileri türetilmez, verildiği gibi okunur."
             ],
             "Drug efficacy evaluation": [
                 "İlaç etkinlik değerlendirmesi"
@@ -4888,9 +4891,6 @@
             "Interquartile Range (observed durations)": [
                 "Çeyrekler Arası Aralık (gözlenen süreler)"
             ],
-            "Interrater reliability analysis including Cohen's kappa (2 raters), Fleiss' kappa (3+ raters), Krippendorff's alpha, and consensus analysis. Provides agreement statistics, visualization, and clinical interpretation for categorical rating data. Optional independent-reader workflows report disease-positive accuracy and binary, ordinal or numeric cutoff disagreement with explicit case populations and exploratory cluster intervals. The default retains standard categorical agreement.": [
-                ""
-            ],
             "Interval": [
                 "Aralık (Interval)"
             ],
@@ -5725,6 +5725,15 @@
             "Most common response was a tie between %s, each in %.1f%% of patients.": [
                 "En sık yanıt %s arasında eşitti; her biri hastaların %%%.1f kadarında görüldü."
             ],
+            "Most studies report no false negatives and no false positives, so both NPV and PPV here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                "Çalışmaların çoğu ne yanlış negatif ne de yanlış pozitif bildiriyor; bu nedenle buradaki NPV ve PPV değerleri büyük ölçüde verilerle değil süreklilik düzeltmesiyle belirlenir. Bunları ölçülmüş değerler olarak raporlamayın."
+            ],
+            "Most studies report no false negatives, so pooled sensitivity and the NPV values here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                "Çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle havuzlanmış duyarlılık ve buradaki NPV değerleri büyük ölçüde verilerle değil süreklilik düzeltmesiyle belirlenir. Bunları ölçülmüş değerler olarak raporlamayın."
+            ],
+            "Most studies report no false positives, so pooled specificity and the PPV values here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                "Çalışmaların çoğu yanlış pozitif bildirmiyor; bu nedenle havuzlanmış özgüllük ve buradaki PPV değerleri büyük ölçüde verilerle değil süreklilik düzeltmesiyle belirlenir. Bunları ölçülmüş değerler olarak raporlamayın."
+            ],
             "Most studies use 'Percentage changes' format": [
                 "Çoğu çalışma 'Yüzde değişimleri' formatını kullanır"
             ],
@@ -6097,6 +6106,12 @@
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
                 "Düzeye göre değişen bir fark açısından kontrol edilmedi (vaka veya farklı değer sayısı çok az): %s."
             ],
+            "Not defined: a single-member group has no pair of raters to compare.": [
+                "Tanımlı değil: tek üyeli bir grupta karşılaştırılacak değerlendirici çifti yoktur."
+            ],
+            "Not defined: this rater is the only member of the style group.": [
+                "Tanımlı değil: bu değerlendirici stil grubunun tek üyesidir."
+            ],
             "Not enough paired observations to test for systematic differences.": [
                 "Sistematik farkları test etmek için yeterli eşleştirilmiş gözlem yok."
             ],
@@ -6382,11 +6397,8 @@
             "Ordinal clinical cutoff": [
                 ""
             ],
-            "Ordinal Krippendorff's alpha requires factors with the same category levels in the same order.": [
-                ""
-            ],
-            "Ordinal Krippendorff's alpha was computed using factor level order on unordered factors; mark the variables as ordinal if this order is clinically meaningful, or choose nominal.": [
-                ""
+            "Ordinal Krippendorff's alpha needs an order: the rating variables are unordered text categories, so nominal alpha is reported. Set the variables' measure type to Ordinal in jamovi, with the levels in clinical order, to obtain ordinal alpha.": [
+                "Sıralı Krippendorff alfası bir sıralama gerektirir: değerlendirme değişkenleri sırasız metin kategorileridir, bu nedenle nominal alfa raporlanır. Sıralı alfa elde etmek için jamovi'de değişkenlerin ölçüm türünü düzeyler klinik sırada olacak şekilde Sıralı (Ordinal) olarak ayarlayın."
             ],
             "Ordinal score or binned values": [
                 "Sıralı skor ya da kaba aralıklı değerler"
@@ -6879,6 +6891,9 @@
             ],
             "Pooled Test Performance": [
                 "Birleştirilmiş Test Performansı"
+            ],
+            "Pools one 2x2 table (TP, FP, FN, TN) per independent diagnostic accuracy study: bivariate random-effects model (Reitsma) for pooled sensitivity, specificity, likelihood ratios and DOR with prediction intervals; proportional-hazards SROC model (Holling); heterogeneity; meta-regression on one study-level covariate; Deeks' funnel-plot asymmetry test; predictive values at assumed prevalences; and forest, SROC and funnel plots.": [
+                "Her bağımsız tanısal doğruluk çalışması için bir 2x2 tabloyu (TP, FP, FN, TN) havuzlar: havuzlanmış duyarlılık, özgüllük, olabilirlik oranları ve DOR için tahmin aralıklarıyla iki değişkenli rastgele etkiler modeli (Reitsma); orantılı tehlikeler SROC modeli (Holling); heterojenlik; çalışma düzeyinde bir ortak değişkenle meta-regresyon; Deeks huni grafiği asimetri testi; varsayılan prevalanslarda prediktif değerler; ve orman, SROC ve huni grafikleri."
             ],
             "Poor": [
                 "Zayıf"
@@ -8302,8 +8317,8 @@
             "Spearman rank correlation between each region and the reference; each region is graded on its own and the mean is reported. CIs use the Fisher z transformation with the variance of Bonett & Wright (2000).": [
                 "Her bölge ile referans arasındaki Spearman sıra korelasyonu; her bölge ayrı ayrı derecelendirilir ve ortalama raporlanır. GA'lar, Bonett & Wright (2000) varyansı ile Fisher z dönüşümünü kullanır."
             ],
-            "Spearman rho = {rho}, {p_str}, across the ordered case sequence": [
-                ""
+            "Spearman rho = {rho}, {pstr}, across the ordered case sequence": [
+                "Sıralı olgu dizisi boyunca Spearman rho = {rho}, {pstr}"
             ],
             "Specialty": [
                 ""
@@ -8394,6 +8409,9 @@
             ],
             "Stability index = |bootstrap mean / bootstrap SE|. It is small whenever the statistic is close to zero, even when estimated precisely, so read the bootstrap SE and interval rather than the index alone.": [
                 ""
+            ],
+            "Stability resampling uses complete cases only, while the primary Krippendorff's alpha also uses partially rated cases, so the two alpha values can differ.": [
+                "Kararlılık yeniden örneklemesi yalnızca eksiksiz olguları kullanır; birincil Krippendorff alfası ise kısmen değerlendirilmiş olguları da kullanır, bu nedenle iki alfa değeri farklı olabilir."
             ],
             "Stable Disease (SD): a change between %d%% and +%d%%": [
                 "Kararlı Hastalık (SD): %%%d ile +%%%d arasında bir değişim"
@@ -8809,8 +8827,8 @@
             "The bivariate model gives no usable curve here either; if most study points also fall below the diagonal, check the TP/FP/FN/TN column assignment.": [
                 "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma noktalarının çoğu da köşegenin altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
             ],
-            "The bivariate model gives no usable curve here either; reduce the heterogeneity by restricting the study set.": [
-                "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma kümesini kısıtlayarak heterojenliği azaltın."
+            "The bivariate model gives no usable curve here either; if the studies are very heterogeneous, consider restricting the study set.": [
+                "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışmalar çok heterojense çalışma kümesini kısıtlamayı düşünün."
             ],
             "The bivariate model is switched off. Tick 'Bivariate random-effects model' for pooled estimates.": [
                 "İki değişkenli model kapalı. Birleştirilmiş tahminler için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin."
@@ -9019,11 +9037,20 @@
             "The ICCs rest on only %d cases with every measurement (of %d analyzed); treat them as provisional.": [
                 "ICC'ler tüm ölçümlere sahip yalnızca %d vakaya dayanmaktadır (analiz edilen %d vakadan); bunları geçici olarak değerlendirin."
             ],
+            "The ICCs treat the %d regions as k = %d interchangeable measurements per case.": [
+                "ICC'ler %d bölgeyi olgu başına k = %d birbirinin yerine geçebilir ölçüm olarak ele alır."
+            ],
+            "The ICCs treat the reference and the %d regions as k = %d interchangeable measurements per case, so with several regions they mostly describe agreement among the regions; the per-region comparison with the reference is in the bias and Bland-Altman results.": [
+                "ICC'ler referansı ve %d bölgeyi olgu başına k = %d birbirinin yerine geçebilir ölçüm olarak ele alır; bu nedenle birden çok bölge olduğunda çoğunlukla bölgeler arasındaki uyumu tanımlar. Her bölgenin referansla karşılaştırması yanlılık ve Bland-Altman sonuçlarındadır."
+            ],
             "The ICCs use the %d cases with every measurement; %d case(s) with an incomplete set were excluded.": [
                 "ICC'ler tüm ölçümlere sahip %d vakayı kullanır; eksik ölçüm setine sahip %d vaka hariç tutuldu."
             ],
             "The list is capped across pairs; all discordant cases contribute to the aggregate counts. Row identifies the original dataset row. A disagreement is not an error without a reference.": [
                 ""
+            ],
+            "The lower 95%% confidence limit of the mean correlation (%s) is below that threshold.": [
+                "Ortalama korelasyonun %%95 alt güven sınırı (%s) bu eşiğin altındadır."
             ],
             "The mada package is not available, so the proportional-hazards SROC model could not be fitted.": [
                 "mada paketi mevcut olmadığından orantılı tehlikeler SROC modeli uyarlanamadı."
@@ -9085,8 +9112,14 @@
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
+            "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
+                "Havuzlanmış duyarlılık (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle kaçırılan hasta sayısına çevrilmez."
+            ],
             "The pooled sensitivity and specificity above are unaffected. Use the bivariate model and its SROC curve instead. If the pooled pair above is also below chance, check the TP/FP/FN/TN column assignment.": [
                 "Yukarıdaki birleştirilmiş duyarlılık ve özgüllük etkilenmez. Bunun yerine iki değişkenli modeli ve onun SROC eğrisini kullanın. Yukarıdaki birleştirilmiş değerler de şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
+            ],
+            "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
+                "Havuzlanmış özgüllük (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış pozitif bildirmiyor; bu nedenle yanlış alarm sayısına çevrilmez."
             ],
             "The prediction interval spans a wide range of accuracy (sensitivity %.0f%%-%.0f%%, specificity %.0f%%-%.0f%%). A single pooled sensitivity and specificity may not usefully describe this body of evidence: studies differ more than sampling error explains, commonly because of differing positivity thresholds, patient spectrum or reference standards. Prefer the SROC curve and the prediction region over the pooled point, and investigate the source of heterogeneity before applying these figures to your own practice.": [
                 "Tahmin aralığı geniş bir doğruluk aralığını kapsar (duyarlılık %%%.0f-%%%.0f, özgüllük %%%.0f-%%%.0f). Tek bir havuzlanmış duyarlılık ve özgüllük bu kanıt gövdesini yararlı bir şekilde tanımlamayabilir: çalışmalar örnekleme hatasının açıkladığından daha fazla farklılaşmaktadır; bu durum genellikle farklı pozitiflik eşik değerleri, hasta spektrumu veya referans standartlardan kaynaklanır. Havuzlanmış nokta yerine SROC eğrisini ve tahmin bölgesini tercih edin ve bu rakamları kendi uygulamanıza aktarmadan önce heterojenliğin kaynağını araştırın."
@@ -9358,8 +9391,8 @@
             "This visualization requires a time variable (to draw response trajectories) and the 'Spider plot' option to be enabled.": [
                 "Bu görselleştirme bir zaman değişkeni (yanıt gidişatını çizmek için) ve 'Örümcek grafiği' seçeneğinin etkinleştirilmesini gerektirir."
             ],
-            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or reduce the heterogeneity by restricting the study set.": [
-                "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin veya çalışma kümesini kısıtlayarak heterojenliği azaltın."
+            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
+                "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin veya çalışmalar çok heterojense çalışma kümesini kısıtlamayı düşünün."
             ],
             "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; if its pooled pair is also below chance, check the TP/FP/FN/TN column assignment.": [
                 "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin; onun birleştirilmiş değerleri de şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
@@ -9381,6 +9414,9 @@
             ],
             "Tied": [
                 ""
+            ],
+            "tied ({labels})": [
+                "eşit ({labels})"
             ],
             "Tied Cases": [
                 ""
@@ -9769,8 +9805,8 @@
             "Use standard abbreviations (CR, PR, SD, PD) for consistency, though case-insensitive matching is supported.": [
                 "Büyük/küçük harf duyarsız eşleme desteklense de tutarlılık için standart kısaltmaları (CR, PR, SD, PD) kullanın."
             ],
-            "Use the bivariate model and its SROC curve instead, or reduce the heterogeneity by restricting the study set.": [
-                "Bunun yerine iki değişkenli modeli ve onun SROC eğrisini kullanın veya çalışma kümesini kısıtlayarak heterojenliği azaltın."
+            "Use the bivariate model and its SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
+                "Bunun yerine iki değişkenli modeli ve onun SROC eğrisini kullanın veya çalışmalar çok heterojense çalışma kümesini kısıtlamayı düşünün."
             ],
             "Use the prediction interval and the SROC prediction region for a model-consistent statement of between-study variability.": [
                 "Çalışmalar arası değişkenliği modelle uyumlu açıklamak için öngörü aralığını ve SROC öngörü bölgesini kullanın."

@@ -112,6 +112,10 @@ msgid "{interpretation} (unweighted: identical to AC1 for nominal ratings)"
 msgstr ""
 
 #: R/utils-eventindicator.R
+msgid "{levels} (only without recurrence/progression)"
+msgstr ""
+
+#: R/utils-eventindicator.R
 msgid ""
 "{n} competing event(s) did occur; these are a separate terminal state, not "
 "censoring, and the target-event cumulative incidence is estimated as 0 "
@@ -247,6 +251,10 @@ msgid ""
 "response, ORR and DCR for these patients come from their remaining rows "
 "only. An ongoing line with a blank end time is a common cause: enter the "
 "data cutoff as its end to keep it."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "%d excluded rows had an event marker that is not drawn or counted: %s."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -3731,16 +3739,25 @@ msgstr ""
 msgid "Agreement Across Sequential Case Groups"
 msgstr ""
 
+#: package/analyses/pathagreement.description
+#: pathagreement/options.description.main
+msgid ""
+"Agreement among two or more pathologists on categorical or ordinal ratings: "
+"Cohen's kappa (unweighted, linear or quadratic weights), Fleiss' and "
+"Conger's kappa, Krippendorff's alpha, Gwet's AC1/AC2, PABAK, ICC, consensus "
+"scoring and Usubutun diagnostic style clustering. Optional "
+"independent-reader workflows report accuracy against a reference and binary, "
+"ordinal or numeric cutoff disagreement, including near-cutoff discordance, "
+"nondiagnostic calls, paired-modality comparisons and patient-cluster "
+"bootstrap intervals."
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid "Agreement analysis requires at least 2 cases (observations)."
 msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Agreement analysis requires at least 2 categories across all raters."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid "Agreement analysis requires at least 2 raters."
 msgstr ""
 
 #: pathagreement/results/overviewTable.title
@@ -5549,16 +5566,6 @@ msgstr ""
 msgid "Comprehensive analysis"
 msgstr ""
 
-#: package/analyses/diagnosticmeta.description
-#: diagnosticmeta/options.description.main
-msgid ""
-"Comprehensive meta-analysis of diagnostic test accuracy studies designed for "
-"pathology research. Performs bivariate random-effects modeling, "
-"proportional-hazards SROC analysis, meta-regression, and publication bias "
-"assessment for AI algorithm validation and biomarker diagnostic accuracy "
-"synthesis."
-msgstr ""
-
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Conditional CI Lower"
 msgstr ""
@@ -5906,22 +5913,15 @@ msgstr ""
 #: R/waterfall.b.R
 msgid ""
 "CR: best change of -100% (the measured burden disappeared). Threshold-based; "
-"not a RECIST v1.1 complete response."
+"not a RECIST v1.1 complete response. A RECIST complete response with nodal "
+"target lesions keeps their short axes (<10 mm) in the sum, so it appears "
+"here as PR."
 msgstr ""
 
 #: R/swimmerplot-html.R
 msgid ""
 "Create comprehensive swimmer plots for visualizing patient timelines, "
 "treatments, and clinical events using the advanced ggswim package."
-msgstr ""
-
-#: package/analyses/swimmerplot.description
-#: swimmerplot/options.description.main
-msgid ""
-"Creates comprehensive swimmer plots using the ggswim package to visualize "
-"patient timelines, clinical events, milestones, and treatment responses. "
-"Features enhanced data validation and complete ggswim integration for "
-"professional clinical visualization."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -6588,8 +6588,11 @@ msgstr ""
 msgid ""
 "DoR is measured from first response to progression over the nadir "
 "(reappearance after a complete response counts as progression); responders "
-"still in response are censored at their last measured assessment. The "
-"Kaplan-Meier median accounts for this censoring and is the preferred summary."
+"still in response are censored at their last measured assessment. There is "
+"no death input, so deaths without progression are censored rather than "
+"counted as events, and DoR can be longer than under the standard "
+"progression-or-death definition. The Kaplan-Meier median accounts for this "
+"censoring and is the preferred summary."
 msgstr ""
 
 #: waterfall/options/showBaseline.description.jamovi
@@ -6607,6 +6610,17 @@ msgstr ""
 msgid ""
 "Drawn with print-safe geometric symbols that render correctly in PDF/Word "
 "exports and regulatory documents."
+msgstr ""
+
+#: package/analyses/swimmerplot.description
+#: swimmerplot/options.description.main
+msgid ""
+"Draws one lane per patient from start and end times (numbers or dates), "
+"colored by best response, with optional censoring status, up to five "
+"milestones, event markers and a grouping variable (ggswim). Reports ORR and "
+"DCR with exact confidence intervals, median follow-up (reverse Kaplan-Meier "
+"when a censoring status is given) and person-time by best response. Response "
+"categories are read as supplied, not derived."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -8370,18 +8384,6 @@ msgstr ""
 msgid "Interquartile Range (observed durations)"
 msgstr ""
 
-#: package/analyses/pathagreement.description
-#: pathagreement/options.description.main
-msgid ""
-"Interrater reliability analysis including Cohen's kappa (2 raters), Fleiss' "
-"kappa (3+ raters), Krippendorff's alpha, and consensus analysis. Provides "
-"agreement statistics, visualization, and clinical interpretation for "
-"categorical rating data. Optional independent-reader workflows report "
-"disease-positive accuracy and binary, ordinal or numeric cutoff disagreement "
-"with explicit case populations and exploratory cluster intervals. The "
-"default retains standard categorical agreement."
-msgstr ""
-
 #: pathagreement/options/krippMethod/interval.title
 msgid "Interval"
 msgstr ""
@@ -9663,6 +9665,27 @@ msgstr ""
 msgid "Most common response was a tie between %s, each in %.1f%% of patients."
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"Most studies report no false negatives and no false positives, so both NPV "
+"and PPV here are set largely by the continuity correction rather than by the "
+"data; do not report them as measured values."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Most studies report no false negatives, so pooled sensitivity and the NPV "
+"values here are set largely by the continuity correction rather than by the "
+"data; do not report them as measured values."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Most studies report no false positives, so pooled specificity and the PPV "
+"values here are set largely by the continuity correction rather than by the "
+"data; do not report them as measured values."
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "Most studies use 'Percentage changes' format"
 msgstr ""
@@ -10326,6 +10349,14 @@ msgid ""
 "distinct values): %s."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Not defined: a single-member group has no pair of raters to compare."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Not defined: this rater is the only member of the style group."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid "Not enough paired observations to test for systematic differences."
 msgstr ""
@@ -10825,15 +10856,10 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"Ordinal Krippendorff's alpha requires factors with the same category levels "
-"in the same order."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"Ordinal Krippendorff's alpha was computed using factor level order on "
-"unordered factors; mark the variables as ordinal if this order is clinically "
-"meaningful, or choose nominal."
+"Ordinal Krippendorff's alpha needs an order: the rating variables are "
+"unordered text categories, so nominal alpha is reported. Set the variables' "
+"measure type to Ordinal in jamovi, with the levels in clinical order, to "
+"obtain ordinal alpha."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -11686,6 +11712,17 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Pooled Test Performance"
+msgstr ""
+
+#: package/analyses/diagnosticmeta.description
+#: diagnosticmeta/options.description.main
+msgid ""
+"Pools one 2x2 table (TP, FP, FN, TN) per independent diagnostic accuracy "
+"study: bivariate random-effects model (Reitsma) for pooled sensitivity, "
+"specificity, likelihood ratios and DOR with prediction intervals; "
+"proportional-hazards SROC model (Holling); heterogeneity; meta-regression on "
+"one study-level covariate; Deeks' funnel-plot asymmetry test; predictive "
+"values at assumed prevalences; and forest, SROC and funnel plots."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -13957,7 +13994,7 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Spearman rho = {rho}, {p_str}, across the ordered case sequence"
+msgid "Spearman rho = {rho}, {pstr}, across the ordered case sequence"
 msgstr ""
 
 #: pathagreement/results/diagnosticStyleTable.columns.title
@@ -14094,6 +14131,13 @@ msgid ""
 "Stability index = |bootstrap mean / bootstrap SE|. It is small whenever the "
 "statistic is close to zero, even when estimated precisely, so read the "
 "bootstrap SE and interval rather than the index alone."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Stability resampling uses complete cases only, while the primary "
+"Krippendorff's alpha also uses partially rated cases, so the two alpha "
+"values can differ."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -14787,8 +14831,8 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"The bivariate model gives no usable curve here either; reduce the "
-"heterogeneity by restricting the study set."
+"The bivariate model gives no usable curve here either; if the studies are "
+"very heterogeneous, consider restricting the study set."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15267,6 +15311,20 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The ICCs treat the %d regions as k = %d interchangeable measurements per "
+"case."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The ICCs treat the reference and the %d regions as k = %d interchangeable "
+"measurements per case, so with several regions they mostly describe "
+"agreement among the regions; the per-region comparison with the reference is "
+"in the bias and Bland-Altman results."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The ICCs use the %d cases with every measurement; %d case(s) with an "
 "incomplete set were excluded."
 msgstr ""
@@ -15276,6 +15334,12 @@ msgid ""
 "The list is capped across pairs; all discordant cases contribute to the "
 "aggregate counts. Row identifies the original dataset row. A disagreement is "
 "not an error without a reference."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The lower 95%% confidence limit of the mean correlation (%s) is below that "
+"threshold."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15400,9 +15464,23 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The pooled sensitivity (%s%%) is set largely by the continuity correction, "
+"because most studies report no false negatives, so it is not translated into "
+"a count of missed patients."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The pooled sensitivity and specificity above are unaffected. Use the "
 "bivariate model and its SROC curve instead. If the pooled pair above is also "
 "below chance, check the TP/FP/FN/TN column assignment."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The pooled specificity (%s%%) is set largely by the continuity correction, "
+"because most studies report no false positives, so it is not translated into "
+"a count of false alarms."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -16004,7 +16082,8 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, "
-"or reduce the heterogeneity by restricting the study set."
+"or, if the studies are very heterogeneous, consider restricting the study "
+"set."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -16036,6 +16115,10 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Tied"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "tied ({labels})"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -16622,8 +16705,8 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"Use the bivariate model and its SROC curve instead, or reduce the "
-"heterogeneity by restricting the study set."
+"Use the bivariate model and its SROC curve instead, or, if the studies are "
+"very heterogeneous, consider restricting the study set."
 msgstr ""
 
 #: R/diagnosticmeta.b.R

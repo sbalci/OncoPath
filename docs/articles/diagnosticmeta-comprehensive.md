@@ -217,7 +217,7 @@ Investigates heterogeneity sources:
 
 The call below uses the bundled `diagnosticmeta_test_categorical`
 dataset (20 synthetic studies, also available as a jamovi example) and
-shows the numbers OncoPath 1.1.6 returns for it.
+shows the numbers OncoPath 1.1.7 returns for it.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`OncoPath`](https://www.serdarbalci.com/OncoPath/)`)`\

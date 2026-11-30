@@ -721,11 +721,17 @@ identifies not-evaluable patients. Neither denominator automatically
 represents a randomized intention-to-treat population.</li>
 <li>Waterfall DCR is based on best response, with no minimum
 stable-disease duration. Its response duration is progression-based,
-censoring at the last measured assessment; there is no separate death
-input. Time to response is summarized among responders.</li>
+censoring at the last adequate assessment; there is no separate death
+input, so deaths without progression are censored. A RECIST complete
+response with nodal target lesions appears as PR. Time to response is
+summarized among responders.</li>
 <li>Regional IHC differences include biological and technical variation.
 A high correlation, an ICC band or a small average bias does not
 validate interchangeability at a clinical cutoff.</li>
+<li>Ordinal coefficients (weighted kappa, Gwet’s AC2, ordinal
+Krippendorff’s alpha) need the rating variables set to the Ordinal
+measure type with levels in clinical order; on unordered text categories
+OncoPath reports the nominal coefficient instead.</li>
 <li>Kappa values are prevalence-dependent; read observed agreement,
 Gwet’s AC1/AC2, PABAK, and near-cutoff discordance alongside kappa, and
 treat percentile cluster bootstrap intervals and the exploratory
@@ -735,9 +741,13 @@ differences in threshold and case mix. Predictive values use pooled
 point estimates at an assumed prevalence, without uncertainty
 propagation.</li>
 </ul>
-<p>Version 1.1.6 adds <strong>Pathology Interrater Reliability</strong>
-(<code>pathagreement</code>) and addresses logical, statistical, and
-edge-case findings across all five analyses. Re-run saved analyses
+<p>Version 1.1.7 corrects findings from a second independent review that
+checked every displayed statistic against independent implementations.
+The fixes cover a missing agreement-trend p-value, style-group
+discordance and ordinal Krippendorff’s alpha that depended on category
+spelling, duration of response lengthened by NE visits, and several
+clinical caveats. Version 1.1.6 added <strong>Pathology Interrater
+Reliability</strong> (<code>pathagreement</code>). Re-run saved analyses
 before using their results. See <code>NEWS.md</code> for details.</p>
 <h2 id="installation">Installation</h2>
 <h3 id="in-jamovi">In jamovi</h3>
@@ -937,7 +947,7 @@ cite:</p>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {OncoPath: Oncology and Pathology Analyses for jamovi},</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="dt">author</span> = {Serdar Balci},</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.1.6},</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.1.7},</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/OncoPath/}</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
 <p>OncoPath has no DOI of its own. The ClinicoPath project, from which

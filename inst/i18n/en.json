@@ -76,6 +76,9 @@
             "{interpretation} (unweighted: identical to AC1 for nominal ratings)": [
                 ""
             ],
+            "{levels} (only without recurrence/progression)": [
+                ""
+            ],
             "{n} competing event(s) did occur; these are a separate terminal state, not censoring, and the target-event cumulative incidence is estimated as 0 throughout. The median time to the target event is not reached, and the numbers at risk and the follow-up duration are still reportable.": [
                 ""
             ],
@@ -158,6 +161,9 @@
                 ""
             ],
             "%d excluded rows had a recorded response that is not used: %s. Best response, ORR and DCR for these patients come from their remaining rows only. An ongoing line with a blank end time is a common cause: enter the data cutoff as its end to keep it.": [
+                ""
+            ],
+            "%d excluded rows had an event marker that is not drawn or counted: %s.": [
                 ""
             ],
             "%d fall after the patient's last end.": [
@@ -1963,13 +1969,13 @@
             "Agreement Across Sequential Case Groups": [
                 ""
             ],
+            "Agreement among two or more pathologists on categorical or ordinal ratings: Cohen's kappa (unweighted, linear or quadratic weights), Fleiss' and Conger's kappa, Krippendorff's alpha, Gwet's AC1/AC2, PABAK, ICC, consensus scoring and Usubutun diagnostic style clustering. Optional independent-reader workflows report accuracy against a reference and binary, ordinal or numeric cutoff disagreement, including near-cutoff discordance, nondiagnostic calls, paired-modality comparisons and patient-cluster bootstrap intervals.": [
+                ""
+            ],
             "Agreement analysis requires at least 2 cases (observations).": [
                 ""
             ],
             "Agreement analysis requires at least 2 categories across all raters.": [
-                ""
-            ],
-            "Agreement analysis requires at least 2 raters.": [
                 ""
             ],
             "Agreement Analysis Summary": [
@@ -3130,9 +3136,6 @@
             "Comprehensive analysis": [
                 ""
             ],
-            "Comprehensive meta-analysis of diagnostic test accuracy studies designed for pathology research. Performs bivariate random-effects modeling, proportional-hazards SROC analysis, meta-regression, and publication bias assessment for AI algorithm validation and biomarker diagnostic accuracy synthesis.": [
-                ""
-            ],
             "Conditional CI Lower": [
                 ""
             ],
@@ -3355,13 +3358,10 @@
             "CR (Complete Response):": [
                 ""
             ],
-            "CR: best change of -100% (the measured burden disappeared). Threshold-based; not a RECIST v1.1 complete response.": [
+            "CR: best change of -100% (the measured burden disappeared). Threshold-based; not a RECIST v1.1 complete response. A RECIST complete response with nodal target lesions keeps their short axes (<10 mm) in the sum, so it appears here as PR.": [
                 ""
             ],
             "Create comprehensive swimmer plots for visualizing patient timelines, treatments, and clinical events using the advanced ggswim package.": [
-                ""
-            ],
-            "Creates comprehensive swimmer plots using the ggswim package to visualize patient timelines, clinical events, milestones, and treatment responses. Features enhanced data validation and complete ggswim integration for professional clinical visualization.": [
                 ""
             ],
             "Cross-population comparison of diagnostic test performance": [
@@ -3787,7 +3787,7 @@
             "DONE": [
                 ""
             ],
-            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
+            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
                 ""
             ],
             "Draw a horizontal reference line at 0% change to mark the baseline.": [
@@ -3797,6 +3797,9 @@
                 ""
             ],
             "Drawn with print-safe geometric symbols that render correctly in PDF/Word exports and regulatory documents.": [
+                ""
+            ],
+            "Draws one lane per patient from start and end times (numbers or dates), colored by best response, with optional censoring status, up to five milestones, event markers and a grouping variable (ggswim). Reports ORR and DCR with exact confidence intervals, median follow-up (reverse Kaplan-Meier when a censoring status is given) and person-time by best response. Response categories are read as supplied, not derived.": [
                 ""
             ],
             "Drug efficacy evaluation": [
@@ -4888,9 +4891,6 @@
             "Interquartile Range (observed durations)": [
                 ""
             ],
-            "Interrater reliability analysis including Cohen's kappa (2 raters), Fleiss' kappa (3+ raters), Krippendorff's alpha, and consensus analysis. Provides agreement statistics, visualization, and clinical interpretation for categorical rating data. Optional independent-reader workflows report disease-positive accuracy and binary, ordinal or numeric cutoff disagreement with explicit case populations and exploratory cluster intervals. The default retains standard categorical agreement.": [
-                ""
-            ],
             "Interval": [
                 ""
             ],
@@ -5725,6 +5725,15 @@
             "Most common response was a tie between %s, each in %.1f%% of patients.": [
                 ""
             ],
+            "Most studies report no false negatives and no false positives, so both NPV and PPV here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                ""
+            ],
+            "Most studies report no false negatives, so pooled sensitivity and the NPV values here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                ""
+            ],
+            "Most studies report no false positives, so pooled specificity and the PPV values here are set largely by the continuity correction rather than by the data; do not report them as measured values.": [
+                ""
+            ],
             "Most studies use 'Percentage changes' format": [
                 ""
             ],
@@ -6097,6 +6106,12 @@
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
                 ""
             ],
+            "Not defined: a single-member group has no pair of raters to compare.": [
+                ""
+            ],
+            "Not defined: this rater is the only member of the style group.": [
+                ""
+            ],
             "Not enough paired observations to test for systematic differences.": [
                 ""
             ],
@@ -6382,10 +6397,7 @@
             "Ordinal clinical cutoff": [
                 ""
             ],
-            "Ordinal Krippendorff's alpha requires factors with the same category levels in the same order.": [
-                ""
-            ],
-            "Ordinal Krippendorff's alpha was computed using factor level order on unordered factors; mark the variables as ordinal if this order is clinically meaningful, or choose nominal.": [
+            "Ordinal Krippendorff's alpha needs an order: the rating variables are unordered text categories, so nominal alpha is reported. Set the variables' measure type to Ordinal in jamovi, with the levels in clinical order, to obtain ordinal alpha.": [
                 ""
             ],
             "Ordinal score or binned values": [
@@ -6878,6 +6890,9 @@
                 ""
             ],
             "Pooled Test Performance": [
+                ""
+            ],
+            "Pools one 2x2 table (TP, FP, FN, TN) per independent diagnostic accuracy study: bivariate random-effects model (Reitsma) for pooled sensitivity, specificity, likelihood ratios and DOR with prediction intervals; proportional-hazards SROC model (Holling); heterogeneity; meta-regression on one study-level covariate; Deeks' funnel-plot asymmetry test; predictive values at assumed prevalences; and forest, SROC and funnel plots.": [
                 ""
             ],
             "Poor": [
@@ -8302,7 +8317,7 @@
             "Spearman rank correlation between each region and the reference; each region is graded on its own and the mean is reported. CIs use the Fisher z transformation with the variance of Bonett & Wright (2000).": [
                 ""
             ],
-            "Spearman rho = {rho}, {p_str}, across the ordered case sequence": [
+            "Spearman rho = {rho}, {pstr}, across the ordered case sequence": [
                 ""
             ],
             "Specialty": [
@@ -8393,6 +8408,9 @@
                 ""
             ],
             "Stability index = |bootstrap mean / bootstrap SE|. It is small whenever the statistic is close to zero, even when estimated precisely, so read the bootstrap SE and interval rather than the index alone.": [
+                ""
+            ],
+            "Stability resampling uses complete cases only, while the primary Krippendorff's alpha also uses partially rated cases, so the two alpha values can differ.": [
                 ""
             ],
             "Stable Disease (SD): a change between %d%% and +%d%%": [
@@ -8809,7 +8827,7 @@
             "The bivariate model gives no usable curve here either; if most study points also fall below the diagonal, check the TP/FP/FN/TN column assignment.": [
                 ""
             ],
-            "The bivariate model gives no usable curve here either; reduce the heterogeneity by restricting the study set.": [
+            "The bivariate model gives no usable curve here either; if the studies are very heterogeneous, consider restricting the study set.": [
                 ""
             ],
             "The bivariate model is switched off. Tick 'Bivariate random-effects model' for pooled estimates.": [
@@ -9019,10 +9037,19 @@
             "The ICCs rest on only %d cases with every measurement (of %d analyzed); treat them as provisional.": [
                 ""
             ],
+            "The ICCs treat the %d regions as k = %d interchangeable measurements per case.": [
+                ""
+            ],
+            "The ICCs treat the reference and the %d regions as k = %d interchangeable measurements per case, so with several regions they mostly describe agreement among the regions; the per-region comparison with the reference is in the bias and Bland-Altman results.": [
+                ""
+            ],
             "The ICCs use the %d cases with every measurement; %d case(s) with an incomplete set were excluded.": [
                 ""
             ],
             "The list is capped across pairs; all discordant cases contribute to the aggregate counts. Row identifies the original dataset row. A disagreement is not an error without a reference.": [
+                ""
+            ],
+            "The lower 95%% confidence limit of the mean correlation (%s) is below that threshold.": [
                 ""
             ],
             "The mada package is not available, so the proportional-hazards SROC model could not be fitted.": [
@@ -9085,7 +9112,13 @@
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
+            "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
+                ""
+            ],
             "The pooled sensitivity and specificity above are unaffected. Use the bivariate model and its SROC curve instead. If the pooled pair above is also below chance, check the TP/FP/FN/TN column assignment.": [
+                ""
+            ],
+            "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
                 ""
             ],
             "The prediction interval spans a wide range of accuracy (sensitivity %.0f%%-%.0f%%, specificity %.0f%%-%.0f%%). A single pooled sensitivity and specificity may not usefully describe this body of evidence: studies differ more than sampling error explains, commonly because of differing positivity thresholds, patient spectrum or reference standards. Prefer the SROC curve and the prediction region over the pooled point, and investigate the source of heterogeneity before applying these figures to your own practice.": [
@@ -9358,7 +9391,7 @@
             "This visualization requires a time variable (to draw response trajectories) and the 'Spider plot' option to be enabled.": [
                 ""
             ],
-            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or reduce the heterogeneity by restricting the study set.": [
+            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
                 ""
             ],
             "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; if its pooled pair is also below chance, check the TP/FP/FN/TN column assignment.": [
@@ -9380,6 +9413,9 @@
                 ""
             ],
             "Tied": [
+                ""
+            ],
+            "tied ({labels})": [
                 ""
             ],
             "Tied Cases": [
@@ -9769,7 +9805,7 @@
             "Use standard abbreviations (CR, PR, SD, PD) for consistency, though case-insensitive matching is supported.": [
                 ""
             ],
-            "Use the bivariate model and its SROC curve instead, or reduce the heterogeneity by restricting the study set.": [
+            "Use the bivariate model and its SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
                 ""
             ],
             "Use the prediction interval and the SROC prediction region for a model-consistent statement of between-study variability.": [

@@ -1,5 +1,94 @@
 # Changelog
 
+## OncoPath 1.1.7 (2026-11-30)
+
+A second, independent pre-submission review re-checked every displayed
+statistic in all five analyses against independent implementations
+(`mada`, `metafor`, `irr`, `irrCAC`, `vcd`, `psych`, `survival`,
+`binom.test`, `fisher.test` and hand computation). No headline estimate
+was wrong. The fixes below correct a missing p-value, three results that
+depended on data coding, and several statements that said more, or less,
+than the numbers support. **Re-run saved analyses that use the affected
+options.**
+
+### Statistical and Clinical Fixes
+
+#### Pathology Interrater Reliability (`pathagreement`)
+
+- **Agreement-trend p-value.** The trend table printed the literal text
+  `{p_str}` in place of the Spearman p-value. It now prints the p-value.
+- **Style-group discordant cases no longer depend on how categories are
+  spelled.** When raters within a style group split evenly, the group’s
+  modal call was taken as the alphabetically first label, so renaming a
+  category changed which cases were listed (33 vs 18 cases on the
+  bundled example). A group with a tied mode now counts as disagreeing
+  with another group only when the two groups have no modal call in
+  common, and it is displayed as `tied (A / B)`.
+- **Ordinal Krippendorff’s alpha requires a real order.** On unordered
+  text categories it used alphabetical level order (0.035 where the
+  true-order value was 0.552). Without ordered factors or increasing
+  numeric codes it now reports nominal alpha and says why, as weighted
+  kappa, AC2 and ICC already did.
+- The stability table states that its resampling uses complete cases,
+  while the primary Krippendorff’s alpha also uses partially rated
+  cases. This explains why the two values differ.
+- Gwet’s AC1/AC2 and PABAK interpretation bands now place the boundary
+  values (0.20, 0.40, 0.60, 0.80) in the same band as kappa.
+- Selecting only one rater shows the setup guidance instead of a red
+  error.
+
+#### Treatment Response (`waterfall`)
+
+- **NE visits no longer extend duration of response or follow-up.** A
+  visit with an NE/unknown category and no measurement was used as the
+  censoring time, which lengthened duration of response and person-time
+  (median DoR 12 against a correct 9 in the reproducer). Censoring now
+  uses the last adequate assessment, as the table note already stated.
+- The CR footnote says that a RECIST complete response with nodal target
+  lesions appears here as PR. The DoR note says that deaths without
+  progression are censored, because there is no death input.
+
+#### Diagnostic Test Meta-Analysis (`diagnosticmeta`)
+
+- When most studies report no false negatives (or no false positives),
+  the predictive-values table now notes that the corresponding NPV (or
+  PPV) is set by the continuity correction. The summary also no longer
+  turns that sensitivity (or specificity) into “out of 100” counts.
+- The predictive-values table keeps its prevalence column when results
+  are cleared.
+- The proportional-hazards SROC non-convergence notice no longer advises
+  reducing heterogeneity when there is none.
+
+#### IHC Heterogeneity Analysis (`ihcheterogeneity`)
+
+- With two or more regions, the clinical assessment and the report
+  sentence now say when the lower 95% limit of the mean correlation
+  falls below the threshold that the point estimate meets. The
+  single-region text already said this.
+- An exact linear relation between a region and the reference (for
+  example a region stored as a formula of the reference) no longer
+  prints zero-width proportional-bias confidence intervals.
+- The reproducibility table states that the ICCs treat the reference and
+  every region as `k` interchangeable measurements. With several
+  regions, they mostly describe agreement among the regions.
+
+#### Swimmer Plot (`swimmerplot`)
+
+- The “Rows excluded” notice no longer reports a non-existent response
+  or status value `()` when the excluded rows carry none. It now names
+  event markers lost with excluded rows.
+- The response legend has its title again.
+
+### Documentation and Translation
+
+- Rewrote the jamovi library descriptions of Swimmer Plot, Diagnostic
+  Test Meta-Analysis and Pathology Interrater Reliability to state what
+  each analysis computes.
+- Added Turkish translations for all new and reworded messages.
+- New regression tests
+  (`tests/testthat/test-oncopath-release-20261130.R`). Each one fails on
+  1.1.6.
+
 ## OncoPath 1.1.6 (2026-11-29)
 
 This release adds the **`pathagreement`** analysis (Pathology Interrater
