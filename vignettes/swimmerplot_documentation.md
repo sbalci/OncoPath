@@ -6,6 +6,12 @@ This document gives an overview of the Swimmer Plot analysis: its features, the 
 
 The Swimmer Plot analysis draws one lane per patient with the `ggswim` package, from each patient's start to end time, colored by response, with optional milestones, event markers and status arrows for censored patients. It reports the objective response rate (ORR) and disease control rate (DCR) with exact confidence intervals over every patient in the analysis, median follow-up (reverse Kaplan-Meier when a readable censoring status is supplied, otherwise the plain median of observed durations, labeled as such), person-time by best response, milestone and event-marker summaries, and Fisher's exact tests of ORR and DCR between patient groups.
 
+For multiple episodes, the status comes from the latest endpoint. A missing status at
+that endpoint excludes the patient from the reverse Kaplan–Meier calculation and leaves
+the lane without a status arrow. An earlier episode does not establish status at the later
+end time. The Data Library example illustrates both observed and reverse Kaplan–Meier
+follow-up.
+
 ## Feature Details
 
 The table maps each feature from the user interface to the underlying R functions. UI labels are the titles shown in jamovi.

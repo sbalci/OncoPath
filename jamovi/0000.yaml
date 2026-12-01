@@ -1,12 +1,12 @@
 ---
 title: OncoPath Functions for Clinicopathological Research
 name: OncoPath
-version: 1.1.7
+version: 1.1.8
 jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-11-30'
+date: '2026-12-01'
 type: R
 description: >-
   Oncology and pathology analyses from the ClinicoPath project: swimmer plots of
@@ -118,8 +118,9 @@ datasets:
   - name: Swimmer Plot Analysis
     path: swimmerplot_sample.omv
     description: >-
-      Synthetic data, 20 patients: timelines in months, best response, four
-      milestone times and an event column. ORR, DCR and observed follow-up.
+      Synthetic timelines for 20 patients. Compare four milestone columns and
+      observed follow-up with event markers, explicitly coded Yes/No status,
+      and reverse Kaplan–Meier follow-up.
     tags:
       - Swimmer Plot
       - Oncology
@@ -151,8 +152,8 @@ datasets:
     path: diagnosticmeta_test_categorical.omv
     description: >-
       Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI
-      9, ultrasound 6): bivariate pooling, heterogeneity and an exploratory
-      meta-regression.
+      9, ultrasound 6): REML pooling with an exploratory
+      meta-regression and a separate fixed-effects fit with 90% intervals.
     tags:
       - Diagnostic Test Meta-Analysis
       - Meta-Analysis
@@ -162,7 +163,8 @@ datasets:
     path: ihcheterogeneity_test.omv
     description: >-
       Synthetic data, 50 cases: percent positive cells in a whole-section
-      reference, four biopsies and a spatial compartment.
+      reference, four biopsies and a spatial compartment. Compare analyses with
+      and without a reference.
     tags:
       - IHC Heterogeneity
       - Immunohistochemistry
@@ -174,7 +176,7 @@ datasets:
       Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A
       through L) plus an expert reference diagnosis (Benign, EIN,
       Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic
-      style clustering.
+      style clustering, plus a two-reader quadratic weighted kappa.
     tags:
       - Interrater Reliability
       - Agreement
@@ -185,7 +187,8 @@ datasets:
     description: >-
       Synthetic data, 180 specimens from 90 clustered patients scored by three
       readers (numeric scores, ordered grades, binary and indeterminate calls)
-      with a binary reference for clinical-cutoff agreement and accuracy.
+      with a binary reference. Three saved analyses cover numeric and ordinal
+      cutoffs and binary calls with a nondiagnostic category.
     tags:
       - Interrater Reliability
       - Agreement

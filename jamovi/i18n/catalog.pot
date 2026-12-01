@@ -623,13 +623,6 @@ msgid ""
 "value. Check the group column."
 msgstr ""
 
-#: R/swimmerplot.b.R
-msgid ""
-"%d patient(s) have no censoring/event value on their latest episode; the "
-"status from their most recent earlier episode with a recorded value was "
-"carried forward."
-msgstr ""
-
 #: R/waterfall.b.R
 msgid ""
 "%d patient(s) have no timed, measured post-baseline assessment, and some of "
@@ -899,13 +892,15 @@ msgid "%s%%, identical in every case"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "%s%%, identical in every case: beyond the %s%% margin"
+msgid ""
+"%s%%, identical in every case: its precision cannot be estimated, so it is "
+"not ruled out at the %s%% margin"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"%s%%, identical in every case: its precision cannot be estimated, so it is "
-"not ruled out at the %s%% margin"
+"%s%%, identical raw difference in every case (%s%% CI %s%% to %s%%): beyond "
+"the %s%% margin"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -1187,6 +1182,19 @@ msgstr ""
 msgid ""
 "<br><br><strong>Overall Summary:</strong> pooled sensitivity (%s%%) and "
 "pooled specificity (%s%%) do not both reach the <em>good</em> band."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<br><br><strong>The pooled positive LR of %s</strong> leaves the post-test "
+"odds of disease unchanged after a positive result."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<br><br><strong>The pooled positive LR of %s</strong> lowers the post-test "
+"odds of disease after a positive result. Check the coding and the expected "
+"direction of the test."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -2385,22 +2393,6 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>DOR &lt; 5:</strong> Limited discriminative ability"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR > 25:</strong> Excellent overall discriminative ability"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR 10-25:</strong> Good discriminative ability"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR 5-10:</strong> Moderate discriminative ability"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
 msgid "<strong>Each Point:</strong> One study in your meta-analysis"
 msgstr ""
 
@@ -2546,30 +2538,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "<strong>Individual Studies:</strong> Circles sized by sample size"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> a negative result reduces, but does not "
-"remove, the possibility of disease at this sensitivity."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this sensitivity a substantial "
-"proportion of diseased patients are expected to test negative."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this specificity a large share of "
-"positive results are expected to be false positives."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this specificity an appreciable share of "
-"positive results are expected to be false positives."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -2975,6 +2943,19 @@ msgstr ""
 msgid ""
 "<strong>Technical method:</strong> Staining protocol (e.g., 'automated', "
 "'manual')"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>The pooled negative LR of %s</strong> leaves the post-test odds of "
+"disease unchanged after a negative result."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>The pooled negative LR of %s</strong> raises the post-test odds of "
+"disease after a negative result. Check the coding and the expected direction "
+"of the test."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -3437,12 +3418,6 @@ msgid ""
 "sensitivity near 100%)."
 msgstr ""
 
-#: R/ihcheterogeneity.b.R
-msgid ""
-"A percentage CI is not available where the comparison mean cannot be "
-"distinguished from zero; such a difference is inconclusive."
-msgstr ""
-
 #: R/pathagreement.b.R
 msgid ""
 "A percentile interval is shown where the BCa acceleration could not be "
@@ -3475,8 +3450,8 @@ msgstr ""
 msgid ""
 "A single region differs from the reference by about %s%% (root-mean-square "
 "relative difference, which includes any systematic offset). Averaging "
-"several regions per case reduces the random part of this difference by about "
-"the square root of their number."
+"equally precise regions can reduce independent random regional errors. "
+"Shared errors, errors in the reference and systematic offsets can persist."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -4260,6 +4235,18 @@ msgstr ""
 msgid "Available columns:"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Available comparisons with the reference used paired t-tests (mean "
+"difference with 95%% CI) and Bland-Altman 95%% limits of agreement. The "
+"comparison with the mean of all regions used cases with every selected "
+"region. With a margin of %s%% of the reference mean, a difference was ruled "
+"out when its 90%% CI lay within the margin (two one-sided tests) and "
+"considered material when a CI adjusted for the number of comparisons "
+"(Bonferroni) lay entirely beyond it; the CIs of the percentage difference "
+"are Fieller intervals, which allow for the uncertainty in the reference mean."
+msgstr ""
+
 #: pathagreement/options/readerPopulation/available.title
 msgid "Available for each reader"
 msgstr ""
@@ -4921,10 +4908,6 @@ msgid "Censoring coding does not match the data"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "Censoring status carried forward"
-msgstr ""
-
-#: R/swimmerplot.b.R
 msgid "Censoring status missing for some patients"
 msgstr ""
 
@@ -5012,6 +4995,10 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "Check the censoring coding"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Choose a different column for each of TP, FP, FN and TN."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -5439,6 +5426,12 @@ msgstr ""
 msgid "Comparing imaging modalities"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Comparing the mean of all regions with the reference requires at least %d "
+"cases with all measurements."
+msgstr ""
+
 #: ihcheterogeneity/results/samplingbiastable.columns.title
 #: pathagreement/results/readerModalityContrast.columns.title
 #: pathagreement/results/readerTransitionMatrix.columns.title
@@ -5580,6 +5573,13 @@ msgstr ""
 
 #: pathagreement/ui[5][2]/fleissCI.label
 msgid "Confidence intervals (recommended)"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Confidence intervals apply to individual Spearman correlations, using Fisher "
+"z with the variance of Bonett & Wright (2000). The mean of the correlations "
+"is descriptive; shared cases can make the correlations dependent."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -5819,21 +5819,6 @@ msgid ""
 "Correlation between logit sensitivity and logit specificity = %.2f. A "
 "strongly negative correlation suggests a threshold effect (studies trading "
 "sensitivity for specificity)."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Correlation CIs use the Fisher z transformation with the Spearman variance "
-"of Bonett & Wright (2000); the CI of the mean correlation uses the smallest "
-"number of pairs and is conservative. Coverage falls below 95% when r is "
-"above about 0.97."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Correlation CIs use the Fisher z transformation with the Spearman variance "
-"of Bonett & Wright (2000). Coverage falls below 95% when r is above about "
-"0.97."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -6292,6 +6277,10 @@ msgstr ""
 msgid ""
 "Descriptive measure of patient concentration per unit of observation time "
 "(not an event incidence rate)"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Descriptive only: fewer than 10 studies"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -8858,6 +8847,12 @@ msgid "Mean Bias (mean of regions - reference)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"Mean bias uses only cases with a reference and every selected region, with "
+"at least %d such cases required per compartment."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
 msgid "Mean Biomarker Value"
 msgstr ""
 
@@ -10223,6 +10218,12 @@ msgstr ""
 msgid ""
 "No variability in the data: every measurement has the same value, so there "
 "is nothing to decompose."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"No verdict is given with only %d studies. A single study can drive the "
+"slope, and the test has low power. Read the statistic as descriptive only."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -11707,7 +11708,25 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+msgid ""
+"Pooled sensitivity of %s%% corresponds to about %.0f negative results per "
+"100 people with disease."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Pooled sensitivity of %s%% corresponds to about %.0f positive results per "
+"100 people with disease."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
 msgid "Pooled Specificity"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Pooled specificity of %s%% corresponds to about %.0f positive results per "
+"100 people without disease."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -11980,6 +11999,10 @@ msgid "Proportional-hazards SROC coefficients are empty"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+msgid "Proportional-hazards SROC curve below the diagonal"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
 msgid "Proportional-hazards SROC fitting error: %s"
 msgstr ""
 
@@ -11995,10 +12018,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Proportional-hazards SROC model did not converge"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "Proportional-hazards SROC model does not fit"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -12644,21 +12663,9 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Region '%s' differs from region '%s' by exactly %s in every case (%s%% of "
-"their mean)."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "Region '%s' differs from the reference by %s on average (%s%% of the "
 "reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the "
 "%s%% margin."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Region '%s' differs from the reference by exactly %s in every case (%s%% of "
-"the reference mean)."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -13753,8 +13760,8 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Single regions of a case differ by about %s%% (root-mean-square within-case "
-"CV). Averaging several regions per case reduces this by about the square "
-"root of their number."
+"CV). Averaging equally precise regions can reduce independent random "
+"regional errors. Shared errors and systematic offsets can persist."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -14562,7 +14569,8 @@ msgstr ""
 msgid ""
 "Synthetic data, 180 specimens from 90 clustered patients scored by three "
 "readers (numeric scores, ordered grades, binary and indeterminate calls) "
-"with a binary reference for clinical-cutoff agreement and accuracy."
+"with a binary reference. Three saved analyses cover numeric and ordinal "
+"cutoffs and binary calls with a nondiagnostic category."
 msgstr ""
 
 #: package/datasets/WaterfallPlot.description
@@ -14571,30 +14579,33 @@ msgid ""
 "treatment arms. Response categories, ORR and DCR by arm."
 msgstr ""
 
-#: package/datasets/SwimmerPlotAnalysis.description
-msgid ""
-"Synthetic data, 20 patients: timelines in months, best response, four "
-"milestone times and an event column. ORR, DCR and observed follow-up."
-msgstr ""
-
 #: package/datasets/DiagnosticTestMeta-Analysis.description
 msgid ""
 "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, "
-"ultrasound 6): bivariate pooling, heterogeneity and an exploratory "
-"meta-regression."
+"ultrasound 6): REML pooling with an exploratory meta-regression and a "
+"separate fixed-effects fit with 90% intervals."
 msgstr ""
 
 #: package/datasets/IHCHeterogeneity.description
 msgid ""
 "Synthetic data, 50 cases: percent positive cells in a whole-section "
-"reference, four biopsies and a spatial compartment."
+"reference, four biopsies and a spatial compartment. Compare analyses with "
+"and without a reference."
 msgstr ""
 
 #: package/datasets/PathologyInterraterStyleClustering.description
 msgid ""
 "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A "
 "through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) "
-"for multi-rater kappa, consensus scoring and diagnostic style clustering."
+"for multi-rater kappa, consensus scoring and diagnostic style clustering, "
+"plus a two-reader quadratic weighted kappa."
+msgstr ""
+
+#: package/datasets/SwimmerPlotAnalysis.description
+msgid ""
+"Synthetic timelines for 20 patients. Compare four milestone columns and "
+"observed follow-up with event markers, explicitly coded Yes/No status, and "
+"reverse Kaplan–Meier follow-up."
 msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.description
@@ -14641,18 +14652,6 @@ msgstr ""
 msgid ""
 "Systematic differences could not be expressed relative to the comparison "
 "because its mean is near zero; see the Sampling Bias Analysis table."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Systematic differences from the reference measurement were assessed for each "
-"region, and for the mean of all regions, with paired t-tests (mean "
-"difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a "
-"margin of %s%% of the reference mean, a difference was ruled out when its "
-"90%% CI lay within the margin (two one-sided tests) and considered material "
-"when a CI adjusted for the number of comparisons (Bonferroni) lay entirely "
-"beyond it; the CIs of the percentage difference are Fieller intervals, which "
-"allow for the uncertainty in the reference mean."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -14825,12 +14824,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"The bivariate model gives no usable curve here either; if most study points "
-"also fall below the diagonal, check the TP/FP/FN/TN column assignment."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "The bivariate model gives no usable curve here either; if the studies are "
 "very heterogeneous, consider restricting the study set."
 msgstr ""
@@ -14969,6 +14962,13 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The confidence interval uses Fisher z with the Spearman variance of Bonett & "
+"Wright (2000). The interval is approximate and is omitted at perfect rank "
+"correlation."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The correlation and CV thresholds you set are met, every region's "
 "correlation reaches the correlation threshold as a point estimate, and the "
 "average difference of every comparison was shown to lie within your margin "
@@ -15066,6 +15066,15 @@ msgid ""
 "re-run."
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"The diagnostic odds ratio divides the positive likelihood ratio by the "
+"negative likelihood ratio. A value of 1 means equal odds of a positive "
+"result in people with and without disease. Values above 1 favor the expected "
+"test direction. Different sensitivity and specificity pairs can yield the "
+"same DOR, so read the two accuracy measures alongside it."
+msgstr ""
+
 #: R/swimmerplot.b.R
 msgid ""
 "The disease-control row is absent because every patient in the comparison "
@@ -15135,9 +15144,23 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The false-positive share among positive results depends on disease "
+"prevalence as well as sensitivity and specificity."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The fitted proportional-hazards accuracy parameter theta is non-positive, "
 "which lies outside the Lehmann family domain (theta > 0), so the SROC area "
 "under the curve is not reported."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The fitted proportional-hazards SROC curve is below the chance diagonal (AUC "
+"%.2f). Compare its direction with the observed study points. If both lie "
+"below the diagonal, check the count assignments and the expected direction "
+"of the test. If the curve and the studies disagree, the model may fit poorly."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15357,12 +15380,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The mean of all regions differs from the reference by exactly %s in every "
-"case (%s%% of the reference mean)."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "The mean of all regions differs from the reference by exactly the same "
 "amount in every case (%s%% of the reference mean); with no variation between "
 "cases its precision cannot be estimated, so agreement within the %s%% margin "
@@ -15374,6 +15391,13 @@ msgid ""
 "The mean of all regions equalled the reference in every case; with no "
 "variation between cases the precision of that agreement cannot be estimated, "
 "so agreement within the %s%% margin was not demonstrated."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The mean of all regions is compared with the reference only where every "
+"selected region was measured. %d case(s) lacked at least one region; %d "
+"case(s) qualify."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -15462,18 +15486,18 @@ msgid ""
 "test has nothing to compare on that outcome."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The percentage confidence interval is unavailable when the comparison mean "
+"cannot be distinguished from zero or the paired ratio has no residual "
+"variability. Such a difference is inconclusive."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "The pooled sensitivity (%s%%) is set largely by the continuity correction, "
 "because most studies report no false negatives, so it is not translated into "
 "a count of missed patients."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"The pooled sensitivity and specificity above are unaffected. Use the "
-"bivariate model and its SROC curve instead. If the pooled pair above is also "
-"below chance, check the TP/FP/FN/TN column assignment."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15496,16 +15520,8 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall "
-"discrimination."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"The proportional-hazards SROC curve falls below the diagonal (area %.2f, "
-"below 0.5). This means the Lehmann family used by this model does not "
-"describe these studies; it is not evidence that the test performs worse than "
-"chance."
+"The proportional-hazards SROC AUC is %.2f (below 0.70). Check the study "
+"points and the sensitivity and specificity at clinically relevant thresholds."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15573,6 +15589,10 @@ msgstr ""
 msgid ""
 "The reference has the same value in every case, so these differences compare "
 "the regions with one fixed number; none is judged material."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "The reference must be a separate column from the reader ratings."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -16086,13 +16106,6 @@ msgid ""
 "set."
 msgstr ""
 
-#: R/diagnosticmeta.b.R
-msgid ""
-"Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; "
-"if its pooled pair is also below chance, check the TP/FP/FN/TN column "
-"assignment."
-msgstr ""
-
 #: R/ihcheterogeneity.b.R
 msgid "Tick Clinical interpretation under Output Options for the full assessment."
 msgstr ""
@@ -16332,6 +16345,10 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Too few cases to split into more than one case group."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "Too few cases with every selected region"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -17145,6 +17162,15 @@ msgstr ""
 msgid "When reporting your meta-analysis results, include:"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"When the recorded difference is identical in every case, the raw difference "
+"has no p-value, effect size, confidence interval or limits of agreement. An "
+"identical difference is never ruled out. A nonzero constant offset is "
+"material only if the adjusted percentage interval exceeds the margin and the "
+"casewise offsets consistently exceed it at the adjusted sign-test level."
+msgstr ""
+
 #: R/swimmerplot-html.R
 msgid "When to Use Swimmer Plots"
 msgstr ""
@@ -17163,27 +17189,9 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Where every case differs by exactly the same amount, the precision of that "
-"difference cannot be estimated: no p-value, effect size, CI or limits of "
-"agreement are reported, and the difference is never ruled out. It is called "
-"material only when every case lies beyond the margin in the same direction "
-"and there are enough cases for a sign test at the adjusted level."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"Where more than a quarter of the studies have a zero cell, no verdict is "
-"reported, as a precaution: the continuity correction the test needs can "
-"produce asymmetry by itself (up to 42% of null meta-analyses at 80% "
-"zero-cell studies in this module's simulations). The test always uses the "
-"raw counts, so the Zero-Cell Correction option does not change this"
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Where the slope was shown, the limits of agreement, which assume a "
-"difference that does not change with the level, are too wide in the middle "
-"of the range and too narrow at its ends."
+"Where the slope was shown, the pooled limits of agreement do not give 95% "
+"coverage at each measurement level. Level-specific agreement needs a model "
+"for the mean and spread of the differences."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -17249,12 +17257,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"With %s%% sensitivity, approximately %.0f out of 100 diseased patients will "
-"be correctly identified."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "With %s%% sensitivity, this test will detect %.0f out of 1,000 patients with "
 "disease, missing only %.0f."
 msgstr ""
@@ -17269,16 +17271,6 @@ msgstr ""
 msgid ""
 "With %s%% sensitivity, this test will miss fewer than 1 in 1,000 patients "
 "with disease."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With %s%% specificity, approximately %.0f out of 100 healthy individuals "
-"will be correctly classified."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -17299,12 +17291,6 @@ msgid ""
 "positive (false alarms)."
 msgstr ""
 
-#: R/diagnosticmeta.b.R
-msgid ""
-"With %s%% specificity, up to %.0f out of 100 healthy individuals may test "
-"positive."
-msgstr ""
-
 #: R/pathagreement.b.R
 msgid ""
 "With a 2-category reference standard, macro-averaged sensitivity and "
@@ -17322,24 +17308,19 @@ msgid ""
 "inconclusive. The p-value tests against zero."
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"With fewer than 10 studies, or when more than a quarter of the studies have "
+"a zero cell, Deeks' statistic is descriptive only. Sparse counts may create "
+"apparent asymmetry after continuity correction. The test starts from the raw "
+"counts and applies its own correction, independent of the Zero-Cell "
+"Correction option."
+msgstr ""
+
 #: R/swimmerplot.b.R
 msgid ""
 "With only %d patients these estimates are exploratory: the confidence "
 "intervals are wide and the rates should not be read as precise."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With only %d studies the test is fragile: a single small study can drive the "
-"slope, so confirm the asymmetry visually on the funnel plot before acting on "
-"it."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With only %d studies the test is underpowered (at least 10 are usually "
-"required), so a non-significant result does not establish that publication "
-"bias is absent."
 msgstr ""
 
 #: R/swimmerplot.b.R

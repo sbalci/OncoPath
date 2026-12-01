@@ -33,8 +33,8 @@ Diagnostic test meta-analysis is essential for synthesizing evidence from multip
 
 Individual diagnostic accuracy studies often have limited sample sizes and may not be generalizable. Meta-analysis provides:
 
-1. **Increased Statistical Power**: Combining multiple studies increases precision
-2. **Pooled Estimates**: Sensitivity and specificity with model-based uncertainty; bias in the source studies is not removed by pooling
+1. **Precision**: Combining comparable, independent studies can improve precision
+2. **Pooled Estimates**: Sensitivity and specificity with model-based uncertainty that carries forward bias in the included studies
 3. **Heterogeneity Assessment**: Identifies variations between studies
 4. **Small-Study Effects**: Deeks' test assesses funnel asymmetry, which does not establish publication bias
 5. **Clinical Interpretation**: Describes accuracy evidence for a specified population and threshold; implementation needs setting-specific validation
@@ -45,11 +45,15 @@ Individual diagnostic accuracy studies often have limited sample sizes and may n
 
 Your dataset must contain these core variables:
 
-1. **Study Identifier**: Unique name or ID for each study
-2. **True Positives (TP)**: Cases correctly identified as positive
-3. **False Positives (FP)**: Cases incorrectly identified as positive
-4. **False Negatives (FN)**: Cases incorrectly identified as negative  
-5. **True Negatives (TN)**: Cases correctly identified as negative
+| Field | Reference standard | Index test |
+| --- | --- | --- |
+| True positives (TP) | Disease present | Positive |
+| False positives (FP) | Disease absent | Positive |
+| False negatives (FN) | Disease present | Negative |
+| True negatives (TN) | Disease absent | Negative |
+
+Use a unique study identifier and a separate column for each of the four counts.
+Each row needs at least one participant with disease and one without disease.
 
 ### Optional Variables for Meta-Regression
 
@@ -79,6 +83,9 @@ See the [Cochrane DTA Handbook, chapter 11](https://training.cochrane.org/sites/
 for interpretation of pooled accuracy and predictive values.
 
 ## Example Dataset
+
+The ten rows below are synthetic and illustrate the data layout. The saved
+jamovi workbook used later contains a separate set of 20 synthetic studies.
 
 ```{r example-data}
 # Example diagnostic meta-analysis dataset
@@ -174,11 +181,16 @@ The optional `mada::phm()` analysis uses the proportional-hazards relation
 `u^theta = p`, where `p` is sensitivity and `u` is the false-positive rate.
 It reports:
 
-- **theta**: Diagnostic accuracy parameter
-- **tau-squared**: Between-study variation in diagnostic accuracy
+- **theta**: SROC shape parameter. A value of 1 corresponds to the chance diagonal
+- **tau-squared**: Estimated between-study variance of theta
+- **AUC**: Area under the fitted Lehmann curve, equal to 1 / (1 + theta)
 
-This compact model uses adjusted profile maximum likelihood and is distinct
-from the Rutter-Gatsonis HSROC threshold/accuracy parameterization.
+This model uses adjusted profile maximum likelihood. The **Summary ROC plot**
+uses the Reitsma bivariate model for its curve, summary point and regions.
+Compare the Holling estimate with the observed study points. An AUC below 0.5
+places the fitted curve below the diagonal. Assess the model's fit and check how
+the study outcomes and test direction were coded. The AUC alone cannot establish
+fitness for any clinical role.
 
 ### Meta-Regression
 
@@ -190,8 +202,8 @@ Investigates heterogeneity sources:
 
 ## Running It From R
 
-The call below uses the bundled `diagnosticmeta_test_categorical` dataset (20 synthetic studies,
-also available as a jamovi example) and shows the numbers OncoPath 1.1.7 returns for it.
+The call below uses the bundled `diagnosticmeta_test_categorical` dataset,
+which contains the same 20 synthetic studies as the jamovi workbook.
 
 ```{r worked-example, eval=FALSE}
 library(OncoPath)
@@ -216,21 +228,23 @@ res <- diagnosticmeta(
   heterogeneity_analysis  = TRUE,   # Q, I-squared, tau-squared
   meta_regression         = TRUE,   # needs `covariate`
   publication_bias        = TRUE,   # Deeks' funnel plot asymmetry test
-  confidence_level        = 95,     # PERCENT, 50-99. Not 0.95 - that is rejected.
+  confidence_level        = 95,     # whole percentage from 50 to 99
   zero_cell_correction    = "none", # none | constant | zero_cells | reciprocal_n
   forest_plot             = TRUE,
   sroc_plot               = TRUE
 )
 ```
 
-Two argument details are easy to get wrong and both raise an error rather than silently
-misbehaving:
+Match these arguments to the study design:
 
-- **`confidence_level` is a percentage on a 50-99 scale.** Passing the more usual `0.95` fails.
-- **`zero_cell_correction` accepts `none`, `constant`, `zero_cells` and `reciprocal_n`.** Under
-  the default `none` every model adds 0.5 to all four cells of a study with a zero cell when it is
-  fitted, so every model uses every study. The former keys `treatment_arm` and `empirical` were
-  renamed and are rejected. Deeks' test always uses the raw counts, whatever this setting.
+- Enter `confidence_level` as a whole percentage from 50 to 99.
+- `zero_cell_correction = "none"` is the default. Model fitting adds 0.5 to all four
+  cells of each zero-cell study. The per-study table and plotted study points use raw counts.
+- `"constant"` gives the same pooled fit as the default and applies the 0.5 addition
+  to the points shown in the forest and SROC plots. `"zero_cells"` adds 0.5 only to
+  zero cells and can change the fit. `"reciprocal_n"` adds 1/N to all four cells of
+  a zero-cell study, which can greatly reduce its weight.
+- Deeks' test starts from raw counts under every setting and applies its own correction.
 
 ### What Comes Back
 
@@ -259,8 +273,9 @@ publicationbias
  Deeks' Funnel Plot Asymmetry Test    -0.49    0.63 No asymmetry detected (p >= 0.05)
 ```
 
-The theta test is against theta = 1, the value at which the SROC curve is the chance diagonal, so
-a large negative z means accuracy well above chance. It does not test a clinical threshold.
+The Wald test for theta compares the fitted curve with the chance diagonal.
+A negative z points toward a curve above the diagonal under the model
+assumptions. Clinical interpretation requires performance at relevant thresholds.
 
 Read these together rather than in isolation. Heterogeneity is substantial (I-squared about 80%
 for both measures), and the analysis warns that the 95% prediction interval for a new study is
@@ -298,6 +313,20 @@ keeping — a pooled estimate without the studies behind it is hard to sanity-ch
 
 ## Using the Analysis in jamovi
 
+Open **Diagnostic Test Meta-Analysis** from the jamovi Data Library to explore
+its two saved analyses on the same 20 synthetic studies.
+
+| Saved configuration | What to compare |
+| --- | --- |
+| REML with imaging modality | The pooled sensitivity and specificity, forest and SROC plots, and exploratory MRI and ultrasound contrasts against CT. Deeks' test addresses small-study effects. |
+| Fixed effects with 90% intervals | The common-effect estimates and their uncertainty. On these data, sensitivity is 78.1% (90% CI 76.1%–80.0%) and specificity is 86.3% (84.9%–87.5%). The model estimates no between-study variance, so the SROC plot can show the pooled point and its confidence region while the random-effects curve and prediction region are unavailable. |
+
+The fixed-effect analysis illustrates the common-effect assumption and a
+different interval level. To isolate the effect of each setting, first change
+**Confidence level** alone, then change **Estimation method** alone. For
+zero-cell sensitivity analysis use a copy with zero counts and compare the
+default with **+0.5 to the zero cells only**.
+
 ### Step-by-Step Instructions
 
 1. **Import Data**: Load your diagnostic test dataset into jamovi
@@ -318,12 +347,12 @@ keeping — a pooled estimate without the studies behind it is hard to sanity-ch
    - ✅ **Proportional-Hazards SROC Analysis**: Holling summary ROC model
    - ✅ **Heterogeneity Assessment**: Study variation evaluation
    - **Meta-Regression**: Enable for covariate investigation
-   - **Publication Bias**: Deeks' funnel plot test
+   - **Publication Bias**: Deeks' test of funnel-plot asymmetry
 
 5. **Visualization Options**:
    - ✅ **Forest Plot**: Study-specific sensitivity/specificity
-   - ✅ **Summary ROC Plot**: Overall diagnostic performance
-   - ✅ **Funnel Plot**: Publication bias assessment
+   - ✅ **Summary ROC Plot**: Observed sensitivity and false-positive rate pairs, with bivariate summary overlays when estimable
+   - ✅ **Funnel Plot**: Deeks' small-study-effects plot, enabled with the corresponding test
 
 ## Interpreting Results
 
@@ -356,22 +385,27 @@ diagnostic_or <- positive_lr / negative_lr
 
 # Create interpretation table
 measures <- data.frame(
-  Measure = c("Positive Likelihood Ratio", "Negative Likelihood Ratio", 
+  Measure = c("Positive Likelihood Ratio", "Negative Likelihood Ratio",
               "Diagnostic Odds Ratio"),
   Value = c(round(positive_lr, 2), round(negative_lr, 2), 
             round(diagnostic_or, 1)),
   Interpretation = c(
-    ifelse(positive_lr > 10, "Strong evidence for disease",
-           ifelse(positive_lr > 5, "Moderate evidence", "Weak evidence")),
-    ifelse(negative_lr < 0.1, "Strong evidence against disease",
-           ifelse(negative_lr < 0.2, "Moderate evidence", "Weak evidence")),
-    ifelse(diagnostic_or > 25, "Excellent discrimination",
-           ifelse(diagnostic_or > 10, "Good discrimination", "Limited discrimination"))
+    "Multiply pre-test odds by this value after a positive result",
+    "Multiply pre-test odds by this value after a negative result",
+    "Compare the odds of a positive result between disease groups"
   )
 )
 
 knitr::kable(measures, caption = "Diagnostic Accuracy Interpretation")
 ```
+
+A likelihood ratio below 1 lowers the odds of disease, a ratio above 1 raises
+them, and a ratio of 1 leaves them unchanged. The resulting probability also
+depends on the pre-test probability. The false-positive rate is the share of
+people without disease who test positive. The false-positive share among all
+positive results is 1 − PPV and depends on sensitivity, specificity and
+prevalence. The DOR can be identical for different sensitivity and specificity
+pairs. [Glas et al., 2003](https://doi.org/10.1016/S0895-4356(03)00177-X).
 
 ### Heterogeneity Assessment
 
@@ -393,12 +427,17 @@ bivariate model; the prediction interval does.
 
 ### Publication Bias
 
-**Deeks' Funnel Plot Test**:
-- **p < 0.05**: The funnel plot is asymmetric. Publication bias is one explanation;
-  heterogeneity, a threshold effect and a real relation between study size and accuracy are
-  others, and the test cannot tell them apart
-- **p >= 0.05**: No asymmetry detected. With fewer than 10 studies the test has little power, so
-  this does not show that publication bias is absent
+**Deeks' Funnel Plot Test** uses effective-sample-size-weighted regression of
+log DOR on inverse square root of effective sample size. The module shows the
+statistic and p-value as descriptive only with fewer than 10 studies or when
+more than a quarter of studies have a zero cell.
+
+- **p < 0.05 with adequate data**: Evidence of funnel asymmetry. Publication bias,
+  heterogeneity, differing test thresholds and genuine variation with study size are
+  possible explanations.
+- **p ≥ 0.05 with adequate data**: Asymmetry was not detected. The test has low
+  power when DORs vary across studies, and a result like this cannot rule out
+  publication bias.
 
 ## Clinical Applications
 
@@ -410,7 +449,7 @@ When validating immunohistochemistry markers:
 # Clinical decision framework
 create_clinical_table <- function(sens, spec) {
   # Calculate predictive values at different prevalences
-  prevalences <- c(0.05, 0.10, 0.20, 0.30, 0.50)
+  prevalences <- c(0.05, 0.10, 0.20, 0.50)
   
   ppv <- sapply(prevalences, function(prev) {
     (sens * prev) / (sens * prev + (1-spec) * (1-prev))
@@ -445,10 +484,10 @@ knitr::kable(clinical_table,
 
 Special considerations for AI/ML algorithms:
 
-1. **Dataset Diversity**: Heterogeneity reflects generalizability
+1. **Dataset Diversity**: Compare study populations, settings and reference standards
 2. **Technical Specifications**: Algorithm versions, preprocessing
 3. **Validation Approach**: Cross-validation vs. external validation
-4. **Performance Stability**: Prediction intervals indicate reliability
+4. **Performance Variation**: Prediction intervals show the range compatible with model assumptions for comparable future studies
 
 ## Advanced Interpretation
 
@@ -465,35 +504,32 @@ When investigating covariates:
 # the mixed population - about 36% lower ODDS, not 45% lower sensitivity
 ```
 
-**Clinical Translation**:
-- Significant covariates explain heterogeneity sources
-- Adjust expectations based on population characteristics
-- Consider population-specific validation
+Describe covariate estimates as exploratory study-level associations. Consider
+the uncertainty, the number of comparisons, and study features that may be
+confounded with the covariate.
 
 ### Quality Assessment
 
-Use **QUADAS-2** framework:
-1. **Patient Selection**: Representative population?
-2. **Index Test**: Blinded interpretation?
-3. **Reference Standard**: Appropriate gold standard?
-4. **Flow and Timing**: Complete verification?
+Use **QUADAS-3** to assess risk of bias and applicability for each selected
+accuracy estimate. Its domains address participants, index test, target
+condition and analysis. [QUADAS-3 tool and guidance](https://www.bristol.ac.uk/population-health-sciences/projects/quadas/quadas-3/quadas-3-tool/).
 
 ## Troubleshooting Common Issues
 
 ### Data Problems
 
-**Zero Cells**: Some studies have TP=0, FP=0, FN=0, or TN=0
-- **Solution**: Analysis applies continuity correction automatically
-
-**Extreme Values**: Studies with 100% sensitivity/specificity
-- **Check**: Are values realistic for the clinical context?
-- **Action**: Consider sensitivity analysis excluding extreme studies
+For zero cells, verify the source counts first. The default model uses a
+continuity correction for fitting. Compare the raw study estimates with the
+pooled estimates and assess sensitivity to the correction. If errors are rare,
+compare with a binomial bivariate model. Use prespecified study eligibility
+criteria when deciding which studies to include.
 
 ### Interpretation Challenges
 
-**High Heterogeneity** (I² > 75%):
-- **Action**: Consider subgroup analysis instead of pooling
-- **Investigate**: Sources through meta-regression
+**High heterogeneity** warrants checking positivity thresholds, disease spectrum
+and reference standards. Interpret per-margin I² alongside the prediction
+intervals and SROC plot. Subgroup analysis and meta-regression require enough
+independent studies and should follow a prespecified rationale.
 
 **Funnel Asymmetry Detected**:
 - **Implication**: Small and large studies report different accuracy; if publication bias is the
@@ -575,7 +611,9 @@ Follow **PRISMA-DTA** guidelines:
 
 ## Conclusion
 
-Diagnostic test meta-analysis provides robust evidence synthesis for clinical decision-making. Key takeaways:
+Diagnostic test meta-analysis summarizes evidence about accuracy in the included
+settings. Its usefulness for a new setting depends on study quality, comparability
+and applicability.
 
 1. **Use bivariate models** for sensitivity and specificity analysis
 2. **Investigate heterogeneity** through meta-regression and subgroups
@@ -583,18 +621,19 @@ Diagnostic test meta-analysis provides robust evidence synthesis for clinical de
 4. **Consider clinical context** when interpreting pooled results
 5. **Follow reporting guidelines** for transparent communication
 
-The pooled estimates are only as good as the studies behind them: assess each study's risk of bias (QUADAS-2) and report the review following PRISMA-DTA.
+Use QUADAS-3 to assess risk of bias and applicability, and report the review
+following PRISMA-DTA.
 
 ## References
 
 1. Reitsma JB, et al. Bivariate analysis of sensitivity and specificity produces informative summary measures in diagnostic reviews. *J Clin Epidemiol*. 2005;58(10):982-990.
 
-2. Holling H, Böhning W, Böhning D. Meta-analysis of diagnostic studies based upon SROC-curves: a mixed model approach using the Lehmann family. *Stat Methods Med Res*. 2012;21(5):479-495.
+2. Holling H, Böhning W, Böhning D. Meta-analysis of diagnostic studies based upon SROC-curves: a mixed model approach using the Lehmann family. *Statistical Modelling*. 2012;12(4):347–375. [Article](https://doi.org/10.1177/1471082X1201200403).
 
 3. Rutter CM, Gatsonis CA. A hierarchical regression approach to meta-analysis of diagnostic test accuracy evaluations. *Stat Med*. 2001;20(19):2865-2884.
 
 4. Deeks JJ, et al. The performance of tests of publication bias and other sample size effects in systematic reviews of diagnostic test accuracy. *J Clin Epidemiol*. 2005;58(9):882-893.
 
-5. Whiting PF, et al. QUADAS-2: a revised tool for quality assessment of diagnostic accuracy studies. *Ann Intern Med*. 2011;155(8):529-536.
+5. Whiting PF, Tomlinson E, Rutjes AWS, et al. QUADAS-3: a revised tool for the quality assessment of diagnostic test accuracy studies. *Ann Intern Med*. 2026;179(4). [Article](https://doi.org/10.7326/ANNALS-25-02104).
 
 6. McInnes MDF, et al. Preferred Reporting Items for Systematic Review and Meta-analysis of Diagnostic Test Accuracy Studies: PRISMA-DTA Statement. *JAMA*. 2018;319(4):388-396.

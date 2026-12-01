@@ -4,7 +4,9 @@ This document provides a comprehensive overview of the Treatment Response Analys
 
 ## Feature Summary
 
-The Treatment Response Analysis module creates waterfall and spider plots to visualize tumor response data, with response thresholds adapted from RECIST (Response Evaluation Criteria in Solid Tumors) v1.1. It supports both raw tumor measurements and pre-calculated percentage changes, providing a comprehensive analysis of patient response to treatment.
+The Treatment Response analysis creates waterfall plots from one tumor burden change per patient
+and spider plots from repeated measurements. It uses thresholds adapted from RECIST v1.1 and can
+accept a supplied response category. The full lesion-level assessment is performed upstream.
 
 The module's features can be broadly categorized as follows:
 
@@ -29,7 +31,7 @@ The following table provides a detailed mapping of the module's features, from t
 | Group variable | `groupVar` | Group variable | `groupComparisonTable`, `groupComparisonTest`, plots | `.processData`, `.generateGroupComparison` |
 | Input type | `inputType` | Data input type | all | `.validateData`, `.processData` |
 | Unit of raw measurements (5 mm rule) | `measurementUnit` | Unit of raw measurements | categories, TTR/DoR | `.processData`, `.categorizeRECIST` |
-| Response category override | `responseCategoryVar` | Response category override (optional) | categories, rates, TTR/DoR | `.applyCategoryOverride` |
+| Response category override | `responseCategoryVar` | Response category override (optional) | categories, rates, TTR/DoR | `.processData`, `.applyCategoryOverride`, `.calculateTimeToEventMetrics` |
 | Confirmation markers (display only) | `confirmationVar` | Confirmation status (optional) | `waterfallplot` | `.attachAnnotations` |
 | Ongoing arrows | `ongoingVar` | On-Treatment / ongoing (optional) | `waterfallplot` | `.attachAnnotations` |
 | Annotation tracks | `annotationVars` | Annotation tracks (below the bars) | `waterfallplot` | `.annotationTrack` |
@@ -51,9 +53,16 @@ The following table provides a detailed mapping of the module's features, from t
 | Spider plot color scheme | `spiderColorScheme` | Spider plot color scheme | `spiderplot` | `.spiderplot`, `.generateGroupColors` |
 | Time unit (labels only) | `timeUnitLabel` | Time unit | `spiderplot`, `clinicalMetrics`, `responseDurationTable` | `.spiderplot`, `.generateTablesAndResults` |
 | **Clinical metrics** | | | | |
-| Response categories table | `summaryTable` | Response Categories (threshold-based, not full RECIST v1.1) | `summaryTable` | `.calculateMetrics` |
-| Clinical response metrics table | `clinicalMetrics` | Clinical Response Metrics | `clinicalMetrics` | `.calculateMetrics`, `.calculatePersonTimeMetrics` |
+| Response categories table | — | Response Categories | `summaryTable` | `.calculateMetrics` |
+| Clinical response metrics table | — | Clinical Response Metrics | `clinicalMetrics` | `.calculateMetrics`, `.calculatePersonTimeMetrics` |
+| Additional confidence-interval table | `showConfidenceIntervals` | ORR/DCR confidence-interval table | `enhancedClinicalMetrics` | `.generateEnhancedClinicalMetrics` |
 | Time to response and duration of response | `showResponseDuration` | Time-to-response & duration of response (KM) | `responseDurationTable` | `.calculateTimeToEventMetrics` |
 | Person-time table (raw input with a time variable) | — | Person-Time Analysis | `personTimeTable` | `.calculatePersonTimeMetrics` |
 | **Data export** | | | | |
 | Add response category to data | `addResponseCategory` | Response category column | `addResponseCategory` | `.generateReportsAndContent` |
+
+When the override is interpreted as per-visit, a recognized category controls classification at
+its visit. A supplied PD takes precedence when multiple categories are recorded at the same time.
+Measured progression is considered at visits without a recognized category. The same progression
+cutoff limits the waterfall bar and the longitudinal summaries. The numeric cutoff stays keyed to
+the original patient ID values, including large numeric identifiers.

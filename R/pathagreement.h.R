@@ -3954,7 +3954,7 @@ pathagreementBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "OncoPath",
                 name = "pathagreement",
-                version = c(1,1,7),
+                version = c(1,1,8),
                 options = options,
                 results = pathagreementResults$new(options=options),
                 data = data,

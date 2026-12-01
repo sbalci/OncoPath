@@ -694,7 +694,7 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 data('ihc_reader_reproducibility', package = 'OncoPath')
 pathagreement(ihc_reader_reproducibility,
     readerWorkflow = 'numeric_cutoff',
@@ -704,5 +704,5 @@ pathagreement(ihc_reader_reproducibility,
     referenceNegative = 'Absent', caseID = 'case_id',
     readerCluster = 'patient_id', readerBootstrap = TRUE,
     bootstrapSamples = 1000, seed = 42)
-} # }
+# }
 ```

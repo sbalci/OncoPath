@@ -49,23 +49,18 @@ protocol-specified trial analysis or for clinical judgment.
 | **IHC Heterogeneity Analysis** | `ihcheterogeneity` | IHC Analysis | For one continuous IHC measurement (for example percent positive cells or an H-score) taken in several regions of the same case: how well regions (biopsies, cores, fields) agree with a reference measurement or with one another. Spearman correlation, ICC(2,1) and ICC(3,1), per-case CV, Bland-Altman limits of agreement, equivalence-margin judgments, and optional variance components, sample-size planning and spatial-compartment comparisons. |
 | **Pathology Interrater Reliability** | `pathagreement` | Agreement | Categorical and ordinal agreement across two or more pathologists: Cohen's (unweighted, linear, quadratic weighted), Fleiss' and Conger's kappa, Krippendorff's alpha, Gwet's AC1/AC2, PABAK, consensus scoring, Usubutun diagnostic style clustering, and independent-reader clinical-cutoff workflows (overall and near-cutoff disagreement, nondiagnostic tracking, paired-modality long-format comparisons, and patient-cluster bootstrap intervals). |
 
-### What the analyses do not do
+### Choosing an analysis
 
-- **Treatment Response** is not a RECIST v1.1 implementation. It never sees individual lesions, so
-  it cannot sum target lesions, detect a new lesion, judge non-target progression or confirm a
-  response. Its categories and ORR/DCR are unconfirmed and exploratory.
-- **Swimmer Plot** reads the response categories you supply. It shows ORR and DCR only when every
-  response value is a RECIST category (CR, PR, SD, PD or NE).
-- **IHC Heterogeneity** analyzes one marker at a time and measures regional (sampling) variability
-  within each case. It does not measure agreement between observers; use **Pathology Interrater
-  Reliability** (`pathagreement`) for rater agreement or ordinal scoring scales.
-- **Pathology Interrater Reliability** evaluates categorical or ordinal rater agreement and fixed
-  selected readers; reader-workflow intervals do not generalize to untested readers, and agreement
-  against a consensus or method comparator reports PPA/NPA rather than disease sensitivity and
-  specificity.
-- **Diagnostic Test Meta-Analysis** expects one 2x2 table per independent study. Several readers,
-  cutoffs or algorithms applied to the same cohort are not independent studies.
-
+- **Treatment Response** summarizes patient-level burden with thresholds adapted from RECIST v1.1.
+  Trial endpoints require additional lesion-level, confirmation and follow-up rules.
+- **Swimmer Plot** reads recorded response categories. Response rates require recognizable
+  CR, PR, SD, PD or NE values. The denominator includes patients with missing response.
+- **IHC Heterogeneity** measures regional sampling variability for one marker. For agreement
+  between observers or for ordinal ratings, use **Pathology Interrater Reliability**.
+- **Pathology Interrater Reliability** covers the selected readers. Use a separate reference
+  column, and declare whether it establishes disease status or represents a comparator.
+- **Diagnostic Test Meta-Analysis** uses one 2×2 table per independent study. Choose one relevant
+  reader, threshold or algorithm per overlapping cohort before pooling.
 ---
 
 ## Interpreting results
@@ -89,12 +84,11 @@ protocol-specified trial analysis or for clinical judgment.
   Predictive values use pooled point estimates at an assumed prevalence, without uncertainty
   propagation.
 
-Version 1.1.7 corrects findings from a second independent review that checked every displayed
-statistic against independent implementations. The fixes cover a missing agreement-trend p-value,
-style-group discordance and ordinal Krippendorff's alpha that depended on category spelling,
-duration of response lengthened by NE visits, and several clinical caveats. Version 1.1.6 added
-**Pathology Interrater Reliability** (`pathagreement`). Re-run saved analyses before using their
-results. See `NEWS.md` for details.
+Version 1.1.8 corrects visit handling in waterfall and swimmer plots, pooled IHC comparisons
+with incomplete regions, and diagnostic meta-analysis interpretation. Pathology Interrater
+Reliability now fills case-dependent tables when jamovi starts the analysis without data rows
+and requires a separate reference column. Re-run affected analyses in saved workbooks.
+See the [release notes](https://www.serdarbalci.com/OncoPath/news/index.html) for details.
 
 ## Installation
 
@@ -229,13 +223,15 @@ In jamovi, open them from the main menu (**☰**) → **Open** → **Data Librar
 
 | jamovi example | Analysis | Contents |
 | :--- | :--- | :--- |
-| `swimmerplot_sample.omv` | Swimmer Plot | 20 patients: start and end times in months, best response, four milestone times and an event column |
+| `swimmerplot_sample.omv` | Swimmer Plot | 20 patients: milestones and observed follow-up, plus event markers and reverse Kaplan–Meier follow-up with explicit Yes/No coding |
 | `waterfall_percentage_basic.omv` | Treatment Response | 20 patients: best percent change from baseline and treatment arm (Drug A / Drug B) |
 | `waterfall_raw_longitudinal.omv` | Treatment Response | 15 patients: tumor measurements at months 0, 2, 4 and 6 |
-| `diagnosticmeta_test_categorical.omv` | Diagnostic Test Meta-Analysis | 20 studies: 2x2 counts, year, a quality score and imaging modality (CT 5, MRI 9, ultrasound 6) |
-| `ihcheterogeneity_test.omv` | IHC Heterogeneity | 50 cases: whole-section reference, four biopsies and a spatial compartment |
-| `pathagreement_clustering.omv` | Pathology Interrater Reliability | 80 endometrial cases: 12 pathologists (A through L) plus reference diagnosis for multi-rater kappa, consensus and style clustering |
-| `ihc_reader_reproducibility.omv` | Pathology Interrater Reliability | 180 specimens from 90 clustered patients: three readers' numeric scores, ordered grades and binary/indeterminate calls with binary reference |
+| `diagnosticmeta_test_categorical.omv` | Diagnostic Test Meta-Analysis | 20 studies: REML with imaging modality and Deeks’ assessment, plus a fixed-effects fit with 90% intervals |
+| `ihcheterogeneity_test.omv` | IHC Heterogeneity | 50 cases: four biopsies against a whole-section reference and a separate region-only comparison |
+| `pathagreement_clustering.omv` | Pathology Interrater Reliability | 80 endometrial cases: multi-rater agreement, consensus and style clustering, plus two-reader weighted kappa |
+| `ihc_reader_reproducibility.omv` | Pathology Interrater Reliability | 180 specimens from 90 clustered patients: numeric and ordinal cutoff analyses and binary calls with indeterminate results |
+
+[Saved workbook walkthroughs](GUI_EXAMPLES.md) list the selected arguments and the outputs to read.
 
 The R datasets and saved jamovi examples are separate teaching fixtures and may contain different
 values and analysis setups; use the output belonging to the fixture you ran.
@@ -263,7 +259,7 @@ If you use OncoPath in your research or publications, please cite:
   title  = {OncoPath: Oncology and Pathology Analyses for jamovi},
   author = {Serdar Balci},
   year   = {2026},
-  note   = {R package and jamovi module version 1.1.7},
+  note   = {R package and jamovi module version 1.1.8},
   url    = {https://www.serdarbalci.com/OncoPath/}
 }
 ```

@@ -244,7 +244,7 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 data('ihcheterogeneity_test', package = 'OncoPath')
 
 # Three regional Ki67 scores against the whole-section score
@@ -255,5 +255,5 @@ ihcheterogeneity(
     biopsy2 = 'biopsy2',
     biopsy3 = 'biopsy3',
     bias_margin = 5)
-} # }
+# }
 ```

@@ -310,9 +310,6 @@
             "%d patient(s) have more than one value of the group variable across their rows: %s. Each patient is counted once, in the group of their first recorded value. Check the group column.": [
                 ""
             ],
-            "%d patient(s) have no censoring/event value on their latest episode; the status from their most recent earlier episode with a recorded value was carried forward.": [
-                ""
-            ],
             "%d patient(s) have no timed, measured post-baseline assessment, and some of their measured rows have no time, so they are not response-evaluable: %s. They are reported as \"Unknown\". Fill in the visit times to include them.": [
                 ""
             ],
@@ -460,10 +457,10 @@
             "%s%%, identical in every case": [
                 ""
             ],
-            "%s%%, identical in every case: beyond the %s%% margin": [
+            "%s%%, identical in every case: its precision cannot be estimated, so it is not ruled out at the %s%% margin": [
                 ""
             ],
-            "%s%%, identical in every case: its precision cannot be estimated, so it is not ruled out at the %s%% margin": [
+            "%s%%, identical raw difference in every case (%s%% CI %s%% to %s%%): beyond the %s%% margin": [
                 ""
             ],
             "• <em>Sample-size planning:</em> Helps design future studies for a target confidence-interval precision.": [
@@ -623,6 +620,12 @@
                 ""
             ],
             "<br><br><strong>Overall Summary:</strong> pooled sensitivity (%s%%) and pooled specificity (%s%%) do not both reach the <em>good</em> band.": [
+                ""
+            ],
+            "<br><br><strong>The pooled positive LR of %s</strong> leaves the post-test odds of disease unchanged after a positive result.": [
+                ""
+            ],
+            "<br><br><strong>The pooled positive LR of %s</strong> lowers the post-test odds of disease after a positive result. Check the coding and the expected direction of the test.": [
                 ""
             ],
             "<br><br><strong>Your pooled specificity of %s%%%s</strong> falls in the <em>excellent</em> band on the conventional 90/80/70 scale.": [
@@ -1258,18 +1261,6 @@
             "<strong>Difficulty analysis:</strong> Cases with high disagreement may be ambiguous or may reveal a need to refine the rating protocol.": [
                 ""
             ],
-            "<strong>DOR &lt; 5:</strong> Limited discriminative ability": [
-                ""
-            ],
-            "<strong>DOR > 25:</strong> Excellent overall discriminative ability": [
-                ""
-            ],
-            "<strong>DOR 10-25:</strong> Good discriminative ability": [
-                ""
-            ],
-            "<strong>DOR 5-10:</strong> Moderate discriminative ability": [
-                ""
-            ],
             "<strong>Each Point:</strong> One study in your meta-analysis": [
                 ""
             ],
@@ -1343,18 +1334,6 @@
                 ""
             ],
             "<strong>Individual Studies:</strong> Circles sized by sample size": [
-                ""
-            ],
-            "<strong>Interpretation:</strong> a negative result reduces, but does not remove, the possibility of disease at this sensitivity.": [
-                ""
-            ],
-            "<strong>Interpretation:</strong> at this sensitivity a substantial proportion of diseased patients are expected to test negative.": [
-                ""
-            ],
-            "<strong>Interpretation:</strong> at this specificity a large share of positive results are expected to be false positives.": [
-                ""
-            ],
-            "<strong>Interpretation:</strong> at this specificity an appreciable share of positive results are expected to be false positives.": [
                 ""
             ],
             "<strong>Kappa interpretation (Landis & Koch):</strong>": [
@@ -1571,6 +1550,12 @@
                 ""
             ],
             "<strong>Technical method:</strong> Staining protocol (e.g., 'automated', 'manual')": [
+                ""
+            ],
+            "<strong>The pooled negative LR of %s</strong> leaves the post-test odds of disease unchanged after a negative result.": [
+                ""
+            ],
+            "<strong>The pooled negative LR of %s</strong> raises the post-test odds of disease after a negative result. Check the coding and the expected direction of the test.": [
                 ""
             ],
             "<strong>These bands are a descriptive convention, not a fitness-for-use judgement.</strong> Whether an assay is adequate for screening, confirmation or any other role depends on the prevalence in the population you intend to test and on the clinical cost of a false negative versus a false positive - none of which this analysis knows. Read the prediction interval alongside the pooled pair before applying either to practice.": [
@@ -1807,9 +1792,6 @@
             "A negative result substantially decreases disease probability (pooled sensitivity near 100%).": [
                 ""
             ],
-            "A percentage CI is not available where the comparison mean cannot be distinguished from zero; such a difference is inconclusive.": [
-                ""
-            ],
             "A percentile interval is shown where the BCa acceleration could not be estimated.": [
                 ""
             ],
@@ -1825,7 +1807,7 @@
             "A significant Q or a large I-squared here contradicts the fixed-effect assumption: switch to REML.": [
                 ""
             ],
-            "A single region differs from the reference by about %s%% (root-mean-square relative difference, which includes any systematic offset). Averaging several regions per case reduces the random part of this difference by about the square root of their number.": [
+            "A single region differs from the reference by about %s%% (root-mean-square relative difference, which includes any systematic offset). Averaging equally precise regions can reduce independent random regional errors. Shared errors, errors in the reference and systematic offsets can persist.": [
                 ""
             ],
             "A spider plot shows how each patient's response changes over time: each line is one patient's treatment journey, which makes response patterns and outcome types easy to see.": [
@@ -2305,6 +2287,9 @@
             "Available columns:": [
                 ""
             ],
+            "Available comparisons with the reference used paired t-tests (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. The comparison with the mean of all regions used cases with every selected region. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when a CI adjusted for the number of comparisons (Bonferroni) lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
+                ""
+            ],
             "Available for each reader": [
                 ""
             ],
@@ -2728,9 +2713,6 @@
             "Censoring coding does not match the data": [
                 ""
             ],
-            "Censoring status carried forward": [
-                ""
-            ],
             "Censoring status missing for some patients": [
                 ""
             ],
@@ -2789,6 +2771,9 @@
                 ""
             ],
             "Check the censoring coding": [
+                ""
+            ],
+            "Choose a different column for each of TP, FP, FN and TN.": [
                 ""
             ],
             "Choose Input Type": [
@@ -3055,6 +3040,9 @@
             "Comparing imaging modalities": [
                 ""
             ],
+            "Comparing the mean of all regions with the reference requires at least %d cases with all measurements.": [
+                ""
+            ],
             "Comparison": [
                 ""
             ],
@@ -3146,6 +3134,9 @@
                 ""
             ],
             "Confidence intervals (recommended)": [
+                ""
+            ],
+            "Confidence intervals apply to individual Spearman correlations, using Fisher z with the variance of Bonett & Wright (2000). The mean of the correlations is descriptive; shared cases can make the correlations dependent.": [
                 ""
             ],
             "Confidence intervals for Spearman correlations used the Fisher z transformation with the variance of Bonett and Wright (2000).": [
@@ -3302,12 +3293,6 @@
                 ""
             ],
             "Correlation between logit sensitivity and logit specificity = %.2f. A strongly negative correlation suggests a threshold effect (studies trading sensitivity for specificity).": [
-                ""
-            ],
-            "Correlation CIs use the Fisher z transformation with the Spearman variance of Bonett & Wright (2000); the CI of the mean correlation uses the smallest number of pairs and is conservative. Coverage falls below 95% when r is above about 0.97.": [
-                ""
-            ],
-            "Correlation CIs use the Fisher z transformation with the Spearman variance of Bonett & Wright (2000). Coverage falls below 95% when r is above about 0.97.": [
                 ""
             ],
             "Correlation could not be estimated with the available data.": [
@@ -3596,6 +3581,9 @@
                 ""
             ],
             "Descriptive measure of patient concentration per unit of observation time (not an event incidence rate)": [
+                ""
+            ],
+            "Descriptive only: fewer than 10 studies": [
                 ""
             ],
             "Descriptive only. Time is split by best recorded response (unconfirmed; see the notices), which a patient can only achieve by living long enough to be assessed, so responders accumulate more follow-up by construction (guarantee-time bias). These rows must not be read as a survival benefit of responding: use a landmark analysis or treat response as a time-dependent covariate.": [
@@ -5203,6 +5191,9 @@
             "Mean Bias (mean of regions - reference)": [
                 ""
             ],
+            "Mean bias uses only cases with a reference and every selected region, with at least %d such cases required per compartment.": [
+                ""
+            ],
             "Mean Biomarker Value": [
                 ""
             ],
@@ -6032,6 +6023,9 @@
                 ""
             ],
             "No variability in the data: every measurement has the same value, so there is nothing to decompose.": [
+                ""
+            ],
+            "No verdict is given with only %d studies. A single study can drive the slope, and the test has low power. Read the statistic as descriptive only.": [
                 ""
             ],
             "No verdict is given: %.0f%% of the studies have a zero cell. Above a quarter, the continuity correction the test needs can produce funnel asymmetry by itself - in this module's null simulations up to 42%% of meta-analyses at 80%% zero-cell studies, against a nominal 5%% - so the verdict is withheld as a precaution. Read the statistic as descriptive only.": [
@@ -6886,7 +6880,16 @@
             "Pooled sensitivity and specificity estimates are unavailable; predictive values cannot be computed.": [
                 ""
             ],
+            "Pooled sensitivity of %s%% corresponds to about %.0f negative results per 100 people with disease.": [
+                ""
+            ],
+            "Pooled sensitivity of %s%% corresponds to about %.0f positive results per 100 people with disease.": [
+                ""
+            ],
             "Pooled Specificity": [
+                ""
+            ],
+            "Pooled specificity of %s%% corresponds to about %.0f positive results per 100 people without disease.": [
                 ""
             ],
             "Pooled Test Performance": [
@@ -7063,6 +7066,9 @@
             "Proportional-hazards SROC coefficients are empty": [
                 ""
             ],
+            "Proportional-hazards SROC curve below the diagonal": [
+                ""
+            ],
             "Proportional-hazards SROC fitting error: %s": [
                 ""
             ],
@@ -7073,9 +7079,6 @@
                 ""
             ],
             "Proportional-hazards SROC model did not converge": [
-                ""
-            ],
-            "Proportional-hazards SROC model does not fit": [
                 ""
             ],
             "Proportional-hazards SROC model failed": [
@@ -7498,13 +7501,7 @@
             "Region '%s' differs from region '%s' by %s on average (%s%% of their mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
                 ""
             ],
-            "Region '%s' differs from region '%s' by exactly %s in every case (%s%% of their mean).": [
-                ""
-            ],
             "Region '%s' differs from the reference by %s on average (%s%% of the reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
-                ""
-            ],
-            "Region '%s' differs from the reference by exactly %s in every case (%s%% of the reference mean).": [
                 ""
             ],
             "Region '%s' differs systematically from every other region by more than the %s%% margin, while the other regions agree; the regions cannot be used interchangeably.": [
@@ -8170,7 +8167,7 @@
             "Single linkage (nearest neighbor)": [
                 ""
             ],
-            "Single regions of a case differ by about %s%% (root-mean-square within-case CV). Averaging several regions per case reduces this by about the square root of their number.": [
+            "Single regions of a case differ by about %s%% (root-mean-square within-case CV). Averaging equally precise regions can reduce independent random regional errors. Shared errors and systematic offsets can persist.": [
                 ""
             ],
             "Single-lesion assumption": [
@@ -8689,22 +8686,22 @@
             "Synthetic data, 15 patients: tumor measurements in mm at months 0, 2, 4 and 6. Raw-measurement input, spider plot, time to response and duration of response.": [
                 ""
             ],
-            "Synthetic data, 180 specimens from 90 clustered patients scored by three readers (numeric scores, ordered grades, binary and indeterminate calls) with a binary reference for clinical-cutoff agreement and accuracy.": [
+            "Synthetic data, 180 specimens from 90 clustered patients scored by three readers (numeric scores, ordered grades, binary and indeterminate calls) with a binary reference. Three saved analyses cover numeric and ordinal cutoffs and binary calls with a nondiagnostic category.": [
                 ""
             ],
             "Synthetic data, 20 patients: best percent change from baseline in two treatment arms. Response categories, ORR and DCR by arm.": [
                 ""
             ],
-            "Synthetic data, 20 patients: timelines in months, best response, four milestone times and an event column. ORR, DCR and observed follow-up.": [
+            "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, ultrasound 6): REML pooling with an exploratory meta-regression and a separate fixed-effects fit with 90% intervals.": [
                 ""
             ],
-            "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, ultrasound 6): bivariate pooling, heterogeneity and an exploratory meta-regression.": [
+            "Synthetic data, 50 cases: percent positive cells in a whole-section reference, four biopsies and a spatial compartment. Compare analyses with and without a reference.": [
                 ""
             ],
-            "Synthetic data, 50 cases: percent positive cells in a whole-section reference, four biopsies and a spatial compartment.": [
+            "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic style clustering, plus a two-reader quadratic weighted kappa.": [
                 ""
             ],
-            "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic style clustering.": [
+            "Synthetic timelines for 20 patients. Compare four milestone columns and observed follow-up with event markers, explicitly coded Yes/No status, and reverse Kaplan–Meier follow-up.": [
                 ""
             ],
             "Systematic bias assessment between methods": [
@@ -8726,9 +8723,6 @@
                 ""
             ],
             "Systematic differences could not be expressed relative to the comparison because its mean is near zero; see the Sampling Bias Analysis table.": [
-                ""
-            ],
-            "Systematic differences from the reference measurement were assessed for each region, and for the mean of all regions, with paired t-tests (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when a CI adjusted for the number of comparisons (Bonferroni) lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
                 ""
             ],
             "Systematic differences from the reference measurement were assessed with a paired t-test (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when its 95%% CI lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
@@ -8824,9 +8818,6 @@
             "The bivariate model did not converge, so no pooled estimates are reported.": [
                 ""
             ],
-            "The bivariate model gives no usable curve here either; if most study points also fall below the diagonal, check the TP/FP/FN/TN column assignment.": [
-                ""
-            ],
             "The bivariate model gives no usable curve here either; if the studies are very heterogeneous, consider restricting the study set.": [
                 ""
             ],
@@ -8890,6 +8881,9 @@
             "The CIs of the percentage difference are Fieller intervals for the ratio of means, which allow for the uncertainty in the comparison mean.": [
                 ""
             ],
+            "The confidence interval uses Fisher z with the Spearman variance of Bonett & Wright (2000). The interval is approximate and is omitted at perfect rank correlation.": [
+                ""
+            ],
             "The correlation and CV thresholds you set are met, every region's correlation reaches the correlation threshold as a point estimate, and the average difference of every comparison was shown to lie within your margin (90% CI inside it); a difference that changes with the level must also lie within it at both ends of the range. If the thresholds are met on average but a region falls short or a difference was not ruled out, the verdict is 'met, not confirmed'. Either way this is average agreement: individual cases can differ by as much as the limits of agreement.": [
                 ""
             ],
@@ -8935,6 +8929,9 @@
             "The dataset contains no rows. Add data (or clear the active filter) and re-run.": [
                 ""
             ],
+            "The diagnostic odds ratio divides the positive likelihood ratio by the negative likelihood ratio. A value of 1 means equal odds of a positive result in people with and without disease. Values above 1 favor the expected test direction. Different sensitivity and specificity pairs can yield the same DOR, so read the two accuracy measures alongside it.": [
+                ""
+            ],
             "The disease-control row is absent because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
@@ -8965,7 +8962,13 @@
             "The expected width at the current size is blank because fewer than 2 cases have every measurement.": [
                 ""
             ],
+            "The false-positive share among positive results depends on disease prevalence as well as sensitivity and specificity.": [
+                ""
+            ],
             "The fitted proportional-hazards accuracy parameter theta is non-positive, which lies outside the Lehmann family domain (theta > 0), so the SROC area under the curve is not reported.": [
+                ""
+            ],
+            "The fitted proportional-hazards SROC curve is below the chance diagonal (AUC %.2f). Compare its direction with the observed study points. If both lie below the diagonal, check the count assignments and the expected direction of the test. If the curve and the studies disagree, the model may fit poorly.": [
                 ""
             ],
             "The fixed-effect method assumes a single common sensitivity and specificity across studies. It produces no prediction interval, no SROC prediction region and no heterogeneity warning, and its confidence intervals do not include between-study variability. Use it only when a common sensitivity and specificity are substantively justified, not merely because a heterogeneity test is non-significant. REML remains the default.": [
@@ -9058,13 +9061,13 @@
             "The mean of all regions differs from the reference by %s on average (%s%% of the reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
                 ""
             ],
-            "The mean of all regions differs from the reference by exactly %s in every case (%s%% of the reference mean).": [
-                ""
-            ],
             "The mean of all regions differs from the reference by exactly the same amount in every case (%s%% of the reference mean); with no variation between cases its precision cannot be estimated, so agreement within the %s%% margin was not demonstrated.": [
                 ""
             ],
             "The mean of all regions equalled the reference in every case; with no variation between cases the precision of that agreement cannot be estimated, so agreement within the %s%% margin was not demonstrated.": [
+                ""
+            ],
+            "The mean of all regions is compared with the reference only where every selected region was measured. %d case(s) lacked at least one region; %d case(s) qualify.": [
                 ""
             ],
             "The mean of all regions is offset from the reference by more than the %s%% margin, although no single region is materially offset on its own.": [
@@ -9112,10 +9115,10 @@
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
-            "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
+            "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
                 ""
             ],
-            "The pooled sensitivity and specificity above are unaffected. Use the bivariate model and its SROC curve instead. If the pooled pair above is also below chance, check the TP/FP/FN/TN column assignment.": [
+            "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
                 ""
             ],
             "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
@@ -9124,10 +9127,7 @@
             "The prediction interval spans a wide range of accuracy (sensitivity %.0f%%-%.0f%%, specificity %.0f%%-%.0f%%). A single pooled sensitivity and specificity may not usefully describe this body of evidence: studies differ more than sampling error explains, commonly because of differing positivity thresholds, patient spectrum or reference standards. Prefer the SROC curve and the prediction region over the pooled point, and investigate the source of heterogeneity before applying these figures to your own practice.": [
                 ""
             ],
-            "The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall discrimination.": [
-                ""
-            ],
-            "The proportional-hazards SROC curve falls below the diagonal (area %.2f, below 0.5). This means the Lehmann family used by this model does not describe these studies; it is not evidence that the test performs worse than chance.": [
+            "The proportional-hazards SROC AUC is %.2f (below 0.70). Check the study points and the sensitivity and specificity at clinically relevant thresholds.": [
                 ""
             ],
             "The proportional-hazards SROC model could not be completed (%s). Other results are unaffected.": [
@@ -9158,6 +9158,9 @@
                 ""
             ],
             "The reference has the same value in every case, so these differences compare the regions with one fixed number; none is judged material.": [
+                ""
+            ],
+            "The reference must be a separate column from the reader ratings.": [
                 ""
             ],
             "The reference variable '%s' has no values in the cases that have regional measurements. Remove it to run an inter-regional analysis, or check the data.": [
@@ -9394,9 +9397,6 @@
             "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
                 ""
             ],
-            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; if its pooled pair is also below chance, check the TP/FP/FN/TN column assignment.": [
-                ""
-            ],
             "Tick Clinical interpretation under Output Options for the full assessment.": [
                 ""
             ],
@@ -9557,6 +9557,9 @@
                 ""
             ],
             "Too few cases to split into more than one case group.": [
+                ""
+            ],
+            "Too few cases with every selected region": [
                 ""
             ],
             "Too few complete cases for bootstrap stability (need at least 4)": [
@@ -10069,6 +10072,9 @@
             "When reporting your meta-analysis results, include:": [
                 ""
             ],
+            "When the recorded difference is identical in every case, the raw difference has no p-value, effect size, confidence interval or limits of agreement. An identical difference is never ruled out. A nonzero constant offset is material only if the adjusted percentage interval exceeds the margin and the casewise offsets consistently exceed it at the adjusted sign-test level.": [
+                ""
+            ],
             "When to Use Swimmer Plots": [
                 ""
             ],
@@ -10081,13 +10087,7 @@
             "When using raw tumor measurements, a time variable is essential to:": [
                 ""
             ],
-            "Where every case differs by exactly the same amount, the precision of that difference cannot be estimated: no p-value, effect size, CI or limits of agreement are reported, and the difference is never ruled out. It is called material only when every case lies beyond the margin in the same direction and there are enough cases for a sign test at the adjusted level.": [
-                ""
-            ],
-            "Where more than a quarter of the studies have a zero cell, no verdict is reported, as a precaution: the continuity correction the test needs can produce asymmetry by itself (up to 42% of null meta-analyses at 80% zero-cell studies in this module's simulations). The test always uses the raw counts, so the Zero-Cell Correction option does not change this": [
-                ""
-            ],
-            "Where the slope was shown, the limits of agreement, which assume a difference that does not change with the level, are too wide in the middle of the range and too narrow at its ends.": [
+            "Where the slope was shown, the pooled limits of agreement do not give 95% coverage at each measurement level. Level-specific agreement needs a model for the mean and spread of the differences.": [
                 ""
             ],
             "Whether a difference changed with the level (proportional bias) was assessed by regressing it on each of the two regions compared and on their mean, with heteroscedasticity-robust standard errors (Bland & Altman 1999); because measurement error alone tilts the slope on one region downwards and on the other upwards, a difference was considered to change with the level only when all three slopes differed from zero in the same direction (p below 0.05 divided by the number of comparisons) (Krouwer 2008). Such a difference was judged at the 5th and 95th percentiles of the mean of the two regions and was considered ruled out only if it lay within the margin at both.": [
@@ -10120,9 +10120,6 @@
             "Width of bars in waterfall plot.": [
                 ""
             ],
-            "With %s%% sensitivity, approximately %.0f out of 100 diseased patients will be correctly identified.": [
-                ""
-            ],
             "With %s%% sensitivity, this test will detect %.0f out of 1,000 patients with disease, missing only %.0f.": [
                 ""
             ],
@@ -10130,12 +10127,6 @@
                 ""
             ],
             "With %s%% sensitivity, this test will miss fewer than 1 in 1,000 patients with disease.": [
-                ""
-            ],
-            "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed.": [
-                ""
-            ],
-            "With %s%% specificity, approximately %.0f out of 100 healthy individuals will be correctly classified.": [
                 ""
             ],
             "With %s%% specificity, fewer than 1 in 1,000 healthy individuals will test positive (false alarms).": [
@@ -10147,22 +10138,16 @@
             "With %s%% specificity, only %.0f out of 100 healthy individuals will test positive (false alarms).": [
                 ""
             ],
-            "With %s%% specificity, up to %.0f out of 100 healthy individuals may test positive.": [
-                ""
-            ],
             "With a 2-category reference standard, macro-averaged sensitivity and specificity are both equal to balanced accuracy ((Sensitivity + Specificity) / 2), because no positive class is declared in standard mode. For disease-positive sensitivity and specificity, switch Reader Workflow to Binary ratings and specify explicit positive and negative labels.": [
                 ""
             ],
             "With a margin of %s%% of the comparison mean, a difference is ruled out when its 90%% CI lies within the margin (two one-sided tests) and shown to be material when its 95%% CI lies entirely beyond the margin; otherwise it is inconclusive. The p-value tests against zero.": [
                 ""
             ],
+            "With fewer than 10 studies, or when more than a quarter of the studies have a zero cell, Deeks' statistic is descriptive only. Sparse counts may create apparent asymmetry after continuity correction. The test starts from the raw counts and applies its own correction, independent of the Zero-Cell Correction option.": [
+                ""
+            ],
             "With only %d patients these estimates are exploratory: the confidence intervals are wide and the rates should not be read as precise.": [
-                ""
-            ],
-            "With only %d studies the test is fragile: a single small study can drive the slope, so confirm the asymmetry visually on the funnel plot before acting on it.": [
-                ""
-            ],
-            "With only %d studies the test is underpowered (at least 10 are usually required), so a non-significant result does not establish that publication bias is absent.": [
                 ""
             ],
             "With only 1 patient these estimates are exploratory: the confidence intervals are wide and the rates should not be read as precise.": [

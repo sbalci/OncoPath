@@ -512,7 +512,7 @@ discordance, nondiagnostic calls, paired-modality comparisons and
 patient-cluster bootstrap intervals.
 }
 \examples{
-\dontrun{
+\donttest{
 data('ihc_reader_reproducibility', package = 'OncoPath')
 pathagreement(ihc_reader_reproducibility,
     readerWorkflow = 'numeric_cutoff',

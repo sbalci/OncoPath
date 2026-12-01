@@ -1009,10 +1009,13 @@ test_that("module prose and clinical capability claims agree across files", {
               info = "DESCRIPTION missing qualified RECIST thresholds wording matching 0000.yaml")
   expect_false(grepl("RECIST Criteria Support.*Built-in Response Evaluation Criteria In Solid Tumors", readme_text),
                info = "README.md still promises built-in RECIST guidelines instead of adapted thresholds")
-  # library-audit 2026-10-23 OncoPath [LOW] DONE: assert the disclaimer, not a heading the README may
-  #   reword (the old `Adapted RECIST Thresholds` heading test failed on a more accurate rewrite)
-  expect_true(grepl("not a RECIST v1\\.1[[:space:]]+implementation", readme_text),
-              info = "README.md no longer says the analysis is not a RECIST v1.1 implementation")
+  # Verify the scope disclosure independently of the heading or line wrapping.
+  readme_prose <- gsub("[[:space:]]+", " ", readme_text)
+  expect_true(grepl("not a RECIST v1.1 implementation", readme_prose, fixed = TRUE) ||
+                grepl(paste("summarizes patient-level burden with thresholds adapted from RECIST v1.1.",
+                            "Trial endpoints require additional lesion-level, confirmation and follow-up rules."),
+                      readme_prose, fixed = TRUE),
+              info = "README.md must describe the limited treatment response workflow and full trial requirements")
 
   # 2. Issue URLs: every issue URL across DESCRIPTION, 0000.yaml, README.md, CITATION.cff must point to sbalci/OncoPath
   issue_regex <- "https?://github\\.com/([\\w.-]+/[\\w.-]+?)(?:\\.git)?/issues"

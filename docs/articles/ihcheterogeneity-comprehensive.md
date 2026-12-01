@@ -13,10 +13,9 @@ attribute variation to tumor biology.
 
 `ihcheterogeneity` quantifies that gap. Give it a reference measurement
 (whole section, or a hot-spot score) and one or more regional
-measurements from the same cases. It reports how well the regions
-reproduce the reference, whether they do so with a systematic offset,
-and how much of the total variance is sampling rather than real
-between-case difference.
+measurements from the same cases. It estimates agreement, systematic
+differences and the share of variance associated with case, measurement
+method and residual variation.
 
 This matters clinically wherever a threshold is applied to a single
 sample: Ki-67 cutoffs in neuroendocrine tumors and breast cancer, PD-L1
@@ -26,8 +25,33 @@ same finding as one that sits comfortably on one side of it.
 
 ## Data Layout
 
-One row per case. One column for the reference measurement, one column
-per region.
+Use one row per independent patient and one column per regional
+measurement. For a reference-based analysis, add a column for a
+reference measurement on the same scale. Leave unavailable measurements
+missing. The pooled comparison with the reference uses only patients
+with all selected regional measurements, while each region’s individual
+comparison uses its own paired observations.
+
+### In jamovi
+
+Open the IHC heterogeneity example from the OncoPath Data Library.
+Select a saved analysis to see its settings, or choose **OncoPath → IHC
+Analysis → IHC Heterogeneity Analysis** to start a new one.
+
+1.  For a reference-based analysis, place the overall score in **Overall
+    / whole slide / hotspot** and choose the corresponding region
+    columns. For an inter-regional analysis, leave the reference empty
+    and select at least two regions.
+2.  In **Analysis Configuration**, choose the focus. **Comprehensive
+    analysis** includes variability plots, variance components and
+    sample-size planning. Toggle those individually under **Additional
+    Analyses** when the selected focus leaves them optional.
+3.  Set the study’s margin and thresholds under **Clinical Thresholds**.
+    Under **Output Options**, choose **Clinical interpretation** to view
+    the threshold-based assessment and enable **Clinical
+    recommendations** if useful for study planning.
+
+### Synthetic data for R
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`OncoPath`](https://www.serdarbalci.com/OncoPath/)`)`\
@@ -49,10 +73,12 @@ per region.
 of regions with each other. That answers “do two cores agree?” rather
 than “does a core represent the tumor?”. It is a weaker question, but
 the only one available when no whole-section score exists. Each pair’s
-correlation then gets its own row and 95% CI, as each region does with a
-reference.
+correlation then gets its own estimate and approximate 95% CI, as each
+region does with a reference. The average of multiple Spearman
+correlations is descriptive. The component correlations may share cases,
+so their intervals do not provide an interval for the average.
 
-## A Complete Run
+## Reference-Based Analysis
 
 \
 `res`` ``<-`` `[`ihcheterogeneity`](https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity.md)`(`\
@@ -69,6 +95,7 @@ reference.
 `  bias_margin              ``=`` ``5``,                ``# largest acceptable systematic difference (% of the reference mean)`\
 `  variance_components      ``=`` ``TRUE``,`\
 `  sample_size_planning     ``=`` ``TRUE``,`\
+`  showInterpretation       ``=`` ``TRUE``,`\
 `  generate_recommendations ``=`` ``TRUE``,`\
 `  show_variability_plots   ``=`` ``TRUE`\
 `)`
@@ -76,7 +103,7 @@ reference.
 ### Reproducibility
 
                                          metric  value ci_lower ci_upper                                                   interpretation
-            Mean Regional-Reference Correlation  0.760    0.559    0.877                                     Meets your threshold (≥ 0.7)
+            Mean Regional-Reference Correlation  0.760       NA       NA                                     Meets your threshold (≥ 0.7)
      Spearman correlation: Biopsy1 vs reference  0.862    0.727    0.933                                     Meets your threshold (≥ 0.7)
      Spearman correlation: Biopsy2 vs reference  0.757    0.554    0.875                                     Meets your threshold (≥ 0.7)
      Spearman correlation: Biopsy3 vs reference  0.662    0.414    0.818                                     Below your threshold (< 0.7)
@@ -105,15 +132,17 @@ interchangeability. The model treats measurements as crossed across
 cases; an ICC from this cohort does not establish performance in a
 different case mix.
 
-Note that the mean inter-regional correlation (0.554) is well below the
-region-reference correlation (0.760). Two cores agree with each other
-*less* than either agrees with the whole section, which is what you
-would expect when each core samples a different part of a heterogeneous
-tumor.
+In these synthetic data, the mean inter-regional rank correlation is
+0.554 and the mean region–reference rank correlation is 0.760. The
+analysis summarizes both patterns of association. Read the paired
+differences and limits of agreement to assess the discrepancies in the
+score’s original units.
 
-The within-case CV pools, for each case, the reference and every region,
-and combines the cases as a root mean square. Unlike a plain average of
-the per-case CVs, it does not fall when a case has fewer measurements.
+For each case with a mean sufficiently far from zero, the within-case CV
+uses the available measurements, including the reference when supplied.
+The analysis combines those case CVs by taking their root mean square.
+Interpret the CV on a continuous scale with a meaningful zero and check
+how low-expression cases affect it.
 
 ### Sampling Bias
 
@@ -129,21 +158,28 @@ the per-case CVs, it does not fall when a case has fewer measurements.
                  Biopsy3 vs reference +3.6% (90% CI -6.6% to 13.7%): inconclusive at the 5% margin
      Mean of all regions vs reference  +1.5% (90% CI -2.7% to 5.8%): inconclusive at the 5% margin
 
-`clinical_impact` is the column to read, not `p_value`. Each difference
-is judged against `bias_margin`, here 5% of the reference mean. It is
-ruled out when its 90% CI lies inside the margin (two one-sided tests),
-shown to be material when a two-sided Bonferroni-adjusted CI (95% for
-one comparison, 98.3% for three comparisons, keeping family-wise Type I
-error at or below 5%) lies entirely beyond it, and inconclusive
-otherwise. All four rows are inconclusive. The estimates are small (0.3%
-to 3.6%), but with 40 cases the 90% CIs still reach past 5% (Biopsy3 up
-to 13.7%), so a non-significant p-value here does not show that the
-regions are unbiased.
+`clinical_impact` shows the result against `bias_margin`, here 5% of the
+reference mean. A difference is ruled out when its 90% Fieller interval
+lies inside the margin (two one-sided tests). A material difference
+requires a two-sided Bonferroni-adjusted interval entirely beyond the
+margin (95% for one planned comparison, 98.75% for four). All four rows
+are inconclusive. The estimates range from 0.3% to 3.6%, and every 90%
+interval reaches beyond 5%. The p-values test whether the raw average
+difference is zero. [NIST’s paired ratio-of-means
+interval](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ratimean.htm)
 
-The limits of agreement say how far a single case can differ: for
-Biopsy3 between -27.7 and +30.5 points. The table also gives the 95% CI
-of each limit (Bland & Altman 1999; for Biopsy3, -35.9 to -19.5 and 22.3
-to 38.7), which is wide with 40 cases.
+If the recorded differences are constant across cases, the usual
+paired-t and limits-of-agreement summaries stay blank. A constant
+nonzero offset needs both an adjusted percentage interval beyond the
+margin and consistent casewise offsets at the adjusted sign-test level
+before it is called material.
+
+For Biopsy3 the estimated limits of agreement are −27.7 and +30.5
+percentage points. The corresponding approximate 95% intervals for the
+limits are −35.9 to −19.5 and 22.3 to 38.7. These pooled limits
+summarize individual differences under approximate normality and stable
+mean and spread across the measurement range. [Bland and Altman
+(1999)](https://doi.org/10.1177/096228029900800204)
 
 ### Variance Components
 
@@ -169,14 +205,14 @@ measurements disagree from the within-case CV.
      Planning ICC 0.90 (lower limit of excellent reliability)        0.900         0.099    13    40
                                Observed ICC(3,1), consistency        0.658         0.258    67   266
 
-This is the planning question an agreement study has: how many cases pin
-the ICC down. With four measurements per case (the reference and three
-regions), 44 cases give an expected 95% CI width of 0.20 if the true ICC
-is 0.75. At the ICC observed here (0.66) the same precision needs 67
-cases, and a width of 0.10 needs 266. The widths are expected values:
-Bonett’s (2002) approximation, refined by averaging the exact F-interval
-width. Some studies of that size will obtain a wider interval, so this
-is not an assurance calculation.
+With four measurements per case (the reference and three regions), the
+balanced normal model estimates that 44 cases give an expected 95% CI
+width of 0.20 for a true consistency ICC(3,1) of 0.75. At the observed
+consistency ICC (0.66), the estimate is 67 cases for width 0.20 and 266
+for width 0.10. Planning averages the exact F-interval width over its
+sampling distribution. Individual studies may obtain wider intervals.
+Planning for absolute agreement, ICC(2,1), requires a separate
+calculation.
 
 ### The Verdict
 
@@ -187,14 +223,32 @@ threshold) that would have given “Moderate sampling”, a heuristic of
 this analysis rather than a published criterion. The assessment suggests
 averaging more than one region per case. Even with the CV threshold met,
 the verdict could not have read “agreement thresholds met”: Biopsy3’s
-correlation is below 0.7 as a point estimate, and no systematic
-difference has been ruled out.
+correlation is below 0.7 as a point estimate, and every systematic
+difference remains inconclusive. Averaging can reduce independent random
+errors from equally precise regions. Systematic offsets, shared regional
+errors and errors in the reference can persist.
+
+## Inter-Regional Analysis
+
+Clear **Overall / whole slide / hotspot** in jamovi, or omit
+`wholesection` in R. The analysis then compares the three pairs,
+reporting each mean difference in the displayed direction
+`first-named region − second-named region`. Relative differences use the
+absolute value of the mean of the two readings across paired cases as
+the denominator.
+
+\
+`res_regions`` ``<-`` `[`ihcheterogeneity`](https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity.md)`(`\
+`  data ``=`` ``ihc``, biopsy1 ``=`` ``"Biopsy1"``, biopsy2 ``=`` ``"Biopsy2"``, biopsy3 ``=`` ``"Biopsy3"``,`\
+`  analysis_type ``=`` ``"reproducibility"``, bias_margin ``=`` ``10``, showAssumptions ``=`` ``TRUE`\
+`)`
 
 ## Spatial Compartments
 
-When regions are labeled by anatomical compartment, say invasive front
-versus tumor center, `spatial_id` names that column and the two
-compartment options compare them:
+Use `spatial_id` (the **Spatial region ID** box) to group different
+patients by sampling compartment. Turn on both checkboxes under
+**Spatial Compartments** to see descriptive comparisons and exploratory
+tests.
 
 \
 `res_spatial`` ``<-`` `[`ihcheterogeneity`](https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity.md)`(`\
@@ -225,7 +279,9 @@ comparisons of independent case groups. They do not estimate a paired
 center-versus-front effect within the same tumors. Different case mix,
 marker levels and measurement precision can explain a difference. Do not
 duplicate cases into rows and interpret these independent-group tests as
-paired spatial evidence.
+paired spatial evidence. Each compartment’s pooled bias requires at
+least three patients with every selected region and the reference. Check
+the measurement counts before comparing groups.
 
 ## Reading the Result
 

@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -121,21 +121,20 @@
 </tbody>
 </table>
 <div class="section level3">
-<h3 id="what-the-analyses-do-not-do">What the analyses do not do<a class="anchor" aria-label="anchor" href="#what-the-analyses-do-not-do"></a>
+<h3 id="choosing-an-analysis">Choosing an analysis<a class="anchor" aria-label="anchor" href="#choosing-an-analysis"></a>
 </h3>
 <ul>
 <li>
-<strong>Treatment Response</strong> is not a RECIST v1.1 implementation. It never sees individual lesions, so it cannot sum target lesions, detect a new lesion, judge non-target progression or confirm a response. Its categories and ORR/DCR are unconfirmed and exploratory.</li>
+<strong>Treatment Response</strong> summarizes patient-level burden with thresholds adapted from RECIST v1.1. Trial endpoints require additional lesion-level, confirmation and follow-up rules.</li>
 <li>
-<strong>Swimmer Plot</strong> reads the response categories you supply. It shows ORR and DCR only when every response value is a RECIST category (CR, PR, SD, PD or NE).</li>
+<strong>Swimmer Plot</strong> reads recorded response categories. Response rates require recognizable CR, PR, SD, PD or NE values. The denominator includes patients with missing response.</li>
 <li>
-<strong>IHC Heterogeneity</strong> analyzes one marker at a time and measures regional (sampling) variability within each case. It does not measure agreement between observers; use <strong>Pathology Interrater Reliability</strong> (<code>pathagreement</code>) for rater agreement or ordinal scoring scales.</li>
+<strong>IHC Heterogeneity</strong> measures regional sampling variability for one marker. For agreement between observers or for ordinal ratings, use <strong>Pathology Interrater Reliability</strong>.</li>
 <li>
-<strong>Pathology Interrater Reliability</strong> evaluates categorical or ordinal rater agreement and fixed selected readers; reader-workflow intervals do not generalize to untested readers, and agreement against a consensus or method comparator reports PPA/NPA rather than disease sensitivity and specificity.</li>
+<strong>Pathology Interrater Reliability</strong> covers the selected readers. Use a separate reference column, and declare whether it establishes disease status or represents a comparator.</li>
 <li>
-<strong>Diagnostic Test Meta-Analysis</strong> expects one 2x2 table per independent study. Several readers, cutoffs or algorithms applied to the same cohort are not independent studies.</li>
+<strong>Diagnostic Test Meta-Analysis</strong> uses one 2×2 table per independent study. Choose one relevant reader, threshold or algorithm per overlapping cohort before pooling. —</li>
 </ul>
-<hr>
 </div>
 </div>
 <div class="section level2">
@@ -149,7 +148,7 @@
 <li>Kappa values are prevalence-dependent; read observed agreement, Gwet’s AC1/AC2, PABAK, and near-cutoff discordance alongside kappa, and treat percentile cluster bootstrap intervals and the exploratory kappa-balanced score as exploratory.</li>
 <li>Diagnostic pooling does not remove bias, cohort overlap or differences in threshold and case mix. Predictive values use pooled point estimates at an assumed prevalence, without uncertainty propagation.</li>
 </ul>
-<p>Version 1.1.7 corrects findings from a second independent review that checked every displayed statistic against independent implementations. The fixes cover a missing agreement-trend p-value, style-group discordance and ordinal Krippendorff’s alpha that depended on category spelling, duration of response lengthened by NE visits, and several clinical caveats. Version 1.1.6 added <strong>Pathology Interrater Reliability</strong> (<code>pathagreement</code>). Re-run saved analyses before using their results. See <code>NEWS.md</code> for details.</p>
+<p>Version 1.1.8 corrects visit handling in waterfall and swimmer plots, pooled IHC comparisons with incomplete regions, and diagnostic meta-analysis interpretation. Pathology Interrater Reliability now fills case-dependent tables when jamovi starts the analysis without data rows and requires a separate reference column. Re-run affected analyses in saved workbooks. See the <a href="https://www.serdarbalci.com/OncoPath/news/index.html">release notes</a> for details.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -168,7 +167,7 @@
 </h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"sbalci/OncoPath"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"sbalci/OncoPath"</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -293,7 +292,7 @@
 <tr>
 <td align="left"><code>swimmerplot_sample.omv</code></td>
 <td align="left">Swimmer Plot</td>
-<td align="left">20 patients: start and end times in months, best response, four milestone times and an event column</td>
+<td align="left">20 patients: milestones and observed follow-up, plus event markers and reverse Kaplan–Meier follow-up with explicit Yes/No coding</td>
 </tr>
 <tr>
 <td align="left"><code>waterfall_percentage_basic.omv</code></td>
@@ -308,25 +307,26 @@
 <tr>
 <td align="left"><code>diagnosticmeta_test_categorical.omv</code></td>
 <td align="left">Diagnostic Test Meta-Analysis</td>
-<td align="left">20 studies: 2x2 counts, year, a quality score and imaging modality (CT 5, MRI 9, ultrasound 6)</td>
+<td align="left">20 studies: REML with imaging modality and Deeks’ assessment, plus a fixed-effects fit with 90% intervals</td>
 </tr>
 <tr>
 <td align="left"><code>ihcheterogeneity_test.omv</code></td>
 <td align="left">IHC Heterogeneity</td>
-<td align="left">50 cases: whole-section reference, four biopsies and a spatial compartment</td>
+<td align="left">50 cases: four biopsies against a whole-section reference and a separate region-only comparison</td>
 </tr>
 <tr>
 <td align="left"><code>pathagreement_clustering.omv</code></td>
 <td align="left">Pathology Interrater Reliability</td>
-<td align="left">80 endometrial cases: 12 pathologists (A through L) plus reference diagnosis for multi-rater kappa, consensus and style clustering</td>
+<td align="left">80 endometrial cases: multi-rater agreement, consensus and style clustering, plus two-reader weighted kappa</td>
 </tr>
 <tr>
 <td align="left"><code>ihc_reader_reproducibility.omv</code></td>
 <td align="left">Pathology Interrater Reliability</td>
-<td align="left">180 specimens from 90 clustered patients: three readers’ numeric scores, ordered grades and binary/indeterminate calls with binary reference</td>
+<td align="left">180 specimens from 90 clustered patients: numeric and ordinal cutoff analyses and binary calls with indeterminate results</td>
 </tr>
 </tbody>
 </table>
+<p><a href="GUI_EXAMPLES.html">Saved workbook walkthroughs</a> list the selected arguments and the outputs to read.</p>
 <p>The R datasets and saved jamovi examples are separate teaching fixtures and may contain different values and analysis setups; use the output belonging to the fixture you ran. In R, all seven datasets are available with <code><a href="https://rdrr.io/r/utils/data.html" class="external-link">data()</a></code>, together with <code>diagnostic_studies</code> (five 2x2 tables) and <code>histopathology</code> (a general-purpose clinicopathological data frame from the ClinicoPath project, not used by an OncoPath analysis).</p>
 <hr>
 </div>
@@ -357,7 +357,7 @@
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {OncoPath: Oncology and Pathology Analyses for jamovi},</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="dt">author</span> = {Serdar Balci},</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.1.7},</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.1.8},</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/OncoPath/}</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
 <p>OncoPath has no DOI of its own. The ClinicoPath project, from which it is distributed, is archived on Zenodo as <a href="https://doi.org/10.5281/zenodo.3997188" class="external-link">10.5281/zenodo.3997188</a>.</p>

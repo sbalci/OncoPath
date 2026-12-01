@@ -2,26 +2,34 @@
 
 ## What a Waterfall Plot Is For
 
-One bar per patient, sorted, showing the change in tumor burden from
-baseline. It is the standard first figure of a response-evaluable trial
-cohort because it shows the whole distribution rather than a single
-response rate — you can see at a glance whether a 35% response rate came
-from a few dramatic responders or from many patients sitting just past
-the threshold.
+Each bar shows one patient’s best recorded change in tumor burden from
+baseline. The plot shows the depth of shrinkage and growth alongside the
+response rate. Review the evaluable and supplied patient counts too,
+because a patient can have a response category without a measured bar.
 
 `waterfall` takes either **percentage change already calculated**, or
 **raw measurements over time** from which it calculates the change
 itself and can additionally draw a spider plot.
 
+In jamovi, open **File \> Open \> Data Library \> OncoPath** and load
+**Waterfall Plot** for the percentage example or **Waterfall and Spider
+Plot** for the repeated-measurement example. Select the saved analysis
+in the results pane to inspect and change its options. To start from
+scratch, choose **OncoPath \> Patient Follow-Up Plots \> Treatment
+Response: Patient-Level Burden**.
+
 ## Percentage Input
 
 The bundled `waterfall_percentage_basic` dataset has one row per patient
-with the change already computed. Percent change is entered as `-35` for
-a 35% decrease. A column that holds the tumor size as a percent of
-baseline (`65` for the same patient, `100` for no change) must have 100
-subtracted first; read as percent changes, such values make every
-patient look as if the tumor grew, and the analysis warns when no value
-is below zero.
+with the change already computed. Select **Percentage changes** and
+assign `PatientID` to the patient identifier, `Response` to the response
+value, and `Treatment` to the group variable. Leave the time variable
+empty for this one-row-per-patient example. Percent change is entered as
+`-35` for a 35% decrease. A column that holds the tumor size as a
+percent of baseline (`65` for the same patient, `100` for no change)
+must have 100 subtracted first; read as percent changes, such values
+make every patient look as if the tumor grew, and the analysis warns
+when no value is below zero.
 
 \
 [`library`](https://rdrr.io/r/base/library.html)`(`[`OncoPath`](https://www.serdarbalci.com/OncoPath/)`)`\
@@ -65,10 +73,11 @@ is below zero.
      Objective Response Rate (ORR) 35.0%     15.4     59.2
         Disease Control Rate (DCR) 80.0%     56.3     94.3
 
-`showConfidenceIntervals` is on by default and worth leaving on. An ORR
-of 35% in 20 patients has a 95% interval running from 15% to 59% — the
-point estimate alone invites a confidence the data do not support, and
-this is exactly the figure that ends up in a slide deck.
+An ORR of 35% in 20 patients has a 95% exact binomial interval of 15.4%
+to 59.2%. **ORR/DCR confidence-interval table**
+(`showConfidenceIntervals`) controls the extra interval table. The
+headline Clinical Response Metrics retain their intervals in either
+setting.
 
 The interpretation text that accompanies these figures is deliberately
 hedged (“There is no universal benchmark: compare them with the response
@@ -76,16 +85,24 @@ rate expected in your tumor type and treatment setting”). A 35% ORR
 means something different in pancreatic cancer than in melanoma, and the
 analysis has no way to know which you are looking at.
 
-With `groupVar = "Treatment"` the rates are also given per arm: Drug A
-ORR 70% (95% CI 34.8-93.3%) and DCR 100%, Drug B ORR 0% (0.0-30.8%) and
-DCR 60%; Fisher’s exact test gives p = 0.003 for ORR and p = 0.087 for
-DCR. Ten patients per arm is small, and the odds ratio is not estimable
-when one arm has no responder.
+With `groupVar = "Treatment"` the rates are also given per arm. Drug A
+has ORR 70% (95% CI 34.8–93.3%) and DCR 100%. Drug B has ORR 0% (95% CI
+0.0–30.8%) and DCR 60%. The two exploratory Fisher tests give unadjusted
+p-values of 0.003 for ORR and 0.087 for DCR. The module leaves the ORR
+odds ratio unreported when one arm has no responder. Each comparison
+uses one observation per evaluable patient and a single group per
+patient.
 
-These categories come from one percent change per patient. They are not
-a RECIST v1.1 assessment: there is no target-lesion summation,
-new-lesion or non-target assessment, or confirmation of response, so ORR
-and DCR here are unconfirmed and exploratory.
+These exploratory categories use one percent change per patient. A
+complete RECIST v1.1 assessment also considers lesion selection and
+summation, non-target disease, new lesions and protocol-defined
+confirmation. A patient with a CR, PR, SD or PD category is
+response-evaluable. ORR is (CR + PR) divided by that count, and DCR also
+includes SD in the numerator. When any patient is unevaluable, the
+Clinical Response Metrics add rates over all supplied patients with an
+ID, counting unevaluable patients as without a response or disease
+control. For a trial, use the population and missing-assessment rules
+defined in its protocol and analysis plan.
 
 ## Raw Longitudinal Input and the Spider Plot
 
@@ -93,6 +110,15 @@ With repeated measurements per patient, give `waterfall` the time
 variable and set `inputType = "raw"`. It computes the change from
 baseline itself and can draw a spider plot of the individual
 trajectories alongside the waterfall.
+
+For the bundled example, assign `PatientID`, `Measurement`, and `Time`
+to the identifier, response value, and time variable. Select **Raw
+measurements**, **Millimeters (mm)** for the measurement unit, and
+**Months** for the time label. Turn on **Spider plot** and
+**Time-to-response & duration of response (KM)**. Each patient needs one
+time-zero baseline row with a positive measurement and one row per
+follow-up visit. If your source lists several target lesions per visit,
+prepare a consistent patient-level sum before importing it.
 
 \
 [`data`](https://rdrr.io/r/utils/data.html)`(``waterfall_raw_longitudinal``, package ``=`` ``"OncoPath"``)`\
@@ -123,25 +149,30 @@ With these data: CR 1, PR 10, SD 4, PD 0, so ORR 73.3% (95% CI
 months; the Kaplan-Meier median duration of response is not reached (no
 responder progressed by month 6).
 
-With a time variable, best response is the smallest change up to and
-including the first progression, and progression is measured against the
-nadir (the smallest burden so far). Stating `measurementUnit` adds the
-RECIST v1.1 requirement of an absolute increase of at least 5 mm over
-the nadir; without a unit, small tumors are called progressive more
-often than RECIST would.
+With a time variable, best change is the smallest post-baseline change
+through the first progression. At visits where progression is derived
+from measurements, the algorithm looks for at least 20% growth from the
+nadir (the smallest burden so far). Selecting **mm** or **cm** adds a 5
+mm absolute increase requirement. The algorithm also treats regrowth
+from zero burden as progression. Interpreting reappearance under RECIST
+requires the overall disease status and, for lymph nodes, the short-axis
+size. A threshold-derived CR requires zero burden here, while RECIST CR
+can include normal-sized target nodes. [RECIST Committee
+clarification](https://pmc.ncbi.nlm.nih.gov/articles/PMC5737828/).
 
-`showResponseDuration` needs the time variable. Time to first response
-is the median among responders with an identifiable response time, not a
-time-to-response estimate for all treated patients. Duration starts at
-the first qualifying response and ends at measured progression (or a
-time-varying supplied PD category); otherwise it is censored at the last
-measured assessment. There is no separate death-time/status input, so
-deaths are not automatically counted as events. This is an exploratory
-progression-based duration, not a protocol-defined progression-or-death
-endpoint. A static best-response override cannot supply an event time.
-Kaplan-Meier estimation assumes non-informative censoring, which missing
-scans or treatment discontinuation may violate. “Not reached” means the
-estimated curve does not reach 50%, not that response is permanent.
+`showResponseDuration` needs the time variable. The median time to first
+response describes the responders with an identifiable response time.
+Duration starts at that first qualifying response and ends at
+progression. Otherwise it is censored at the last adequate assessment. A
+supplied time-varying PD can mark progression at a visit. An NE visit
+with no measurement contributes no follow-up time. One static
+best-response category supplies no event time by itself. Deaths without
+recorded progression contribute only through the last adequate
+assessment. Trial endpoints that count death as an event require death
+dates and protocol-defined censoring rules. “Not reached” means the
+estimated Kaplan–Meier curve does not reach 50% over observed follow-up.
+Missing scans and treatment discontinuation can violate the assumption
+of independent censoring.
 
 DCR uses each patient’s best category and imposes no minimum duration of
 stable disease; it is not disease control at a fixed landmark. The
@@ -159,16 +190,21 @@ Several of these were undocumented until now.
 | `showCategoryLabels` | `FALSE` | Response category above each bar |
 | `confirmationVar` | — | A column marking which responses were confirmed on a later scan. It draws a marker on each bar only; ORR and DCR do not change. To count only confirmed responses, supply confirmed categories through `responseCategoryVar` |
 | `ongoingVar` | — | A yes/no column marking patients still on treatment (TRUE, non-zero, or yes/y/true/on/ongoing/1; the last recorded value is used). Any other value counts as not ongoing, so do not put a treatment-arm column here |
-| `responseCategoryVar` | — | Override the computed category with an investigator-assigned CR/PR/SD/PD (or NE), for example confirmed responses or PD from clinical progression. Give one value per patient; if a patient’s values differ across visits, they are read as per-visit responses and the best one up to the first PD is used |
+| `responseCategoryVar` | — | Use an investigator-assigned CR/PR/SD/PD or NE for the patient’s category. When categories vary within at least one patient across post-baseline visits, the module treats the column as per-visit. A recognized visit category takes precedence at that visit. For a visit without a recognized category, progression can still be derived from its measurement. If all patients’ categories are constant, the column is treated as patient-level. |
 | `annotationVars` | — | Extra tracks drawn below the bars (mutation status, prior lines, and so on) |
 | `showResponseDuration` | `FALSE` | Time-to-response and duration-of-response; needs `timeVar` |
 | `showSpiderLabels` | `FALSE` | Patient ID on each spider line |
 | `timeUnitLabel` | `"generic"` | The unit of the time variable, used in labels and in time-to-response results |
 | `showClinicalSignificance` | `FALSE` | A panel stating the range of ORR and DCR compatible with the data and a sample-size note, plus a glossary of terms |
-| `showConfidenceIntervals` | `TRUE` | Confidence intervals on ORR and DCR |
+| `showConfidenceIntervals` | `TRUE` | Additional ORR/DCR interval table. Clinical Response Metrics retain their intervals. |
 | `generateCopyReadyReport` | `FALSE` | A paste-ready results paragraph |
 | `showExplanations` | `FALSE` | Shows both the clinical summary and the About panel |
 | `enableGuidedMode` | `FALSE` | Step-by-step prompts for first-time users |
+
+Supply one row per patient and visit. If duplicate rows at a visit have
+conflicting supplied categories, PD takes precedence at that visit.
+Review the duplicates before interpreting the response and duration
+estimates.
 
 ## A Caveat on Sorting
 

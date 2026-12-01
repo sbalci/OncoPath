@@ -31,6 +31,12 @@ If you have continuous regional measurements from the same tumor (for
 example whole-section vs. core-biopsy Ki-67 percentages), use **IHC
 Heterogeneity Analysis** (`ihcheterogeneity`) instead.
 
+Open **Pathology Interrater Style Clustering** in jamovi’s **Open → Data
+Library → OncoPath** to compare standard multi-reader agreement and a
+two-reader quadratic-weighted kappa. **IHC Reader Reproducibility
+(Clinical Cutoff)** includes numeric, ordinal and binary workflows with
+annotated settings. Each workbook uses synthetic cases.
+
 ## Standard Multi-Rater Agreement and Diagnostic Style Clustering
 
 The bundled `pathagreement_clustering` dataset contains 80 synthetic
@@ -158,6 +164,13 @@ binary `reference` (`Absent`/`Present`).
 `)`
 
 ### Reader Accuracy Against the Reference Standard
+
+Use a separate reference column from the readings being evaluated.
+Record how the reference was established and whether the reference
+assessment was independent. A separate column can still encode a
+consensus that incorporates the index readers. For a comparator, report
+positive and negative percent agreement rather than disease sensitivity
+and specificity.
 
 Each reader has `174` usable readings (`6` missing out of `180`
 specimens) across `90` patient clusters. Because two specimens share

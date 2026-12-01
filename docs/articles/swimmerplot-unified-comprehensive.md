@@ -40,6 +40,12 @@ months from the start of treatment.
 `#> 3     PT003         0      22       SD       1              2                  6          16 Treatment Start         2`\
 `#> 4     PT004         0      15       PD       3              4                  8          10 Treatment Start         4`
 
+The **Swimmer Plot Analysis** workbook in jamovi’s **Open → Data Library
+→ OncoPath** has two saved setups. The first uses four milestone columns
+and observed follow-up. The second assigns event type and event time and
+selects **Yes = event** for the supplied synthetic Yes/No status. Open
+either analysis in the results panel to inspect its choices.
+
 ## A Basic Swimmer Plot
 
 \
@@ -123,8 +129,12 @@ censoring is independent of the terminal event. Use a status whose event
 definition matches the end of follow-up; progression or treatment
 completion is not interchangeable with death in an overall-survival
 follow-up analysis. For multiple rows, patient duration spans the
-earliest start to the latest end, including gaps; it is not necessarily
-cumulative time on treatment.
+earliest start to the latest end, including gaps; so gaps are part of
+follow-up. The person-time table merges overlapping intervals and
+excludes gaps. The patient’s latest episode end must have a recorded
+status for reverse Kaplan–Meier follow-up and status arrows. If multiple
+rows share that end, a recorded event takes precedence. When status is
+unknown there, the timeline remains visible.
 
 How the status column is read is set with `censorCoding`:
 

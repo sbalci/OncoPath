@@ -789,7 +789,7 @@ ihcheterogeneityBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Cla
             super$initialize(
                 package = "OncoPath",
                 name = "ihcheterogeneity",
-                version = c(1,1,7),
+                version = c(1,1,8),
                 options = options,
                 results = ihcheterogeneityResults$new(options=options),
                 data = data,

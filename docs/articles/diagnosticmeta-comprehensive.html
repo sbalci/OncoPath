@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Team</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/diagnosticmeta-comprehensive.Rmd" class="external-link"><code>vignettes/diagnosticmeta-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>diagnosticmeta-comprehensive.Rmd</code></div>
@@ -100,12 +100,12 @@ analysis</li>
 sizes and may not be generalizable. Meta-analysis provides:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Increased Statistical Power</strong>: Combining multiple
-studies increases precision</li>
+<strong>Precision</strong>: Combining comparable, independent
+studies can improve precision</li>
 <li>
 <strong>Pooled Estimates</strong>: Sensitivity and specificity with
-model-based uncertainty; bias in the source studies is not removed by
-pooling</li>
+model-based uncertainty that carries forward bias in the included
+studies</li>
 <li>
 <strong>Heterogeneity Assessment</strong>: Identifies variations
 between studies</li>
@@ -125,24 +125,38 @@ setting-specific validation</li>
 <h3 id="essential-variables">Essential Variables<a class="anchor" aria-label="anchor" href="#essential-variables"></a>
 </h3>
 <p>Your dataset must contain these core variables:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Study Identifier</strong>: Unique name or ID for each
-study</li>
-<li>
-<strong>True Positives (TP)</strong>: Cases correctly identified as
-positive</li>
-<li>
-<strong>False Positives (FP)</strong>: Cases incorrectly identified
-as positive</li>
-<li>
-<strong>False Negatives (FN)</strong>: Cases incorrectly identified
-as negative<br>
-</li>
-<li>
-<strong>True Negatives (TN)</strong>: Cases correctly identified as
-negative</li>
-</ol>
+<table class="table">
+<thead><tr class="header">
+<th>Field</th>
+<th>Reference standard</th>
+<th>Index test</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>True positives (TP)</td>
+<td>Disease present</td>
+<td>Positive</td>
+</tr>
+<tr class="even">
+<td>False positives (FP)</td>
+<td>Disease absent</td>
+<td>Positive</td>
+</tr>
+<tr class="odd">
+<td>False negatives (FN)</td>
+<td>Disease present</td>
+<td>Negative</td>
+</tr>
+<tr class="even">
+<td>True negatives (TN)</td>
+<td>Disease absent</td>
+<td>Negative</td>
+</tr>
+</tbody>
+</table>
+<p>Use a unique study identifier and a separate column for each of the
+four counts. Each row needs at least one participant with disease and
+one without disease.</p>
 </div>
 <div class="section level3">
 <h3 id="optional-variables-for-meta-regression">Optional Variables for Meta-Regression<a class="anchor" aria-label="anchor" href="#optional-variables-for-meta-regression"></a>
@@ -189,6 +203,9 @@ predictive values.</p>
 <div class="section level2">
 <h2 id="example-dataset">Example Dataset<a class="anchor" aria-label="anchor" href="#example-dataset"></a>
 </h2>
+<p>The ten rows below are synthetic and illustrate the data layout. The
+saved jamovi workbook used later contains a separate set of 20 synthetic
+studies.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example diagnostic meta-analysis dataset</span></span>
 <span><span class="va">diagnostic_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -475,14 +492,22 @@ proportional-hazards relation <code>u^theta = p</code>, where
 rate. It reports:</p>
 <ul>
 <li>
-<strong>theta</strong>: Diagnostic accuracy parameter</li>
+<strong>theta</strong>: SROC shape parameter. A value of 1
+corresponds to the chance diagonal</li>
 <li>
-<strong>tau-squared</strong>: Between-study variation in diagnostic
-accuracy</li>
+<strong>tau-squared</strong>: Estimated between-study variance of
+theta</li>
+<li>
+<strong>AUC</strong>: Area under the fitted Lehmann curve, equal to
+1 / (1 + theta)</li>
 </ul>
-<p>This compact model uses adjusted profile maximum likelihood and is
-distinct from the Rutter-Gatsonis HSROC threshold/accuracy
-parameterization.</p>
+<p>This model uses adjusted profile maximum likelihood. The
+<strong>Summary ROC plot</strong> uses the Reitsma bivariate model for
+its curve, summary point and regions. Compare the Holling estimate with
+the observed study points. An AUC below 0.5 places the fitted curve
+below the diagonal. Assess the model’s fit and check how the study
+outcomes and test direction were coded. The AUC alone cannot establish
+fitness for any clinical role.</p>
 </div>
 <div class="section level3">
 <h3 id="meta-regression">Meta-Regression<a class="anchor" aria-label="anchor" href="#meta-regression"></a>
@@ -497,9 +522,8 @@ parameterization.</p>
 <h2 id="running-it-from-r">Running It From R<a class="anchor" aria-label="anchor" href="#running-it-from-r"></a>
 </h2>
 <p>The call below uses the bundled
-<code>diagnosticmeta_test_categorical</code> dataset (20 synthetic
-studies, also available as a jamovi example) and shows the numbers
-OncoPath 1.1.7 returns for it.</p>
+<code>diagnosticmeta_test_categorical</code> dataset, which contains the
+same 20 synthetic studies as the jamovi workbook.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/OncoPath/">OncoPath</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">diagnosticmeta_test_categorical</span>, package <span class="op">=</span> <span class="st">"OncoPath"</span><span class="op">)</span></span>
@@ -523,26 +547,27 @@ OncoPath 1.1.7 returns for it.</p>
 <span>  heterogeneity_analysis  <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># Q, I-squared, tau-squared</span></span>
 <span>  meta_regression         <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># needs `covariate`</span></span>
 <span>  publication_bias        <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># Deeks' funnel plot asymmetry test</span></span>
-<span>  confidence_level        <span class="op">=</span> <span class="fl">95</span>,     <span class="co"># PERCENT, 50-99. Not 0.95 - that is rejected.</span></span>
+<span>  confidence_level        <span class="op">=</span> <span class="fl">95</span>,     <span class="co"># whole percentage from 50 to 99</span></span>
 <span>  zero_cell_correction    <span class="op">=</span> <span class="st">"none"</span>, <span class="co"># none | constant | zero_cells | reciprocal_n</span></span>
 <span>  forest_plot             <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  sroc_plot               <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>Two argument details are easy to get wrong and both raise an error
-rather than silently misbehaving:</p>
+<p>Match these arguments to the study design:</p>
 <ul>
+<li>Enter <code>confidence_level</code> as a whole percentage from 50 to
+99.</li>
 <li>
-<strong><code>confidence_level</code> is a percentage on a 50-99
-scale.</strong> Passing the more usual <code>0.95</code> fails.</li>
+<code>zero_cell_correction = "none"</code> is the default. Model
+fitting adds 0.5 to all four cells of each zero-cell study. The
+per-study table and plotted study points use raw counts.</li>
 <li>
-<strong><code>zero_cell_correction</code> accepts <code>none</code>,
-<code>constant</code>, <code>zero_cells</code> and
-<code>reciprocal_n</code>.</strong> Under the default <code>none</code>
-every model adds 0.5 to all four cells of a study with a zero cell when
-it is fitted, so every model uses every study. The former keys
-<code>treatment_arm</code> and <code>empirical</code> were renamed and
-are rejected. Deeks’ test always uses the raw counts, whatever this
-setting.</li>
+<code>"constant"</code> gives the same pooled fit as the default and
+applies the 0.5 addition to the points shown in the forest and SROC
+plots. <code>"zero_cells"</code> adds 0.5 only to zero cells and can
+change the fit. <code>"reciprocal_n"</code> adds 1/N to all four cells
+of a zero-cell study, which can greatly reduce its weight.</li>
+<li>Deeks’ test starts from raw counts under every setting and applies
+its own correction.</li>
 </ul>
 <div class="section level3">
 <h3 id="what-comes-back">What Comes Back<a class="anchor" aria-label="anchor" href="#what-comes-back"></a>
@@ -569,9 +594,10 @@ heterogeneity
 publicationbias
                               test statistic p_value interpretation
  Deeks' Funnel Plot Asymmetry Test    -0.49    0.63 No asymmetry detected (p &gt;= 0.05)</code></pre>
-<p>The theta test is against theta = 1, the value at which the SROC
-curve is the chance diagonal, so a large negative z means accuracy well
-above chance. It does not test a clinical threshold.</p>
+<p>The Wald test for theta compares the fitted curve with the chance
+diagonal. A negative z points toward a curve above the diagonal under
+the model assumptions. Clinical interpretation requires performance at
+relevant thresholds.</p>
 <p>Read these together rather than in isolation. Heterogeneity is
 substantial (I-squared about 80% for both measures), and the analysis
 warns that the 95% prediction interval for a new study is wide
@@ -617,6 +643,41 @@ estimate without the studies behind it is hard to sanity-check.</p>
 <div class="section level2">
 <h2 id="using-the-analysis-in-jamovi">Using the Analysis in jamovi<a class="anchor" aria-label="anchor" href="#using-the-analysis-in-jamovi"></a>
 </h2>
+<p>Open <strong>Diagnostic Test Meta-Analysis</strong> from the jamovi
+Data Library to explore its two saved analyses on the same 20 synthetic
+studies.</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Saved configuration</th>
+<th>What to compare</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>REML with imaging modality</td>
+<td>The pooled sensitivity and specificity, forest and SROC plots, and
+exploratory MRI and ultrasound contrasts against CT. Deeks’ test
+addresses small-study effects.</td>
+</tr>
+<tr class="even">
+<td>Fixed effects with 90% intervals</td>
+<td>The common-effect estimates and their uncertainty. On these data,
+sensitivity is 78.1% (90% CI 76.1%–80.0%) and specificity is 86.3%
+(84.9%–87.5%). The model estimates no between-study variance, so the
+SROC plot can show the pooled point and its confidence region while the
+random-effects curve and prediction region are unavailable.</td>
+</tr>
+</tbody>
+</table>
+<p>The fixed-effect analysis illustrates the common-effect assumption
+and a different interval level. To isolate the effect of each setting,
+first change <strong>Confidence level</strong> alone, then change
+<strong>Estimation method</strong> alone. For zero-cell sensitivity
+analysis use a copy with zero counts and compare the default with
+<strong>+0.5 to the zero cells only</strong>.</p>
 <div class="section level3">
 <h3 id="step-by-step-instructions">Step-by-Step Instructions<a class="anchor" aria-label="anchor" href="#step-by-step-instructions"></a>
 </h3>
@@ -664,7 +725,8 @@ evaluation</li>
 <strong>Meta-Regression</strong>: Enable for covariate
 investigation</li>
 <li>
-<strong>Publication Bias</strong>: Deeks’ funnel plot test</li>
+<strong>Publication Bias</strong>: Deeks’ test of funnel-plot
+asymmetry</li>
 </ul>
 </li>
 <li>
@@ -672,9 +734,11 @@ investigation</li>
 <ul>
 <li>✅ <strong>Forest Plot</strong>: Study-specific
 sensitivity/specificity</li>
-<li>✅ <strong>Summary ROC Plot</strong>: Overall diagnostic
-performance</li>
-<li>✅ <strong>Funnel Plot</strong>: Publication bias assessment</li>
+<li>✅ <strong>Summary ROC Plot</strong>: Observed sensitivity and
+false-positive rate pairs, with bivariate summary overlays when
+estimable</li>
+<li>✅ <strong>Funnel Plot</strong>: Deeks’ small-study-effects plot,
+enabled with the corresponding test</li>
 </ul>
 </li>
 </ol>
@@ -714,23 +778,25 @@ Intervals</strong>: Range of plausible values for true parameters</p>
 <span></span>
 <span><span class="co"># Create interpretation table</span></span>
 <span><span class="va">measures</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  Measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Positive Likelihood Ratio"</span>, <span class="st">"Negative Likelihood Ratio"</span>, </span>
+<span>  Measure <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Positive Likelihood Ratio"</span>, <span class="st">"Negative Likelihood Ratio"</span>,</span>
 <span>              <span class="st">"Diagnostic Odds Ratio"</span><span class="op">)</span>,</span>
 <span>  Value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">positive_lr</span>, <span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">negative_lr</span>, <span class="fl">2</span><span class="op">)</span>, </span>
 <span>            <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">diagnostic_or</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  Interpretation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">positive_lr</span> <span class="op">&gt;</span> <span class="fl">10</span>, <span class="st">"Strong evidence for disease"</span>,</span>
-<span>           <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">positive_lr</span> <span class="op">&gt;</span> <span class="fl">5</span>, <span class="st">"Moderate evidence"</span>, <span class="st">"Weak evidence"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">negative_lr</span> <span class="op">&lt;</span> <span class="fl">0.1</span>, <span class="st">"Strong evidence against disease"</span>,</span>
-<span>           <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">negative_lr</span> <span class="op">&lt;</span> <span class="fl">0.2</span>, <span class="st">"Moderate evidence"</span>, <span class="st">"Weak evidence"</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>    <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">diagnostic_or</span> <span class="op">&gt;</span> <span class="fl">25</span>, <span class="st">"Excellent discrimination"</span>,</span>
-<span>           <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">diagnostic_or</span> <span class="op">&gt;</span> <span class="fl">10</span>, <span class="st">"Good discrimination"</span>, <span class="st">"Limited discrimination"</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="st">"Multiply pre-test odds by this value after a positive result"</span>,</span>
+<span>    <span class="st">"Multiply pre-test odds by this value after a negative result"</span>,</span>
+<span>    <span class="st">"Compare the odds of a positive result between disease groups"</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">measures</span>, caption <span class="op">=</span> <span class="st">"Diagnostic Accuracy Interpretation"</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <caption>Diagnostic Accuracy Interpretation</caption>
+<colgroup>
+<col width="27%">
+<col width="6%">
+<col width="65%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">Measure</th>
 <th align="right">Value</th>
@@ -740,20 +806,31 @@ Intervals</strong>: Range of plausible values for true parameters</p>
 <tr class="odd">
 <td align="left">Positive Likelihood Ratio</td>
 <td align="right">4.47</td>
-<td align="left">Weak evidence</td>
+<td align="left">Multiply pre-test odds by this value after a positive
+result</td>
 </tr>
 <tr class="even">
 <td align="left">Negative Likelihood Ratio</td>
 <td align="right">0.18</td>
-<td align="left">Moderate evidence</td>
+<td align="left">Multiply pre-test odds by this value after a negative
+result</td>
 </tr>
 <tr class="odd">
 <td align="left">Diagnostic Odds Ratio</td>
 <td align="right">25.40</td>
-<td align="left">Excellent discrimination</td>
+<td align="left">Compare the odds of a positive result between disease
+groups</td>
 </tr>
 </tbody>
 </table>
+<p>A likelihood ratio below 1 lowers the odds of disease, a ratio above
+1 raises them, and a ratio of 1 leaves them unchanged. The resulting
+probability also depends on the pre-test probability. The false-positive
+rate is the share of people without disease who test positive. The
+false-positive share among all positive results is 1 − PPV and depends
+on sensitivity, specificity and prevalence. The DOR can be identical for
+different sensitivity and specificity pairs. <a href="https://doi.org/10.1016/S0895-4356(03)00177-X" class="external-link">Glas et al.,
+2003</a>.</p>
 </div>
 </div>
 <div class="section level3">
@@ -779,13 +856,21 @@ variations (antibody sources, protocols) - Methodological differences
 <div class="section level3">
 <h3 id="publication-bias">Publication Bias<a class="anchor" aria-label="anchor" href="#publication-bias"></a>
 </h3>
-<p><strong>Deeks’ Funnel Plot Test</strong>: - <strong>p &lt;
-0.05</strong>: The funnel plot is asymmetric. Publication bias is one
-explanation; heterogeneity, a threshold effect and a real relation
-between study size and accuracy are others, and the test cannot tell
-them apart - <strong>p &gt;= 0.05</strong>: No asymmetry detected. With
-fewer than 10 studies the test has little power, so this does not show
-that publication bias is absent</p>
+<p><strong>Deeks’ Funnel Plot Test</strong> uses
+effective-sample-size-weighted regression of log DOR on inverse square
+root of effective sample size. The module shows the statistic and
+p-value as descriptive only with fewer than 10 studies or when more than
+a quarter of studies have a zero cell.</p>
+<ul>
+<li>
+<strong>p &lt; 0.05 with adequate data</strong>: Evidence of funnel
+asymmetry. Publication bias, heterogeneity, differing test thresholds
+and genuine variation with study size are possible explanations.</li>
+<li>
+<strong>p ≥ 0.05 with adequate data</strong>: Asymmetry was not
+detected. The test has low power when DORs vary across studies, and a
+result like this cannot rule out publication bias.</li>
+</ul>
 </div>
 </div>
 <div class="section level2">
@@ -799,7 +884,7 @@ that publication bias is absent</p>
 <code class="sourceCode R"><span><span class="co"># Clinical decision framework</span></span>
 <span><span class="va">create_clinical_table</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">sens</span>, <span class="va">spec</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="co"># Calculate predictive values at different prevalences</span></span>
-<span>  <span class="va">prevalences</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.30</span>, <span class="fl">0.50</span><span class="op">)</span></span>
+<span>  <span class="va">prevalences</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.05</span>, <span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.50</span><span class="op">)</span></span>
 <span>  </span>
 <span>  <span class="va">ppv</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">sapply</a></span><span class="op">(</span><span class="va">prevalences</span>, <span class="kw">function</span><span class="op">(</span><span class="va">prev</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="op">(</span><span class="va">sens</span> <span class="op">*</span> <span class="va">prev</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">sens</span> <span class="op">*</span> <span class="va">prev</span> <span class="op">+</span> <span class="op">(</span><span class="fl">1</span><span class="op">-</span><span class="va">spec</span><span class="op">)</span> <span class="op">*</span> <span class="op">(</span><span class="fl">1</span><span class="op">-</span><span class="va">prev</span><span class="op">)</span><span class="op">)</span></span>
@@ -844,11 +929,6 @@ that publication bias is absent</p>
 <td align="left">95.8%</td>
 </tr>
 <tr class="even">
-<td align="left">30%</td>
-<td align="left">65.7%</td>
-<td align="left">93%</td>
-</tr>
-<tr class="odd">
 <td align="left">50%</td>
 <td align="left">81.7%</td>
 <td align="left">85.1%</td>
@@ -871,8 +951,8 @@ above</p>
 <p>Special considerations for AI/ML algorithms:</p>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Dataset Diversity</strong>: Heterogeneity reflects
-generalizability</li>
+<strong>Dataset Diversity</strong>: Compare study populations,
+settings and reference standards</li>
 <li>
 <strong>Technical Specifications</strong>: Algorithm versions,
 preprocessing</li>
@@ -880,8 +960,9 @@ preprocessing</li>
 <strong>Validation Approach</strong>: Cross-validation vs. external
 validation</li>
 <li>
-<strong>Performance Stability</strong>: Prediction intervals
-indicate reliability</li>
+<strong>Performance Variation</strong>: Prediction intervals show
+the range compatible with model assumptions for comparable future
+studies</li>
 </ol>
 </div>
 </div>
@@ -899,18 +980,17 @@ indicate reliability</li>
 <span><span class="co"># Interpretation: β is a difference in logit sensitivity, so the odds of a</span></span>
 <span><span class="co"># positive result in diseased patients are exp(-0.45) = 0.64 times those in</span></span>
 <span><span class="co"># the mixed population - about 36% lower ODDS, not 45% lower sensitivity</span></span></code></pre></div>
-<p><strong>Clinical Translation</strong>: - Significant covariates
-explain heterogeneity sources - Adjust expectations based on population
-characteristics - Consider population-specific validation</p>
+<p>Describe covariate estimates as exploratory study-level associations.
+Consider the uncertainty, the number of comparisons, and study features
+that may be confounded with the covariate.</p>
 </div>
 <div class="section level3">
 <h3 id="quality-assessment">Quality Assessment<a class="anchor" aria-label="anchor" href="#quality-assessment"></a>
 </h3>
-<p>Use <strong>QUADAS-2</strong> framework: 1. <strong>Patient
-Selection</strong>: Representative population? 2. <strong>Index
-Test</strong>: Blinded interpretation? 3. <strong>Reference
-Standard</strong>: Appropriate gold standard? 4. <strong>Flow and
-Timing</strong>: Complete verification?</p>
+<p>Use <strong>QUADAS-3</strong> to assess risk of bias and
+applicability for each selected accuracy estimate. Its domains address
+participants, index test, target condition and analysis. <a href="https://www.bristol.ac.uk/population-health-sciences/projects/quadas/quadas-3/quadas-3-tool/" class="external-link">QUADAS-3
+tool and guidance</a>.</p>
 </div>
 </div>
 <div class="section level2">
@@ -919,20 +999,21 @@ Timing</strong>: Complete verification?</p>
 <div class="section level3">
 <h3 id="data-problems">Data Problems<a class="anchor" aria-label="anchor" href="#data-problems"></a>
 </h3>
-<p><strong>Zero Cells</strong>: Some studies have TP=0, FP=0, FN=0, or
-TN=0 - <strong>Solution</strong>: Analysis applies continuity correction
-automatically</p>
-<p><strong>Extreme Values</strong>: Studies with 100%
-sensitivity/specificity - <strong>Check</strong>: Are values realistic
-for the clinical context? - <strong>Action</strong>: Consider
-sensitivity analysis excluding extreme studies</p>
+<p>For zero cells, verify the source counts first. The default model
+uses a continuity correction for fitting. Compare the raw study
+estimates with the pooled estimates and assess sensitivity to the
+correction. If errors are rare, compare with a binomial bivariate model.
+Use prespecified study eligibility criteria when deciding which studies
+to include.</p>
 </div>
 <div class="section level3">
 <h3 id="interpretation-challenges">Interpretation Challenges<a class="anchor" aria-label="anchor" href="#interpretation-challenges"></a>
 </h3>
-<p><strong>High Heterogeneity</strong> (I² &gt; 75%): -
-<strong>Action</strong>: Consider subgroup analysis instead of pooling -
-<strong>Investigate</strong>: Sources through meta-regression</p>
+<p><strong>High heterogeneity</strong> warrants checking positivity
+thresholds, disease spectrum and reference standards. Interpret
+per-margin I² alongside the prediction intervals and SROC plot. Subgroup
+analysis and meta-regression require enough independent studies and
+should follow a prespecified rationale.</p>
 <p><strong>Funnel Asymmetry Detected</strong>: -
 <strong>Implication</strong>: Small and large studies report different
 accuracy; if publication bias is the cause, the pooled results may be
@@ -1064,8 +1145,9 @@ assessment - ✅ Clinical implications discussion</p>
 <div class="section level2">
 <h2 id="conclusion">Conclusion<a class="anchor" aria-label="anchor" href="#conclusion"></a>
 </h2>
-<p>Diagnostic test meta-analysis provides robust evidence synthesis for
-clinical decision-making. Key takeaways:</p>
+<p>Diagnostic test meta-analysis summarizes evidence about accuracy in
+the included settings. Its usefulness for a new setting depends on study
+quality, comparability and applicability.</p>
 <ol style="list-style-type: decimal">
 <li>
 <strong>Use bivariate models</strong> for sensitivity and
@@ -1084,9 +1166,8 @@ results</li>
 <strong>Follow reporting guidelines</strong> for transparent
 communication</li>
 </ol>
-<p>The pooled estimates are only as good as the studies behind them:
-assess each study’s risk of bias (QUADAS-2) and report the review
-following PRISMA-DTA.</p>
+<p>Use QUADAS-3 to assess risk of bias and applicability, and report the
+review following PRISMA-DTA.</p>
 </div>
 <div class="section level2">
 <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
@@ -1097,16 +1178,16 @@ specificity produces informative summary measures in diagnostic reviews.
 <em>J Clin Epidemiol</em>. 2005;58(10):982-990.</p></li>
 <li><p>Holling H, Böhning W, Böhning D. Meta-analysis of diagnostic
 studies based upon SROC-curves: a mixed model approach using the Lehmann
-family. <em>Stat Methods Med Res</em>. 2012;21(5):479-495.</p></li>
+family. <em>Statistical Modelling</em>. 2012;12(4):347–375. <a href="https://doi.org/10.1177/1471082X1201200403" class="external-link">Article</a>.</p></li>
 <li><p>Rutter CM, Gatsonis CA. A hierarchical regression approach to
 meta-analysis of diagnostic test accuracy evaluations. <em>Stat
 Med</em>. 2001;20(19):2865-2884.</p></li>
 <li><p>Deeks JJ, et al. The performance of tests of publication bias and
 other sample size effects in systematic reviews of diagnostic test
 accuracy. <em>J Clin Epidemiol</em>. 2005;58(9):882-893.</p></li>
-<li><p>Whiting PF, et al. QUADAS-2: a revised tool for quality
-assessment of diagnostic accuracy studies. <em>Ann Intern Med</em>.
-2011;155(8):529-536.</p></li>
+<li><p>Whiting PF, Tomlinson E, Rutjes AWS, et al. QUADAS-3: a revised
+tool for the quality assessment of diagnostic test accuracy studies.
+<em>Ann Intern Med</em>. 2026;179(4). <a href="https://doi.org/10.7326/ANNALS-25-02104" class="external-link">Article</a>.</p></li>
 <li><p>McInnes MDF, et al. Preferred Reporting Items for Systematic
 Review and Meta-analysis of Diagnostic Test Accuracy Studies: PRISMA-DTA
 Statement. <em>JAMA</em>. 2018;319(4):388-396.</p></li>

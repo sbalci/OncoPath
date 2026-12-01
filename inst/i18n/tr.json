@@ -310,9 +310,6 @@
             "%d patient(s) have more than one value of the group variable across their rows: %s. Each patient is counted once, in the group of their first recorded value. Check the group column.": [
                 "%d hastada satırlar arasında grup değişkeninin birden fazla değeri var: %s. Her hasta, ilk kaydedilen değerinin grubunda bir kez sayılır. Grup sütununu kontrol edin."
             ],
-            "%d patient(s) have no censoring/event value on their latest episode; the status from their most recent earlier episode with a recorded value was carried forward.": [
-                ""
-            ],
             "%d patient(s) have no timed, measured post-baseline assessment, and some of their measured rows have no time, so they are not response-evaluable: %s. They are reported as \"Unknown\". Fill in the visit times to include them.": [
                 "%d hastanın zamanı olan, ölçülmüş bir başlangıç sonrası değerlendirmesi yok ve ölçülmüş satırlarının bazılarında zaman yok; bu yüzden yanıt açısından değerlendirilemezler: %s. \"Unknown\" (bilinmiyor) olarak raporlanırlar. Dahil etmek için vizit zamanlarını doldurun."
             ],
@@ -460,11 +457,11 @@
             "%s%%, identical in every case": [
                 "%%%s, her vakada aynı"
             ],
-            "%s%%, identical in every case: beyond the %s%% margin": [
-                "%%%s, her vakada aynı: %%%s marjının ötesinde"
-            ],
             "%s%%, identical in every case: its precision cannot be estimated, so it is not ruled out at the %s%% margin": [
                 "%%%s, her vakada aynı: kesinliği tahmin edilemez, bu nedenle %%%s marjında dışlanmaz"
+            ],
+            "%s%%, identical raw difference in every case (%s%% CI %s%% to %s%%): beyond the %s%% margin": [
+                "%s%%, her olguda aynı ham fark (%s%% GA %s%% ile %s%% arası): %s%% sınırının dışında"
             ],
             "• <em>Sample-size planning:</em> Helps design future studies for a target confidence-interval precision.": [
                 ""
@@ -624,6 +621,12 @@
             ],
             "<br><br><strong>Overall Summary:</strong> pooled sensitivity (%s%%) and pooled specificity (%s%%) do not both reach the <em>good</em> band.": [
                 "<br><br><strong>Genel Özet:</strong> havuzlanmış duyarlılık (%%%s) ve havuzlanmış özgüllük (%%%s) her ikisi birden <em>iyi</em> aralığına ulaşmamaktadır."
+            ],
+            "<br><br><strong>The pooled positive LR of %s</strong> leaves the post-test odds of disease unchanged after a positive result.": [
+                "<br><br><strong>Birleştirilmiş pozitif olabilirlik oranı %s</strong>, pozitif sonuç sonrası hastalık oddsunu değiştirmez."
+            ],
+            "<br><br><strong>The pooled positive LR of %s</strong> lowers the post-test odds of disease after a positive result. Check the coding and the expected direction of the test.": [
+                "<br><br><strong>Birleştirilmiş pozitif olabilirlik oranı %s</strong>, pozitif sonuç sonrası hastalık oddsunu düşürür. Kodlamayı ve testin beklenen yönünü kontrol edin."
             ],
             "<br><br><strong>Your pooled specificity of %s%%%s</strong> falls in the <em>excellent</em> band on the conventional 90/80/70 scale.": [
                 "<br><br><strong>Birleştirilmiş özgüllüğünüz %%%s%s</strong>, geleneksel 90/80/70 ölçeğinde <em>mükemmel</em> aralığındadır."
@@ -1258,18 +1261,6 @@
             "<strong>Difficulty analysis:</strong> Cases with high disagreement may be ambiguous or may reveal a need to refine the rating protocol.": [
                 ""
             ],
-            "<strong>DOR &lt; 5:</strong> Limited discriminative ability": [
-                "<strong>DOR &lt; 5:</strong> Sınırlı ayırt etme gücü"
-            ],
-            "<strong>DOR > 25:</strong> Excellent overall discriminative ability": [
-                "<strong>DOR > 25:</strong> Mükemmel genel ayırt etme gücü"
-            ],
-            "<strong>DOR 10-25:</strong> Good discriminative ability": [
-                "<strong>DOR 10-25:</strong> İyi ayırt etme gücü"
-            ],
-            "<strong>DOR 5-10:</strong> Moderate discriminative ability": [
-                "<strong>DOR 5-10:</strong> Orta ayırt etme gücü"
-            ],
             "<strong>Each Point:</strong> One study in your meta-analysis": [
                 "<strong>Her nokta:</strong> Meta-analizdeki bir çalışma"
             ],
@@ -1344,18 +1335,6 @@
             ],
             "<strong>Individual Studies:</strong> Circles sized by sample size": [
                 "<strong>Çalışmalar:</strong> Daire boyutu örneklem büyüklüğünü gösterir"
-            ],
-            "<strong>Interpretation:</strong> a negative result reduces, but does not remove, the possibility of disease at this sensitivity.": [
-                "<strong>Yorum:</strong> Bu duyarlılık düzeyinde negatif bir sonuç hastalık olasılığını azaltır ancak tamamen ortadan kaldırmaz."
-            ],
-            "<strong>Interpretation:</strong> at this sensitivity a substantial proportion of diseased patients are expected to test negative.": [
-                "<strong>Yorum:</strong> Bu duyarlılık düzeyinde hastalıklı hastaların önemli bir bölümünün negatif sonuç vermesi beklenir."
-            ],
-            "<strong>Interpretation:</strong> at this specificity a large share of positive results are expected to be false positives.": [
-                "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların büyük bir kısmının yanlış pozitif olması beklenir."
-            ],
-            "<strong>Interpretation:</strong> at this specificity an appreciable share of positive results are expected to be false positives.": [
-                "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların kayda değer bir kısmının yanlış pozitif olması beklenir."
             ],
             "<strong>Kappa interpretation (Landis & Koch):</strong>": [
                 ""
@@ -1572,6 +1551,12 @@
             ],
             "<strong>Technical method:</strong> Staining protocol (e.g., 'automated', 'manual')": [
                 "<strong>Teknik yöntem:</strong> Boyama protokolü (örneğin 'automated', 'manual')"
+            ],
+            "<strong>The pooled negative LR of %s</strong> leaves the post-test odds of disease unchanged after a negative result.": [
+                "<strong>Birleştirilmiş negatif olabilirlik oranı %s</strong>, negatif sonuç sonrası hastalık oddsunu değiştirmez."
+            ],
+            "<strong>The pooled negative LR of %s</strong> raises the post-test odds of disease after a negative result. Check the coding and the expected direction of the test.": [
+                "<strong>Birleştirilmiş negatif olabilirlik oranı %s</strong>, negatif sonuç sonrası hastalık oddsunu artırır. Kodlamayı ve testin beklenen yönünü kontrol edin."
             ],
             "<strong>These bands are a descriptive convention, not a fitness-for-use judgement.</strong> Whether an assay is adequate for screening, confirmation or any other role depends on the prevalence in the population you intend to test and on the clinical cost of a false negative versus a false positive - none of which this analysis knows. Read the prediction interval alongside the pooled pair before applying either to practice.": [
                 "<strong>Bu aralıklar kullanım uygunluğu kararı değil betimleyici bir gelenektir.</strong> Testin tarama, doğrulama veya başka bir role uygunluğu, hedef topluluktaki prevalansa ve yanlış negatif ile yanlış pozitifin klinik maliyetine bağlıdır; analiz bunları bilmez. Klinik uygulamadan önce birleştirilmiş değerlerle birlikte öngörü aralığını okuyun."
@@ -1807,9 +1792,6 @@
             "A negative result substantially decreases disease probability (pooled sensitivity near 100%).": [
                 ""
             ],
-            "A percentage CI is not available where the comparison mean cannot be distinguished from zero; such a difference is inconclusive.": [
-                "Karşılaştırma ortalamasının sıfırdan ayırt edilemediği durumlarda yüzde GA hesaplanamaz; böyle bir fark belirsizdir."
-            ],
             "A percentile interval is shown where the BCa acceleration could not be estimated.": [
                 "BCa hızlandırması tahmin edilemediğinde yüzdelik aralık gösterilir."
             ],
@@ -1825,8 +1807,8 @@
             "A significant Q or a large I-squared here contradicts the fixed-effect assumption: switch to REML.": [
                 "Burada anlamlı Q veya yüksek I-kare, sabit etki varsayımıyla çelişir: REML'e geçin."
             ],
-            "A single region differs from the reference by about %s%% (root-mean-square relative difference, which includes any systematic offset). Averaging several regions per case reduces the random part of this difference by about the square root of their number.": [
-                "Tek bir bölge referanstan yaklaşık %%%s farklıdır (herhangi bir sistematik sapmayı da içeren kök ortalama kare göreli fark). Vaka başına birkaç bölgenin ortalamasını almak, bu farkın rastgele kısmını yaklaşık olarak bölge sayısının karekökü oranında azaltır."
+            "A single region differs from the reference by about %s%% (root-mean-square relative difference, which includes any systematic offset). Averaging equally precise regions can reduce independent random regional errors. Shared errors, errors in the reference and systematic offsets can persist.": [
+                "Tek bir bölge referanstan yaklaşık %s%% farklıdır (göreli farkın kareler ortalamasının karekökü, sistematik sapma dahil). Eşit kesinlikteki bölgelerin ortalaması, birbirinden bağımsız rastgele bölgesel hataları azaltabilir. Ortak hatalar, referans ölçümündeki hatalar ve sistematik sapmalar devam edebilir."
             ],
             "A spider plot shows how each patient's response changes over time: each line is one patient's treatment journey, which makes response patterns and outcome types easy to see.": [
                 "Örümcek grafiği, her hastanın yanıtının zaman içinde nasıl değiştiğini gösterir: her çizgi bir hastanın tedavi yolculuğudur, bu da yanıt örüntülerini ve sonuç türlerini görmeyi kolaylaştırır."
@@ -2305,6 +2287,9 @@
             "Available columns:": [
                 "Mevcut sütunlar:"
             ],
+            "Available comparisons with the reference used paired t-tests (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. The comparison with the mean of all regions used cases with every selected region. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when a CI adjusted for the number of comparisons (Bonferroni) lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
+                "Referansla yapılabilen karşılaştırmalarda eşleştirilmiş t-testleri (ortalama fark ve %%95 GA) ve %%95 Bland-Altman uyum sınırları kullanıldı. Tüm bölgelerin ortalaması, bütün seçili bölgeleri ölçülmüş olgular üzerinden karşılaştırıldı. Referans ortalamasının %s%%'i marj olarak alındı. %%90 GA bütünüyle marj içinde kaldığında fark dışlandı (iki tek yönlü test). Karşılaştırma sayısına göre Bonferroni düzeltmesi uygulanmış GA bütünüyle marj dışında kaldığında fark önemli kabul edildi. Yüzde fark için Fieller aralıkları, referans ortalamasındaki belirsizliği hesaba katar."
+            ],
             "Available for each reader": [
                 ""
             ],
@@ -2728,9 +2713,6 @@
             "Censoring coding does not match the data": [
                 "Sansürleme kodlaması verilerle uyuşmuyor"
             ],
-            "Censoring status carried forward": [
-                ""
-            ],
             "Censoring status missing for some patients": [
                 "Bazı hastalarda sansürleme durumu eksik"
             ],
@@ -2790,6 +2772,9 @@
             ],
             "Check the censoring coding": [
                 "Sansürleme kodlamasını kontrol edin"
+            ],
+            "Choose a different column for each of TP, FP, FN and TN.": [
+                "TP, FP, FN ve TN için ayrı birer sütun seçin."
             ],
             "Choose Input Type": [
                 "Giriş Türünü Seçin"
@@ -3055,6 +3040,9 @@
             "Comparing imaging modalities": [
                 "Görüntüleme yöntemlerinin karşılaştırılması"
             ],
+            "Comparing the mean of all regions with the reference requires at least %d cases with all measurements.": [
+                "Tüm bölgelerin ortalamasını referansla karşılaştırmak için bütün ölçümleri bulunan en az %d olgu gerekir."
+            ],
             "Comparison": [
                 "Karşılaştırma"
             ],
@@ -3147,6 +3135,9 @@
             ],
             "Confidence intervals (recommended)": [
                 ""
+            ],
+            "Confidence intervals apply to individual Spearman correlations, using Fisher z with the variance of Bonett & Wright (2000). The mean of the correlations is descriptive; shared cases can make the correlations dependent.": [
+                "Güven aralıkları, Bonett ve Wright (2000) varyansıyla Fisher z dönüşümü kullanılarak her Spearman korelasyonu için ayrı ayrı hesaplandı. Korelasyonların ortalaması betimseldir. Aynı olguların kullanılması korelasyonları bağımlı kılabilir."
             ],
             "Confidence intervals for Spearman correlations used the Fisher z transformation with the variance of Bonett and Wright (2000).": [
                 "Spearman korelasyonlarının güven aralıkları için Bonett ve Wright (2000) varyansı ile Fisher z dönüşümü kullanıldı."
@@ -3303,12 +3294,6 @@
             ],
             "Correlation between logit sensitivity and logit specificity = %.2f. A strongly negative correlation suggests a threshold effect (studies trading sensitivity for specificity).": [
                 "Logit duyarlılık ile logit özgüllük korelasyonu = %.2f. Güçlü negatif korelasyon eşik etkisini düşündürür (çalışmaların duyarlılık ve özgüllük arasında denge kurması)."
-            ],
-            "Correlation CIs use the Fisher z transformation with the Spearman variance of Bonett & Wright (2000); the CI of the mean correlation uses the smallest number of pairs and is conservative. Coverage falls below 95% when r is above about 0.97.": [
-                "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z dönüşümünü kullanır; ortalama korelasyonun GA'sı en küçük çift sayısını kullanır ve konservatiftir. r yaklaşık 0.97'nin üzerinde olduğunda kapsama oranı %95'in altına düşer."
-            ],
-            "Correlation CIs use the Fisher z transformation with the Spearman variance of Bonett & Wright (2000). Coverage falls below 95% when r is above about 0.97.": [
-                "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z dönüşümünü kullanır. r yaklaşık 0.97'nin üzerinde olduğunda kapsama oranı %95'in altına düşer."
             ],
             "Correlation could not be estimated with the available data.": [
                 "Mevcut verilerle korelasyon tahmin edilemedi."
@@ -3597,6 +3582,9 @@
             ],
             "Descriptive measure of patient concentration per unit of observation time (not an event incidence rate)": [
                 "Gözlem süresi birimi başına hasta yoğunluğunun betimsel ölçümü (bir olay insidans oranı değildir)"
+            ],
+            "Descriptive only: fewer than 10 studies": [
+                "Yalnızca betimsel: 10'dan az çalışma"
             ],
             "Descriptive only. Time is split by best recorded response (unconfirmed; see the notices), which a patient can only achieve by living long enough to be assessed, so responders accumulate more follow-up by construction (guarantee-time bias). These rows must not be read as a survival benefit of responding: use a landmark analysis or treat response as a time-dependent covariate.": [
                 "Yalnızca tanımlayıcıdır. Süre, kaydedilen en iyi yanıta (doğrulanmamış; bildirimlere bakın) göre bölünür; bu yanıta ancak değerlendirilecek kadar uzun yaşayan bir hasta ulaşabilir, bu yüzden yanıt verenler yapı gereği daha fazla takip süresi biriktirir (garanti süresi yanlılığı). Bu satırlar yanıt vermenin bir sağkalım yararı olarak okunmamalıdır: bir landmark analizi kullanın ya da yanıtı zamana bağlı bir ortak değişken olarak ele alın."
@@ -5203,6 +5191,9 @@
             "Mean Bias (mean of regions - reference)": [
                 "Ortalama Yanlılık (bölgelerin ortalaması - referans)"
             ],
+            "Mean bias uses only cases with a reference and every selected region, with at least %d such cases required per compartment.": [
+                "Ortalama yanlılık, yalnızca referans ve seçili bölgelerin tümü ölçülmüş olgular üzerinden hesaplanır. Her bölme için bu koşulu sağlayan en az %d olgu gerekir."
+            ],
             "Mean Biomarker Value": [
                 "Ortalama Biyobelirteç Değeri"
             ],
@@ -6033,6 +6024,9 @@
             ],
             "No variability in the data: every measurement has the same value, so there is nothing to decompose.": [
                 "Veride değişkenlik yok: her ölçüm aynı değere sahip, bu nedenle ayrıştırılacak bir şey yok."
+            ],
+            "No verdict is given with only %d studies. A single study can drive the slope, and the test has low power. Read the statistic as descriptive only.": [
+                "Yalnızca %d çalışma olduğunda asimetri hakkında bir sonuca varılmaz. Tek bir çalışma eğimi belirleyebilir ve testin gücü düşüktür. İstatistiği yalnızca betimsel olarak yorumlayın."
             ],
             "No verdict is given: %.0f%% of the studies have a zero cell. Above a quarter, the continuity correction the test needs can produce funnel asymmetry by itself - in this module's null simulations up to 42%% of meta-analyses at 80%% zero-cell studies, against a nominal 5%% - so the verdict is withheld as a precaution. Read the statistic as descriptive only.": [
                 "Karar bildirilmez: çalışmaların %%%.0f kadarında sıfır hücre vardır. Dörtte birin üzerinde, testin gerektirdiği süreklilik düzeltmesi kendi başına huni asimetrisi üretebilir - bu modülün sıfır hipotezi simülasyonlarında, sıfır hücreli çalışma oranı %%80 iken meta-analizlerin %%42 kadarında, beklenen %%5'e karşı - bu nedenle karar önlem olarak bildirilmez. İstatistiği yalnızca betimleyici olarak okuyun."
@@ -6886,8 +6880,17 @@
             "Pooled sensitivity and specificity estimates are unavailable; predictive values cannot be computed.": [
                 "Birleştirilmiş duyarlılık ve özgüllük tahminleri yok; öngörü değerleri hesaplanamaz."
             ],
+            "Pooled sensitivity of %s%% corresponds to about %.0f negative results per 100 people with disease.": [
+                "Birleştirilmiş duyarlılık %s%% olduğunda hastalığı olan her 100 kişide yaklaşık %.0f negatif sonuç beklenir."
+            ],
+            "Pooled sensitivity of %s%% corresponds to about %.0f positive results per 100 people with disease.": [
+                "Birleştirilmiş duyarlılık %s%% olduğunda hastalığı olan her 100 kişide yaklaşık %.0f pozitif sonuç beklenir."
+            ],
             "Pooled Specificity": [
                 "Havuzlanmış Özgüllük"
+            ],
+            "Pooled specificity of %s%% corresponds to about %.0f positive results per 100 people without disease.": [
+                "Birleştirilmiş özgüllük %s%% olduğunda hastalığı olmayan her 100 kişide yaklaşık %.0f pozitif sonuç beklenir."
             ],
             "Pooled Test Performance": [
                 "Birleştirilmiş Test Performansı"
@@ -7063,6 +7066,9 @@
             "Proportional-hazards SROC coefficients are empty": [
                 "Orantılı tehlikeler SROC katsayıları boş"
             ],
+            "Proportional-hazards SROC curve below the diagonal": [
+                "Orantılı tehlikeler SROC eğrisi köşegenin altında"
+            ],
             "Proportional-hazards SROC fitting error: %s": [
                 "Orantılı tehlikeler SROC uyum hatası: %s"
             ],
@@ -7074,9 +7080,6 @@
             ],
             "Proportional-hazards SROC model did not converge": [
                 "Orantılı tehlikeler SROC modeli yakınsamadı"
-            ],
-            "Proportional-hazards SROC model does not fit": [
-                "Orantılı tehlikeler SROC modeli uygun değil"
             ],
             "Proportional-hazards SROC model failed": [
                 ""
@@ -7498,14 +7501,8 @@
             "Region '%s' differs from region '%s' by %s on average (%s%% of their mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
                 "'%s' bölgesi, '%s' bölgesinden ortalama %s farklıdır (iki bölgenin ortalamasının %%%s kadarı, %%%s GA %%%s ile %%%s); farkın %%%s marjını aştığı gösterilmiştir."
             ],
-            "Region '%s' differs from region '%s' by exactly %s in every case (%s%% of their mean).": [
-                "'%s' bölgesi, her vakada '%s' bölgesinden tam olarak %s farklıdır (iki bölgenin ortalamasının %%%s kadarı)."
-            ],
             "Region '%s' differs from the reference by %s on average (%s%% of the reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
                 "'%s' bölgesi, referanstan ortalama %s farklıdır (referans ortalamasının %%%s kadarı, %%%s GA %%%s ile %%%s); farkın %%%s marjını aştığı gösterilmiştir."
-            ],
-            "Region '%s' differs from the reference by exactly %s in every case (%s%% of the reference mean).": [
-                "'%s' bölgesi, her vakada referanstan tam olarak %s farklıdır (referans ortalamasının %%%s kadarı)."
             ],
             "Region '%s' differs systematically from every other region by more than the %s%% margin, while the other regions agree; the regions cannot be used interchangeably.": [
                 "'%s' bölgesi diğer tüm bölgelerden %%%s marjından daha fazla sistematik olarak farklıdır, diğer bölgeler ise birbiriyle uyumludur; bölgeler birbirinin yerine kullanılamaz."
@@ -8170,8 +8167,8 @@
             "Single linkage (nearest neighbor)": [
                 "Tek Bağlantı (En Yakın Komşu)"
             ],
-            "Single regions of a case differ by about %s%% (root-mean-square within-case CV). Averaging several regions per case reduces this by about the square root of their number.": [
-                "Bir vakanın tek tek bölgeleri yaklaşık %%%s farklılık gösterir (vaka içi CV'nin karesel ortalaması). Vaka başına birkaç bölgenin ortalamasının alınması bu değeri yaklaşık olarak bölge sayısının kareköküne böler."
+            "Single regions of a case differ by about %s%% (root-mean-square within-case CV). Averaging equally precise regions can reduce independent random regional errors. Shared errors and systematic offsets can persist.": [
+                "Bir olgunun tek tek bölgeleri yaklaşık %s%% farklılık gösterir (olgu içi varyasyon katsayısının kareler ortalamasının karekökü). Eşit kesinlikteki bölgelerin ortalaması, birbirinden bağımsız rastgele bölgesel hataları azaltabilir. Ortak hatalar ve sistematik sapmalar devam edebilir."
             ],
             "Single-lesion assumption": [
                 "Tek lezyon varsayımı"
@@ -8689,23 +8686,23 @@
             "Synthetic data, 15 patients: tumor measurements in mm at months 0, 2, 4 and 6. Raw-measurement input, spider plot, time to response and duration of response.": [
                 ""
             ],
-            "Synthetic data, 180 specimens from 90 clustered patients scored by three readers (numeric scores, ordered grades, binary and indeterminate calls) with a binary reference for clinical-cutoff agreement and accuracy.": [
-                ""
+            "Synthetic data, 180 specimens from 90 clustered patients scored by three readers (numeric scores, ordered grades, binary and indeterminate calls) with a binary reference. Three saved analyses cover numeric and ordinal cutoffs and binary calls with a nondiagnostic category.": [
+                "Kümelenmiş 90 hastadan alınan 180 örneklik sentetik veri. Üç okuyucu sayısal puan, sıralı derece, ikili veya belirsiz sonuç kaydetmiştir. İkili bir referans vardır. Kayıtlı üç analiz, sayısal ve sıralı eşikleri ve tanı konulamayan bir kategori içeren ikili sonuçları gösterir."
             ],
             "Synthetic data, 20 patients: best percent change from baseline in two treatment arms. Response categories, ORR and DCR by arm.": [
                 ""
             ],
-            "Synthetic data, 20 patients: timelines in months, best response, four milestone times and an event column. ORR, DCR and observed follow-up.": [
-                ""
+            "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, ultrasound 6): REML pooling with an exploratory meta-regression and a separate fixed-effects fit with 90% intervals.": [
+                "Görüntüleme yöntemi değişkeni bulunan 20 sentetik çalışma (5 BT, 9 MRG, 6 ultrason). Keşif amaçlı meta-regresyonla birlikte REML birleştirmesi ve %90 aralıkları kullanan ayrı bir sabit etkiler modeli gösterilir."
             ],
-            "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, ultrasound 6): bivariate pooling, heterogeneity and an exploratory meta-regression.": [
-                ""
+            "Synthetic data, 50 cases: percent positive cells in a whole-section reference, four biopsies and a spatial compartment. Compare analyses with and without a reference.": [
+                "Pozitif hücre yüzdesi için 50 sentetik olgu. Tam kesit referansı, dört biyopsi ve bir mekânsal bölme içerir. Referanslı ve referanssız analizleri karşılaştırın."
             ],
-            "Synthetic data, 50 cases: percent positive cells in a whole-section reference, four biopsies and a spatial compartment.": [
-                ""
+            "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic style clustering, plus a two-reader quadratic weighted kappa.": [
+                "On iki patolog (A–L) tarafından değerlendirilen 80 sentetik endometrium patolojisi olgusu ve bir uzman referans tanısı (benign, EIN, adenokarsinom). Çok değerlendiricili kappa, uzlaşı puanı, tanı tarzı kümelemesi ve iki değerlendiricili karesel ağırlıklı kappa örnekleri içerir."
             ],
-            "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic style clustering.": [
-                ""
+            "Synthetic timelines for 20 patients. Compare four milestone columns and observed follow-up with event markers, explicitly coded Yes/No status, and reverse Kaplan–Meier follow-up.": [
+                "20 hasta için sentetik zaman çizelgeleri. Dört dönüm noktası sütununu, olay işaretleriyle gözlenen takibi, açıkça Evet/Hayır olarak kodlanan durumu ve ters Kaplan–Meier takip özetini karşılaştırın."
             ],
             "Systematic bias assessment between methods": [
                 "Yöntemler arası sistematik yanlılık değerlendirmesi"
@@ -8727,9 +8724,6 @@
             ],
             "Systematic differences could not be expressed relative to the comparison because its mean is near zero; see the Sampling Bias Analysis table.": [
                 "Karşılaştırmanın ortalaması sıfıra yakın olduğundan sistematik farklar karşılaştırmaya göre ifade edilemedi; Örnekleme Yanlılığı Analizi tablosuna bakınız."
-            ],
-            "Systematic differences from the reference measurement were assessed for each region, and for the mean of all regions, with paired t-tests (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when a CI adjusted for the number of comparisons (Bonferroni) lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
-                "Referans ölçümünden sistematik farklar, her bölge ve tüm bölgelerin ortalaması için eşleştirilmiş t-testleri (%%95 GA ile ortalama fark) ve Bland-Altman %%95 uyum sınırları ile değerlendirildi. Referans ortalamasının %%%s kadarı olan bir marj ile, bir farkın %%90 GA'sı marj içinde kaldığında fark dışlandı (iki tek yönlü test), karşılaştırma sayısına göre düzeltilmiş bir GA (Bonferroni) tamamen marjın ötesinde kaldığında ise fark önemli kabul edildi; yüzde farkın GA'ları, referans ortalamasındaki belirsizliği hesaba katan Fieller aralıklarıdır."
             ],
             "Systematic differences from the reference measurement were assessed with a paired t-test (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when its 95%% CI lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
                 ""
@@ -8824,9 +8818,6 @@
             "The bivariate model did not converge, so no pooled estimates are reported.": [
                 "İki değişkenli model yakınsamadı, bu nedenle birleştirilmiş tahmin raporlanmaz."
             ],
-            "The bivariate model gives no usable curve here either; if most study points also fall below the diagonal, check the TP/FP/FN/TN column assignment.": [
-                "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma noktalarının çoğu da köşegenin altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
-            ],
             "The bivariate model gives no usable curve here either; if the studies are very heterogeneous, consider restricting the study set.": [
                 "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışmalar çok heterojense çalışma kümesini kısıtlamayı düşünün."
             ],
@@ -8890,6 +8881,9 @@
             "The CIs of the percentage difference are Fieller intervals for the ratio of means, which allow for the uncertainty in the comparison mean.": [
                 "Yüzde farkın GA'ları, ortalamaların oranı için Fieller aralıklarıdır; karşılaştırma ortalamasındaki belirsizliği hesaba katarlar."
             ],
+            "The confidence interval uses Fisher z with the Spearman variance of Bonett & Wright (2000). The interval is approximate and is omitted at perfect rank correlation.": [
+                "Güven aralığı, Bonett ve Wright (2000) Spearman varyansıyla Fisher z dönüşümü kullanılarak hesaplanır. Aralık yaklaşıktır ve sıra korelasyonu mükemmel olduğunda gösterilmez."
+            ],
             "The correlation and CV thresholds you set are met, every region's correlation reaches the correlation threshold as a point estimate, and the average difference of every comparison was shown to lie within your margin (90% CI inside it); a difference that changes with the level must also lie within it at both ends of the range. If the thresholds are met on average but a region falls short or a difference was not ruled out, the verdict is 'met, not confirmed'. Either way this is average agreement: individual cases can differ by as much as the limits of agreement.": [
                 "Belirlediğiniz korelasyon ve CV eşikleri karşılanıyor, her bölgenin korelasyonu nokta tahmini olarak korelasyon eşiğine ulaşıyor ve her karşılaştırmanın ortalama farkının marjınız içinde olduğu gösterildi (%90 GA marjın içinde); düzeyle değişen bir fark aralığın her iki ucunda da marjın içinde olmalıdır. Eşikler ortalamada karşılanıyor ama bir bölge eşiğin altında kalıyor ya da bir fark dışlanamıyorsa karar 'karşılandı, doğrulanmadı' olur. Her iki durumda da bu ortalama uyumdur: tek tek olgular uyum sınırları kadar farklı olabilir."
             ],
@@ -8935,6 +8929,9 @@
             "The dataset contains no rows. Add data (or clear the active filter) and re-run.": [
                 "Veri seti satır içermiyor. Veri ekleyin (veya etkin filtreyi temizleyin) ve yeniden çalıştırın."
             ],
+            "The diagnostic odds ratio divides the positive likelihood ratio by the negative likelihood ratio. A value of 1 means equal odds of a positive result in people with and without disease. Values above 1 favor the expected test direction. Different sensitivity and specificity pairs can yield the same DOR, so read the two accuracy measures alongside it.": [
+                "Tanısal odds oranı, pozitif olabilirlik oranının negatif olabilirlik oranına bölünmesiyle hesaplanır. Değerin 1 olması, hastalığı olan ve olmayan kişilerde pozitif sonuç oddsunun aynı olduğunu gösterir. 1'in üzerindeki değerler testin beklenen yönünü destekler. Farklı duyarlılık ve özgüllük çiftleri aynı tanısal odds oranını verebilir. Bu nedenle oranı her iki doğruluk ölçüsüyle birlikte yorumlayın."
+            ],
             "The disease-control row is absent because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
                 "Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan hastalık kontrol satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
@@ -8965,8 +8962,14 @@
             "The expected width at the current size is blank because fewer than 2 cases have every measurement.": [
                 "Tüm ölçümlere sahip vaka sayısı 2'den az olduğundan mevcut büyüklükteki beklenen genişlik boş bırakılmıştır."
             ],
+            "The false-positive share among positive results depends on disease prevalence as well as sensitivity and specificity.": [
+                "Pozitif sonuçlar arasındaki yanlış pozitiflerin payı, duyarlılık ve özgüllüğün yanı sıra hastalık prevalansına da bağlıdır."
+            ],
             "The fitted proportional-hazards accuracy parameter theta is non-positive, which lies outside the Lehmann family domain (theta > 0), so the SROC area under the curve is not reported.": [
                 ""
+            ],
+            "The fitted proportional-hazards SROC curve is below the chance diagonal (AUC %.2f). Compare its direction with the observed study points. If both lie below the diagonal, check the count assignments and the expected direction of the test. If the curve and the studies disagree, the model may fit poorly.": [
+                "Uyumlanan orantılı tehlikeler SROC eğrisi şans köşegeninin altındadır (eğri altı alan %.2f). Eğrinin yönünü gözlenen çalışma noktalarıyla karşılaştırın. Eğri ve noktalar köşegenin altındaysa sütun atamalarını ve testin beklenen yönünü kontrol edin. Eğriyle çalışma noktaları uyuşmuyorsa model veriye iyi uymayabilir."
             ],
             "The fixed-effect method assumes a single common sensitivity and specificity across studies. It produces no prediction interval, no SROC prediction region and no heterogeneity warning, and its confidence intervals do not include between-study variability. Use it only when a common sensitivity and specificity are substantively justified, not merely because a heterogeneity test is non-significant. REML remains the default.": [
                 "Sabit etki yöntemi tüm çalışmalarda tek ortak duyarlılık ve özgüllük varsayar. Öngörü aralığı, SROC öngörü bölgesi veya heterojenlik uyarısı üretmez; güven aralıkları çalışmalar arası değişkenliği içermez. Yalnızca ortak duyarlılık ve özgüllük varsayımı bilimsel olarak gerekçelendirilebiliyorsa kullanın; yalnızca heterojenlik testinin anlamlı olmaması yeterli değildir. Varsayılan yöntem REML olmaya devam eder."
@@ -9058,14 +9061,14 @@
             "The mean of all regions differs from the reference by %s on average (%s%% of the reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the %s%% margin.": [
                 "Tüm bölgelerin ortalaması referanstan ortalama %s farklıdır (referans ortalamasının %%%s kadarı, %%%s GA %%%s ile %%%s); farkın %%%s marjını aştığı gösterilmiştir."
             ],
-            "The mean of all regions differs from the reference by exactly %s in every case (%s%% of the reference mean).": [
-                "Tüm bölgelerin ortalaması her vakada referanstan tam olarak %s farklıdır (referans ortalamasının %%%s kadarı)."
-            ],
             "The mean of all regions differs from the reference by exactly the same amount in every case (%s%% of the reference mean); with no variation between cases its precision cannot be estimated, so agreement within the %s%% margin was not demonstrated.": [
                 "Tüm bölgelerin ortalaması her vakada referanstan tam olarak aynı miktarda farklıdır (referans ortalamasının %%%s kadarı); vakalar arasında değişkenlik olmadığından bu farkın kesinliği tahmin edilemez, bu nedenle %%%s marjı içinde uyum gösterilmedi."
             ],
             "The mean of all regions equalled the reference in every case; with no variation between cases the precision of that agreement cannot be estimated, so agreement within the %s%% margin was not demonstrated.": [
                 ""
+            ],
+            "The mean of all regions is compared with the reference only where every selected region was measured. %d case(s) lacked at least one region; %d case(s) qualify.": [
+                "Tüm bölgelerin ortalaması, yalnızca seçili bölgelerin tamamı ölçülmüş olgularda referansla karşılaştırılır. %d olguda en az bir bölge eksik, %d olgu karşılaştırmaya uygun."
             ],
             "The mean of all regions is offset from the reference by more than the %s%% margin, although no single region is materially offset on its own.": [
                 "Tek başına hiçbir bölge önemli ölçüde sapmasa da tüm bölgelerin ortalaması referanstan %%%s marjından daha fazla sapmaktadır."
@@ -9112,11 +9115,11 @@
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
+            "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
+                "Karşılaştırma ortalaması sıfırdan ayırt edilemediğinde veya eşleştirilmiş oranda artık değişkenlik bulunmadığında yüzde fark için güven aralığı hesaplanamaz. Böyle bir fark hakkında kesin sonuca varılamaz."
+            ],
             "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
                 "Havuzlanmış duyarlılık (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle kaçırılan hasta sayısına çevrilmez."
-            ],
-            "The pooled sensitivity and specificity above are unaffected. Use the bivariate model and its SROC curve instead. If the pooled pair above is also below chance, check the TP/FP/FN/TN column assignment.": [
-                "Yukarıdaki birleştirilmiş duyarlılık ve özgüllük etkilenmez. Bunun yerine iki değişkenli modeli ve onun SROC eğrisini kullanın. Yukarıdaki birleştirilmiş değerler de şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
             ],
             "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
                 "Havuzlanmış özgüllük (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış pozitif bildirmiyor; bu nedenle yanlış alarm sayısına çevrilmez."
@@ -9124,11 +9127,8 @@
             "The prediction interval spans a wide range of accuracy (sensitivity %.0f%%-%.0f%%, specificity %.0f%%-%.0f%%). A single pooled sensitivity and specificity may not usefully describe this body of evidence: studies differ more than sampling error explains, commonly because of differing positivity thresholds, patient spectrum or reference standards. Prefer the SROC curve and the prediction region over the pooled point, and investigate the source of heterogeneity before applying these figures to your own practice.": [
                 "Tahmin aralığı geniş bir doğruluk aralığını kapsar (duyarlılık %%%.0f-%%%.0f, özgüllük %%%.0f-%%%.0f). Tek bir havuzlanmış duyarlılık ve özgüllük bu kanıt gövdesini yararlı bir şekilde tanımlamayabilir: çalışmalar örnekleme hatasının açıkladığından daha fazla farklılaşmaktadır; bu durum genellikle farklı pozitiflik eşik değerleri, hasta spektrumu veya referans standartlardan kaynaklanır. Havuzlanmış nokta yerine SROC eğrisini ve tahmin bölgesini tercih edin ve bu rakamları kendi uygulamanıza aktarmadan önce heterojenliğin kaynağını araştırın."
             ],
-            "The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall discrimination.": [
-                "Orantılı tehlikeler SROC EAA değeri %.2f'dir (< 0.70); bu zayıf genel ayırt ediciliği gösterir."
-            ],
-            "The proportional-hazards SROC curve falls below the diagonal (area %.2f, below 0.5). This means the Lehmann family used by this model does not describe these studies; it is not evidence that the test performs worse than chance.": [
-                "Orantılı tehlikeler SROC eğrisi köşegenin altına düşer (alan %.2f, 0,5'ten küçük). Bu, modelin Lehmann ailesinin çalışmaları tanımlamadığını gösterir; testin şanstan kötü olduğu kanıtı değildir."
+            "The proportional-hazards SROC AUC is %.2f (below 0.70). Check the study points and the sensitivity and specificity at clinically relevant thresholds.": [
+                "Orantılı tehlikeler SROC modelinde eğri altı alan %.2f (0,70'in altında). Çalışma noktalarını ve klinik açıdan anlamlı eşiklerdeki duyarlılık ve özgüllüğü inceleyin."
             ],
             "The proportional-hazards SROC model could not be completed (%s). Other results are unaffected.": [
                 ""
@@ -9159,6 +9159,9 @@
             ],
             "The reference has the same value in every case, so these differences compare the regions with one fixed number; none is judged material.": [
                 "Referans her vakada aynı değere sahiptir, bu nedenle bu farklar bölgeleri tek bir sabit sayıyla karşılaştırır; hiçbiri önemli olarak değerlendirilmez."
+            ],
+            "The reference must be a separate column from the reader ratings.": [
+                "Referans, değerlendirici puanlarından ayrı bir sütunda bulunmalıdır."
             ],
             "The reference variable '%s' has no values in the cases that have regional measurements. Remove it to run an inter-regional analysis, or check the data.": [
                 "'%s' referans değişkeninin, bölgesel ölçümleri olan vakalarda hiç değeri yoktur. Bölgeler arası analiz çalıştırmak için bu değişkeni kaldırınız veya veriyi kontrol ediniz."
@@ -9394,9 +9397,6 @@
             "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
                 "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin veya çalışmalar çok heterojense çalışma kümesini kısıtlamayı düşünün."
             ],
-            "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; if its pooled pair is also below chance, check the TP/FP/FN/TN column assignment.": [
-                "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele etkiler modeli' seçeneğini işaretleyin; onun birleştirilmiş değerleri de şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
-            ],
             "Tick Clinical interpretation under Output Options for the full assessment.": [
                 "Tam değerlendirme için Çıktı Seçenekleri altında Klinik yorum seçeneğini işaretleyin."
             ],
@@ -9558,6 +9558,9 @@
             ],
             "Too few cases to split into more than one case group.": [
                 ""
+            ],
+            "Too few cases with every selected region": [
+                "Seçili bölgelerin tamamı ölçülmüş olgu sayısı yetersiz"
             ],
             "Too few complete cases for bootstrap stability (need at least 4)": [
                 ""
@@ -10069,6 +10072,9 @@
             "When reporting your meta-analysis results, include:": [
                 "Meta-analiz sonuçlarını bildirirken şunları dahil edin:"
             ],
+            "When the recorded difference is identical in every case, the raw difference has no p-value, effect size, confidence interval or limits of agreement. An identical difference is never ruled out. A nonzero constant offset is material only if the adjusted percentage interval exceeds the margin and the casewise offsets consistently exceed it at the adjusted sign-test level.": [
+                "Kaydedilen fark her olguda aynıysa ham fark için p-değeri, etki büyüklüğü, güven aralığı ve uyum sınırları hesaplanamaz. Sabit bir fark dışlanamaz. Sıfırdan farklı sabit bir sapma, yalnızca düzeltilmiş yüzde fark aralığı marjı aşıyorsa ve olgu bazındaki sapmalar düzeltilmiş işaret testi düzeyinde tutarlı biçimde aynı marjı aşıyorsa önemli kabul edilir."
+            ],
             "When to Use Swimmer Plots": [
                 "Yüzücü Grafikleri Ne Zaman Kullanılır"
             ],
@@ -10081,14 +10087,8 @@
             "When using raw tumor measurements, a time variable is essential to:": [
                 "Ham tümör ölçümlerini kullanırken, bir zaman değişkeni şu amaçlar için gereklidir:"
             ],
-            "Where every case differs by exactly the same amount, the precision of that difference cannot be estimated: no p-value, effect size, CI or limits of agreement are reported, and the difference is never ruled out. It is called material only when every case lies beyond the margin in the same direction and there are enough cases for a sign test at the adjusted level.": [
-                "Her vakanın tam olarak aynı miktarda farklı olduğu durumlarda bu farkın kesinliği tahmin edilemez: p-değeri, etki büyüklüğü, GA veya uyum sınırları raporlanmaz ve fark asla dışlanmaz. Fark ancak her vaka aynı yönde marjın ötesindeyse ve düzeltilmiş düzeyde bir işaret testi için yeterli vaka varsa önemli kabul edilir."
-            ],
-            "Where more than a quarter of the studies have a zero cell, no verdict is reported, as a precaution: the continuity correction the test needs can produce asymmetry by itself (up to 42% of null meta-analyses at 80% zero-cell studies in this module's simulations). The test always uses the raw counts, so the Zero-Cell Correction option does not change this": [
-                "Çalışmaların dörtte birinden fazlasında sıfır hücre varsa önlem olarak hiçbir karar bildirilmez: testin gerektirdiği süreklilik düzeltmesi kendi başına asimetri üretebilir (bu modülün simülasyonlarında, sıfır hücreli çalışma oranı %80 iken sıfır hipotezi altındaki meta-analizlerin %42 kadarında). Test her zaman ham sayımları kullanır, bu nedenle Sıfır Hücre Düzeltmesi seçeneği bunu değiştirmez"
-            ],
-            "Where the slope was shown, the limits of agreement, which assume a difference that does not change with the level, are too wide in the middle of the range and too narrow at its ends.": [
-                "Eğimin gösterildiği yerlerde, düzeye göre değişmeyen bir fark varsayan uyum sınırları aralığın ortasında fazla geniş, uçlarında ise fazla dardır."
+            "Where the slope was shown, the pooled limits of agreement do not give 95% coverage at each measurement level. Level-specific agreement needs a model for the mean and spread of the differences.": [
+                "Eğim gösterildiğinde, birleştirilmiş uyum sınırları her ölçüm düzeyinde %95 kapsama sağlamaz. Düzeye özgü uyum için farkların ortalamasını ve yayılımını modellemek gerekir."
             ],
             "Whether a difference changed with the level (proportional bias) was assessed by regressing it on each of the two regions compared and on their mean, with heteroscedasticity-robust standard errors (Bland & Altman 1999); because measurement error alone tilts the slope on one region downwards and on the other upwards, a difference was considered to change with the level only when all three slopes differed from zero in the same direction (p below 0.05 divided by the number of comparisons) (Krouwer 2008). Such a difference was judged at the 5th and 95th percentiles of the mean of the two regions and was considered ruled out only if it lay within the margin at both.": [
                 "Bir farkın düzeyle değişip değişmediği (orantısal yanlılık), fark karşılaştırılan iki bölgenin her birine ve ortalamalarına göre değişen varyansa dayanıklı standart hatalarla regresyona sokularak değerlendirildi (Bland & Altman 1999); yalnızca ölçüm hatası eğimi bir bölgeye göre aşağı, diğerine göre yukarı eğdiği için bir fark, ancak üç eğim de aynı yönde sıfırdan farklı olduğunda (p, 0,05'in karşılaştırma sayısına bölümünden küçük) düzeyle değişiyor kabul edildi (Krouwer 2008). Böyle bir fark, iki bölgenin ortalamasının 5. ve 95. yüzdeliklerinde değerlendirildi ve ancak her ikisinde de sınırın içinde kaldığında dışlanmış kabul edildi."
@@ -10120,9 +10120,6 @@
             "Width of bars in waterfall plot.": [
                 "Şelale grafiğindeki çubukların genişliği."
             ],
-            "With %s%% sensitivity, approximately %.0f out of 100 diseased patients will be correctly identified.": [
-                "%%%s duyarlılık ile, hastalıklı 100 hastadan yaklaşık %.0f tanesi doğru olarak tanımlanacaktır."
-            ],
             "With %s%% sensitivity, this test will detect %.0f out of 1,000 patients with disease, missing only %.0f.": [
                 "%%%s duyarlılıkla bu test, hastalığı olan her 1.000 hastadan %.0f tanesini saptar ve yalnızca %.0f tanesini kaçırır."
             ],
@@ -10131,12 +10128,6 @@
             ],
             "With %s%% sensitivity, this test will miss fewer than 1 in 1,000 patients with disease.": [
                 "%%%s duyarlılıkla bu test, hastalığı olan her 1.000 hastadan 1'inden azını kaçıracaktır."
-            ],
-            "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed.": [
-                "%%%s duyarlılık ile, hastalıklı 100 hastadan %.0f kadarı kaçırılabilir."
-            ],
-            "With %s%% specificity, approximately %.0f out of 100 healthy individuals will be correctly classified.": [
-                "%%%s özgüllük ile, sağlıklı 100 bireyden yaklaşık %.0f tanesi doğru olarak sınıflandırılacaktır."
             ],
             "With %s%% specificity, fewer than 1 in 1,000 healthy individuals will test positive (false alarms).": [
                 "%%%s özgüllükle, her 1.000 sağlıklı bireyden 1'inden azı pozitif sonuç verecektir (yanlış alarm)."
@@ -10147,23 +10138,17 @@
             "With %s%% specificity, only %.0f out of 100 healthy individuals will test positive (false alarms).": [
                 "%%%s özgüllük ile, sağlıklı 100 bireyden yalnızca %.0f tanesi pozitif test sonucu verecektir (yanlış alarmlar)."
             ],
-            "With %s%% specificity, up to %.0f out of 100 healthy individuals may test positive.": [
-                "%%%s özgüllük ile, sağlıklı 100 bireyden %.0f kadarı pozitif test sonucu verebilir."
-            ],
             "With a 2-category reference standard, macro-averaged sensitivity and specificity are both equal to balanced accuracy ((Sensitivity + Specificity) / 2), because no positive class is declared in standard mode. For disease-positive sensitivity and specificity, switch Reader Workflow to Binary ratings and specify explicit positive and negative labels.": [
                 ""
             ],
             "With a margin of %s%% of the comparison mean, a difference is ruled out when its 90%% CI lies within the margin (two one-sided tests) and shown to be material when its 95%% CI lies entirely beyond the margin; otherwise it is inconclusive. The p-value tests against zero.": [
                 ""
             ],
+            "With fewer than 10 studies, or when more than a quarter of the studies have a zero cell, Deeks' statistic is descriptive only. Sparse counts may create apparent asymmetry after continuity correction. The test starts from the raw counts and applies its own correction, independent of the Zero-Cell Correction option.": [
+                "Çalışma sayısı 10'dan azsa veya çalışmaların dörtte birinden fazlasında sıfır hücre varsa Deeks istatistiği yalnızca betimsel olarak yorumlanır. Seyrek sayımlar, süreklilik düzeltmesi sonrasında görünürde asimetri oluşturabilir. Test ham sayımları kullanır ve Sıfır Hücre Düzeltmesi seçeneğinden bağımsız olarak kendi düzeltmesini uygular."
+            ],
             "With only %d patients these estimates are exploratory: the confidence intervals are wide and the rates should not be read as precise.": [
                 "Yalnızca %d hastada bu tahminler keşifseldir; güven aralıkları geniştir ve oranlar kesin kabul edilmemelidir."
-            ],
-            "With only %d studies the test is fragile: a single small study can drive the slope, so confirm the asymmetry visually on the funnel plot before acting on it.": [
-                "Yalnızca %d çalışmada test kırılgandır: tek küçük çalışma eğimi belirleyebilir. Karar vermeden önce asimetriyi huni grafiğinde görsel olarak doğrulayın."
-            ],
-            "With only %d studies the test is underpowered (at least 10 are usually required), so a non-significant result does not establish that publication bias is absent.": [
-                "Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının olmadığını kanıtlamaz."
             ],
             "With only 1 patient these estimates are exploratory: the confidence intervals are wide and the rates should not be read as precise.": [
                 "Yalnızca 1 hasta olduğundan bu tahminler keşif amaçlıdır: güven aralıkları geniştir ve oranlar kesin olarak okunmamalıdır."

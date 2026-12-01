@@ -31,7 +31,7 @@ Optional variance components, sample-size planning for ICC precision
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -288,19 +288,18 @@ methodological considerations</p></dd>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">'ihcheterogeneity_test'</span>, package <span class="op">=</span> <span class="st">'OncoPath'</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="co"># Three regional Ki67 scores against the whole-section score</span></span></span>
-<span class="r-in"><span><span class="fu">ihcheterogeneity</span><span class="op">(</span></span></span>
-<span class="r-in"><span>    data <span class="op">=</span> <span class="va">ihcheterogeneity_test</span>,</span></span>
-<span class="r-in"><span>    wholesection <span class="op">=</span> <span class="st">'wholesection'</span>,</span></span>
-<span class="r-in"><span>    biopsy1 <span class="op">=</span> <span class="st">'biopsy1'</span>,</span></span>
-<span class="r-in"><span>    biopsy2 <span class="op">=</span> <span class="st">'biopsy2'</span>,</span></span>
-<span class="r-in"><span>    biopsy3 <span class="op">=</span> <span class="st">'biopsy3'</span>,</span></span>
-<span class="r-in"><span>    bias_margin <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
-</code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="co"># \donttest{</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">'ihcheterogeneity_test'</span>, package <span class="op">=</span> <span class="st">'OncoPath'</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Three regional Ki67 scores against the whole-section score</span></span>
+<span><span class="fu">ihcheterogeneity</span><span class="op">(</span></span>
+<span>    data <span class="op">=</span> <span class="va">ihcheterogeneity_test</span>,</span>
+<span>    wholesection <span class="op">=</span> <span class="st">'wholesection'</span>,</span>
+<span>    biopsy1 <span class="op">=</span> <span class="st">'biopsy1'</span>,</span>
+<span>    biopsy2 <span class="op">=</span> <span class="st">'biopsy2'</span>,</span>
+<span>    biopsy3 <span class="op">=</span> <span class="st">'biopsy3'</span>,</span>
+<span>    bias_margin <span class="op">=</span> <span class="fl">5</span><span class="op">)</span></span>
+<span><span class="co"># }</span></span></code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

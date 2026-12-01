@@ -816,13 +816,6 @@ msgstr ""
 "Her hasta, ilk kaydedilen değerinin grubunda bir kez sayılır. Grup sütununu "
 "kontrol edin."
 
-#: R/swimmerplot.b.R
-msgid ""
-"%d patient(s) have no censoring/event value on their latest episode; the "
-"status from their most recent earlier episode with a recorded value was "
-"carried forward."
-msgstr ""
-
 #: R/waterfall.b.R
 msgid ""
 "%d patient(s) have no timed, measured post-baseline assessment, and some of "
@@ -1170,16 +1163,20 @@ msgid "%s%%, identical in every case"
 msgstr "%%%s, her vakada aynı"
 
 #: R/ihcheterogeneity.b.R
-msgid "%s%%, identical in every case: beyond the %s%% margin"
-msgstr "%%%s, her vakada aynı: %%%s marjının ötesinde"
-
-#: R/ihcheterogeneity.b.R
 msgid ""
 "%s%%, identical in every case: its precision cannot be estimated, so it is "
 "not ruled out at the %s%% margin"
 msgstr ""
 "%%%s, her vakada aynı: kesinliği tahmin edilemez, bu nedenle %%%s marjında "
 "dışlanmaz"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"%s%%, identical raw difference in every case (%s%% CI %s%% to %s%%): beyond "
+"the %s%% margin"
+msgstr ""
+"%s%%, her olguda aynı ham fark (%s%% GA %s%% ile %s%% arası): %s%% sınırının "
+"dışında"
 
 #: R/pathagreement.b.R
 msgid ""
@@ -1473,6 +1470,24 @@ msgstr ""
 "<br><br><strong>Genel Özet:</strong> havuzlanmış duyarlılık (%%%s) ve "
 "havuzlanmış özgüllük (%%%s) her ikisi birden <em>iyi</em> aralığına "
 "ulaşmamaktadır."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<br><br><strong>The pooled positive LR of %s</strong> leaves the post-test "
+"odds of disease unchanged after a positive result."
+msgstr ""
+"<br><br><strong>Birleştirilmiş pozitif olabilirlik oranı %s</strong>, "
+"pozitif sonuç sonrası hastalık oddsunu değiştirmez."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<br><br><strong>The pooled positive LR of %s</strong> lowers the post-test "
+"odds of disease after a positive result. Check the coding and the expected "
+"direction of the test."
+msgstr ""
+"<br><br><strong>Birleştirilmiş pozitif olabilirlik oranı %s</strong>, "
+"pozitif sonuç sonrası hastalık oddsunu düşürür. Kodlamayı ve testin beklenen "
+"yönünü kontrol edin."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -2743,22 +2758,6 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>DOR &lt; 5:</strong> Limited discriminative ability"
-msgstr "<strong>DOR &lt; 5:</strong> Sınırlı ayırt etme gücü"
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR > 25:</strong> Excellent overall discriminative ability"
-msgstr "<strong>DOR > 25:</strong> Mükemmel genel ayırt etme gücü"
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR 10-25:</strong> Good discriminative ability"
-msgstr "<strong>DOR 10-25:</strong> İyi ayırt etme gücü"
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>DOR 5-10:</strong> Moderate discriminative ability"
-msgstr "<strong>DOR 5-10:</strong> Orta ayırt etme gücü"
-
-#: R/diagnosticmeta.b.R
 msgid "<strong>Each Point:</strong> One study in your meta-analysis"
 msgstr "<strong>Her nokta:</strong> Meta-analizdeki bir çalışma"
 
@@ -2948,38 +2947,6 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid "<strong>Individual Studies:</strong> Circles sized by sample size"
 msgstr "<strong>Çalışmalar:</strong> Daire boyutu örneklem büyüklüğünü gösterir"
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> a negative result reduces, but does not "
-"remove, the possibility of disease at this sensitivity."
-msgstr ""
-"<strong>Yorum:</strong> Bu duyarlılık düzeyinde negatif bir sonuç hastalık "
-"olasılığını azaltır ancak tamamen ortadan kaldırmaz."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this sensitivity a substantial "
-"proportion of diseased patients are expected to test negative."
-msgstr ""
-"<strong>Yorum:</strong> Bu duyarlılık düzeyinde hastalıklı hastaların önemli "
-"bir bölümünün negatif sonuç vermesi beklenir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this specificity a large share of "
-"positive results are expected to be false positives."
-msgstr ""
-"<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların büyük bir "
-"kısmının yanlış pozitif olması beklenir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"<strong>Interpretation:</strong> at this specificity an appreciable share of "
-"positive results are expected to be false positives."
-msgstr ""
-"<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların kayda değer "
-"bir kısmının yanlış pozitif olması beklenir."
 
 #: R/pathagreement.b.R
 msgid "<strong>Kappa interpretation (Landis & Koch):</strong>"
@@ -3500,6 +3467,24 @@ msgid ""
 msgstr ""
 "<strong>Teknik yöntem:</strong> Boyama protokolü (örneğin 'automated', "
 "'manual')"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>The pooled negative LR of %s</strong> leaves the post-test odds of "
+"disease unchanged after a negative result."
+msgstr ""
+"<strong>Birleştirilmiş negatif olabilirlik oranı %s</strong>, negatif sonuç "
+"sonrası hastalık oddsunu değiştirmez."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>The pooled negative LR of %s</strong> raises the post-test odds of "
+"disease after a negative result. Check the coding and the expected direction "
+"of the test."
+msgstr ""
+"<strong>Birleştirilmiş negatif olabilirlik oranı %s</strong>, negatif sonuç "
+"sonrası hastalık oddsunu artırır. Kodlamayı ve testin beklenen yönünü "
+"kontrol edin."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -4063,14 +4048,6 @@ msgid ""
 "sensitivity near 100%)."
 msgstr ""
 
-#: R/ihcheterogeneity.b.R
-msgid ""
-"A percentage CI is not available where the comparison mean cannot be "
-"distinguished from zero; such a difference is inconclusive."
-msgstr ""
-"Karşılaştırma ortalamasının sıfırdan ayırt edilemediği durumlarda yüzde GA "
-"hesaplanamaz; böyle bir fark belirsizdir."
-
 #: R/pathagreement.b.R
 msgid ""
 "A percentile interval is shown where the BCa acceleration could not be "
@@ -4105,13 +4082,14 @@ msgstr ""
 msgid ""
 "A single region differs from the reference by about %s%% (root-mean-square "
 "relative difference, which includes any systematic offset). Averaging "
-"several regions per case reduces the random part of this difference by about "
-"the square root of their number."
+"equally precise regions can reduce independent random regional errors. "
+"Shared errors, errors in the reference and systematic offsets can persist."
 msgstr ""
-"Tek bir bölge referanstan yaklaşık %%%s farklıdır (herhangi bir sistematik "
-"sapmayı da içeren kök ortalama kare göreli fark). Vaka başına birkaç "
-"bölgenin ortalamasını almak, bu farkın rastgele kısmını yaklaşık olarak "
-"bölge sayısının karekökü oranında azaltır."
+"Tek bir bölge referanstan yaklaşık %s%% farklıdır (göreli farkın kareler "
+"ortalamasının karekökü, sistematik sapma dahil). Eşit kesinlikteki "
+"bölgelerin ortalaması, birbirinden bağımsız rastgele bölgesel hataları "
+"azaltabilir. Ortak hatalar, referans ölçümündeki hatalar ve sistematik "
+"sapmalar devam edebilir."
 
 #: R/waterfall.b.R
 msgid ""
@@ -4973,6 +4951,26 @@ msgstr ""
 msgid "Available columns:"
 msgstr "Mevcut sütunlar:"
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Available comparisons with the reference used paired t-tests (mean "
+"difference with 95%% CI) and Bland-Altman 95%% limits of agreement. The "
+"comparison with the mean of all regions used cases with every selected "
+"region. With a margin of %s%% of the reference mean, a difference was ruled "
+"out when its 90%% CI lay within the margin (two one-sided tests) and "
+"considered material when a CI adjusted for the number of comparisons "
+"(Bonferroni) lay entirely beyond it; the CIs of the percentage difference "
+"are Fieller intervals, which allow for the uncertainty in the reference mean."
+msgstr ""
+"Referansla yapılabilen karşılaştırmalarda eşleştirilmiş t-testleri (ortalama "
+"fark ve %%95 GA) ve %%95 Bland-Altman uyum sınırları kullanıldı. Tüm "
+"bölgelerin ortalaması, bütün seçili bölgeleri ölçülmüş olgular üzerinden "
+"karşılaştırıldı. Referans ortalamasının %s%%'i marj olarak alındı. %%90 GA "
+"bütünüyle marj içinde kaldığında fark dışlandı (iki tek yönlü test). "
+"Karşılaştırma sayısına göre Bonferroni düzeltmesi uygulanmış GA bütünüyle "
+"marj dışında kaldığında fark önemli kabul edildi. Yüzde fark için Fieller "
+"aralıkları, referans ortalamasındaki belirsizliği hesaba katar."
+
 #: pathagreement/options/readerPopulation/available.title
 msgid "Available for each reader"
 msgstr ""
@@ -5685,10 +5683,6 @@ msgid "Censoring coding does not match the data"
 msgstr "Sansürleme kodlaması verilerle uyuşmuyor"
 
 #: R/swimmerplot.b.R
-msgid "Censoring status carried forward"
-msgstr ""
-
-#: R/swimmerplot.b.R
 msgid "Censoring status missing for some patients"
 msgstr "Bazı hastalarda sansürleme durumu eksik"
 
@@ -5783,6 +5777,10 @@ msgstr ""
 #: R/swimmerplot.b.R
 msgid "Check the censoring coding"
 msgstr "Sansürleme kodlamasını kontrol edin"
+
+#: R/diagnosticmeta.b.R
+msgid "Choose a different column for each of TP, FP, FN and TN."
+msgstr "TP, FP, FN ve TN için ayrı birer sütun seçin."
 
 #: R/waterfall.b.R
 msgid "Choose Input Type"
@@ -6236,6 +6234,14 @@ msgstr "Tutarlılık için üçgenin konumunu çalışmalarla karşılaştırın
 msgid "Comparing imaging modalities"
 msgstr "Görüntüleme yöntemlerinin karşılaştırılması"
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Comparing the mean of all regions with the reference requires at least %d "
+"cases with all measurements."
+msgstr ""
+"Tüm bölgelerin ortalamasını referansla karşılaştırmak için bütün ölçümleri "
+"bulunan en az %d olgu gerekir."
+
 #: ihcheterogeneity/results/samplingbiastable.columns.title
 #: pathagreement/results/readerModalityContrast.columns.title
 #: pathagreement/results/readerTransitionMatrix.columns.title
@@ -6383,6 +6389,17 @@ msgstr "Güven aralığı"
 #: pathagreement/ui[5][2]/fleissCI.label
 msgid "Confidence intervals (recommended)"
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Confidence intervals apply to individual Spearman correlations, using Fisher "
+"z with the variance of Bonett & Wright (2000). The mean of the correlations "
+"is descriptive; shared cases can make the correlations dependent."
+msgstr ""
+"Güven aralıkları, Bonett ve Wright (2000) varyansıyla Fisher z dönüşümü "
+"kullanılarak her Spearman korelasyonu için ayrı ayrı hesaplandı. "
+"Korelasyonların ortalaması betimseldir. Aynı olguların kullanılması "
+"korelasyonları bağımlı kılabilir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -6639,28 +6656,6 @@ msgstr ""
 "Logit duyarlılık ile logit özgüllük korelasyonu = %.2f. Güçlü negatif "
 "korelasyon eşik etkisini düşündürür (çalışmaların duyarlılık ve özgüllük "
 "arasında denge kurması)."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Correlation CIs use the Fisher z transformation with the Spearman variance "
-"of Bonett & Wright (2000); the CI of the mean correlation uses the smallest "
-"number of pairs and is conservative. Coverage falls below 95% when r is "
-"above about 0.97."
-msgstr ""
-"Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
-"dönüşümünü kullanır; ortalama korelasyonun GA'sı en küçük çift sayısını "
-"kullanır ve konservatiftir. r yaklaşık 0.97'nin üzerinde olduğunda kapsama "
-"oranı %95'in altına düşer."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Correlation CIs use the Fisher z transformation with the Spearman variance "
-"of Bonett & Wright (2000). Coverage falls below 95% when r is above about "
-"0.97."
-msgstr ""
-"Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
-"dönüşümünü kullanır. r yaklaşık 0.97'nin üzerinde olduğunda kapsama oranı "
-"%95'in altına düşer."
 
 #: R/ihcheterogeneity.b.R
 msgid "Correlation could not be estimated with the available data."
@@ -7175,6 +7170,10 @@ msgid ""
 msgstr ""
 "Gözlem süresi birimi başına hasta yoğunluğunun betimsel ölçümü (bir olay "
 "insidans oranı değildir)"
+
+#: R/diagnosticmeta.b.R
+msgid "Descriptive only: fewer than 10 studies"
+msgstr "Yalnızca betimsel: 10'dan az çalışma"
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -9983,6 +9982,15 @@ msgid "Mean Bias (mean of regions - reference)"
 msgstr "Ortalama Yanlılık (bölgelerin ortalaması - referans)"
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"Mean bias uses only cases with a reference and every selected region, with "
+"at least %d such cases required per compartment."
+msgstr ""
+"Ortalama yanlılık, yalnızca referans ve seçili bölgelerin tümü ölçülmüş "
+"olgular üzerinden hesaplanır. Her bölme için bu koşulu sağlayan en az %d "
+"olgu gerekir."
+
+#: R/ihcheterogeneity.b.R
 msgid "Mean Biomarker Value"
 msgstr "Ortalama Biyobelirteç Değeri"
 
@@ -11539,6 +11547,15 @@ msgid ""
 msgstr ""
 "Veride değişkenlik yok: her ölçüm aynı değere sahip, bu nedenle "
 "ayrıştırılacak bir şey yok."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"No verdict is given with only %d studies. A single study can drive the "
+"slope, and the test has low power. Read the statistic as descriptive only."
+msgstr ""
+"Yalnızca %d çalışma olduğunda asimetri hakkında bir sonuca varılmaz. Tek bir "
+"çalışma eğimi belirleyebilir ve testin gücü düşüktür. İstatistiği yalnızca "
+"betimsel olarak yorumlayın."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -13246,8 +13263,32 @@ msgstr ""
 "hesaplanamaz."
 
 #: R/diagnosticmeta.b.R
+msgid ""
+"Pooled sensitivity of %s%% corresponds to about %.0f negative results per "
+"100 people with disease."
+msgstr ""
+"Birleştirilmiş duyarlılık %s%% olduğunda hastalığı olan her 100 kişide "
+"yaklaşık %.0f negatif sonuç beklenir."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Pooled sensitivity of %s%% corresponds to about %.0f positive results per "
+"100 people with disease."
+msgstr ""
+"Birleştirilmiş duyarlılık %s%% olduğunda hastalığı olan her 100 kişide "
+"yaklaşık %.0f pozitif sonuç beklenir."
+
+#: R/diagnosticmeta.b.R
 msgid "Pooled Specificity"
 msgstr "Havuzlanmış Özgüllük"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Pooled specificity of %s%% corresponds to about %.0f positive results per "
+"100 people without disease."
+msgstr ""
+"Birleştirilmiş özgüllük %s%% olduğunda hastalığı olmayan her 100 kişide "
+"yaklaşık %.0f pozitif sonuç beklenir."
 
 #: R/diagnosticmeta.b.R
 msgid "Pooled Test Performance"
@@ -13545,6 +13586,10 @@ msgid "Proportional-hazards SROC coefficients are empty"
 msgstr "Orantılı tehlikeler SROC katsayıları boş"
 
 #: R/diagnosticmeta.b.R
+msgid "Proportional-hazards SROC curve below the diagonal"
+msgstr "Orantılı tehlikeler SROC eğrisi köşegenin altında"
+
+#: R/diagnosticmeta.b.R
 msgid "Proportional-hazards SROC fitting error: %s"
 msgstr "Orantılı tehlikeler SROC uyum hatası: %s"
 
@@ -13561,10 +13606,6 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid "Proportional-hazards SROC model did not converge"
 msgstr "Orantılı tehlikeler SROC modeli yakınsamadı"
-
-#: R/diagnosticmeta.b.R
-msgid "Proportional-hazards SROC model does not fit"
-msgstr "Orantılı tehlikeler SROC modeli uygun değil"
 
 #: R/diagnosticmeta.b.R
 msgid "Proportional-hazards SROC model failed"
@@ -14261,28 +14302,12 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Region '%s' differs from region '%s' by exactly %s in every case (%s%% of "
-"their mean)."
-msgstr ""
-"'%s' bölgesi, her vakada '%s' bölgesinden tam olarak %s farklıdır (iki "
-"bölgenin ortalamasının %%%s kadarı)."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "Region '%s' differs from the reference by %s on average (%s%% of the "
 "reference mean, %s%% CI %s%% to %s%%); the difference is shown to exceed the "
 "%s%% margin."
 msgstr ""
 "'%s' bölgesi, referanstan ortalama %s farklıdır (referans ortalamasının %%%s "
 "kadarı, %%%s GA %%%s ile %%%s); farkın %%%s marjını aştığı gösterilmiştir."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Region '%s' differs from the reference by exactly %s in every case (%s%% of "
-"the reference mean)."
-msgstr ""
-"'%s' bölgesi, her vakada referanstan tam olarak %s farklıdır (referans "
-"ortalamasının %%%s kadarı)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -15522,12 +15547,13 @@ msgstr "Tek Bağlantı (En Yakın Komşu)"
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Single regions of a case differ by about %s%% (root-mean-square within-case "
-"CV). Averaging several regions per case reduces this by about the square "
-"root of their number."
+"CV). Averaging equally precise regions can reduce independent random "
+"regional errors. Shared errors and systematic offsets can persist."
 msgstr ""
-"Bir vakanın tek tek bölgeleri yaklaşık %%%s farklılık gösterir (vaka içi "
-"CV'nin karesel ortalaması). Vaka başına birkaç bölgenin ortalamasının "
-"alınması bu değeri yaklaşık olarak bölge sayısının kareköküne böler."
+"Bir olgunun tek tek bölgeleri yaklaşık %s%% farklılık gösterir (olgu içi "
+"varyasyon katsayısının kareler ortalamasının karekökü). Eşit kesinlikteki "
+"bölgelerin ortalaması, birbirinden bağımsız rastgele bölgesel hataları "
+"azaltabilir. Ortak hatalar ve sistematik sapmalar devam edebilir."
 
 #: R/waterfall.b.R
 msgid "Single-lesion assumption"
@@ -16415,8 +16441,9 @@ msgstr ""
 msgid ""
 "Synthetic data, 180 specimens from 90 clustered patients scored by three "
 "readers (numeric scores, ordered grades, binary and indeterminate calls) "
-"with a binary reference for clinical-cutoff agreement and accuracy."
-msgstr ""
+"with a binary reference. Three saved analyses cover numeric and ordinal "
+"cutoffs and binary calls with a nondiagnostic category."
+msgstr "Kümelenmiş 90 hastadan alınan 180 örneklik sentetik veri. Üç okuyucu sayısal puan, sıralı derece, ikili veya belirsiz sonuç kaydetmiştir. İkili bir referans vardır. Kayıtlı üç analiz, sayısal ve sıralı eşikleri ve tanı konulamayan bir kategori içeren ikili sonuçları gösterir."
 
 #: package/datasets/WaterfallPlot.description
 msgid ""
@@ -16424,31 +16451,34 @@ msgid ""
 "treatment arms. Response categories, ORR and DCR by arm."
 msgstr ""
 
-#: package/datasets/SwimmerPlotAnalysis.description
-msgid ""
-"Synthetic data, 20 patients: timelines in months, best response, four "
-"milestone times and an event column. ORR, DCR and observed follow-up."
-msgstr ""
-
 #: package/datasets/DiagnosticTestMeta-Analysis.description
 msgid ""
 "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, "
-"ultrasound 6): bivariate pooling, heterogeneity and an exploratory "
-"meta-regression."
-msgstr ""
+"ultrasound 6): REML pooling with an exploratory meta-regression and a "
+"separate fixed-effects fit with 90% intervals."
+msgstr "Görüntüleme yöntemi değişkeni bulunan 20 sentetik çalışma (5 BT, 9 MRG, 6 ultrason). Keşif amaçlı meta-regresyonla birlikte REML birleştirmesi ve %90 aralıkları kullanan ayrı bir sabit etkiler modeli gösterilir."
 
 #: package/datasets/IHCHeterogeneity.description
 msgid ""
 "Synthetic data, 50 cases: percent positive cells in a whole-section "
-"reference, four biopsies and a spatial compartment."
-msgstr ""
+"reference, four biopsies and a spatial compartment. Compare analyses with "
+"and without a reference."
+msgstr "Pozitif hücre yüzdesi için 50 sentetik olgu. Tam kesit referansı, dört biyopsi ve bir mekânsal bölme içerir. Referanslı ve referanssız analizleri karşılaştırın."
 
 #: package/datasets/PathologyInterraterStyleClustering.description
 msgid ""
 "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A "
 "through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) "
-"for multi-rater kappa, consensus scoring and diagnostic style clustering."
-msgstr ""
+"for multi-rater kappa, consensus scoring and diagnostic style clustering, "
+"plus a two-reader quadratic weighted kappa."
+msgstr "On iki patolog (A–L) tarafından değerlendirilen 80 sentetik endometrium patolojisi olgusu ve bir uzman referans tanısı (benign, EIN, adenokarsinom). Çok değerlendiricili kappa, uzlaşı puanı, tanı tarzı kümelemesi ve iki değerlendiricili karesel ağırlıklı kappa örnekleri içerir."
+
+#: package/datasets/SwimmerPlotAnalysis.description
+msgid ""
+"Synthetic timelines for 20 patients. Compare four milestone columns and "
+"observed follow-up with event markers, explicitly coded Yes/No status, and "
+"reverse Kaplan–Meier follow-up."
+msgstr "20 hasta için sentetik zaman çizelgeleri. Dört dönüm noktası sütununu, olay işaretleriyle gözlenen takibi, açıkça Evet/Hayır olarak kodlanan durumu ve ters Kaplan–Meier takip özetini karşılaştırın."
 
 #: ihcheterogeneity/results/samplingbiastable.description
 msgid "Systematic bias assessment between methods"
@@ -16505,26 +16535,6 @@ msgstr ""
 "Karşılaştırmanın ortalaması sıfıra yakın olduğundan sistematik farklar "
 "karşılaştırmaya göre ifade edilemedi; Örnekleme Yanlılığı Analizi tablosuna "
 "bakınız."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Systematic differences from the reference measurement were assessed for each "
-"region, and for the mean of all regions, with paired t-tests (mean "
-"difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a "
-"margin of %s%% of the reference mean, a difference was ruled out when its "
-"90%% CI lay within the margin (two one-sided tests) and considered material "
-"when a CI adjusted for the number of comparisons (Bonferroni) lay entirely "
-"beyond it; the CIs of the percentage difference are Fieller intervals, which "
-"allow for the uncertainty in the reference mean."
-msgstr ""
-"Referans ölçümünden sistematik farklar, her bölge ve tüm bölgelerin "
-"ortalaması için eşleştirilmiş t-testleri (%%95 GA ile ortalama fark) ve "
-"Bland-Altman %%95 uyum sınırları ile değerlendirildi. Referans ortalamasının "
-"%%%s kadarı olan bir marj ile, bir farkın %%90 GA'sı marj içinde kaldığında "
-"fark dışlandı (iki tek yönlü test), karşılaştırma sayısına göre düzeltilmiş "
-"bir GA (Bonferroni) tamamen marjın ötesinde kaldığında ise fark önemli kabul "
-"edildi; yüzde farkın GA'ları, referans ortalamasındaki belirsizliği hesaba "
-"katan Fieller aralıklarıdır."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -16720,15 +16730,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"The bivariate model gives no usable curve here either; if most study points "
-"also fall below the diagonal, check the TP/FP/FN/TN column assignment."
-msgstr ""
-"İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma "
-"noktalarının çoğu da köşegenin altındaysa TP/FP/FN/TN sütun atamalarını "
-"kontrol edin."
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "The bivariate model gives no usable curve here either; if the studies are "
 "very heterogeneous, consider restricting the study set."
 msgstr ""
@@ -16915,6 +16916,16 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The confidence interval uses Fisher z with the Spearman variance of Bonett & "
+"Wright (2000). The interval is approximate and is omitted at perfect rank "
+"correlation."
+msgstr ""
+"Güven aralığı, Bonett ve Wright (2000) Spearman varyansıyla Fisher z "
+"dönüşümü kullanılarak hesaplanır. Aralık yaklaşıktır ve sıra korelasyonu "
+"mükemmel olduğunda gösterilmez."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The correlation and CV thresholds you set are met, every region's "
 "correlation reaches the correlation threshold as a point estimate, and the "
 "average difference of every comparison was shown to lie within your margin "
@@ -17051,6 +17062,21 @@ msgstr ""
 "Veri seti satır içermiyor. Veri ekleyin (veya etkin filtreyi temizleyin) ve "
 "yeniden çalıştırın."
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"The diagnostic odds ratio divides the positive likelihood ratio by the "
+"negative likelihood ratio. A value of 1 means equal odds of a positive "
+"result in people with and without disease. Values above 1 favor the expected "
+"test direction. Different sensitivity and specificity pairs can yield the "
+"same DOR, so read the two accuracy measures alongside it."
+msgstr ""
+"Tanısal odds oranı, pozitif olabilirlik oranının negatif olabilirlik oranına "
+"bölünmesiyle hesaplanır. Değerin 1 olması, hastalığı olan ve olmayan "
+"kişilerde pozitif sonuç oddsunun aynı olduğunu gösterir. 1'in üzerindeki "
+"değerler testin beklenen yönünü destekler. Farklı duyarlılık ve özgüllük "
+"çiftleri aynı tanısal odds oranını verebilir. Bu nedenle oranı her iki "
+"doğruluk ölçüsüyle birlikte yorumlayın."
+
 #: R/swimmerplot.b.R
 msgid ""
 "The disease-control row is absent because every patient in the comparison "
@@ -17144,10 +17170,31 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The false-positive share among positive results depends on disease "
+"prevalence as well as sensitivity and specificity."
+msgstr ""
+"Pozitif sonuçlar arasındaki yanlış pozitiflerin payı, duyarlılık ve "
+"özgüllüğün yanı sıra hastalık prevalansına da bağlıdır."
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The fitted proportional-hazards accuracy parameter theta is non-positive, "
 "which lies outside the Lehmann family domain (theta > 0), so the SROC area "
 "under the curve is not reported."
 msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The fitted proportional-hazards SROC curve is below the chance diagonal (AUC "
+"%.2f). Compare its direction with the observed study points. If both lie "
+"below the diagonal, check the count assignments and the expected direction "
+"of the test. If the curve and the studies disagree, the model may fit poorly."
+msgstr ""
+"Uyumlanan orantılı tehlikeler SROC eğrisi şans köşegeninin altındadır (eğri "
+"altı alan %.2f). Eğrinin yönünü gözlenen çalışma noktalarıyla karşılaştırın. "
+"Eğri ve noktalar köşegenin altındaysa sütun atamalarını ve testin beklenen "
+"yönünü kontrol edin. Eğriyle çalışma noktaları uyuşmuyorsa model veriye iyi "
+"uymayabilir."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -17434,14 +17481,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The mean of all regions differs from the reference by exactly %s in every "
-"case (%s%% of the reference mean)."
-msgstr ""
-"Tüm bölgelerin ortalaması her vakada referanstan tam olarak %s farklıdır "
-"(referans ortalamasının %%%s kadarı)."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "The mean of all regions differs from the reference by exactly the same "
 "amount in every case (%s%% of the reference mean); with no variation between "
 "cases its precision cannot be estimated, so agreement within the %s%% margin "
@@ -17458,6 +17497,16 @@ msgid ""
 "variation between cases the precision of that agreement cannot be estimated, "
 "so agreement within the %s%% margin was not demonstrated."
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The mean of all regions is compared with the reference only where every "
+"selected region was measured. %d case(s) lacked at least one region; %d "
+"case(s) qualify."
+msgstr ""
+"Tüm bölgelerin ortalaması, yalnızca seçili bölgelerin tamamı ölçülmüş "
+"olgularda referansla karşılaştırılır. %d olguda en az bir bölge eksik, %d "
+"olgu karşılaştırmaya uygun."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -17567,6 +17616,16 @@ msgstr ""
 "hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu "
 "sonuçta karşılaştıracağı fark bulunmaz."
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The percentage confidence interval is unavailable when the comparison mean "
+"cannot be distinguished from zero or the paired ratio has no residual "
+"variability. Such a difference is inconclusive."
+msgstr ""
+"Karşılaştırma ortalaması sıfırdan ayırt edilemediğinde veya eşleştirilmiş "
+"oranda artık değişkenlik bulunmadığında yüzde fark için güven aralığı "
+"hesaplanamaz. Böyle bir fark hakkında kesin sonuca varılamaz."
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "The pooled sensitivity (%s%%) is set largely by the continuity correction, "
@@ -17576,17 +17635,6 @@ msgstr ""
 "Havuzlanmış duyarlılık (%%%s) büyük ölçüde süreklilik düzeltmesiyle "
 "belirlenir, çünkü çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle "
 "kaçırılan hasta sayısına çevrilmez."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"The pooled sensitivity and specificity above are unaffected. Use the "
-"bivariate model and its SROC curve instead. If the pooled pair above is also "
-"below chance, check the TP/FP/FN/TN column assignment."
-msgstr ""
-"Yukarıdaki birleştirilmiş duyarlılık ve özgüllük etkilenmez. Bunun yerine "
-"iki değişkenli modeli ve onun SROC eğrisini kullanın. Yukarıdaki "
-"birleştirilmiş değerler de şansın altındaysa TP/FP/FN/TN sütun atamalarını "
-"kontrol edin."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -17619,22 +17667,12 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall "
-"discrimination."
+"The proportional-hazards SROC AUC is %.2f (below 0.70). Check the study "
+"points and the sensitivity and specificity at clinically relevant thresholds."
 msgstr ""
-"Orantılı tehlikeler SROC EAA değeri %.2f'dir (< 0.70); bu zayıf genel ayırt "
-"ediciliği gösterir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"The proportional-hazards SROC curve falls below the diagonal (area %.2f, "
-"below 0.5). This means the Lehmann family used by this model does not "
-"describe these studies; it is not evidence that the test performs worse than "
-"chance."
-msgstr ""
-"Orantılı tehlikeler SROC eğrisi köşegenin altına düşer (alan %.2f, 0,5'ten "
-"küçük). Bu, modelin Lehmann ailesinin çalışmaları tanımlamadığını gösterir; "
-"testin şanstan kötü olduğu kanıtı değildir."
+"Orantılı tehlikeler SROC modelinde eğri altı alan %.2f (0,70'in altında). "
+"Çalışma noktalarını ve klinik açıdan anlamlı eşiklerdeki duyarlılık ve "
+"özgüllüğü inceleyin."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -17723,6 +17761,10 @@ msgid ""
 msgstr ""
 "Referans her vakada aynı değere sahiptir, bu nedenle bu farklar bölgeleri "
 "tek bir sabit sayıyla karşılaştırır; hiçbiri önemli olarak değerlendirilmez."
+
+#: R/pathagreement.b.R
+msgid "The reference must be a separate column from the reader ratings."
+msgstr "Referans, değerlendirici puanlarından ayrı bir sütunda bulunmalıdır."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -18420,16 +18462,6 @@ msgstr ""
 "etkiler modeli' seçeneğini işaretleyin veya çalışmalar çok heterojense "
 "çalışma kümesini kısıtlamayı düşünün."
 
-#: R/diagnosticmeta.b.R
-msgid ""
-"Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; "
-"if its pooled pair is also below chance, check the TP/FP/FN/TN column "
-"assignment."
-msgstr ""
-"Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele "
-"etkiler modeli' seçeneğini işaretleyin; onun birleştirilmiş değerleri de "
-"şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
-
 #: R/ihcheterogeneity.b.R
 msgid "Tick Clinical interpretation under Output Options for the full assessment."
 msgstr ""
@@ -18696,6 +18728,10 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid "Too few cases to split into more than one case group."
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "Too few cases with every selected region"
+msgstr "Seçili bölgelerin tamamı ölçülmüş olgu sayısı yetersiz"
 
 #: R/pathagreement.b.R
 msgid "Too few complete cases for bootstrap stability (need at least 4)"
@@ -19587,6 +19623,20 @@ msgstr "Bu grafiğin gösterdikleri"
 msgid "When reporting your meta-analysis results, include:"
 msgstr "Meta-analiz sonuçlarını bildirirken şunları dahil edin:"
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"When the recorded difference is identical in every case, the raw difference "
+"has no p-value, effect size, confidence interval or limits of agreement. An "
+"identical difference is never ruled out. A nonzero constant offset is "
+"material only if the adjusted percentage interval exceeds the margin and the "
+"casewise offsets consistently exceed it at the adjusted sign-test level."
+msgstr ""
+"Kaydedilen fark her olguda aynıysa ham fark için p-değeri, etki büyüklüğü, "
+"güven aralığı ve uyum sınırları hesaplanamaz. Sabit bir fark dışlanamaz. "
+"Sıfırdan farklı sabit bir sapma, yalnızca düzeltilmiş yüzde fark aralığı "
+"marjı aşıyorsa ve olgu bazındaki sapmalar düzeltilmiş işaret testi düzeyinde "
+"tutarlı biçimde aynı marjı aşıyorsa önemli kabul edilir."
+
 #: R/swimmerplot-html.R
 msgid "When to Use Swimmer Plots"
 msgstr "Yüzücü Grafikleri Ne Zaman Kullanılır"
@@ -19607,41 +19657,13 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Where every case differs by exactly the same amount, the precision of that "
-"difference cannot be estimated: no p-value, effect size, CI or limits of "
-"agreement are reported, and the difference is never ruled out. It is called "
-"material only when every case lies beyond the margin in the same direction "
-"and there are enough cases for a sign test at the adjusted level."
+"Where the slope was shown, the pooled limits of agreement do not give 95% "
+"coverage at each measurement level. Level-specific agreement needs a model "
+"for the mean and spread of the differences."
 msgstr ""
-"Her vakanın tam olarak aynı miktarda farklı olduğu durumlarda bu farkın "
-"kesinliği tahmin edilemez: p-değeri, etki büyüklüğü, GA veya uyum sınırları "
-"raporlanmaz ve fark asla dışlanmaz. Fark ancak her vaka aynı yönde marjın "
-"ötesindeyse ve düzeltilmiş düzeyde bir işaret testi için yeterli vaka varsa "
-"önemli kabul edilir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"Where more than a quarter of the studies have a zero cell, no verdict is "
-"reported, as a precaution: the continuity correction the test needs can "
-"produce asymmetry by itself (up to 42% of null meta-analyses at 80% "
-"zero-cell studies in this module's simulations). The test always uses the "
-"raw counts, so the Zero-Cell Correction option does not change this"
-msgstr ""
-"Çalışmaların dörtte birinden fazlasında sıfır hücre varsa önlem olarak "
-"hiçbir karar bildirilmez: testin gerektirdiği süreklilik düzeltmesi kendi "
-"başına asimetri üretebilir (bu modülün simülasyonlarında, sıfır hücreli "
-"çalışma oranı %80 iken sıfır hipotezi altındaki meta-analizlerin %42 "
-"kadarında). Test her zaman ham sayımları kullanır, bu nedenle Sıfır Hücre "
-"Düzeltmesi seçeneği bunu değiştirmez"
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"Where the slope was shown, the limits of agreement, which assume a "
-"difference that does not change with the level, are too wide in the middle "
-"of the range and too narrow at its ends."
-msgstr ""
-"Eğimin gösterildiği yerlerde, düzeye göre değişmeyen bir fark varsayan uyum "
-"sınırları aralığın ortasında fazla geniş, uçlarında ise fazla dardır."
+"Eğim gösterildiğinde, birleştirilmiş uyum sınırları her ölçüm düzeyinde %95 "
+"kapsama sağlamaz. Düzeye özgü uyum için farkların ortalamasını ve yayılımını "
+"modellemek gerekir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -19726,14 +19748,6 @@ msgstr "Şelale grafiğindeki çubukların genişliği."
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"With %s%% sensitivity, approximately %.0f out of 100 diseased patients will "
-"be correctly identified."
-msgstr ""
-"%%%s duyarlılık ile, hastalıklı 100 hastadan yaklaşık %.0f tanesi doğru "
-"olarak tanımlanacaktır."
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "With %s%% sensitivity, this test will detect %.0f out of 1,000 patients with "
 "disease, missing only %.0f."
 msgstr ""
@@ -19755,18 +19769,6 @@ msgid ""
 msgstr ""
 "%%%s duyarlılıkla bu test, hastalığı olan her 1.000 hastadan 1'inden azını "
 "kaçıracaktır."
-
-#: R/diagnosticmeta.b.R
-msgid "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed."
-msgstr "%%%s duyarlılık ile, hastalıklı 100 hastadan %.0f kadarı kaçırılabilir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With %s%% specificity, approximately %.0f out of 100 healthy individuals "
-"will be correctly classified."
-msgstr ""
-"%%%s özgüllük ile, sağlıklı 100 bireyden yaklaşık %.0f tanesi doğru olarak "
-"sınıflandırılacaktır."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -19792,14 +19794,6 @@ msgstr ""
 "%%%s özgüllük ile, sağlıklı 100 bireyden yalnızca %.0f tanesi pozitif test "
 "sonucu verecektir (yanlış alarmlar)."
 
-#: R/diagnosticmeta.b.R
-msgid ""
-"With %s%% specificity, up to %.0f out of 100 healthy individuals may test "
-"positive."
-msgstr ""
-"%%%s özgüllük ile, sağlıklı 100 bireyden %.0f kadarı pozitif test sonucu "
-"verebilir."
-
 #: R/pathagreement.b.R
 msgid ""
 "With a 2-category reference standard, macro-averaged sensitivity and "
@@ -19817,6 +19811,20 @@ msgid ""
 "inconclusive. The p-value tests against zero."
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"With fewer than 10 studies, or when more than a quarter of the studies have "
+"a zero cell, Deeks' statistic is descriptive only. Sparse counts may create "
+"apparent asymmetry after continuity correction. The test starts from the raw "
+"counts and applies its own correction, independent of the Zero-Cell "
+"Correction option."
+msgstr ""
+"Çalışma sayısı 10'dan azsa veya çalışmaların dörtte birinden fazlasında "
+"sıfır hücre varsa Deeks istatistiği yalnızca betimsel olarak yorumlanır. "
+"Seyrek sayımlar, süreklilik düzeltmesi sonrasında görünürde asimetri "
+"oluşturabilir. Test ham sayımları kullanır ve Sıfır Hücre Düzeltmesi "
+"seçeneğinden bağımsız olarak kendi düzeltmesini uygular."
+
 #: R/swimmerplot.b.R
 msgid ""
 "With only %d patients these estimates are exploratory: the confidence "
@@ -19824,26 +19832,6 @@ msgid ""
 msgstr ""
 "Yalnızca %d hastada bu tahminler keşifseldir; güven aralıkları geniştir ve "
 "oranlar kesin kabul edilmemelidir."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With only %d studies the test is fragile: a single small study can drive the "
-"slope, so confirm the asymmetry visually on the funnel plot before acting on "
-"it."
-msgstr ""
-"Yalnızca %d çalışmada test kırılgandır: tek küçük çalışma eğimi "
-"belirleyebilir. Karar vermeden önce asimetriyi huni grafiğinde görsel olarak "
-"doğrulayın."
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"With only %d studies the test is underpowered (at least 10 are usually "
-"required), so a non-significant result does not establish that publication "
-"bias is absent."
-msgstr ""
-"Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en "
-"az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının "
-"olmadığını kanıtlamaz."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -20068,6 +20056,67 @@ msgstr "τ²"
 #~ "tabanlı aralığı etkinleştirmek için 'vcd' paketini kurun. Sıfır-SH aralığı "
 #~ "kappa yüksek olduğunda fazla dardır; bu nedenle onu iyimser kabul edin."
 
+#~ msgid "%s%%, identical in every case: beyond the %s%% margin"
+#~ msgstr "%%%s, her vakada aynı: %%%s marjının ötesinde"
+
+#~ msgid "<strong>DOR &lt; 5:</strong> Limited discriminative ability"
+#~ msgstr "<strong>DOR &lt; 5:</strong> Sınırlı ayırt etme gücü"
+
+#~ msgid "<strong>DOR > 25:</strong> Excellent overall discriminative ability"
+#~ msgstr "<strong>DOR > 25:</strong> Mükemmel genel ayırt etme gücü"
+
+#~ msgid "<strong>DOR 10-25:</strong> Good discriminative ability"
+#~ msgstr "<strong>DOR 10-25:</strong> İyi ayırt etme gücü"
+
+#~ msgid "<strong>DOR 5-10:</strong> Moderate discriminative ability"
+#~ msgstr "<strong>DOR 5-10:</strong> Orta ayırt etme gücü"
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> a negative result reduces, but does not "
+#~ "remove, the possibility of disease at this sensitivity."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu duyarlılık düzeyinde negatif bir sonuç hastalık "
+#~ "olasılığını azaltır ancak tamamen ortadan kaldırmaz."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this sensitivity a substantial "
+#~ "proportion of diseased patients are expected to test negative."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu duyarlılık düzeyinde hastalıklı hastaların önemli "
+#~ "bir bölümünün negatif sonuç vermesi beklenir."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this specificity a large share of "
+#~ "positive results are expected to be false positives."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların büyük bir "
+#~ "kısmının yanlış pozitif olması beklenir."
+
+#~ msgid ""
+#~ "<strong>Interpretation:</strong> at this specificity an appreciable share of "
+#~ "positive results are expected to be false positives."
+#~ msgstr ""
+#~ "<strong>Yorum:</strong> Bu özgüllük düzeyinde pozitif sonuçların kayda değer "
+#~ "bir kısmının yanlış pozitif olması beklenir."
+
+#~ msgid ""
+#~ "A percentage CI is not available where the comparison mean cannot be "
+#~ "distinguished from zero; such a difference is inconclusive."
+#~ msgstr ""
+#~ "Karşılaştırma ortalamasının sıfırdan ayırt edilemediği durumlarda yüzde GA "
+#~ "hesaplanamaz; böyle bir fark belirsizdir."
+
+#~ msgid ""
+#~ "A single region differs from the reference by about %s%% (root-mean-square "
+#~ "relative difference, which includes any systematic offset). Averaging "
+#~ "several regions per case reduces the random part of this difference by about "
+#~ "the square root of their number."
+#~ msgstr ""
+#~ "Tek bir bölge referanstan yaklaşık %%%s farklıdır (herhangi bir sistematik "
+#~ "sapmayı da içeren kök ortalama kare göreli fark). Vaka başına birkaç "
+#~ "bölgenin ortalamasını almak, bu farkın rastgele kısmını yaklaşık olarak "
+#~ "bölge sayısının karekökü oranında azaltır."
+
 #~ msgid "Alpha for Confidence Intervals"
 #~ msgstr "Güven Aralıkları İçin Alfa"
 
@@ -20127,6 +20176,26 @@ msgstr "τ²"
 
 #~ msgid "Clinical Range Highlight"
 #~ msgstr "Klinik Aralık Vurgulama"
+
+#~ msgid ""
+#~ "Correlation CIs use the Fisher z transformation with the Spearman variance "
+#~ "of Bonett & Wright (2000); the CI of the mean correlation uses the smallest "
+#~ "number of pairs and is conservative. Coverage falls below 95% when r is "
+#~ "above about 0.97."
+#~ msgstr ""
+#~ "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
+#~ "dönüşümünü kullanır; ortalama korelasyonun GA'sı en küçük çift sayısını "
+#~ "kullanır ve konservatiftir. r yaklaşık 0.97'nin üzerinde olduğunda kapsama "
+#~ "oranı %95'in altına düşer."
+
+#~ msgid ""
+#~ "Correlation CIs use the Fisher z transformation with the Spearman variance "
+#~ "of Bonett & Wright (2000). Coverage falls below 95% when r is above about "
+#~ "0.97."
+#~ msgstr ""
+#~ "Korelasyon GA'ları, Bonett & Wright (2000) Spearman varyansı ile Fisher z "
+#~ "dönüşümünü kullanır. r yaklaşık 0.97'nin üzerinde olduğunda kapsama oranı "
+#~ "%95'in altına düşer."
 
 #~ msgid "Cost Ratio (FP:FN)"
 #~ msgstr "Maliyet Oranı (YP:YN)"
@@ -20232,6 +20301,9 @@ msgstr "τ²"
 #~ msgid "Prior Prevalence Value"
 #~ msgstr "Öncül Prevalans Değeri"
 
+#~ msgid "Proportional-hazards SROC model does not fit"
+#~ msgstr "Orantılı tehlikeler SROC modeli uygun değil"
+
 #~ msgid "Quantile Positions"
 #~ msgstr "Kantil Konumları"
 
@@ -20240,6 +20312,20 @@ msgstr "τ²"
 
 #~ msgid "Reference Test for IDI/NRI"
 #~ msgstr "IDI/NRI için Referans Test"
+
+#~ msgid ""
+#~ "Region '%s' differs from region '%s' by exactly %s in every case (%s%% of "
+#~ "their mean)."
+#~ msgstr ""
+#~ "'%s' bölgesi, her vakada '%s' bölgesinden tam olarak %s farklıdır (iki "
+#~ "bölgenin ortalamasının %%%s kadarı)."
+
+#~ msgid ""
+#~ "Region '%s' differs from the reference by exactly %s in every case (%s%% of "
+#~ "the reference mean)."
+#~ msgstr ""
+#~ "'%s' bölgesi, her vakada referanstan tam olarak %s farklıdır (referans "
+#~ "ortalamasının %%%s kadarı)."
 
 #~ msgid "Resource Utilization Analysis"
 #~ msgstr "Kaynak Kullanımı Analizi"
@@ -20255,6 +20341,34 @@ msgstr "τ²"
 
 #~ msgid "Sensitivity/Specificity vs threshold"
 #~ msgstr "Duyarlılık/Özgüllük - eşik"
+
+#~ msgid ""
+#~ "Single regions of a case differ by about %s%% (root-mean-square within-case "
+#~ "CV). Averaging several regions per case reduces this by about the square "
+#~ "root of their number."
+#~ msgstr ""
+#~ "Bir vakanın tek tek bölgeleri yaklaşık %%%s farklılık gösterir (vaka içi "
+#~ "CV'nin karesel ortalaması). Vaka başına birkaç bölgenin ortalamasının "
+#~ "alınması bu değeri yaklaşık olarak bölge sayısının kareköküne böler."
+
+#~ msgid ""
+#~ "Systematic differences from the reference measurement were assessed for each "
+#~ "region, and for the mean of all regions, with paired t-tests (mean "
+#~ "difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a "
+#~ "margin of %s%% of the reference mean, a difference was ruled out when its "
+#~ "90%% CI lay within the margin (two one-sided tests) and considered material "
+#~ "when a CI adjusted for the number of comparisons (Bonferroni) lay entirely "
+#~ "beyond it; the CIs of the percentage difference are Fieller intervals, which "
+#~ "allow for the uncertainty in the reference mean."
+#~ msgstr ""
+#~ "Referans ölçümünden sistematik farklar, her bölge ve tüm bölgelerin "
+#~ "ortalaması için eşleştirilmiş t-testleri (%%95 GA ile ortalama fark) ve "
+#~ "Bland-Altman %%95 uyum sınırları ile değerlendirildi. Referans ortalamasının "
+#~ "%%%s kadarı olan bir marj ile, bir farkın %%90 GA'sı marj içinde kaldığında "
+#~ "fark dışlandı (iki tek yönlü test), karşılaştırma sayısına göre düzeltilmiş "
+#~ "bir GA (Bonferroni) tamamen marjın ötesinde kaldığında ise fark önemli kabul "
+#~ "edildi; yüzde farkın GA'ları, referans ortalamasındaki belirsizliği hesaba "
+#~ "katan Fieller aralıklarıdır."
 
 #~ msgid "Test 1 Negative Level"
 #~ msgstr "Test 1 Negatif Düzey"
@@ -20277,8 +20391,136 @@ msgstr "τ²"
 #~ msgid "Test 3 Positive Level"
 #~ msgstr "Test 3 Pozitif Düzey"
 
+#~ msgid ""
+#~ "The bivariate model gives no usable curve here either; if most study points "
+#~ "also fall below the diagonal, check the TP/FP/FN/TN column assignment."
+#~ msgstr ""
+#~ "İki değişkenli model de burada kullanılabilir bir eğri vermiyor; çalışma "
+#~ "noktalarının çoğu da köşegenin altındaysa TP/FP/FN/TN sütun atamalarını "
+#~ "kontrol edin."
+
+#~ msgid ""
+#~ "The mean of all regions differs from the reference by exactly %s in every "
+#~ "case (%s%% of the reference mean)."
+#~ msgstr ""
+#~ "Tüm bölgelerin ortalaması her vakada referanstan tam olarak %s farklıdır "
+#~ "(referans ortalamasının %%%s kadarı)."
+
+#~ msgid ""
+#~ "The pooled sensitivity and specificity above are unaffected. Use the "
+#~ "bivariate model and its SROC curve instead. If the pooled pair above is also "
+#~ "below chance, check the TP/FP/FN/TN column assignment."
+#~ msgstr ""
+#~ "Yukarıdaki birleştirilmiş duyarlılık ve özgüllük etkilenmez. Bunun yerine "
+#~ "iki değişkenli modeli ve onun SROC eğrisini kullanın. Yukarıdaki "
+#~ "birleştirilmiş değerler de şansın altındaysa TP/FP/FN/TN sütun atamalarını "
+#~ "kontrol edin."
+
+#~ msgid ""
+#~ "The proportional-hazards SROC AUC is %.2f (< 0.70), indicating poor overall "
+#~ "discrimination."
+#~ msgstr ""
+#~ "Orantılı tehlikeler SROC EAA değeri %.2f'dir (< 0.70); bu zayıf genel ayırt "
+#~ "ediciliği gösterir."
+
+#~ msgid ""
+#~ "The proportional-hazards SROC curve falls below the diagonal (area %.2f, "
+#~ "below 0.5). This means the Lehmann family used by this model does not "
+#~ "describe these studies; it is not evidence that the test performs worse than "
+#~ "chance."
+#~ msgstr ""
+#~ "Orantılı tehlikeler SROC eğrisi köşegenin altına düşer (alan %.2f, 0,5'ten "
+#~ "küçük). Bu, modelin Lehmann ailesinin çalışmaları tanımlamadığını gösterir; "
+#~ "testin şanstan kötü olduğu kanıtı değildir."
+
 #~ msgid "Threshold Step Size"
 #~ msgstr "Eşik Adım Boyutu"
 
+#~ msgid ""
+#~ "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead; "
+#~ "if its pooled pair is also below chance, check the TP/FP/FN/TN column "
+#~ "assignment."
+#~ msgstr ""
+#~ "Bunun yerine iki değişkenli SROC eğrisi için 'İki değişkenli rastgele "
+#~ "etkiler modeli' seçeneğini işaretleyin; onun birleştirilmiş değerleri de "
+#~ "şansın altındaysa TP/FP/FN/TN sütun atamalarını kontrol edin."
+
 #~ msgid "Treatment Threshold Range"
 #~ msgstr "Tedavi Eşik Aralığı"
+
+#~ msgid ""
+#~ "Where every case differs by exactly the same amount, the precision of that "
+#~ "difference cannot be estimated: no p-value, effect size, CI or limits of "
+#~ "agreement are reported, and the difference is never ruled out. It is called "
+#~ "material only when every case lies beyond the margin in the same direction "
+#~ "and there are enough cases for a sign test at the adjusted level."
+#~ msgstr ""
+#~ "Her vakanın tam olarak aynı miktarda farklı olduğu durumlarda bu farkın "
+#~ "kesinliği tahmin edilemez: p-değeri, etki büyüklüğü, GA veya uyum sınırları "
+#~ "raporlanmaz ve fark asla dışlanmaz. Fark ancak her vaka aynı yönde marjın "
+#~ "ötesindeyse ve düzeltilmiş düzeyde bir işaret testi için yeterli vaka varsa "
+#~ "önemli kabul edilir."
+
+#~ msgid ""
+#~ "Where more than a quarter of the studies have a zero cell, no verdict is "
+#~ "reported, as a precaution: the continuity correction the test needs can "
+#~ "produce asymmetry by itself (up to 42% of null meta-analyses at 80% "
+#~ "zero-cell studies in this module's simulations). The test always uses the "
+#~ "raw counts, so the Zero-Cell Correction option does not change this"
+#~ msgstr ""
+#~ "Çalışmaların dörtte birinden fazlasında sıfır hücre varsa önlem olarak "
+#~ "hiçbir karar bildirilmez: testin gerektirdiği süreklilik düzeltmesi kendi "
+#~ "başına asimetri üretebilir (bu modülün simülasyonlarında, sıfır hücreli "
+#~ "çalışma oranı %80 iken sıfır hipotezi altındaki meta-analizlerin %42 "
+#~ "kadarında). Test her zaman ham sayımları kullanır, bu nedenle Sıfır Hücre "
+#~ "Düzeltmesi seçeneği bunu değiştirmez"
+
+#~ msgid ""
+#~ "Where the slope was shown, the limits of agreement, which assume a "
+#~ "difference that does not change with the level, are too wide in the middle "
+#~ "of the range and too narrow at its ends."
+#~ msgstr ""
+#~ "Eğimin gösterildiği yerlerde, düzeye göre değişmeyen bir fark varsayan uyum "
+#~ "sınırları aralığın ortasında fazla geniş, uçlarında ise fazla dardır."
+
+#~ msgid ""
+#~ "With %s%% sensitivity, approximately %.0f out of 100 diseased patients will "
+#~ "be correctly identified."
+#~ msgstr ""
+#~ "%%%s duyarlılık ile, hastalıklı 100 hastadan yaklaşık %.0f tanesi doğru "
+#~ "olarak tanımlanacaktır."
+
+#~ msgid "With %s%% sensitivity, up to %.0f out of 100 diseased patients may be missed."
+#~ msgstr "%%%s duyarlılık ile, hastalıklı 100 hastadan %.0f kadarı kaçırılabilir."
+
+#~ msgid ""
+#~ "With %s%% specificity, approximately %.0f out of 100 healthy individuals "
+#~ "will be correctly classified."
+#~ msgstr ""
+#~ "%%%s özgüllük ile, sağlıklı 100 bireyden yaklaşık %.0f tanesi doğru olarak "
+#~ "sınıflandırılacaktır."
+
+#~ msgid ""
+#~ "With %s%% specificity, up to %.0f out of 100 healthy individuals may test "
+#~ "positive."
+#~ msgstr ""
+#~ "%%%s özgüllük ile, sağlıklı 100 bireyden %.0f kadarı pozitif test sonucu "
+#~ "verebilir."
+
+#~ msgid ""
+#~ "With only %d studies the test is fragile: a single small study can drive the "
+#~ "slope, so confirm the asymmetry visually on the funnel plot before acting on "
+#~ "it."
+#~ msgstr ""
+#~ "Yalnızca %d çalışmada test kırılgandır: tek küçük çalışma eğimi "
+#~ "belirleyebilir. Karar vermeden önce asimetriyi huni grafiğinde görsel olarak "
+#~ "doğrulayın."
+
+#~ msgid ""
+#~ "With only %d studies the test is underpowered (at least 10 are usually "
+#~ "required), so a non-significant result does not establish that publication "
+#~ "bias is absent."
+#~ msgstr ""
+#~ "Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en "
+#~ "az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının "
+#~ "olmadığını kanıtlamaz."

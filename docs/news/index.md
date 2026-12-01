@@ -1,5 +1,44 @@
 # Changelog
 
+## OncoPath 1.1.8 (2026-12-01)
+
+### Analysis corrections
+
+- **Pathology Interrater Reliability.** Reader workflows populate result
+  rows when jamovi initializes the analysis before case data arrive. The
+  reference must use a separate column from the ratings being evaluated.
+- **IHC Heterogeneity.** Pooled biopsy bias and compartment bias against
+  a reference use cases with the full selected set of regions. Mean
+  Spearman correlations across several comparisons are descriptive.
+  Individual pair intervals remain available. Materiality of a constant
+  offset requires a bounded ratio interval. Invalid edits clear prior
+  output, and all region pairs remain distinct when column names contain
+  slash separators.
+- **Diagnostic Test Meta-Analysis.** Likelihood-ratio direction and
+  false-positive denominators are described correctly. Choose distinct
+  input columns for the four cells. A failed random-effects
+  heterogeneity fit leaves I² unavailable. Deeks’ assessment stays
+  descriptive below ten studies, and the explanation of SROC AUC and the
+  diagnostic odds ratio states their scope.
+- **Treatment Response.** Supplied visit-level categories take
+  precedence over inferred categories. Among conflicting categories at
+  the same timestamp, progression takes precedence. Subsequent
+  observations after progression cannot determine best response.
+  Progression cutoffs retain exact patient identity.
+- **Swimmer Plot.** Status at the latest recorded episode determines
+  eligibility for reverse Kaplan–Meier follow-up and status arrows. A
+  missing status at that time leaves the endpoint unknown unless another
+  row at the same endpoint supplies a status.
+
+### Learning materials
+
+- Updated the five analysis guides and the README.
+- The seven synthetic Data Library workbooks have guided setups for
+  timelines, treatment response, diagnostic pooling, regional IHC
+  sampling, and interrater agreement.
+- Re-run analyses created with an earlier version if they use the
+  affected options.
+
 ## OncoPath 1.1.7 (2026-11-30)
 
 A second, independent pre-submission review re-checked every displayed
@@ -15,6 +54,20 @@ options.**
 
 #### Pathology Interrater Reliability (`pathagreement`)
 
+- **Rater clustering, agreement trend, consensus and case-difficulty
+  tables failed in jamovi.** jamovi runs an analysis’s setup step with
+  the data columns but no rows. Rows that depend on cases or style
+  groups were created only in that step, so in the jamovi app, turning
+  on rater clustering stopped with
+  `Table$setRow(): rowKey 'A' not found`, and the trend table with
+  `rowKey 'Cases 1-16' not found`. The same analysis run from R did not
+  show the problem. These rows are now rebuilt when the analysis runs.
+  Found by running the analysis in the jamovi client.
+- “Individual Rater Frequencies” appeared as an empty table on every
+  run. It now appears only when “Frequency tables for each rater” is
+  ticked.
+- Within-group agreement for a single-member style group shows a blank
+  cell with a footnote, not `NaN`.
 - **Agreement-trend p-value.** The trend table printed the literal text
   `{p_str}` in place of the Spearman p-value. It now prints the p-value.
 - **Style-group discordant cases no longer depend on how categories are
@@ -185,7 +238,7 @@ results.**
 - **Identical-DOR, convergence, and state-clearing guards.** Deeks’ test
   and funnel plot handle identical diagnostic odds ratios across studies
   without crashing;
-  [`metafor::rma()`](https://wviechtb.github.io/metafor/reference/rma.uni.html)
+  [`metafor::rma()`](https://rdrr.io/pkg/metafor/man/rma.uni.html)
   retries with damped Fisher scoring and falls back to closed-form
   Cochran’s Q/df/p with a warning notice if convergence fails; clearing
   computed results preserves the `prevalence` column; `asSource()`
@@ -1098,7 +1151,7 @@ Each analysis ships with a release-review test file that pins the
 defects above against independent references
 ([`mada::reitsma`](https://rdrr.io/pkg/mada/man/reitsma.html),
 [`mada::phm`](https://rdrr.io/pkg/mada/man/phm.html),
-[`metafor::rma`](https://wviechtb.github.io/metafor/reference/rma.uni.html),
+[`metafor::rma`](https://rdrr.io/pkg/metafor/man/rma.uni.html),
 [`psych::ICC`](https://rdrr.io/pkg/psych/man/ICC.html),
 [`irr::icc`](https://rdrr.io/pkg/irr/man/icc.html),
 [`stats::kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html),
@@ -1163,9 +1216,9 @@ No statistical changes. Two runtime dependencies were added to
 
 - **`ggrepel` and `patchwork` were used at runtime but not
   declared.**`R/waterfall.b.R` calls
-  [`patchwork::wrap_plots`](https://patchwork.data-imaginist.com/reference/wrap_plots.html)
+  [`patchwork::wrap_plots`](https://rdrr.io/pkg/patchwork/man/wrap_plots.html)
   when assembling multi-panel figures and
-  [`ggrepel::geom_text_repel`](https://ggrepel.slowkow.com/reference/geom_text_repel.html)
+  [`ggrepel::geom_text_repel`](https://rdrr.io/pkg/ggrepel/man/geom_text_repel.html)
   when labelling outliers, but neither package appeared in
   `DESCRIPTION`. jamovi installs a module’s `Imports` the first time it
   is used and cannot fetch a missing package on demand, so a user
@@ -1314,7 +1367,7 @@ should be re-run.
   copy-ready report sentences shared the same defect and the same fix.
 - **The copy-ready “Main Results” paragraph rendered as nothing whenever
   a response category had no
-  patients.**[`dplyr::count()`](https://dplyr.tidyverse.org/reference/count.html)
+  patients.**[`dplyr::count()`](https://rdrr.io/pkg/dplyr/man/count.html)
   drops unobserved factor levels, so subsetting for an absent category
   returned `integer(0)` – not `NULL`, so the `%||% 0` fallback never
   fired – and [`sprintf()`](https://rdrr.io/r/base/sprintf.html) with a
@@ -1360,7 +1413,7 @@ should be re-run.
 - **Every event-marker glyph was the empty string, so event markers were
   invisible.** The symbols that once populated the glyph table were
   deleted rather than escaped during a non-ASCII sweep, and
-  [`ggswim::scale_marker_discrete()`](https://chop-cgtinformatics.github.io/ggswim/reference/scale_marker_discrete.html)
+  [`ggswim::scale_marker_discrete()`](https://rdrr.io/pkg/ggswim/man/scale_marker_discrete.html)
   therefore drew nothing for every labelled event. Restored as
   print-safe geometric symbols ( ) that survive PDF and Word export.
   Glyph pattern matching was tightened at the same time so that short
@@ -1380,7 +1433,7 @@ should be re-run.
   constructors also reject fractional amounts while
   `customReferenceTime` is an unconstrained number, so 12.5 crashed too.
   Now built with
-  [`lubridate::duration()`](https://lubridate.tidyverse.org/reference/duration.html).
+  [`lubridate::duration()`](https://rdrr.io/pkg/lubridate/man/duration.html).
 - **The copy-ready manuscript text asserted an objective response rate
   of 0.0% where the metrics table declined to make the claim.** ORR and
   DCR are defined only for RECIST-coded responses; with codings such as
@@ -1649,7 +1702,7 @@ upgrade of the module’s minimum jamovi app and tooling requirements.
 
 - **Diagnostic Test Meta-Analysis** (`diagnosticmeta`):
   - Wrapped error messages with
-    [`htmltools::htmlEscape()`](https://rstudio.github.io/htmltools/reference/htmlEscape.html)
+    [`htmltools::htmlEscape()`](https://rdrr.io/pkg/htmltools/man/htmlEscape.html)
     in all five `tryCatch` handlers that write table notes: bivariate,
     HSROC, heterogeneity, meta-regression, and publication-bias analyses
   - Escaped the user-supplied meta-regression covariate label
