@@ -1,5 +1,44 @@
 # Changelog
 
+## OncoPath 1.1.8 (2026-12-01)
+
+### Analysis corrections
+
+- **Pathology Interrater Reliability.** Reader workflows populate result
+  rows when jamovi initializes the analysis before case data arrive. The
+  reference must use a separate column from the ratings being evaluated.
+- **IHC Heterogeneity.** Pooled biopsy bias and compartment bias against
+  a reference use cases with the full selected set of regions. Mean
+  Spearman correlations across several comparisons are descriptive.
+  Individual pair intervals remain available. Materiality of a constant
+  offset requires a bounded ratio interval. Invalid edits clear prior
+  output, and all region pairs remain distinct when column names contain
+  slash separators.
+- **Diagnostic Test Meta-Analysis.** Likelihood-ratio direction and
+  false-positive denominators are described correctly. Choose distinct
+  input columns for the four cells. A failed random-effects
+  heterogeneity fit leaves I² unavailable. Deeks’ assessment stays
+  descriptive below ten studies, and the explanation of SROC AUC and the
+  diagnostic odds ratio states their scope.
+- **Treatment Response.** Supplied visit-level categories take
+  precedence over inferred categories. Among conflicting categories at
+  the same timestamp, progression takes precedence. Subsequent
+  observations after progression cannot determine best response.
+  Progression cutoffs retain exact patient identity.
+- **Swimmer Plot.** Status at the latest recorded episode determines
+  eligibility for reverse Kaplan–Meier follow-up and status arrows. A
+  missing status at that time leaves the endpoint unknown unless another
+  row at the same endpoint supplies a status.
+
+### Learning materials
+
+- Updated the five analysis guides and the README.
+- The seven synthetic Data Library workbooks have guided setups for
+  timelines, treatment response, diagnostic pooling, regional IHC
+  sampling, and interrater agreement.
+- Re-run analyses created with an earlier version if they use the
+  affected options.
+
 ## OncoPath 1.1.7 (2026-11-30)
 
 A second, independent pre-submission review re-checked every displayed

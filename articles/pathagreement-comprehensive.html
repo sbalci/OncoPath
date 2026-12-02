@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/pathagreement-comprehensive.Rmd" class="external-link"><code>vignettes/pathagreement-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>pathagreement-comprehensive.Rmd</code></div>
@@ -104,6 +104,12 @@ when multiple specimens come from the same patient.</li>
 example whole-section vs. core-biopsy Ki-67 percentages), use
 <strong>IHC Heterogeneity Analysis</strong>
 (<code>ihcheterogeneity</code>) instead.</p>
+<p>Open <strong>Pathology Interrater Style Clustering</strong> in
+jamovi’s <strong>Open → Data Library → OncoPath</strong> to compare
+standard multi-reader agreement and a two-reader quadratic-weighted
+kappa. <strong>IHC Reader Reproducibility (Clinical Cutoff)</strong>
+includes numeric, ordinal and binary workflows with annotated settings.
+Each workbook uses synthetic cases.</p>
 </div>
 <div class="section level2">
 <h2 id="standard-multi-rater-agreement-and-diagnostic-style-clustering">Standard Multi-Rater Agreement and Diagnostic Style Clustering<a class="anchor" aria-label="anchor" href="#standard-multi-rater-agreement-and-diagnostic-style-clustering"></a>
@@ -268,6 +274,12 @@ alongside a binary <code>reference</code>
 <div class="section level3">
 <h3 id="reader-accuracy-against-the-reference-standard">Reader Accuracy Against the Reference Standard<a class="anchor" aria-label="anchor" href="#reader-accuracy-against-the-reference-standard"></a>
 </h3>
+<p>Use a separate reference column from the readings being evaluated.
+Record how the reference was established and whether the reference
+assessment was independent. A separate column can still encode a
+consensus that incorporates the index readers. For a comparator, report
+positive and negative percent agreement rather than disease sensitivity
+and specificity.</p>
 <p>Each reader has <code>174</code> usable readings (<code>6</code>
 missing out of <code>180</code> specimens) across <code>90</code>
 patient clusters. Because two specimens share each

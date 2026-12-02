@@ -694,7 +694,7 @@ example:
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# \donttest{
 data('ihc_reader_reproducibility', package = 'OncoPath')
 pathagreement(ihc_reader_reproducibility,
     readerWorkflow = 'numeric_cutoff',
@@ -704,5 +704,180 @@ pathagreement(ihc_reader_reproducibility,
     referenceNegative = 'Absent', caseID = 'case_id',
     readerCluster = 'patient_id', readerBootstrap = TRUE,
     bootstrapSamples = 1000, seed = 42)
-} # }
+#> 
+#>  PATHOLOGY INTERRATER RELIABILITY
+#> 
+#>  Reader Analysis Settings                                                             
+#>  ──────────────────────────────────────────────────────────────────────────────────── 
+#>    Setting                     Value                                                  
+#>  ──────────────────────────────────────────────────────────────────────────────────── 
+#>    Status                      Ready                                                  
+#>    Workflow                    numeric_cutoff                                         
+#>    Readers                     score1, score2, score3                                 
+#>    Rule                        Positive when score >= 50                              
+#>    Reference                   Column: reference positive: Present negative: Absent   
+#>    Population                  available                                              
+#>    Ordinal order               Not selected                                           
+#>    Near-cutoff definition      Either reader within 5 of cutoff (inclusive)           
+#>    Sampling unit               Cluster: patient_id                                    
+#>    Confidence level            0.95                                                   
+#>    Bootstrap requested         TRUE                                                   
+#>    Bootstrap draws             1000                                                   
+#>    Seed                        42                                                     
+#>    Case rows                   180                                                    
+#>    Metadata rows removed       0                                                      
+#>    Readers and weighting       Fixed selected readers; specimen-weighted estimates    
+#>    Pair selection              All pairs                                              
+#>    Display limit               50                                                     
+#>    Case identifier             case_id                                                
+#>    Reference interpretation    Not specified; interpretation must be declared         
+#>    Reference description                                                              
+#>    Target definition                                                                  
+#>    Nondiagnostic label         Not declared                                           
+#>    Input format                wide                                                   
+#>  ──────────────────────────────────────────────────────────────────────────────────── 
+#> 
+#> 
+#>  Reader Data and Exclusions                                   
+#>  ──────────────────────────────────────────────────────────── 
+#>    Reader       Total    Missing    Indeterminate    Usable   
+#>  ──────────────────────────────────────────────────────────── 
+#>    score1         180          6                0       174   
+#>    score2         180          6                0       174   
+#>    score3         180          6                0       174   
+#>    Reference      180          0                0       180   
+#>  ──────────────────────────────────────────────────────────── 
+#> 
+#> 
+#>  Determinate Reader Comparison                                                                                                                                                                                                                                                                                                                  
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Reader    Population    N      Units    Excluded    Positive match    Reference positive, reader negative    Negative match    Reference negative, reader positive    Numerator    Denominator    Metric               Estimate    CI lower    CI upper    Attempted    Valid    Undefined    Boundary    Constant    Interval status        
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    score1    available     174       90           6                61                                     25                83                                      5           61             86    sensitivity            0.7093      0.5795      0.8296         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1    available     174       90           6                61                                     25                83                                      5           83             88    specificity            0.9432      0.8941      0.9877         1000     1000            0           5    FALSE       Percentile bootstrap   
+#>    score1    available     174       90           6                61                                     25                83                                      5            .              .    balanced_accuracy      0.8262      0.7591      0.8875         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2    available     174       90           6                58                                     25                84                                      7           58             83    sensitivity            0.6988      0.5747      0.8158         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2    available     174       90           6                58                                     25                84                                      7           84             91    specificity            0.9231      0.8461      0.9798         1000     1000            0           5    FALSE       Percentile bootstrap   
+#>    score2    available     174       90           6                58                                     25                84                                      7            .              .    balanced_accuracy      0.8109      0.7380      0.8778         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score3    available     174       90           6                64                                     17                69                                     24           64             81    sensitivity            0.7901      0.6702      0.8876         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score3    available     174       90           6                64                                     17                69                                     24           69             93    specificity            0.7419      0.6464      0.8298         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score3    available     174       90           6                64                                     17                69                                     24            .              .    balanced_accuracy      0.7660      0.6905      0.8363         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Available-case comparison uses that reader and the reference. Shared-case comparison requires every selected reading and the reference. Ordinary binary estimates exclude nondiagnostic, missing and unmapped calls. PPA/NPA in comparator mode condition on the reference classification; they do not establish disease status.
+#>    Note. Intervals concern the selected fixed readers. Exact binomial intervals assume independent cases. Bootstrap intervals resample whole cases or patient clusters and preserve specimen weighting. Undefined or constant resampling distributions suppress the affected interval; attempted and invalid draw counts are shown.
+#>    Percentile bootstrap intervals are exploratory: simulation found undercoverage even with 60 clusters. Rare categories and few clusters can make intervals unavailable.
+#> 
+#> 
+#>  Reader Agreement at the Clinical Cutoff                                                                                                                                                                                                                                                  
+#>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Pair                Population          N      Units    Excluded    Both positive    First positive    Second positive    Both negative    Metric                Estimate    CI lower    CI upper    Attempted    Valid    Undefined    Boundary    Constant    Interval status        
+#>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    score1 vs score2    All paired cases    168       87          12               53                13                 11               91    observed_agreement      0.8571      0.7913      0.9118         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    All paired cases    168       87          12               53                13                 11               91    discordance             0.1429      0.0882      0.2087         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    All paired cases    168       87          12               53                13                 11               91    kappa                   0.6989      0.5591      0.8192         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    All paired cases    168       87          12               53                13                 11               91    positive_agreement      0.8154      0.7200      0.8961         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    All paired cases    168       87          12               53                13                 11               91    negative_agreement      0.8835      0.8177      0.9309         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    Near cutoff          55       42         125               16                11                 11               17    observed_agreement      0.6000      0.4561      0.7358         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    Near cutoff          55       42         125               16                11                 11               17    discordance             0.4000      0.2642      0.5439         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    Near cutoff          55       42         125               16                11                 11               17    kappa                   0.1997     -0.0830      0.4648         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    Near cutoff          55       42         125               16                11                 11               17    positive_agreement      0.5926      0.3998      0.7408         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score2    Near cutoff          55       42         125               16                11                 11               17    negative_agreement      0.6071      0.4284      0.7541         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    All paired cases    168       90          12               55                 9                 32               72    observed_agreement      0.7560      0.6829      0.8293         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    All paired cases    168       90          12               55                 9                 32               72    discordance             0.2440      0.1707      0.3171         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    All paired cases    168       90          12               55                 9                 32               72    kappa                   0.5160      0.3711      0.6589         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    All paired cases    168       90          12               55                 9                 32               72    positive_agreement      0.7285      0.6250      0.8163         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    All paired cases    168       90          12               55                 9                 32               72    negative_agreement      0.7784      0.6968      0.8491         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    Near cutoff          72       51         108               18                 9                 25               20    observed_agreement      0.5278      0.4085      0.6522         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    Near cutoff          72       51         108               18                 9                 25               20    discordance             0.4722      0.3478      0.5915         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    Near cutoff          72       51         108               18                 9                 25               20    kappa                   0.0993     -0.1296      0.3205         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    Near cutoff          72       51         108               18                 9                 25               20    positive_agreement      0.5143      0.3437      0.6582         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score1 vs score3    Near cutoff          72       51         108               18                 9                 25               20    negative_agreement      0.5405      0.3810      0.6747         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    All paired cases    168       87          12               57                 6                 30               75    observed_agreement      0.7857      0.7160      0.8494         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    All paired cases    168       87          12               57                 6                 30               75    discordance             0.2143      0.1506      0.2840         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    All paired cases    168       87          12               57                 6                 30               75    kappa                   0.5752      0.4396      0.6951         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    All paired cases    168       87          12               57                 6                 30               75    positive_agreement      0.7600      0.6557      0.8374         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    All paired cases    168       87          12               57                 6                 30               75    negative_agreement      0.8065      0.7291      0.8677         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    Near cutoff          76       52         104               19                 6                 26               25    observed_agreement      0.5789      0.4625      0.6934         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    Near cutoff          76       52         104               19                 6                 26               25    discordance             0.4211      0.3066      0.5375         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    Near cutoff          76       52         104               19                 6                 26               25    kappa                   0.2078      0.0079      0.4030         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    Near cutoff          76       52         104               19                 6                 26               25    positive_agreement      0.5429      0.3548      0.6857         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>    score2 vs score3    Near cutoff          76       52         104               19                 6                 26               25    negative_agreement      0.6098      0.4705      0.7294         1000     1000            0           0    FALSE       Percentile bootstrap   
+#>  ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. Each reader pair uses both-observed calls. Near-cutoff results are conditional on either member of that pair entering the stated band. Excluded counts are relative to all non-metadata case rows. Positive/negative specific agreement is symmetric agreement, not
+#>    sensitivity/specificity.
+#>    Note. Intervals concern the selected fixed readers. Exact binomial intervals assume independent cases. Bootstrap intervals resample whole cases or patient clusters and preserve specimen weighting. Undefined or constant resampling distributions suppress the affected
+#>    interval; attempted and invalid draw counts are shown. Percentile bootstrap intervals are exploratory: simulation found undercoverage even with 60 clusters. Rare categories and few clusters can make intervals unavailable.
+#> 
+#> 
+#>  Cases with Different Clinical Calls                                                                
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Row    Case              Pair                Score1    Score2    Call1       Call2       Near    
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>     12    Fictional-C012    score1 vs score2    59        42        Positive    Negative    FALSE   
+#>     23    Fictional-C023    score1 vs score2    50        48        Positive    Negative    TRUE    
+#>     29    Fictional-C029    score1 vs score2    58        48        Positive    Negative    TRUE    
+#>     45    Fictional-C045    score1 vs score2    50        49        Positive    Negative    TRUE    
+#>     46    Fictional-C046    score1 vs score2    51        44        Positive    Negative    TRUE    
+#>     51    Fictional-C051    score1 vs score2    42        50        Negative    Positive    TRUE    
+#>     55    Fictional-C055    score1 vs score2    52        45        Positive    Negative    TRUE    
+#>     57    Fictional-C057    score1 vs score2    49        52        Negative    Positive    TRUE    
+#>     61    Fictional-C061    score1 vs score2    46        53        Negative    Positive    TRUE    
+#>     62    Fictional-C062    score1 vs score2    44        54        Negative    Positive    TRUE    
+#>     76    Fictional-C076    score1 vs score2    49        53        Negative    Positive    TRUE    
+#>     84    Fictional-C084    score1 vs score2    53        27        Positive    Negative    TRUE    
+#>     85    Fictional-C085    score1 vs score2    64        49        Positive    Negative    TRUE    
+#>     86    Fictional-C086    score1 vs score2    53        42        Positive    Negative    TRUE    
+#>     94    Fictional-C094    score1 vs score2    51        48        Positive    Negative    TRUE    
+#>     99    Fictional-C099    score1 vs score2    45        55        Negative    Positive    TRUE    
+#>    104    Fictional-C104    score1 vs score2    49        66        Negative    Positive    TRUE    
+#>    107    Fictional-C107    score1 vs score2    36        50        Negative    Positive    TRUE    
+#>    109    Fictional-C109    score1 vs score2    47        63        Negative    Positive    TRUE    
+#>    110    Fictional-C110    score1 vs score2    57        48        Positive    Negative    TRUE    
+#>    111    Fictional-C111    score1 vs score2    33        50        Negative    Positive    TRUE    
+#>    119    Fictional-C119    score1 vs score2    85        42        Positive    Negative    FALSE   
+#>    120    Fictional-C120    score1 vs score2    46        53        Negative    Positive    TRUE    
+#>    132    Fictional-C132    score1 vs score2    53        46        Positive    Negative    TRUE    
+#>     12    Fictional-C012    score1 vs score3    59        46        Positive    Negative    TRUE    
+#>     17    Fictional-C017    score1 vs score3    36        51        Negative    Positive    TRUE    
+#>     18    Fictional-C018    score1 vs score3    40        64        Negative    Positive    FALSE   
+#>     24    Fictional-C024    score1 vs score3    46        65        Negative    Positive    TRUE    
+#>     45    Fictional-C045    score1 vs score3    50        38        Positive    Negative    TRUE    
+#>     46    Fictional-C046    score1 vs score3    51        45        Positive    Negative    TRUE    
+#>     52    Fictional-C052    score1 vs score3    24        55        Negative    Positive    TRUE    
+#>     55    Fictional-C055    score1 vs score3    52        34        Positive    Negative    TRUE    
+#>     56    Fictional-C056    score1 vs score3    46        64        Negative    Positive    TRUE    
+#>     57    Fictional-C057    score1 vs score3    49        54        Negative    Positive    TRUE    
+#>     58    Fictional-C058    score1 vs score3    60        45        Positive    Negative    TRUE    
+#>     61    Fictional-C061    score1 vs score3    46        63        Negative    Positive    TRUE    
+#>     62    Fictional-C062    score1 vs score3    44        61        Negative    Positive    FALSE   
+#>     63    Fictional-C063    score1 vs score3    19        53        Negative    Positive    TRUE    
+#>     65    Fictional-C065    score1 vs score3    31        52        Negative    Positive    TRUE    
+#>     76    Fictional-C076    score1 vs score3    49        61        Negative    Positive    TRUE    
+#>     79    Fictional-C079    score1 vs score3    43        60        Negative    Positive    FALSE   
+#>     80    Fictional-C080    score1 vs score3    64        49        Positive    Negative    TRUE    
+#>     83    Fictional-C083    score1 vs score3    44        52        Negative    Positive    TRUE    
+#>     84    Fictional-C084    score1 vs score3    53        36        Positive    Negative    TRUE    
+#>     89    Fictional-C089    score1 vs score3    23        54        Negative    Positive    TRUE    
+#>     91    Fictional-C091    score1 vs score3    69        45        Positive    Negative    TRUE    
+#>     93    Fictional-C093    score1 vs score3    35        54        Negative    Positive    TRUE    
+#>     94    Fictional-C094    score1 vs score3    51        35        Positive    Negative    TRUE    
+#>     97    Fictional-C097    score1 vs score3    49        55        Negative    Positive    TRUE    
+#>     98    Fictional-C098    score1 vs score3    44        61        Negative    Positive    FALSE   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Note. The list is capped across pairs; all discordant cases contribute to the aggregate
+#>    counts. Row identifies the original dataset row. A disagreement is not an error without a
+#>    reference.
+#> 
+#> 
+#>  Reference and Target Definition                                                                                                
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Setting                     Definition                                                                                       
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#>    Reference interpretation    Not specified                                                                                    
+#>    Reference description                                                                                                        
+#>    Target definition                                                                                                            
+#>    Interpretation              Interpretation is not specified; legacy diagnostic labels require a suitable disease standard.   
+#>  ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── 
+#> 
+# }
 ```

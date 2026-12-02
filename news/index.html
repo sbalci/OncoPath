@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,6 +40,28 @@
       <small>Source: <a href="https://github.com/sbalci/OncoPath/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.8" id="oncopath-118-2026-12-01">OncoPath 1.1.8 (2026-12-01)<a class="anchor" aria-label="anchor" href="#oncopath-118-2026-12-01"></a></h2>
+<div class="section level3">
+<h3 id="analysis-corrections-1-1-8">Analysis corrections<a class="anchor" aria-label="anchor" href="#analysis-corrections-1-1-8"></a></h3>
+<ul><li>
+<strong>Pathology Interrater Reliability.</strong> Reader workflows populate result rows when jamovi initializes the analysis before case data arrive. The reference must use a separate column from the ratings being evaluated.</li>
+<li>
+<strong>IHC Heterogeneity.</strong> Pooled biopsy bias and compartment bias against a reference use cases with the full selected set of regions. Mean Spearman correlations across several comparisons are descriptive. Individual pair intervals remain available. Materiality of a constant offset requires a bounded ratio interval. Invalid edits clear prior output, and all region pairs remain distinct when column names contain slash separators.</li>
+<li>
+<strong>Diagnostic Test Meta-Analysis.</strong> Likelihood-ratio direction and false-positive denominators are described correctly. Choose distinct input columns for the four cells. A failed random-effects heterogeneity fit leaves I² unavailable. Deeks’ assessment stays descriptive below ten studies, and the explanation of SROC AUC and the diagnostic odds ratio states their scope.</li>
+<li>
+<strong>Treatment Response.</strong> Supplied visit-level categories take precedence over inferred categories. Among conflicting categories at the same timestamp, progression takes precedence. Subsequent observations after progression cannot determine best response. Progression cutoffs retain exact patient identity.</li>
+<li>
+<strong>Swimmer Plot.</strong> Status at the latest recorded episode determines eligibility for reverse Kaplan–Meier follow-up and status arrows. A missing status at that time leaves the endpoint unknown unless another row at the same endpoint supplies a status.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="learning-materials-1-1-8">Learning materials<a class="anchor" aria-label="anchor" href="#learning-materials-1-1-8"></a></h3>
+<ul><li>Updated the five analysis guides and the README.</li>
+<li>The seven synthetic Data Library workbooks have guided setups for timelines, treatment response, diagnostic pooling, regional IHC sampling, and interrater agreement.</li>
+<li>Re-run analyses created with an earlier version if they use the affected options.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.7" id="oncopath-117-2026-11-30">OncoPath 1.1.7 (2026-11-30)<a class="anchor" aria-label="anchor" href="#oncopath-117-2026-11-30"></a></h2>
 <p>A second, independent pre-submission review re-checked every displayed statistic in all five analyses against independent implementations (<code>mada</code>, <code>metafor</code>, <code>irr</code>, <code>irrCAC</code>, <code>vcd</code>, <code>psych</code>, <code>survival</code>, <code>binom.test</code>, <code>fisher.test</code> and hand computation). No headline estimate was wrong. The fixes below correct a missing p-value, three results that depended on data coding, and several statements that said more, or less, than the numbers support. <strong>Re-run saved analyses that use the affected options.</strong></p>

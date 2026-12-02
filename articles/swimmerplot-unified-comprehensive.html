@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -63,7 +63,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-11-30</h4>
+            <h4 data-toc-skip class="date">2026-12-02</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/swimmerplot-unified-comprehensive.Rmd" class="external-link"><code>vignettes/swimmerplot-unified-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>swimmerplot-unified-comprehensive.Rmd</code></div>
@@ -109,6 +109,12 @@ patients. Times are in months from the start of treatment.</p>
 <span><span class="co">#&gt; 2     PT002         0      18       PR       2              3                  6          12 Treatment Start         3</span></span>
 <span><span class="co">#&gt; 3     PT003         0      22       SD       1              2                  6          16 Treatment Start         2</span></span>
 <span><span class="co">#&gt; 4     PT004         0      15       PD       3              4                  8          10 Treatment Start         4</span></span></code></pre></div>
+<p>The <strong>Swimmer Plot Analysis</strong> workbook in jamovi’s
+<strong>Open → Data Library → OncoPath</strong> has two saved setups.
+The first uses four milestone columns and observed follow-up. The second
+assigns event type and event time and selects <strong>Yes =
+event</strong> for the supplied synthetic Yes/No status. Open either
+analysis in the results panel to inspect its choices.</p>
 </div>
 <div class="section level2">
 <h2 id="a-basic-swimmer-plot">A Basic Swimmer Plot<a class="anchor" aria-label="anchor" href="#a-basic-swimmer-plot"></a>
@@ -191,8 +197,12 @@ This assumes censoring is independent of the terminal event. Use a
 status whose event definition matches the end of follow-up; progression
 or treatment completion is not interchangeable with death in an
 overall-survival follow-up analysis. For multiple rows, patient duration
-spans the earliest start to the latest end, including gaps; it is not
-necessarily cumulative time on treatment.</p>
+spans the earliest start to the latest end, including gaps; so gaps are
+part of follow-up. The person-time table merges overlapping intervals
+and excludes gaps. The patient’s latest episode end must have a recorded
+status for reverse Kaplan–Meier follow-up and status arrows. If multiple
+rows share that end, a recorded event takes precedence. When status is
+unknown there, the timeline remains visible.</p>
 <p>How the status column is read is set with
 <code>censorCoding</code>:</p>
 <table class="table">
