@@ -39,3 +39,4 @@ i18n-plans
 ^sonograph_log\.md$
 ^development-LLM
 ^DESCRIPTION\.backup\.
+^GUI_EXAMPLES\.md$
