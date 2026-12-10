@@ -71,6 +71,7 @@ reference:
     - diagnosticmeta
     - diagnosticmetaClass
     - ihcheterogeneity
+    - ihcirs
     - pathagreement
     - pathagreementClass
 

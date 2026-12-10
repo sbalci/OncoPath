@@ -29,9 +29,9 @@ knitr::opts_chunk$set(
 
 **OncoPath** is a [jamovi](https://www.jamovi.org) module and R package for oncology and pathology
 research. It is one of the modules of the
-[ClinicoPath](https://github.com/sbalci/ClinicoPathJamoviModule) project and adds five analyses
+[ClinicoPath](https://github.com/sbalci/ClinicoPathJamoviModule) project and adds six analyses
 under the **OncoPath** menu in jamovi: patient timelines, tumor burden response, diagnostic test
-accuracy meta-analysis, regional heterogeneity of an immunohistochemistry (IHC) marker, and
+accuracy meta-analysis, AQP1 immunoreactive scoring, regional heterogeneity of an immunohistochemistry (IHC) marker, and
 pathology interrater reliability.
 
 The results are for research and exploratory description. They are not a substitute for a
@@ -39,13 +39,14 @@ protocol-specified trial analysis or for clinical judgment.
 
 ---
 
-## Analyses (5)
+## Analyses (6)
 
 | Analysis (jamovi menu) | R function | Menu subgroup | What it does |
 | :--- | :--- | :--- | :--- |
 | **Swimmer Plot** | `swimmerplot` | Patient Follow-Up Plots | One lane per patient from start and end times (numbers or dates), colored by response; optional censoring status, up to five milestones, event markers and a grouping variable. Reports ORR and DCR with exact CIs, median follow-up (reverse Kaplan-Meier when a censoring status is given) and person-time by best response. |
 | **Treatment Response: Patient-Level Burden** | `waterfall` | Patient Follow-Up Plots | Waterfall and spider plots from one tumor burden value per patient (a percent change) or per visit (a raw measurement). Assigns CR/PR/SD/PD with thresholds adapted from RECIST v1.1, measures progression against the nadir, and reports ORR and DCR with exact CIs, group comparisons, time to response and duration of response. |
 | **Diagnostic Test Meta-Analysis for Pathology** | `diagnosticmeta` | Meta-Analysis | Pools 2x2 tables (TP, FP, FN, TN) from independent studies: bivariate random-effects model (Reitsma), proportional-hazards SROC model (Holling), heterogeneity, meta-regression on one study-level covariate, Deeks' funnel-plot test, and forest, SROC and funnel plots. |
+| **IHC Immunoreactive Score (IRS)** | `ihcirs` | IHC Analysis | Calculates the published AQP1 0–12 IRS; optionally saves it as a numeric data column. Does not apply a diagnostic cut-off. |
 | **IHC Heterogeneity Analysis** | `ihcheterogeneity` | IHC Analysis | For one continuous IHC measurement (for example percent positive cells or an H-score) taken in several regions of the same case: how well regions (biopsies, cores, fields) agree with a reference measurement or with one another. Spearman correlation, ICC(2,1) and ICC(3,1), per-case CV, Bland-Altman limits of agreement, equivalence-margin judgments, and optional variance components, sample-size planning and spatial-compartment comparisons. |
 | **Pathology Interrater Reliability** | `pathagreement` | Agreement | Categorical and ordinal agreement across two or more pathologists: Cohen's (unweighted, linear, quadratic weighted), Fleiss' and Conger's kappa, Krippendorff's alpha, Gwet's AC1/AC2, PABAK, consensus scoring, Usubutun diagnostic style clustering, and independent-reader clinical-cutoff workflows (overall and near-cutoff disagreement, nondiagnostic tracking, paired-modality long-format comparisons, and patient-cluster bootstrap intervals). |
 
