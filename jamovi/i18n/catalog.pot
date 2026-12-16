@@ -3573,7 +3573,7 @@ msgstr ""
 msgid "About This Analysis"
 msgstr ""
 
-#: pathagreement/ui[6][1]/showAboutAnalysis.label
+#: pathagreement/ui[5][1]/showAboutAnalysis.label
 #: swimmerplot/options/showAbout.title
 #: waterfall/options/showAboutAnalysis.title
 msgid "About this analysis"
@@ -3658,7 +3658,7 @@ msgstr ""
 msgid "Additional Analyses"
 msgstr ""
 
-#: pathagreement/ui[13][0][0].label
+#: pathagreement/ui[12][0][0].label
 msgid "Additional output"
 msgstr ""
 
@@ -3681,19 +3681,19 @@ msgstr ""
 msgid "Advanced Options"
 msgstr ""
 
-#: pathagreement/ui[8].label
+#: pathagreement/ui[7].label
 msgid "Advanced: Consensus analysis"
 msgstr ""
 
-#: pathagreement/ui[11].label
+#: pathagreement/ui[10].label
 msgid "Advanced: Detailed analysis (pairwise, bias, trends)"
 msgstr ""
 
-#: pathagreement/ui[10].label
+#: pathagreement/ui[9].label
 msgid "Advanced: Diagnostic style clustering (Usubutun method)"
 msgstr ""
 
-#: pathagreement/ui[9].label
+#: pathagreement/ui[8].label
 msgid "Advanced: Statistical methods (Krippendorff, ICC, Gwet, etc.)"
 msgstr ""
 
@@ -3757,7 +3757,7 @@ msgstr ""
 msgid "Agreement Heatmap"
 msgstr ""
 
-#: pathagreement/ui[7][0]/heatmap.label
+#: pathagreement/ui[6][0]/heatmap.label
 msgid "Agreement heatmap"
 msgstr ""
 
@@ -3817,7 +3817,7 @@ msgstr ""
 msgid "Agreement Score"
 msgstr ""
 
-#: pathagreement/ui[11][2]/agreementStabilityAnalysis.label
+#: pathagreement/ui[10][2]/agreementStabilityAnalysis.label
 msgid "Agreement stability (bootstrap)"
 msgstr ""
 
@@ -3839,7 +3839,7 @@ msgstr ""
 msgid "Agreement Trend Analysis"
 msgstr ""
 
-#: pathagreement/ui[11][0]/agreementTrendAnalysis.label
+#: pathagreement/ui[10][0]/agreementTrendAnalysis.label
 msgid "Agreement trend over case sequence"
 msgstr ""
 
@@ -3847,7 +3847,7 @@ msgstr ""
 msgid "Agreement Trend Plot"
 msgstr ""
 
-#: pathagreement/ui[7][0][0].label
+#: pathagreement/ui[6][0][0].label
 msgid "Agreement visualization"
 msgstr ""
 
@@ -3979,7 +3979,7 @@ msgstr ""
 msgid "Alpha"
 msgstr ""
 
-#: pathagreement/ui[9][0][0].label
+#: pathagreement/ui[8][0][0].label
 msgid "Alternative agreement coefficients"
 msgstr ""
 
@@ -3997,7 +3997,7 @@ msgstr ""
 msgid "An intraclass correlation could not be estimated from these data."
 msgstr ""
 
-#: swimmerplot/ui[6].label
+#: swimmerplot/ui[7].label
 msgid "Analysis & Interpretation"
 msgstr ""
 
@@ -4077,7 +4077,7 @@ msgstr ""
 msgid "Analysis summary unavailable"
 msgstr ""
 
-#: waterfall/ui[2][1][0].label
+#: waterfall/ui[0][7].label
 msgid "Annotation tracks"
 msgstr ""
 
@@ -4085,7 +4085,7 @@ msgstr ""
 msgid "Annotation tracks (below the bars)"
 msgstr ""
 
-#: waterfall/ui[2][2][1].label
+#: waterfall/ui[2][1][1].label
 msgid "Annotations"
 msgstr ""
 
@@ -4137,7 +4137,7 @@ msgstr ""
 msgid "Association Interpretation"
 msgstr ""
 
-#: pathagreement/ui[10][5]/raterCharacteristics.label
+#: pathagreement/ui[9][5]/raterCharacteristics.label
 msgid "Association with rater characteristics"
 msgstr ""
 
@@ -4150,7 +4150,7 @@ msgstr ""
 msgid "Assumptions & Caveats"
 msgstr ""
 
-#: pathagreement/ui[6][1]/showAssumptions.label
+#: pathagreement/ui[5][1]/showAssumptions.label
 msgid "Assumptions and caveats"
 msgstr ""
 
@@ -4512,7 +4512,7 @@ msgstr ""
 msgid "Blue-white-red"
 msgstr ""
 
-#: pathagreement/ui[9][1][0].label
+#: pathagreement/ui[8][1][0].label
 msgid "Bootstrap analysis"
 msgstr "Bootstrap analysis"
 
@@ -4532,7 +4532,7 @@ msgstr ""
 msgid "Bootstrap Confidence Intervals"
 msgstr ""
 
-#: pathagreement/ui[9][1]/bootstrap.label
+#: pathagreement/ui[8][1]/bootstrap.label
 msgid "Bootstrap confidence intervals"
 msgstr ""
 
@@ -4552,7 +4552,7 @@ msgstr ""
 msgid "Bootstrap Samples"
 msgstr ""
 
-#: pathagreement/ui[9][1]/bootstrapSamples.label
+#: pathagreement/ui[8][1]/bootstrapSamples.label
 msgid "Bootstrap samples (100-5000)"
 msgstr ""
 
@@ -4673,7 +4673,7 @@ msgstr ""
 msgid "Case Difficulty"
 msgstr ""
 
-#: pathagreement/ui[11][1]/caseDifficultyScoring.label
+#: pathagreement/ui[10][1]/caseDifficultyScoring.label
 msgid "Case difficulty"
 msgstr ""
 
@@ -4719,11 +4719,11 @@ msgstr ""
 msgid "Case mean (biomarker value)"
 msgstr ""
 
-#: pathagreement/ui[8][0]/show_consensus_table.label
+#: pathagreement/ui[7][0]/show_consensus_table.label
 msgid "Case-by-case consensus results"
 msgstr ""
 
-#: pathagreement/ui[11][1][0].label
+#: pathagreement/ui[10][1][0].label
 msgid "Case-level analysis"
 msgstr ""
 
@@ -4744,7 +4744,7 @@ msgstr ""
 msgid "Cases Distinguishing Diagnostic Styles"
 msgstr ""
 
-#: pathagreement/ui[10][3]/identifyDiscordantCases.label
+#: pathagreement/ui[9][3]/identifyDiscordantCases.label
 msgid "Cases distinguishing diagnostic styles"
 msgstr ""
 
@@ -4789,7 +4789,7 @@ msgstr ""
 msgid "Cases with Poor Agreement"
 msgstr ""
 
-#: pathagreement/ui[11][1]/outlierAnalysis.label
+#: pathagreement/ui[10][1]/outlierAnalysis.label
 msgid "Cases with poor agreement"
 msgstr ""
 
@@ -4875,7 +4875,7 @@ msgstr ""
 msgid "Category-Specific Agreement"
 msgstr ""
 
-#: pathagreement/ui[11][1]/categoryAnalysis.label
+#: pathagreement/ui[10][1]/categoryAnalysis.label
 msgid "Category-specific agreement"
 msgstr ""
 
@@ -4927,7 +4927,7 @@ msgstr ""
 msgid "Censoring-aware; %d progression events; %s"
 msgstr ""
 
-#: swimmerplot/ui[0][0][4].label
+#: swimmerplot/ui[0][4].label
 msgid "Censoring/Event status (optional)"
 msgstr ""
 
@@ -5009,7 +5009,7 @@ msgstr ""
 msgid "Choose the censoring coding"
 msgstr ""
 
-#: pathagreement/ui[10][2]/autoSelectGroups.label
+#: pathagreement/ui[9][2]/autoSelectGroups.label
 msgid "Choose the number of groups automatically (silhouette)"
 msgstr ""
 
@@ -5088,7 +5088,7 @@ msgstr ""
 msgid "Clinical Assessment:"
 msgstr ""
 
-#: pathagreement/ui[11][2][0].label
+#: pathagreement/ui[10][2][0].label
 msgid "Clinical context analysis"
 msgstr ""
 
@@ -5117,7 +5117,7 @@ msgstr ""
 msgid "Clinical glossary"
 msgstr ""
 
-#: swimmerplot/ui[6][1][0].label
+#: swimmerplot/ui[7][1][0].label
 msgid "Clinical Guidance & Documentation"
 msgstr ""
 
@@ -5165,7 +5165,7 @@ msgstr ""
 msgid "Clinical Metrics"
 msgstr ""
 
-#: swimmerplot/ui[2].label
+#: swimmerplot/ui[3].label
 msgid "Clinical Milestones"
 msgstr ""
 
@@ -5184,7 +5184,7 @@ msgstr ""
 msgid "Clinical Reporting Options"
 msgstr ""
 
-#: pathagreement/ui[6][0][0].label
+#: pathagreement/ui[5][0][0].label
 msgid "Clinical reports"
 msgstr ""
 
@@ -5211,7 +5211,7 @@ msgstr ""
 msgid "Clinical Summary"
 msgstr ""
 
-#: pathagreement/ui[6][0]/showClinicalSummary.label
+#: pathagreement/ui[5][0]/showClinicalSummary.label
 #: waterfall/options/showClinicalSummary.title
 msgid "Clinical summary"
 msgstr ""
@@ -5246,11 +5246,11 @@ msgstr ""
 msgid "Clustering Analysis Interpretation Guide"
 msgstr ""
 
-#: pathagreement/ui[10][4]/showClusteringHeatmap.label
+#: pathagreement/ui[9][4]/showClusteringHeatmap.label
 msgid "Clustering heatmap"
 msgstr ""
 
-#: pathagreement/ui[10][4]/showClusteringInterpretation.label
+#: pathagreement/ui[9][4]/showClusteringInterpretation.label
 msgid "Clustering interpretation guide"
 msgstr ""
 
@@ -5262,7 +5262,7 @@ msgstr ""
 msgid "Clustering requires at least 3 raters."
 msgstr ""
 
-#: pathagreement/ui[10][1][0].label
+#: pathagreement/ui[9][1][0].label
 msgid "Clustering settings"
 msgstr ""
 
@@ -5331,7 +5331,7 @@ msgid ""
 "in the document."
 msgstr ""
 
-#: pathagreement/ui[7][0]/heatmapTheme.label
+#: pathagreement/ui[6][0]/heatmapTheme.label
 msgid "Color theme"
 msgstr ""
 
@@ -5571,7 +5571,7 @@ msgstr ""
 msgid "Confidence interval"
 msgstr ""
 
-#: pathagreement/ui[5][2]/fleissCI.label
+#: pathagreement/ui[4][2]/fleissCI.label
 msgid "Confidence intervals (recommended)"
 msgstr ""
 
@@ -5671,7 +5671,7 @@ msgstr ""
 msgid "Conger's exact kappa (3 or more raters)"
 msgstr ""
 
-#: pathagreement/ui[5][2]/exct.label
+#: pathagreement/ui[4][2]/exct.label
 msgid "Conger's exact kappa (rater-specific marginals)"
 msgstr ""
 
@@ -5707,7 +5707,7 @@ msgstr ""
 msgid "Consensus Score"
 msgstr ""
 
-#: pathagreement/ui[8][0]/consensus.label
+#: pathagreement/ui[7][0]/consensus.label
 msgid "Consensus scoring"
 msgstr ""
 
@@ -5719,7 +5719,7 @@ msgstr ""
 msgid "Consensus Summary Statistics"
 msgstr ""
 
-#: pathagreement/ui[8][0]/consensus_method.label
+#: pathagreement/ui[7][0]/consensus_method.label
 msgid "Consensus threshold"
 msgstr ""
 
@@ -5800,10 +5800,6 @@ msgstr ""
 #: ihcheterogeneity/options/showReportSentences.title
 #: ihcheterogeneity/ui[5]/showReportSentences.label
 msgid "Copy-ready report sentences"
-msgstr ""
-
-#: swimmerplot/ui[0].label
-msgid "Core Data Variables"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -6014,7 +6010,7 @@ msgstr ""
 msgid "Data input type"
 msgstr ""
 
-#: pathagreement/ui[9][0]/krippMethod.label
+#: pathagreement/ui[8][0]/krippMethod.label
 msgid "Data measurement level"
 msgstr ""
 
@@ -6038,7 +6034,7 @@ msgstr ""
 msgid "Data Type"
 msgstr ""
 
-#: pathagreement/ui[5][1][0].label
+#: pathagreement/ui[4][1][0].label
 msgid "Data type and weighting"
 msgstr ""
 
@@ -6335,7 +6331,7 @@ msgstr ""
 msgid "Diagnosis"
 msgstr ""
 
-#: pathagreement/ui[11][2]/pathologyContext.label
+#: pathagreement/ui[10][2]/pathologyContext.label
 msgid "Diagnostic accuracy metrics (requires reference standard)"
 msgstr ""
 
@@ -6459,7 +6455,7 @@ msgstr ""
 msgid "Disagreement Score"
 msgstr ""
 
-#: pathagreement/ui[10][3]/discordantThreshold.label
+#: pathagreement/ui[9][3]/discordantThreshold.label
 msgid "Disagreement threshold (0.2-0.8)"
 msgstr ""
 
@@ -6481,7 +6477,7 @@ msgstr ""
 msgid "Discord Score"
 msgstr ""
 
-#: pathagreement/ui[10][3][0].label
+#: pathagreement/ui[9][3][0].label
 msgid "Discordant case analysis"
 msgstr ""
 
@@ -6551,7 +6547,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: pathagreement/ui[10][1]/styleDistanceMetric.label
+#: pathagreement/ui[9][1]/styleDistanceMetric.label
 msgid "Distance metric"
 msgstr ""
 
@@ -6732,7 +6728,7 @@ msgstr ""
 msgid "Easy (high consensus)"
 msgstr ""
 
-#: pathagreement/ui[6][1][0].label
+#: pathagreement/ui[5][1][0].label
 msgid "Educational content"
 msgstr ""
 
@@ -6775,7 +6771,7 @@ msgstr ""
 msgid "End time"
 msgstr ""
 
-#: swimmerplot/ui[0][0][2].label
+#: swimmerplot/ui[0][2].label
 msgid "End time (required)"
 msgstr ""
 
@@ -6959,7 +6955,7 @@ msgstr ""
 msgid "Event Marker Summary"
 msgstr ""
 
-#: swimmerplot/ui[3].label
+#: swimmerplot/ui[4].label
 msgid "Event Markers"
 msgstr ""
 
@@ -6992,7 +6988,7 @@ msgid "Event Markers:"
 msgstr ""
 
 #: swimmerplot/options/eventTimeVar.title
-#: swimmerplot/ui[3][1][1].label
+#: swimmerplot/ui[0][12].label
 msgid "Event time variable"
 msgstr ""
 
@@ -7009,7 +7005,7 @@ msgid "Event Type"
 msgstr ""
 
 #: swimmerplot/options/eventVar.title
-#: swimmerplot/ui[3][1][0].label
+#: swimmerplot/ui[0][11].label
 msgid "Event type variable"
 msgstr ""
 
@@ -7201,7 +7197,7 @@ msgstr ""
 msgid "Export Information"
 msgstr ""
 
-#: swimmerplot/ui[7].label
+#: swimmerplot/ui[8].label
 msgid "Export Options"
 msgstr ""
 
@@ -7515,7 +7511,7 @@ msgstr ""
 msgid "Frequency Tables"
 msgstr ""
 
-#: pathagreement/ui[6][0]/sft.label
+#: pathagreement/ui[5][0]/sft.label
 msgid "Frequency tables for each rater"
 msgstr ""
 
@@ -7572,7 +7568,7 @@ msgstr ""
 msgid "ggswim (light)"
 msgstr ""
 
-#: pathagreement/ui[6][1]/showStatisticalGlossary.label
+#: pathagreement/ui[5][1]/showStatisticalGlossary.label
 msgid "Glossary of statistical terms"
 msgstr ""
 
@@ -7659,7 +7655,7 @@ msgstr ""
 msgid "Grouping variable"
 msgstr ""
 
-#: swimmerplot/ui[0][0][5].label
+#: swimmerplot/ui[0][5].label
 msgid "Grouping variable (optional)"
 msgstr ""
 
@@ -7687,7 +7683,7 @@ msgstr ""
 msgid "Gwet's AC1"
 msgstr ""
 
-#: pathagreement/ui[9][0]/gwetAC.label
+#: pathagreement/ui[8][0]/gwetAC.label
 msgid "Gwet's AC1/AC2 coefficients (prevalence-robust)"
 msgstr ""
 
@@ -7708,7 +7704,7 @@ msgstr ""
 msgid "H-score:"
 msgstr ""
 
-#: pathagreement/ui[8][0]/tie_breaking.label
+#: pathagreement/ui[7][0]/tie_breaking.label
 msgid "Handle ties by"
 msgstr ""
 
@@ -7716,7 +7712,7 @@ msgstr ""
 msgid "Heatmap Color Scheme"
 msgstr ""
 
-#: pathagreement/ui[10][4]/heatmapColorScheme.label
+#: pathagreement/ui[9][4]/heatmapColorScheme.label
 msgid "Heatmap color scheme"
 msgstr ""
 
@@ -7825,7 +7821,7 @@ msgstr ""
 msgid "High variability"
 msgstr ""
 
-#: pathagreement/ui[10][3]/identifyDiscordant.label
+#: pathagreement/ui[9][3]/identifyDiscordant.label
 msgid "High-disagreement cases"
 msgstr ""
 
@@ -7959,7 +7955,7 @@ msgstr ""
 msgid "Identify baseline measurements (time = 0)"
 msgstr ""
 
-#: pathagreement/ui[10][0][0].label
+#: pathagreement/ui[9][0][0].label
 msgid ""
 "Identify diagnostic style groups (e.g., conservative vs. aggressive)\n"
 "among raters based on their diagnosis patterns.\n"
@@ -8247,7 +8243,7 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
-#: pathagreement/ui[13][0]/showInlineComments.label
+#: pathagreement/ui[12][0]/showInlineComments.label
 msgid "Inline statistical comments"
 msgstr ""
 
@@ -8377,7 +8373,7 @@ msgstr ""
 msgid "Interval"
 msgstr ""
 
-#: pathagreement/ui[9][1]/bootstrapCIType.label
+#: pathagreement/ui[8][1]/bootstrapCIType.label
 msgid "Interval method"
 msgstr ""
 
@@ -8408,7 +8404,7 @@ msgstr ""
 msgid "Intraclass Correlation Coefficient"
 msgstr ""
 
-#: pathagreement/ui[9][0]/icc.label
+#: pathagreement/ui[8][0]/icc.label
 msgid "Intraclass correlation coefficient (ICC)"
 msgstr ""
 
@@ -8563,7 +8559,7 @@ msgstr ""
 msgid "Krippendorff's Alpha ({level})"
 msgstr ""
 
-#: pathagreement/ui[9][0]/kripp.label
+#: pathagreement/ui[8][0]/kripp.label
 msgid "Krippendorff's alpha (allows partial ratings)"
 msgstr ""
 
@@ -8680,7 +8676,7 @@ msgstr ""
 msgid "Linear/equal weighting ({status})"
 msgstr ""
 
-#: pathagreement/ui[10][1]/clusteringMethod.label
+#: pathagreement/ui[9][1]/clusteringMethod.label
 msgid "Linkage method"
 msgstr ""
 
@@ -9190,11 +9186,11 @@ msgstr ""
 msgid "Meta-regression skipped"
 msgstr ""
 
-#: pathagreement/ui[10][5]/useMetadataRows.label
+#: pathagreement/ui[9][5]/useMetadataRows.label
 msgid "Metadata rows in the dataset (see guide below)"
 msgstr ""
 
-#: pathagreement/ui[10][6][0].label
+#: pathagreement/ui[9][6][0].label
 msgid ""
 "Metadata Rows Method Guide:\n"
 "\n"
@@ -9332,7 +9328,7 @@ msgid ""
 msgstr ""
 
 #: swimmerplot/options/milestone1Date.title
-#: swimmerplot/ui[2][3][0].label
+#: swimmerplot/ui[0][6].label
 msgid "Milestone 1 date"
 msgstr ""
 
@@ -9341,7 +9337,7 @@ msgid "Milestone 1 name"
 msgstr ""
 
 #: swimmerplot/options/milestone2Date.title
-#: swimmerplot/ui[2][3][1].label
+#: swimmerplot/ui[0][7].label
 msgid "Milestone 2 date"
 msgstr ""
 
@@ -9350,7 +9346,7 @@ msgid "Milestone 2 name"
 msgstr ""
 
 #: swimmerplot/options/milestone3Date.title
-#: swimmerplot/ui[2][3][2].label
+#: swimmerplot/ui[0][8].label
 msgid "Milestone 3 date"
 msgstr ""
 
@@ -9359,7 +9355,7 @@ msgid "Milestone 3 name"
 msgstr ""
 
 #: swimmerplot/options/milestone4Date.title
-#: swimmerplot/ui[2][3][3].label
+#: swimmerplot/ui[0][9].label
 msgid "Milestone 4 date"
 msgstr ""
 
@@ -9368,7 +9364,7 @@ msgid "Milestone 4 name"
 msgstr ""
 
 #: swimmerplot/options/milestone5Date.title
-#: swimmerplot/ui[2][3][4].label
+#: swimmerplot/ui[0][10].label
 msgid "Milestone 5 date"
 msgstr ""
 
@@ -9388,7 +9384,7 @@ msgstr ""
 msgid "Milestone Events (optional):"
 msgstr ""
 
-#: swimmerplot/ui[2][1][0].label
+#: swimmerplot/ui[3][1][0].label
 msgid "Milestone Names"
 msgstr ""
 
@@ -9418,10 +9414,6 @@ msgstr ""
 
 #: R/swimmerplot-html.R
 msgid "Milestone Support:"
-msgstr ""
-
-#: swimmerplot/ui[2][2][0].label
-msgid "Milestone times/dates"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -9530,7 +9522,7 @@ msgstr ""
 msgid "Modality"
 msgstr ""
 
-#: pathagreement/ui[2][4][1].label
+#: pathagreement/ui[0][7].label
 msgid "Modality (long input)"
 msgstr ""
 
@@ -10521,7 +10513,7 @@ msgstr ""
 msgid "NR"
 msgstr ""
 
-#: pathagreement/ui[10][2]/nStyleGroups.label
+#: pathagreement/ui[9][2]/nStyleGroups.label
 msgid "Number of groups (if manual, 2-10)"
 msgstr ""
 
@@ -10546,7 +10538,7 @@ msgstr ""
 msgid "Number of Style Groups"
 msgstr ""
 
-#: pathagreement/ui[10][2][0].label
+#: pathagreement/ui[9][2][0].label
 msgid "Number of style groups"
 msgstr ""
 
@@ -10568,7 +10560,7 @@ msgid ""
 msgstr ""
 
 #: pathagreement/options/readerScores.title
-#: pathagreement/ui[3][0].label
+#: pathagreement/ui[0][4].label
 msgid "Numeric reader scores"
 msgstr ""
 
@@ -11086,7 +11078,7 @@ msgstr ""
 msgid "PABAK"
 msgstr ""
 
-#: pathagreement/ui[9][0]/pabak.label
+#: pathagreement/ui[8][0]/pabak.label
 msgid "PABAK (prevalence- and bias-adjusted kappa)"
 msgstr ""
 
@@ -11218,7 +11210,7 @@ msgstr ""
 msgid "Pairwise Rater Analysis"
 msgstr ""
 
-#: pathagreement/ui[11][0]/pairwiseAnalysis.label
+#: pathagreement/ui[10][0]/pairwiseAnalysis.label
 msgid "Pairwise rater comparisons"
 msgstr ""
 
@@ -11285,7 +11277,7 @@ msgstr ""
 msgid "Patient ID"
 msgstr ""
 
-#: swimmerplot/ui[0][0][0].label
+#: swimmerplot/ui[0][0].label
 msgid "Patient ID (required)"
 msgstr ""
 
@@ -11343,7 +11335,7 @@ msgid ""
 "%s."
 msgstr ""
 
-#: pathagreement/ui[3][1].label
+#: pathagreement/ui[0][5].label
 msgid "Patient/cluster ID (optional)"
 msgstr ""
 
@@ -11628,7 +11620,7 @@ msgstr ""
 msgid "Planning ICC 0.90 (lower limit of excellent reliability)"
 msgstr ""
 
-#: pathagreement/ui[12].label
+#: pathagreement/ui[11].label
 msgid "Planning: Study design and sample size"
 msgstr ""
 
@@ -11644,7 +11636,7 @@ msgstr ""
 msgid "Please check:"
 msgstr ""
 
-#: swimmerplot/ui[4][0][0].label
+#: swimmerplot/ui[5][0][0].label
 msgid "Plot Appearance"
 msgstr ""
 
@@ -11656,7 +11648,7 @@ msgstr ""
 msgid "Plot colors (accessibility)"
 msgstr ""
 
-#: waterfall/ui[2][2][2].label
+#: waterfall/ui[2][1][2].label
 msgid "Plot Customization"
 msgstr ""
 
@@ -11893,7 +11885,7 @@ msgstr ""
 msgid "Prevalence"
 msgstr ""
 
-#: pathagreement/ui[5][0]/multiraterMethod.label
+#: pathagreement/ui[4][0]/multiraterMethod.label
 msgid "Primary analysis method"
 msgstr ""
 
@@ -12172,9 +12164,9 @@ msgid "Random sampling"
 msgstr ""
 
 #: pathagreement/options/seed.title
-#: pathagreement/ui[9][1]/seed.label
+#: pathagreement/ui[8][1]/seed.label
 #: waterfall/options/seed.title
-#: waterfall/ui[2][2][1]/seed.label
+#: waterfall/ui[2][1][1]/seed.label
 msgid "Random seed"
 msgstr ""
 
@@ -12243,17 +12235,17 @@ msgstr ""
 msgid "Rater Characteristic"
 msgstr ""
 
-#: pathagreement/ui[10][5][0].label
+#: pathagreement/ui[9][5][0].label
 msgid "Rater characteristics (optional, for association testing)"
 msgstr ""
 
-#: pathagreement/ui[10][5][2].label
+#: pathagreement/ui[9][5][2].label
 msgid ""
 "Rater characteristics are read from META_ rows in the dataset (see guide "
 "below)."
 msgstr ""
 
-#: pathagreement/ui[10][0]/performClustering.label
+#: pathagreement/ui[9][0]/performClustering.label
 msgid "Rater clustering (diagnostic styles)"
 msgstr ""
 
@@ -12278,7 +12270,7 @@ msgid "Rater clustering needs at least 5 cases, so it was skipped."
 msgstr ""
 
 #: pathagreement/options/raterBiasAnalysis.title
-#: pathagreement/ui[11][0]/raterBiasAnalysis.label
+#: pathagreement/ui[10][0]/raterBiasAnalysis.label
 msgid "Rater disagreement with consensus"
 msgstr ""
 
@@ -12295,7 +12287,7 @@ msgstr ""
 msgid "Rater Pair"
 msgstr ""
 
-#: pathagreement/ui[11][0][0].label
+#: pathagreement/ui[10][0][0].label
 msgid "Rater-level analysis"
 msgstr ""
 
@@ -12321,7 +12313,7 @@ msgid ""
 "lets the test and the rate above it be read together."
 msgstr ""
 
-#: pathagreement/ui[2][4][2].label
+#: pathagreement/ui[0][8].label
 msgid "Rating (long input)"
 msgstr ""
 
@@ -12400,7 +12392,7 @@ msgstr ""
 msgid "Reader accuracy against reference"
 msgstr ""
 
-#: pathagreement/ui[4].label
+#: pathagreement/ui[3].label
 msgid "Reader Accuracy and Cutoff Agreement"
 msgstr ""
 
@@ -12436,7 +12428,7 @@ msgstr ""
 msgid "Reader ID"
 msgstr ""
 
-#: pathagreement/ui[2][4][0].label
+#: pathagreement/ui[0][6].label
 msgid "Reader ID (long input)"
 msgstr ""
 
@@ -12573,7 +12565,7 @@ msgstr ""
 msgid "Reference interpretation and reader study design"
 msgstr ""
 
-#: swimmerplot/ui[4][1][0].label
+#: swimmerplot/ui[5][1][0].label
 msgid "Reference Lines"
 msgstr ""
 
@@ -13127,7 +13119,7 @@ msgstr ""
 msgid "Response/Status variable"
 msgstr ""
 
-#: swimmerplot/ui[0][0][3].label
+#: swimmerplot/ui[0][3].label
 msgid "Response/Status variable (optional)"
 msgstr ""
 
@@ -13327,7 +13319,7 @@ msgstr ""
 msgid "Sample Size Planning"
 msgstr ""
 
-#: pathagreement/ui[12][0]/sampleSizePlanning.label
+#: pathagreement/ui[11][0]/sampleSizePlanning.label
 msgid "Sample size planning"
 msgstr ""
 
@@ -13875,7 +13867,7 @@ msgstr ""
 msgid "Sort by variable"
 msgstr ""
 
-#: swimmerplot/ui[5][1][0].label
+#: swimmerplot/ui[0][13].label
 msgid "Sort by variable (optional)"
 msgstr ""
 
@@ -13901,7 +13893,7 @@ msgstr ""
 msgid "Sort the waterfall plot by best response or patient ID."
 msgstr ""
 
-#: swimmerplot/ui[5].label
+#: swimmerplot/ui[6].label
 msgid "Sorting & Display Options"
 msgstr ""
 
@@ -14180,7 +14172,7 @@ msgstr ""
 msgid "Start time"
 msgstr ""
 
-#: swimmerplot/ui[0][0][1].label
+#: swimmerplot/ui[0][1].label
 msgid "Start time (required)"
 msgstr ""
 
@@ -14221,7 +14213,7 @@ msgstr ""
 msgid "Statistical comparison of heterogeneity metrics between compartments"
 msgstr ""
 
-#: pathagreement/ui[7][0]/heatmapDetails.label
+#: pathagreement/ui[6][0]/heatmapDetails.label
 msgid "Statistical details in heatmap"
 msgstr ""
 
@@ -14238,7 +14230,7 @@ msgstr ""
 msgid "Statistical Interpretation:"
 msgstr ""
 
-#: pathagreement/ui[5][0][0].label
+#: pathagreement/ui[4][0][0].label
 msgid "Statistical method selection"
 msgstr ""
 
@@ -14246,7 +14238,7 @@ msgstr ""
 msgid "Statistical Method Selection Guide"
 msgstr ""
 
-#: pathagreement/ui[5][2][0].label
+#: pathagreement/ui[4][2][0].label
 msgid "Statistical options"
 msgstr ""
 
@@ -14329,15 +14321,15 @@ msgstr ""
 msgid "Std. Error"
 msgstr ""
 
-#: pathagreement/ui[5].label
+#: pathagreement/ui[4].label
 msgid "Step 1: Core agreement analysis"
 msgstr ""
 
-#: pathagreement/ui[6].label
+#: pathagreement/ui[5].label
 msgid "Step 2: Clinical output and interpretation"
 msgstr ""
 
-#: pathagreement/ui[7].label
+#: pathagreement/ui[6].label
 msgid "Step 3: Visualization (optional)"
 msgstr ""
 
@@ -14691,11 +14683,11 @@ msgstr ""
 msgid "Target Kappa Value"
 msgstr ""
 
-#: pathagreement/ui[12][0]/targetKappa.label
+#: pathagreement/ui[11][0]/targetKappa.label
 msgid "Target kappa value (0.02-0.98)"
 msgstr ""
 
-#: pathagreement/ui[12][0]/targetPrecision.label
+#: pathagreement/ui[11][0]/targetPrecision.label
 msgid "Target precision (95% CI half-width, e.g., 0.1)"
 msgstr ""
 
@@ -14710,7 +14702,7 @@ msgid ""
 "0 to 1."
 msgstr ""
 
-#: pathagreement/ui[13].label
+#: pathagreement/ui[12].label
 msgid "Technical: System options"
 msgstr ""
 
@@ -16154,7 +16146,7 @@ msgstr ""
 msgid "Time ({unit})"
 msgstr ""
 
-#: swimmerplot/ui[1].label
+#: swimmerplot/ui[2].label
 msgid "Time & Date Settings"
 msgstr ""
 
@@ -16170,7 +16162,7 @@ msgstr ""
 msgid "Time in response per 100 person-time units (DoR-based, exploratory)"
 msgstr ""
 
-#: swimmerplot/ui[1][0][0].label
+#: swimmerplot/ui[2][0][0].label
 msgid "Time Input Configuration"
 msgstr ""
 
@@ -16676,7 +16668,7 @@ msgstr ""
 msgid "Unweighted"
 msgstr ""
 
-#: waterfall/ui[2][2][3][0].label
+#: waterfall/ui[2][1][3][0].label
 msgid "Update Data"
 msgstr ""
 
@@ -16969,13 +16961,13 @@ msgstr ""
 msgid "Viridis (blue-purple)"
 msgstr ""
 
-#: pathagreement/ui[10][4][0].label
-#: waterfall/ui[2][2][0].label
+#: pathagreement/ui[9][4][0].label
+#: waterfall/ui[2][1][0].label
 msgid "Visualization"
 msgstr ""
 
 #: diagnosticmeta/ui[3].label
-#: swimmerplot/ui[4].label
+#: swimmerplot/ui[5].label
 msgid "Visualization Options"
 msgstr ""
 
@@ -17123,7 +17115,7 @@ msgstr ""
 msgid "Weighted Kappa Guide"
 msgstr ""
 
-#: pathagreement/ui[6][1]/showWeightedKappaGuide.label
+#: pathagreement/ui[5][1]/showWeightedKappaGuide.label
 msgid "Weighted kappa guide"
 msgstr ""
 
@@ -17133,7 +17125,7 @@ msgid ""
 "same order. Analysis reverted to unweighted kappa."
 msgstr ""
 
-#: pathagreement/ui[5][1]/wght.label
+#: pathagreement/ui[4][1]/wght.label
 msgid "Weighting scheme"
 msgstr ""
 

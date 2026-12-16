@@ -3283,9 +3283,6 @@
             "Copy-ready report sentences": [
                 "Rapora hazır cümleler"
             ],
-            "Core Data Variables": [
-                "Temel Veri Değişkenleri"
-            ],
             "Correlation": [
                 "Korelasyon"
             ],
@@ -5288,7 +5285,7 @@
                 "medyan takip süresi (ters Kaplan-Meier)"
             ],
             "Median follow-up (reverse Kaplan-Meier)": [
-                ""
+                "medyan takip süresi (ters Kaplan-Meier)"
             ],
             "Median follow-up also counts these levels as alive at last contact, which understates it if any of them is a death.": [
                 ""
@@ -5544,9 +5541,6 @@
             ],
             "Milestone Support:": [
                 "Kilometre Taşı Desteği:"
-            ],
-            "Milestone times/dates": [
-                "Dönüm noktası zamanları/tarihleri"
             ],
             "Milestone values could not be read": [
                 "Kilometre taşı değerleri okunamadı"
@@ -8687,22 +8681,22 @@
                 ""
             ],
             "Synthetic data, 180 specimens from 90 clustered patients scored by three readers (numeric scores, ordered grades, binary and indeterminate calls) with a binary reference. Three saved analyses cover numeric and ordinal cutoffs and binary calls with a nondiagnostic category.": [
-                "Kümelenmiş 90 hastadan alınan 180 örneklik sentetik veri. Üç okuyucu sayısal puan, sıralı derece, ikili veya belirsiz sonuç kaydetmiştir. İkili bir referans vardır. Kayıtlı üç analiz, sayısal ve sıralı eşikleri ve tanı konulamayan bir kategori içeren ikili sonuçları gösterir."
+                ""
             ],
             "Synthetic data, 20 patients: best percent change from baseline in two treatment arms. Response categories, ORR and DCR by arm.": [
                 ""
             ],
             "Synthetic data, 20 studies with an imaging-modality covariate (CT 5, MRI 9, ultrasound 6): REML pooling with an exploratory meta-regression and a separate fixed-effects fit with 90% intervals.": [
-                "Görüntüleme yöntemi değişkeni bulunan 20 sentetik çalışma (5 BT, 9 MRG, 6 ultrason). Keşif amaçlı meta-regresyonla birlikte REML birleştirmesi ve %90 aralıkları kullanan ayrı bir sabit etkiler modeli gösterilir."
+                ""
             ],
             "Synthetic data, 50 cases: percent positive cells in a whole-section reference, four biopsies and a spatial compartment. Compare analyses with and without a reference.": [
-                "Pozitif hücre yüzdesi için 50 sentetik olgu. Tam kesit referansı, dört biyopsi ve bir mekânsal bölme içerir. Referanslı ve referanssız analizleri karşılaştırın."
+                ""
             ],
             "Synthetic data, 80 endometrial pathology cases rated by 12 pathologists (A through L) plus an expert reference diagnosis (Benign, EIN, Adenocarcinoma) for multi-rater kappa, consensus scoring and diagnostic style clustering, plus a two-reader quadratic weighted kappa.": [
-                "On iki patolog (A–L) tarafından değerlendirilen 80 sentetik endometrium patolojisi olgusu ve bir uzman referans tanısı (benign, EIN, adenokarsinom). Çok değerlendiricili kappa, uzlaşı puanı, tanı tarzı kümelemesi ve iki değerlendiricili karesel ağırlıklı kappa örnekleri içerir."
+                ""
             ],
             "Synthetic timelines for 20 patients. Compare four milestone columns and observed follow-up with event markers, explicitly coded Yes/No status, and reverse Kaplan–Meier follow-up.": [
-                "20 hasta için sentetik zaman çizelgeleri. Dört dönüm noktası sütununu, olay işaretleriyle gözlenen takibi, açıkça Evet/Hayır olarak kodlanan durumu ve ters Kaplan–Meier takip özetini karşılaştırın."
+                ""
             ],
             "Systematic bias assessment between methods": [
                 "Yöntemler arası sistematik yanlılık değerlendirmesi"
