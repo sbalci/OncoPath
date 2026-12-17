@@ -3663,8 +3663,11 @@ msgid "Additional output"
 msgstr ""
 
 #: ihcheterogeneity/options/biopsies.title
-#: ihcheterogeneity/ui[0][5].label
 msgid "Additional regional measurements"
+msgstr ""
+
+#: ihcheterogeneity/ui[0][5].label
+msgid "Additional Regional Measurements"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -3682,19 +3685,19 @@ msgid "Advanced Options"
 msgstr ""
 
 #: pathagreement/ui[7].label
-msgid "Advanced: Consensus analysis"
+msgid "Advanced: Consensus Analysis"
 msgstr ""
 
 #: pathagreement/ui[10].label
-msgid "Advanced: Detailed analysis (pairwise, bias, trends)"
+msgid "Advanced: Detailed Analysis (pairwise, bias, trends)"
 msgstr ""
 
 #: pathagreement/ui[9].label
-msgid "Advanced: Diagnostic style clustering (Usubutun method)"
+msgid "Advanced: Diagnostic Style Clustering (Usubutun method)"
 msgstr ""
 
 #: pathagreement/ui[8].label
-msgid "Advanced: Statistical methods (Krippendorff, ICC, Gwet, etc.)"
+msgid "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -4078,7 +4081,7 @@ msgid "Analysis summary unavailable"
 msgstr ""
 
 #: waterfall/ui[0][7].label
-msgid "Annotation tracks"
+msgid "Annotation Tracks"
 msgstr ""
 
 #: waterfall/options/annotationVars.title
@@ -4478,10 +4481,6 @@ msgid "Biomarker Value"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-msgid "Bivariate analysis error: %s"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
 msgid ""
 "Bivariate meta-analysis encountered an error. Check individual study results "
 "and data quality."
@@ -4712,7 +4711,7 @@ msgid "Case ID Variable"
 msgstr ""
 
 #: pathagreement/ui[0][1].label
-msgid "Case ID variable (optional)"
+msgid "Case ID Variable (optional)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -4794,7 +4793,7 @@ msgid "Cases with poor agreement"
 msgstr ""
 
 #: pathagreement/ui[0][0].label
-msgid "Categorical reader variables"
+msgid "Categorical Reader Variables"
 msgstr ""
 
 #: pathagreement/results/overviewTable.columns.title
@@ -4867,7 +4866,7 @@ msgid ""
 msgstr ""
 
 #: waterfall/ui[0][6].label
-msgid "Category override (optional)"
+msgid "Category Override (optional)"
 msgstr ""
 
 #: pathagreement/options/categoryAnalysis.title
@@ -4928,7 +4927,7 @@ msgid "Censoring-aware; %d progression events; %s"
 msgstr ""
 
 #: swimmerplot/ui[0][4].label
-msgid "Censoring/Event status (optional)"
+msgid "Censoring/Event Status (optional)"
 msgstr ""
 
 #: swimmerplot/options/censorVar.title
@@ -5636,8 +5635,11 @@ msgid "Confirmation"
 msgstr ""
 
 #: waterfall/options/confirmationVar.title
-#: waterfall/ui[0][4].label
 msgid "Confirmation status (optional)"
+msgstr ""
+
+#: waterfall/ui[0][4].label
+msgid "Confirmation Status (optional)"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -6716,7 +6718,7 @@ msgid ""
 "Each test uses one value per rater, so the sample size is the number of "
 "raters; p-values are not adjusted across characteristics. Categorical "
 "characteristics use Fisher's exact test (10,000 simulations, seeded) when "
-"any expected count is below 5; effect size is Cramer's V, or epsilon-squared "
+"any expected count is below 5; effect size is Cramér's V, or epsilon-squared "
 "for numeric characteristics."
 msgstr ""
 
@@ -6772,7 +6774,7 @@ msgid "End time"
 msgstr ""
 
 #: swimmerplot/ui[0][2].label
-msgid "End time (required)"
+msgid "End Time (required)"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -6988,8 +6990,11 @@ msgid "Event Markers:"
 msgstr ""
 
 #: swimmerplot/options/eventTimeVar.title
-#: swimmerplot/ui[0][12].label
 msgid "Event time variable"
+msgstr ""
+
+#: swimmerplot/ui[0][12].label
+msgid "Event Time Variable"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -7005,8 +7010,11 @@ msgid "Event Type"
 msgstr ""
 
 #: swimmerplot/options/eventVar.title
-#: swimmerplot/ui[0][11].label
 msgid "Event type variable"
+msgstr ""
+
+#: swimmerplot/ui[0][11].label
+msgid "Event Type Variable"
 msgstr ""
 
 #: swimmerplot/results/milestoneTable.columns.title
@@ -7230,7 +7238,7 @@ msgid "Fair agreement"
 msgstr ""
 
 #: diagnosticmeta/ui[0][3].label
-msgid "False negatives (disease+, test-)"
+msgid "False Negatives (disease+, test-)"
 msgstr ""
 
 #: diagnosticmeta/options/false_negatives.title
@@ -7246,7 +7254,7 @@ msgid "False Positive Rate (1 - Specificity)"
 msgstr ""
 
 #: diagnosticmeta/ui[0][2].label
-msgid "False positives (disease-, test+)"
+msgid "False Positives (disease-, test+)"
 msgstr ""
 
 #: diagnosticmeta/options/false_positives.title
@@ -7647,8 +7655,11 @@ msgid ""
 msgstr ""
 
 #: waterfall/options/groupVar.title
-#: waterfall/ui[0][3].label
 msgid "Group variable"
+msgstr ""
+
+#: waterfall/ui[0][3].label
+msgid "Group Variable"
 msgstr ""
 
 #: swimmerplot/options/groupVar.title
@@ -7656,7 +7667,7 @@ msgid "Grouping variable"
 msgstr ""
 
 #: swimmerplot/ui[0][5].label
-msgid "Grouping variable (optional)"
+msgid "Grouping Variable (optional)"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -9151,7 +9162,7 @@ msgid "Meta-regression covariate"
 msgstr ""
 
 #: diagnosticmeta/ui[0][5].label
-msgid "Meta-regression covariate (optional)"
+msgid "Meta-Regression Covariate (optional)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -9328,8 +9339,11 @@ msgid ""
 msgstr ""
 
 #: swimmerplot/options/milestone1Date.title
-#: swimmerplot/ui[0][6].label
 msgid "Milestone 1 date"
+msgstr ""
+
+#: swimmerplot/ui[0][6].label
+msgid "Milestone 1 Date"
 msgstr ""
 
 #: swimmerplot/options/milestone1Name.title
@@ -9337,8 +9351,11 @@ msgid "Milestone 1 name"
 msgstr ""
 
 #: swimmerplot/options/milestone2Date.title
-#: swimmerplot/ui[0][7].label
 msgid "Milestone 2 date"
+msgstr ""
+
+#: swimmerplot/ui[0][7].label
+msgid "Milestone 2 Date"
 msgstr ""
 
 #: swimmerplot/options/milestone2Name.title
@@ -9346,8 +9363,11 @@ msgid "Milestone 2 name"
 msgstr ""
 
 #: swimmerplot/options/milestone3Date.title
-#: swimmerplot/ui[0][8].label
 msgid "Milestone 3 date"
+msgstr ""
+
+#: swimmerplot/ui[0][8].label
+msgid "Milestone 3 Date"
 msgstr ""
 
 #: swimmerplot/options/milestone3Name.title
@@ -9355,8 +9375,11 @@ msgid "Milestone 3 name"
 msgstr ""
 
 #: swimmerplot/options/milestone4Date.title
-#: swimmerplot/ui[0][9].label
 msgid "Milestone 4 date"
+msgstr ""
+
+#: swimmerplot/ui[0][9].label
+msgid "Milestone 4 Date"
 msgstr ""
 
 #: swimmerplot/options/milestone4Name.title
@@ -9364,8 +9387,11 @@ msgid "Milestone 4 name"
 msgstr ""
 
 #: swimmerplot/options/milestone5Date.title
-#: swimmerplot/ui[0][10].label
 msgid "Milestone 5 date"
+msgstr ""
+
+#: swimmerplot/ui[0][10].label
+msgid "Milestone 5 Date"
 msgstr ""
 
 #: swimmerplot/options/milestone5Name.title
@@ -10567,8 +10593,11 @@ msgid ""
 msgstr ""
 
 #: pathagreement/options/readerScores.title
-#: pathagreement/ui[0][4].label
 msgid "Numeric reader scores"
+msgstr ""
+
+#: pathagreement/ui[0][4].label
+msgid "Numeric Reader Scores"
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -10738,7 +10767,7 @@ msgid "One selected pair"
 msgstr ""
 
 #: waterfall/ui[0][5].label
-msgid "Ongoing status (optional)"
+msgid "Ongoing Status (optional)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -10971,8 +11000,11 @@ msgid "Over-diagnoses '{category}'"
 msgstr ""
 
 #: ihcheterogeneity/options/wholesection.title
-#: ihcheterogeneity/ui[0][0].label
 msgid "Overall / whole slide / hotspot (optional)"
+msgstr ""
+
+#: ihcheterogeneity/ui[0][0].label
+msgid "Overall / Whole Slide / Hotspot (optional)"
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -11349,7 +11381,7 @@ msgid ""
 msgstr ""
 
 #: pathagreement/ui[0][5].label
-msgid "Patient/cluster ID (optional)"
+msgid "Patient/Cluster ID (optional)"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -11634,7 +11666,7 @@ msgid "Planning ICC 0.90 (lower limit of excellent reliability)"
 msgstr ""
 
 #: pathagreement/ui[11].label
-msgid "Planning: Study design and sample size"
+msgid "Planning: Study Design and Sample Size"
 msgstr ""
 
 #: diagnosticmeta/options/color_palette/plasma.title
@@ -12575,7 +12607,7 @@ msgid "Reference interpretation"
 msgstr ""
 
 #: pathagreement/ui[2].label
-msgid "Reference interpretation and reader study design"
+msgid "Reference Interpretation and Reader Study Design"
 msgstr ""
 
 #: swimmerplot/ui[5][1][0].label
@@ -12635,11 +12667,8 @@ msgid "Reference-positive among positive calls %"
 msgstr ""
 
 #: pathagreement/options/referenceStandard.title
-msgid "Reference/Expert Standard (optional)"
-msgstr ""
-
 #: pathagreement/ui[0][2].label
-msgid "Reference/expert standard (optional)"
+msgid "Reference/Expert Standard (optional)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -12701,23 +12730,35 @@ msgid ""
 msgstr ""
 
 #: ihcheterogeneity/options/biopsy1.title
-#: ihcheterogeneity/ui[0][1].label
 msgid "Regional measurement 1"
 msgstr ""
 
+#: ihcheterogeneity/ui[0][1].label
+msgid "Regional Measurement 1"
+msgstr ""
+
 #: ihcheterogeneity/options/biopsy2.title
-#: ihcheterogeneity/ui[0][2].label
 msgid "Regional measurement 2 (optional)"
 msgstr ""
 
+#: ihcheterogeneity/ui[0][2].label
+msgid "Regional Measurement 2 (optional)"
+msgstr ""
+
 #: ihcheterogeneity/options/biopsy3.title
-#: ihcheterogeneity/ui[0][3].label
 msgid "Regional measurement 3 (optional)"
 msgstr ""
 
+#: ihcheterogeneity/ui[0][3].label
+msgid "Regional Measurement 3 (optional)"
+msgstr ""
+
 #: ihcheterogeneity/options/biopsy4.title
-#: ihcheterogeneity/ui[0][4].label
 msgid "Regional measurement 4 (optional)"
+msgstr ""
+
+#: ihcheterogeneity/ui[0][4].label
+msgid "Regional Measurement 4 (optional)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -13058,7 +13099,7 @@ msgid ""
 msgstr ""
 
 #: waterfall/ui[0][1].label
-msgid "Response measurement"
+msgid "Response Measurement"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -13133,7 +13174,7 @@ msgid "Response/Status variable"
 msgstr ""
 
 #: swimmerplot/ui[0][3].label
-msgid "Response/Status variable (optional)"
+msgid "Response/Status Variable (optional)"
 msgstr ""
 
 #: pathagreement/results/readerAvailability.columns.title
@@ -13881,7 +13922,7 @@ msgid "Sort by variable"
 msgstr ""
 
 #: swimmerplot/ui[0][13].label
-msgid "Sort by variable (optional)"
+msgid "Sort by Variable (optional)"
 msgstr ""
 
 #: waterfall/options/sortDirection.title
@@ -13960,8 +14001,11 @@ msgid "Spatial Region"
 msgstr ""
 
 #: ihcheterogeneity/options/spatial_id.title
-#: ihcheterogeneity/ui[0][6].label
 msgid "Spatial region ID (optional)"
+msgstr ""
+
+#: ihcheterogeneity/ui[0][6].label
+msgid "Spatial Region ID (optional)"
 msgstr ""
 
 #: pathagreement/options/styleDistanceMetric/correlation.title
@@ -14186,7 +14230,7 @@ msgid "Start time"
 msgstr ""
 
 #: swimmerplot/ui[0][1].label
-msgid "Start time (required)"
+msgid "Start Time (required)"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -14335,11 +14379,11 @@ msgid "Std. Error"
 msgstr ""
 
 #: pathagreement/ui[4].label
-msgid "Step 1: Core agreement analysis"
+msgid "Step 1: Core Agreement Analysis"
 msgstr ""
 
 #: pathagreement/ui[5].label
-msgid "Step 2: Clinical output and interpretation"
+msgid "Step 2: Clinical Output and Interpretation"
 msgstr ""
 
 #: pathagreement/ui[6].label
@@ -14400,7 +14444,7 @@ msgid "Study identifier"
 msgstr ""
 
 #: diagnosticmeta/ui[0][0].label
-msgid "Study identifier (required)"
+msgid "Study Identifier (required)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -14716,7 +14760,7 @@ msgid ""
 msgstr ""
 
 #: pathagreement/ui[12].label
-msgid "Technical: System options"
+msgid "Technical: System Options"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -16247,7 +16291,7 @@ msgid "Time Variable (if needed)"
 msgstr ""
 
 #: waterfall/ui[0][2].label
-msgid "Time variable (if used)"
+msgid "Time Variable (if used)"
 msgstr ""
 
 #: waterfall/options/timeVar.title
@@ -16507,7 +16551,7 @@ msgid "Trend Sequence Variable"
 msgstr ""
 
 #: pathagreement/ui[0][3].label
-msgid "Trend sequence variable (optional)"
+msgid "Trend Sequence Variable (optional)"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -16519,7 +16563,7 @@ msgid "Triangle position shows where your pooled test performance lies"
 msgstr ""
 
 #: diagnosticmeta/ui[0][4].label
-msgid "True negatives (disease-, test-)"
+msgid "True Negatives (disease-, test-)"
 msgstr ""
 
 #: diagnosticmeta/options/true_negatives.title
@@ -16531,7 +16575,7 @@ msgid "True negatives is still empty."
 msgstr ""
 
 #: diagnosticmeta/ui[0][1].label
-msgid "True positives (disease+, test+)"
+msgid "True Positives (disease+, test+)"
 msgstr ""
 
 #: diagnosticmeta/options/true_positives.title

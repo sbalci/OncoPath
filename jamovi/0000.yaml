@@ -197,5 +197,7 @@ datasets:
       - Oncology
 usesNative: true
 minApp: 2.7.27
+menuIcons:
+  OncoPath: icon.svg
 
 ...

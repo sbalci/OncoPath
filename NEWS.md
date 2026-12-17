@@ -1,3 +1,16 @@
+# OncoPath 1.2.0 (2026-12-05)
+
+## Interface and reliability improvements
+
+- **Top-level variable selection.** All five analyses place their variable selector first in the
+  options panel with consistent Title Case section headings and variable boxes.
+- **Diagnostic Test Meta-Analysis.** Bivariate model failures now report solely through the
+  error notice panel rather than duplicating the failure message as a table footnote.
+- **Pathology Interrater Reliability.** Refined reader-workflow error handling and corrected the
+  accented spelling of Cramér's V in table notes.
+- **Ribbon icon.** Declared the `OncoPath` ribbon icon in `jamovi/0000.yaml` and removed the
+  duplicate icon file.
+
 # OncoPath 1.1.8 (2026-12-01)
 
 ## Analysis corrections

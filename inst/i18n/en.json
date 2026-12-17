@@ -1921,6 +1921,9 @@
             "Additional regional measurements": [
                 ""
             ],
+            "Additional Regional Measurements": [
+                ""
+            ],
             "Adequate sample size (n>=100): confidence intervals for ORR and DCR will be comparatively narrow.": [
                 ""
             ],
@@ -1930,16 +1933,16 @@
             "Advanced Options": [
                 ""
             ],
-            "Advanced: Consensus analysis": [
+            "Advanced: Consensus Analysis": [
                 ""
             ],
-            "Advanced: Detailed analysis (pairwise, bias, trends)": [
+            "Advanced: Detailed Analysis (pairwise, bias, trends)": [
                 ""
             ],
-            "Advanced: Diagnostic style clustering (Usubutun method)": [
+            "Advanced: Diagnostic Style Clustering (Usubutun method)": [
                 ""
             ],
-            "Advanced: Statistical methods (Krippendorff, ICC, Gwet, etc.)": [
+            "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)": [
                 ""
             ],
             "Agreement": [
@@ -2182,7 +2185,7 @@
             "Analysis summary unavailable": [
                 ""
             ],
-            "Annotation tracks": [
+            "Annotation Tracks": [
                 ""
             ],
             "Annotation tracks (below the bars)": [
@@ -2440,9 +2443,6 @@
             "Biomarker Value": [
                 ""
             ],
-            "Bivariate analysis error: %s": [
-                ""
-            ],
             "Bivariate meta-analysis encountered an error. Check individual study results and data quality.": [
                 ""
             ],
@@ -2596,7 +2596,7 @@
             "Case ID Variable": [
                 ""
             ],
-            "Case ID variable (optional)": [
+            "Case ID Variable (optional)": [
                 ""
             ],
             "Case mean (biomarker value)": [
@@ -2647,7 +2647,7 @@
             "Cases with poor agreement": [
                 ""
             ],
-            "Categorical reader variables": [
+            "Categorical Reader Variables": [
                 ""
             ],
             "Categories": [
@@ -2686,7 +2686,7 @@
             "Category kappa and Agreement % collapse ratings to “this category vs. all others” (one-vs-rest exact agreement is high for rare categories). Frequency counts cases in which at least one rater used the category. Sensitivity and specificity (or PPA/NPA) are shown as proportions (0 to 1).": [
                 ""
             ],
-            "Category override (optional)": [
+            "Category Override (optional)": [
                 ""
             ],
             "Category-Specific Agreement": [
@@ -2728,7 +2728,7 @@
             "Censoring-aware; %d progression events; %s": [
                 ""
             ],
-            "Censoring/Event status (optional)": [
+            "Censoring/Event Status (optional)": [
                 ""
             ],
             "Censoring/Event status variable": [
@@ -3170,6 +3170,9 @@
                 ""
             ],
             "Confirmation status (optional)": [
+                ""
+            ],
+            "Confirmation Status (optional)": [
                 ""
             ],
             "Confirmation variable has %d levels; markers reuse shapes beyond %d distinct symbols.": [
@@ -3835,7 +3838,7 @@
             "Each row shows the count over all %d patients in the analysis, the same denominator as the Objective and Disease Control Rates. RECIST 1.1 section 4.9.1 requires rates over every patient rather than over a selected evaluable subset, so patients recorded as NE or with no response at all remain in the denominator and count as non-responders. The percentages are each rounded independently, so they need not add to exactly 100; the counts do.": [
                 ""
             ],
-            "Each test uses one value per rater, so the sample size is the number of raters; p-values are not adjusted across characteristics. Categorical characteristics use Fisher's exact test (10,000 simulations, seeded) when any expected count is below 5; effect size is Cramer's V, or epsilon-squared for numeric characteristics.": [
+            "Each test uses one value per rater, so the sample size is the number of raters; p-values are not adjusted across characteristics. Categorical characteristics use Fisher's exact test (10,000 simulations, seeded) when any expected count is below 5; effect size is Cramér's V, or epsilon-squared for numeric characteristics.": [
                 ""
             ],
             "Easy": [
@@ -3874,7 +3877,7 @@
             "End time": [
                 ""
             ],
-            "End time (required)": [
+            "End Time (required)": [
                 ""
             ],
             "End Time is still empty.": [
@@ -4015,6 +4018,9 @@
             "Event time variable": [
                 ""
             ],
+            "Event Time Variable": [
+                ""
+            ],
             "Event times could not be parsed": [
                 ""
             ],
@@ -4025,6 +4031,9 @@
                 ""
             ],
             "Event type variable": [
+                ""
+            ],
+            "Event Type Variable": [
                 ""
             ],
             "Events": [
@@ -4156,7 +4165,7 @@
             "Fair agreement": [
                 ""
             ],
-            "False negatives (disease+, test-)": [
+            "False Negatives (disease+, test-)": [
                 ""
             ],
             "False negatives (FN)": [
@@ -4168,7 +4177,7 @@
             "False Positive Rate (1 - Specificity)": [
                 ""
             ],
-            "False positives (disease-, test+)": [
+            "False Positives (disease-, test+)": [
                 ""
             ],
             "False positives (FP)": [
@@ -4435,10 +4444,13 @@
             "Group variable": [
                 ""
             ],
+            "Group Variable": [
+                ""
+            ],
             "Grouping variable": [
                 ""
             ],
-            "Grouping variable (optional)": [
+            "Grouping Variable (optional)": [
                 ""
             ],
             "Grouping variable may not be categorical": [
@@ -5386,7 +5398,7 @@
             "Meta-regression covariate": [
                 ""
             ],
-            "Meta-regression covariate (optional)": [
+            "Meta-Regression Covariate (optional)": [
                 ""
             ],
             "Meta-regression error: %s": [
@@ -5485,10 +5497,16 @@
             "Milestone 1 date": [
                 ""
             ],
+            "Milestone 1 Date": [
+                ""
+            ],
             "Milestone 1 name": [
                 ""
             ],
             "Milestone 2 date": [
+                ""
+            ],
+            "Milestone 2 Date": [
                 ""
             ],
             "Milestone 2 name": [
@@ -5497,16 +5515,25 @@
             "Milestone 3 date": [
                 ""
             ],
+            "Milestone 3 Date": [
+                ""
+            ],
             "Milestone 3 name": [
                 ""
             ],
             "Milestone 4 date": [
                 ""
             ],
+            "Milestone 4 Date": [
+                ""
+            ],
             "Milestone 4 name": [
                 ""
             ],
             "Milestone 5 date": [
+                ""
+            ],
+            "Milestone 5 Date": [
                 ""
             ],
             "Milestone 5 name": [
@@ -6238,6 +6265,9 @@
             "Numeric reader scores": [
                 ""
             ],
+            "Numeric Reader Scores": [
+                ""
+            ],
             "numeric values": [
                 ""
             ],
@@ -6325,7 +6355,7 @@
             "One selected pair": [
                 ""
             ],
-            "Ongoing status (optional)": [
+            "Ongoing Status (optional)": [
                 ""
             ],
             "Only %d cases are available. Reliability and variance estimates from fewer than 10 cases are imprecise; treat every coefficient below as provisional.": [
@@ -6449,6 +6479,9 @@
                 ""
             ],
             "Overall / whole slide / hotspot (optional)": [
+                ""
+            ],
+            "Overall / Whole Slide / Hotspot (optional)": [
                 ""
             ],
             "overall survival": [
@@ -6664,7 +6697,7 @@
             "Patient timelines were analyzed using swimmer plots to visualize treatment courses and clinical outcomes. The study included %s with a %s of %s; observed durations ranged from %.1f to %.1f %s. Total person-time was %.1f %s.": [
                 ""
             ],
-            "Patient/cluster ID (optional)": [
+            "Patient/Cluster ID (optional)": [
                 ""
             ],
             "Patients": [
@@ -6823,7 +6856,7 @@
             "Planning ICC 0.90 (lower limit of excellent reliability)": [
                 ""
             ],
-            "Planning: Study design and sample size": [
+            "Planning: Study Design and Sample Size": [
                 ""
             ],
             "Plasma (purple-pink)": [
@@ -7432,7 +7465,7 @@
             "Reference interpretation": [
                 ""
             ],
-            "Reference interpretation and reader study design": [
+            "Reference Interpretation and Reader Study Design": [
                 ""
             ],
             "Reference Lines": [
@@ -7480,9 +7513,6 @@
             "Reference/Expert Standard (optional)": [
                 ""
             ],
-            "Reference/expert standard (optional)": [
-                ""
-            ],
             "References": [
                 ""
             ],
@@ -7513,13 +7543,25 @@
             "Regional measurement 1": [
                 ""
             ],
+            "Regional Measurement 1": [
+                ""
+            ],
             "Regional measurement 2 (optional)": [
+                ""
+            ],
+            "Regional Measurement 2 (optional)": [
                 ""
             ],
             "Regional measurement 3 (optional)": [
                 ""
             ],
+            "Regional Measurement 3 (optional)": [
+                ""
+            ],
             "Regional measurement 4 (optional)": [
+                ""
+            ],
+            "Regional Measurement 4 (optional)": [
                 ""
             ],
             "Regional measurements agree with one another in this dataset (correlation ≥ %s, CV ≤ %s%%), and the average difference of every comparison between regions was shown to lie within the %s%% margin (90%% CI).": [
@@ -7738,7 +7780,7 @@
             "Response evaluation showed an objective response rate (ORR) of %.1f%% (%d/%d patients%s) and a disease control rate (DCR) of %.1f%% (%d/%d patients%s). Rates are over all patients analyzed, with not-evaluable and unrecorded responses counted as non-responders (RECIST 1.1 section 4.9.1).": [
                 ""
             ],
-            "Response measurement": [
+            "Response Measurement": [
                 ""
             ],
             "Response Metrics": [
@@ -7786,7 +7828,7 @@
             "Response/Status variable": [
                 ""
             ],
-            "Response/Status variable (optional)": [
+            "Response/Status Variable (optional)": [
                 ""
             ],
             "Result": [
@@ -8224,7 +8266,7 @@
             "Sort by variable": [
                 ""
             ],
-            "Sort by variable (optional)": [
+            "Sort by Variable (optional)": [
                 ""
             ],
             "Sort direction": [
@@ -8279,6 +8321,9 @@
                 ""
             ],
             "Spatial region ID (optional)": [
+                ""
+            ],
+            "Spatial Region ID (optional)": [
                 ""
             ],
             "Spearman correlation (ordinal ratings)": [
@@ -8428,7 +8473,7 @@
             "Start time": [
                 ""
             ],
-            "Start time (required)": [
+            "Start Time (required)": [
                 ""
             ],
             "Start Time is still empty.": [
@@ -8521,10 +8566,10 @@
             "Std. Error": [
                 ""
             ],
-            "Step 1: Core agreement analysis": [
+            "Step 1: Core Agreement Analysis": [
                 ""
             ],
-            "Step 2: Clinical output and interpretation": [
+            "Step 2: Clinical Output and Interpretation": [
                 ""
             ],
             "Step 3: Visualization (optional)": [
@@ -8569,7 +8614,7 @@
             "Study identifier": [
                 ""
             ],
-            "Study identifier (required)": [
+            "Study Identifier (required)": [
                 ""
             ],
             "Study identifier is still empty.": [
@@ -8752,7 +8797,7 @@
             "Target precision must be positive and smaller than both the target kappa and 1 minus the target kappa, so the requested confidence interval stays within 0 to 1.": [
                 ""
             ],
-            "Technical: System options": [
+            "Technical: System Options": [
                 ""
             ],
             "Tentative conclusions only (0.667 to below 0.80)": [
@@ -9475,7 +9520,7 @@
             "Time Variable (if needed)": [
                 ""
             ],
-            "Time variable (if used)": [
+            "Time Variable (if used)": [
                 ""
             ],
             "Time variable (required for raw input and spider plot)": [
@@ -9655,7 +9700,7 @@
             "Trend Sequence Variable": [
                 ""
             ],
-            "Trend sequence variable (optional)": [
+            "Trend Sequence Variable (optional)": [
                 ""
             ],
             "Trend: {direction}": [
@@ -9664,7 +9709,7 @@
             "Triangle position shows where your pooled test performance lies": [
                 ""
             ],
-            "True negatives (disease-, test-)": [
+            "True Negatives (disease-, test-)": [
                 ""
             ],
             "True negatives (TN)": [
@@ -9673,7 +9718,7 @@
             "True negatives is still empty.": [
                 ""
             ],
-            "True positives (disease+, test+)": [
+            "True Positives (disease+, test+)": [
                 ""
             ],
             "True positives (TP)": [

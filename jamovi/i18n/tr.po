@@ -4347,8 +4347,11 @@ msgid "Additional output"
 msgstr ""
 
 #: ihcheterogeneity/options/biopsies.title
-#: ihcheterogeneity/ui[0][5].label
 msgid "Additional regional measurements"
+msgstr "Ek bölgesel ölçümler"
+
+#: ihcheterogeneity/ui[0][5].label
+msgid "Additional Regional Measurements"
 msgstr "Ek bölgesel ölçümler"
 
 #: R/waterfall.b.R
@@ -4368,20 +4371,20 @@ msgid "Advanced Options"
 msgstr "Gelişmiş Seçenekler"
 
 #: pathagreement/ui[7].label
-msgid "Advanced: Consensus analysis"
-msgstr ""
+msgid "Advanced: Consensus Analysis"
+msgstr "Gelişmiş: Uzlaşı Analizi"
 
 #: pathagreement/ui[10].label
-msgid "Advanced: Detailed analysis (pairwise, bias, trends)"
-msgstr ""
+msgid "Advanced: Detailed Analysis (pairwise, bias, trends)"
+msgstr "Gelişmiş: Ayrıntılı Analiz (ikili, yanlılık, eğilimler)"
 
 #: pathagreement/ui[9].label
-msgid "Advanced: Diagnostic style clustering (Usubutun method)"
-msgstr ""
+msgid "Advanced: Diagnostic Style Clustering (Usubutun method)"
+msgstr "Gelişmiş: Tanısal Stil Kümelemesi (Usubütün yöntemi)"
 
 #: pathagreement/ui[8].label
-msgid "Advanced: Statistical methods (Krippendorff, ICC, Gwet, etc.)"
-msgstr ""
+msgid "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)"
+msgstr "Gelişmiş: İstatistiksel Yöntemler (Krippendorff, ICC, Gwet vb.)"
 
 #: R/pathagreement.b.R
 #: package/analyses/pathagreement.menuSubgroup
@@ -4785,7 +4788,7 @@ msgid "Analysis summary unavailable"
 msgstr "Analiz özeti kullanılamıyor"
 
 #: waterfall/ui[0][7].label
-msgid "Annotation tracks"
+msgid "Annotation Tracks"
 msgstr "Açıklama şeritleri"
 
 #: waterfall/options/annotationVars.title
@@ -5225,10 +5228,6 @@ msgid "Biomarker Value"
 msgstr "Biyobelirteç Değeri"
 
 #: R/diagnosticmeta.b.R
-msgid "Bivariate analysis error: %s"
-msgstr "İki değişkenli analiz hatası: %s"
-
-#: R/diagnosticmeta.b.R
 msgid ""
 "Bivariate meta-analysis encountered an error. Check individual study results "
 "and data quality."
@@ -5470,8 +5469,8 @@ msgid "Case ID Variable"
 msgstr ""
 
 #: pathagreement/ui[0][1].label
-msgid "Case ID variable (optional)"
-msgstr ""
+msgid "Case ID Variable (optional)"
+msgstr "Olgu Kimliği Değişkeni (isteğe bağlı)"
 
 #: R/ihcheterogeneity.b.R
 msgid "Case mean (biomarker value)"
@@ -5554,8 +5553,8 @@ msgid "Cases with poor agreement"
 msgstr ""
 
 #: pathagreement/ui[0][0].label
-msgid "Categorical reader variables"
-msgstr ""
+msgid "Categorical Reader Variables"
+msgstr "Kategorik Değerlendirici Değişkenleri"
 
 #: pathagreement/results/overviewTable.columns.title
 msgid "Categories"
@@ -5639,8 +5638,8 @@ msgid ""
 msgstr ""
 
 #: waterfall/ui[0][6].label
-msgid "Category override (optional)"
-msgstr ""
+msgid "Category Override (optional)"
+msgstr "Kategori Geçersiz Kılma (isteğe bağlı)"
 
 #: pathagreement/options/categoryAnalysis.title
 #: pathagreement/results/categoryTable.title
@@ -5703,7 +5702,7 @@ msgid "Censoring-aware; %d progression events; %s"
 msgstr "Sansürlemeye duyarlı; %d progresyon olayı; %s"
 
 #: swimmerplot/ui[0][4].label
-msgid "Censoring/Event status (optional)"
+msgid "Censoring/Event Status (optional)"
 msgstr "Sansür/olay durumu (isteğe bağlı)"
 
 #: swimmerplot/options/censorVar.title
@@ -6463,8 +6462,11 @@ msgid "Confirmation"
 msgstr "Doğrulama"
 
 #: waterfall/options/confirmationVar.title
-#: waterfall/ui[0][4].label
 msgid "Confirmation status (optional)"
+msgstr "Doğrulama durumu (isteğe bağlı)"
+
+#: waterfall/ui[0][4].label
+msgid "Confirmation Status (optional)"
 msgstr "Doğrulama durumu (isteğe bağlı)"
 
 #: R/waterfall.b.R
@@ -7679,9 +7681,9 @@ msgid ""
 "Each test uses one value per rater, so the sample size is the number of "
 "raters; p-values are not adjusted across characteristics. Categorical "
 "characteristics use Fisher's exact test (10,000 simulations, seeded) when "
-"any expected count is below 5; effect size is Cramer's V, or epsilon-squared "
+"any expected count is below 5; effect size is Cramér's V, or epsilon-squared "
 "for numeric characteristics."
-msgstr ""
+msgstr "Her test değerlendirici başına bir değer kullanır, dolayısıyla örneklem büyüklüğü değerlendirici sayısıdır; p-değerleri özellikler arasında düzeltilmez. Kategorik özelliklerde beklenen herhangi bir gözlem sayısı 5'in altında olduğunda Fisher'ın kesin testi (10.000 simülasyon, tohumlu) kullanılır; etki büyüklüğü kategorik özellikler için Cramér'in V değeri, sayısal özellikler için epsilon-karedir."
 
 #: R/pathagreement.b.R
 msgid "Easy"
@@ -7738,7 +7740,7 @@ msgid "End time"
 msgstr "Bitiş zamanı"
 
 #: swimmerplot/ui[0][2].label
-msgid "End time (required)"
+msgid "End Time (required)"
 msgstr "Bitiş zamanı (zorunlu)"
 
 #: R/swimmerplot.b.R
@@ -7958,8 +7960,11 @@ msgid "Event Markers:"
 msgstr "Olay İşaretçileri:"
 
 #: swimmerplot/options/eventTimeVar.title
-#: swimmerplot/ui[0][12].label
 msgid "Event time variable"
+msgstr "Olay zamanı değişkeni"
+
+#: swimmerplot/ui[0][12].label
+msgid "Event Time Variable"
 msgstr "Olay zamanı değişkeni"
 
 #: R/swimmerplot.b.R
@@ -7975,8 +7980,11 @@ msgid "Event Type"
 msgstr "Olay Türü"
 
 #: swimmerplot/options/eventVar.title
-#: swimmerplot/ui[0][11].label
 msgid "Event type variable"
+msgstr "Olay türü değişkeni"
+
+#: swimmerplot/ui[0][11].label
+msgid "Event Type Variable"
 msgstr "Olay türü değişkeni"
 
 #: swimmerplot/results/milestoneTable.columns.title
@@ -8235,7 +8243,7 @@ msgid "Fair agreement"
 msgstr "Makul uyum"
 
 #: diagnosticmeta/ui[0][3].label
-msgid "False negatives (disease+, test-)"
+msgid "False Negatives (disease+, test-)"
 msgstr "Yanlış negatifler (hastalık+, test-)"
 
 #: diagnosticmeta/options/false_negatives.title
@@ -8251,7 +8259,7 @@ msgid "False Positive Rate (1 - Specificity)"
 msgstr "Yanlış Pozitiflik Oranı (1 - Özgüllük)"
 
 #: diagnosticmeta/ui[0][2].label
-msgid "False positives (disease-, test+)"
+msgid "False Positives (disease-, test+)"
 msgstr "Yanlış pozitifler (hastalık-, test+)"
 
 #: diagnosticmeta/options/false_positives.title
@@ -8690,8 +8698,11 @@ msgstr ""
 "bulunan en az iki grup gerektirir."
 
 #: waterfall/options/groupVar.title
-#: waterfall/ui[0][3].label
 msgid "Group variable"
+msgstr "Grup değişkeni"
+
+#: waterfall/ui[0][3].label
+msgid "Group Variable"
 msgstr "Grup değişkeni"
 
 #: swimmerplot/options/groupVar.title
@@ -8699,7 +8710,7 @@ msgid "Grouping variable"
 msgstr "Gruplama değişkeni"
 
 #: swimmerplot/ui[0][5].label
-msgid "Grouping variable (optional)"
+msgid "Grouping Variable (optional)"
 msgstr "Gruplama Değişkeni (İsteğe Bağlı)"
 
 #: R/swimmerplot.b.R
@@ -10321,7 +10332,7 @@ msgid "Meta-regression covariate"
 msgstr "Meta-regresyon ortak değişkeni"
 
 #: diagnosticmeta/ui[0][5].label
-msgid "Meta-regression covariate (optional)"
+msgid "Meta-Regression Covariate (optional)"
 msgstr "Meta-regresyon ortak değişkeni (isteğe bağlı)"
 
 #: R/diagnosticmeta.b.R
@@ -10511,8 +10522,11 @@ msgstr ""
 "Özeti'nde sayılmaz."
 
 #: swimmerplot/options/milestone1Date.title
-#: swimmerplot/ui[0][6].label
 msgid "Milestone 1 date"
+msgstr "Dönüm noktası 1 tarihi"
+
+#: swimmerplot/ui[0][6].label
+msgid "Milestone 1 Date"
 msgstr "Dönüm noktası 1 tarihi"
 
 #: swimmerplot/options/milestone1Name.title
@@ -10520,8 +10534,11 @@ msgid "Milestone 1 name"
 msgstr "Dönüm noktası 1 adı"
 
 #: swimmerplot/options/milestone2Date.title
-#: swimmerplot/ui[0][7].label
 msgid "Milestone 2 date"
+msgstr "Dönüm noktası 2 tarihi"
+
+#: swimmerplot/ui[0][7].label
+msgid "Milestone 2 Date"
 msgstr "Dönüm noktası 2 tarihi"
 
 #: swimmerplot/options/milestone2Name.title
@@ -10529,8 +10546,11 @@ msgid "Milestone 2 name"
 msgstr "Dönüm noktası 2 adı"
 
 #: swimmerplot/options/milestone3Date.title
-#: swimmerplot/ui[0][8].label
 msgid "Milestone 3 date"
+msgstr "Dönüm noktası 3 tarihi"
+
+#: swimmerplot/ui[0][8].label
+msgid "Milestone 3 Date"
 msgstr "Dönüm noktası 3 tarihi"
 
 #: swimmerplot/options/milestone3Name.title
@@ -10538,8 +10558,11 @@ msgid "Milestone 3 name"
 msgstr "Dönüm noktası 3 adı"
 
 #: swimmerplot/options/milestone4Date.title
-#: swimmerplot/ui[0][9].label
 msgid "Milestone 4 date"
+msgstr "Dönüm noktası 4 tarihi"
+
+#: swimmerplot/ui[0][9].label
+msgid "Milestone 4 Date"
 msgstr "Dönüm noktası 4 tarihi"
 
 #: swimmerplot/options/milestone4Name.title
@@ -10547,8 +10570,11 @@ msgid "Milestone 4 name"
 msgstr "Dönüm noktası 4 adı"
 
 #: swimmerplot/options/milestone5Date.title
-#: swimmerplot/ui[0][10].label
 msgid "Milestone 5 date"
+msgstr "Dönüm noktası 5 tarihi"
+
+#: swimmerplot/ui[0][10].label
+msgid "Milestone 5 Date"
 msgstr "Dönüm noktası 5 tarihi"
 
 #: swimmerplot/options/milestone5Name.title
@@ -11934,9 +11960,12 @@ msgid ""
 msgstr ""
 
 #: pathagreement/options/readerScores.title
-#: pathagreement/ui[0][4].label
 msgid "Numeric reader scores"
 msgstr ""
+
+#: pathagreement/ui[0][4].label
+msgid "Numeric Reader Scores"
+msgstr "Sayısal Değerlendirici Puanları"
 
 #: R/swimmerplot-html.R
 msgid "numeric values"
@@ -12130,8 +12159,8 @@ msgid "One selected pair"
 msgstr ""
 
 #: waterfall/ui[0][5].label
-msgid "Ongoing status (optional)"
-msgstr ""
+msgid "Ongoing Status (optional)"
+msgstr "Devam Etme Durumu (isteğe bağlı)"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -12412,8 +12441,11 @@ msgid "Over-diagnoses '{category}'"
 msgstr ""
 
 #: ihcheterogeneity/options/wholesection.title
-#: ihcheterogeneity/ui[0][0].label
 msgid "Overall / whole slide / hotspot (optional)"
+msgstr "Genel / tüm kesit / sıcak nokta (isteğe bağlı)"
+
+#: ihcheterogeneity/ui[0][0].label
+msgid "Overall / Whole Slide / Hotspot (optional)"
 msgstr "Genel / tüm kesit / sıcak nokta (isteğe bağlı)"
 
 #: R/utils-eventindicator.R
@@ -12820,8 +12852,8 @@ msgstr ""
 "değişti. Toplam kişi-zaman %.1f %s idi."
 
 #: pathagreement/ui[0][5].label
-msgid "Patient/cluster ID (optional)"
-msgstr ""
+msgid "Patient/Cluster ID (optional)"
+msgstr "Hasta/Küme Kimliği (isteğe bağlı)"
 
 #: R/waterfall.b.R
 #: swimmerplot/results/personTimeTable.columns.title
@@ -13169,8 +13201,8 @@ msgid "Planning ICC 0.90 (lower limit of excellent reliability)"
 msgstr "Planlanan ICC 0.90 (mükemmel güvenilirliğin alt sınırı)"
 
 #: pathagreement/ui[11].label
-msgid "Planning: Study design and sample size"
-msgstr ""
+msgid "Planning: Study Design and Sample Size"
+msgstr "Planlama: Çalışma Tasarımı ve Örneklem Büyüklüğü"
 
 #: diagnosticmeta/options/color_palette/plasma.title
 msgid "Plasma (purple-pink)"
@@ -14192,8 +14224,8 @@ msgid "Reference interpretation"
 msgstr "Referans yorumu"
 
 #: pathagreement/ui[2].label
-msgid "Reference interpretation and reader study design"
-msgstr ""
+msgid "Reference Interpretation and Reader Study Design"
+msgstr "Referans Yorumlama ve Değerlendirici Çalışma Tasarımı"
 
 #: swimmerplot/ui[5][1][0].label
 msgid "Reference Lines"
@@ -14252,11 +14284,8 @@ msgid "Reference-positive among positive calls %"
 msgstr ""
 
 #: pathagreement/options/referenceStandard.title
-msgid "Reference/Expert Standard (optional)"
-msgstr ""
-
 #: pathagreement/ui[0][2].label
-msgid "Reference/expert standard (optional)"
+msgid "Reference/Expert Standard (optional)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -14337,23 +14366,35 @@ msgstr ""
 "kalibrasyon yapılmadan referansın yerine kullanılmamalıdır."
 
 #: ihcheterogeneity/options/biopsy1.title
-#: ihcheterogeneity/ui[0][1].label
 msgid "Regional measurement 1"
 msgstr "Bölgesel ölçüm 1"
 
+#: ihcheterogeneity/ui[0][1].label
+msgid "Regional Measurement 1"
+msgstr "Bölgesel ölçüm 1"
+
 #: ihcheterogeneity/options/biopsy2.title
-#: ihcheterogeneity/ui[0][2].label
 msgid "Regional measurement 2 (optional)"
 msgstr "Bölgesel ölçüm 2 (isteğe bağlı)"
 
+#: ihcheterogeneity/ui[0][2].label
+msgid "Regional Measurement 2 (optional)"
+msgstr "Bölgesel ölçüm 2 (isteğe bağlı)"
+
 #: ihcheterogeneity/options/biopsy3.title
-#: ihcheterogeneity/ui[0][3].label
 msgid "Regional measurement 3 (optional)"
 msgstr "Bölgesel ölçüm 3 (isteğe bağlı)"
 
+#: ihcheterogeneity/ui[0][3].label
+msgid "Regional Measurement 3 (optional)"
+msgstr "Bölgesel ölçüm 3 (isteğe bağlı)"
+
 #: ihcheterogeneity/options/biopsy4.title
-#: ihcheterogeneity/ui[0][4].label
 msgid "Regional measurement 4 (optional)"
+msgstr "Bölgesel ölçüm 4 (isteğe bağlı)"
+
+#: ihcheterogeneity/ui[0][4].label
+msgid "Regional Measurement 4 (optional)"
 msgstr "Bölgesel ölçüm 4 (isteğe bağlı)"
 
 #: R/ihcheterogeneity.b.R
@@ -14737,8 +14778,8 @@ msgstr ""
 "edilen tüm hastalar üzerinden hesaplanır (RECIST 1.1 bölüm 4.9.1)."
 
 #: waterfall/ui[0][1].label
-msgid "Response measurement"
-msgstr ""
+msgid "Response Measurement"
+msgstr "Yanıt Ölçümü"
 
 #: R/waterfall.b.R
 msgid "Response Metrics"
@@ -14823,7 +14864,7 @@ msgid "Response/Status variable"
 msgstr "Yanıt/durum değişkeni"
 
 #: swimmerplot/ui[0][3].label
-msgid "Response/Status variable (optional)"
+msgid "Response/Status Variable (optional)"
 msgstr "Yanıt/durum değişkeni (isteğe bağlı)"
 
 #: pathagreement/results/readerAvailability.columns.title
@@ -15685,7 +15726,7 @@ msgid "Sort by variable"
 msgstr "Değişkene göre sırala"
 
 #: swimmerplot/ui[0][13].label
-msgid "Sort by variable (optional)"
+msgid "Sort by Variable (optional)"
 msgstr "Sıralama değişkeni (isteğe bağlı)"
 
 #: waterfall/options/sortDirection.title
@@ -15769,8 +15810,11 @@ msgid "Spatial Region"
 msgstr "Uzamsal Bölge"
 
 #: ihcheterogeneity/options/spatial_id.title
-#: ihcheterogeneity/ui[0][6].label
 msgid "Spatial region ID (optional)"
+msgstr "Mekânsal bölge kimliği (isteğe bağlı)"
+
+#: ihcheterogeneity/ui[0][6].label
+msgid "Spatial Region ID (optional)"
 msgstr "Mekânsal bölge kimliği (isteğe bağlı)"
 
 #: pathagreement/options/styleDistanceMetric/correlation.title
@@ -16013,7 +16057,7 @@ msgid "Start time"
 msgstr "Başlangıç zamanı"
 
 #: swimmerplot/ui[0][1].label
-msgid "Start time (required)"
+msgid "Start Time (required)"
 msgstr "Başlangıç zamanı (zorunlu)"
 
 #: R/swimmerplot.b.R
@@ -16184,12 +16228,12 @@ msgid "Std. Error"
 msgstr "Std. Hata"
 
 #: pathagreement/ui[4].label
-msgid "Step 1: Core agreement analysis"
-msgstr ""
+msgid "Step 1: Core Agreement Analysis"
+msgstr "Adım 1: Temel Uyum Analizi"
 
 #: pathagreement/ui[5].label
-msgid "Step 2: Clinical output and interpretation"
-msgstr ""
+msgid "Step 2: Clinical Output and Interpretation"
+msgstr "Adım 2: Klinik Çıktı ve Yorumlama"
 
 #: pathagreement/ui[6].label
 msgid "Step 3: Visualization (optional)"
@@ -16249,7 +16293,7 @@ msgid "Study identifier"
 msgstr "Çalışma tanımlayıcısı"
 
 #: diagnosticmeta/ui[0][0].label
-msgid "Study identifier (required)"
+msgid "Study Identifier (required)"
 msgstr "Çalışma tanımlayıcısı (zorunlu)"
 
 #: R/diagnosticmeta.b.R
@@ -16587,8 +16631,8 @@ msgid ""
 msgstr ""
 
 #: pathagreement/ui[12].label
-msgid "Technical: System options"
-msgstr ""
+msgid "Technical: System Options"
+msgstr "Teknik: Sistem Seçenekleri"
 
 #: R/pathagreement.b.R
 msgid "Tentative conclusions only (0.667 to below 0.80)"
@@ -18599,8 +18643,8 @@ msgid "Time Variable (if needed)"
 msgstr "Zaman Değişkeni (gerekirse)"
 
 #: waterfall/ui[0][2].label
-msgid "Time variable (if used)"
-msgstr ""
+msgid "Time Variable (if used)"
+msgstr "Zaman Değişkeni (kullanılıyorsa)"
 
 #: waterfall/options/timeVar.title
 msgid "Time variable (required for raw input and spider plot)"
@@ -18875,7 +18919,7 @@ msgid "Trend Sequence Variable"
 msgstr "Trend Sıra Değişkeni"
 
 #: pathagreement/ui[0][3].label
-msgid "Trend sequence variable (optional)"
+msgid "Trend Sequence Variable (optional)"
 msgstr "Trend sıra değişkeni (isteğe bağlı)"
 
 #: R/pathagreement.b.R
@@ -18887,7 +18931,7 @@ msgid "Triangle position shows where your pooled test performance lies"
 msgstr "Üçgenin konumu birleştirilmiş test performansınızı gösterir"
 
 #: diagnosticmeta/ui[0][4].label
-msgid "True negatives (disease-, test-)"
+msgid "True Negatives (disease-, test-)"
 msgstr "Gerçek negatifler (hastalık-, test-)"
 
 #: diagnosticmeta/options/true_negatives.title
@@ -18899,7 +18943,7 @@ msgid "True negatives is still empty."
 msgstr "Gerçek negatifler henüz seçilmedi."
 
 #: diagnosticmeta/ui[0][1].label
-msgid "True positives (disease+, test+)"
+msgid "True Positives (disease+, test+)"
 msgstr "Gerçek pozitifler (hastalık+, test+)"
 
 #: diagnosticmeta/options/true_positives.title
