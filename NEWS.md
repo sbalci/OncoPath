@@ -10,6 +10,16 @@
   accented spelling of Cramér's V in table notes.
 - **Ribbon icon.** Declared the `OncoPath` ribbon icon in `jamovi/0000.yaml` and removed the
   duplicate icon file.
+- **Pathology Interrater Reliability, reader workflows.** Messages, settings labels and interval
+  statuses are translated (Turkish added). A nondiagnostic label that matches no level of the
+  reader columns now stops the analysis and lists the levels; before, a typo left the nondiagnostic
+  level in the ordinal scale without a message. Reader and reference labels stay typed text because
+  they apply to several reader columns or to an optional reference; a label that matches nothing is
+  rejected with the available levels listed.
+- **Pathology Interrater Reliability, heatmap.** The colour list offers "jamovi (follow global)",
+  which draws the gradient in the palette chosen in jamovi's settings. Viridis stays the default.
+- **Swimmer Plot.** The instruction panel is hidden once the plot is drawn and returns when a
+  variable is missing or the data fail validation.
 
 # OncoPath 1.1.8 (2026-12-01)
 

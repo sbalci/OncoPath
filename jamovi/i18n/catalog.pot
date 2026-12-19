@@ -17745,3 +17745,472 @@ msgstr ""
 
 #~ msgid "Treatment Threshold Range"
 #~ msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Select at least two independent reader columns."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Select distinct reader columns."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "A selected column is not in the data."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Choose a reader workflow."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the exact nondiagnostic label."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"The nondiagnostic label must match a level of the reader columns. Available:"
+" {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Nondiagnostic and positive/negative reader labels must differ."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "No case rows remain after removing metadata."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reader positive and negative labels must differ."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reference positive and negative labels must differ."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reader labels must match available levels: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reference labels must match available levels: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Specify positive and negative reader labels. Available: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Positive: {positive} Negative: {negative}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Numeric cutoff mode requires numeric scores."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Reader scores contain infinite values. Correct them or mark them missing."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the prespecified clinical cutoff."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Clinical cutoff must be one finite number."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Near-cutoff width must be one finite number."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Near-cutoff width must be nonnegative."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Ordinal cutoff mode requires ordered factors with a common declared level "
+"order."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "All ordinal readers must use the same declared level order."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the ordinal boundary category."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Unknown ordinal boundary. Available: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Every near-cutoff category must match a declared ordinal level."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Unknown cutoff inequality."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Positive when score {sign} {cutoff}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reference accuracy is off or no reference was selected."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Specify both reference labels. Available: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Column: {column} positive: {positive} negative: {negative}"
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Every case row must have a patient/cluster ID."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Enter both selected reader column names."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "The selected pair must name two distinct selected reader columns."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Unmapped reader labels: {labels} Map them explicitly; they are not "
+"nondiagnostic."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Select case ID, reader ID, modality and rating for long input."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Select distinct columns for case ID, reader ID, modality and rating."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "A selected long-input column is not in the data."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Case, reader and modality IDs must be nonempty on every row."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid ""
+"Duplicate case x reader x modality records; resolve them before analysis."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Enter baseline and comparison modalities. Available: {modalities}"
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Select two distinct observed modality labels."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Long input uses explicit IDs, not metadata rows."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Reference must be consistent within each case, including missingness."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid ""
+"Patient/cluster ID must be consistent within each case, including "
+"missingness."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid ""
+"Unmapped long-input ratings. Map positive/negative labels or explicitly "
+"declare nondiagnostic results."
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Bootstrap not requested"
+msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "No complete eligible cases"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Ready"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Workflow"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Rule"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Ordinal order"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Near-cutoff definition"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Not requested"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Either reader within {width} of cutoff (inclusive)"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Either reader in: {levels}"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Sampling unit"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Independent case"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Cluster: {column}"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Bootstrap requested"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Bootstrap draws"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Seed"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Case rows"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Metadata rows removed"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Readers and weighting"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Fixed selected readers; specimen-weighted estimates"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Pair selection"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Display limit"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Case identifier"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Original row number"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Not specified; interpretation must be declared"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Target definition"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Nondiagnostic label"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Not declared"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Input format"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Intervals not requested"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Point estimate is undefined"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Exact binomial"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "No eligible cases"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Cluster intervals require bootstrap"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Mean PPA and NPA"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Near cutoff"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "All paired cases"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Positive"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Negative"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Select one reader pair, its accuracy reader, and reference labels."
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Positive-call agreement"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Negative-call agreement"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Definitive agreement"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Determinate-result yield"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "(missing)"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Unavailable"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Observed readings with eligible reference"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Exact binomial; independent cases"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "No eligible readings"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid ""
+"Select distinct baseline and comparison reader column names for transitions."
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Unchanged category"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Higher category"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Lower category"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Negative to positive"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Positive to negative"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Became determinate"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Became nondiagnostic"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Nondiagnostic in both"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Missing/unmapped pair"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Both determinate"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Both observed"
+msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "All case pairs"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Disease reference"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Expert consensus"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Comparative method"
+msgstr ""
+
+#: R/utils-reader-resampling.R
+msgid "Fewer than two sampling units"
+msgstr ""
+
+#: R/utils-reader-resampling.R
+msgid "Undefined bootstrap draws; CI unavailable"
+msgstr ""
+
+#: R/utils-reader-resampling.R
+msgid "Constant bootstrap distribution; CI unavailable"
+msgstr ""
+
+#: R/utils-reader-resampling.R
+msgid "Percentile bootstrap"
+msgstr ""

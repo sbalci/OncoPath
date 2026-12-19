@@ -10299,6 +10299,348 @@
             ],
             "τ²": [
                 ""
+            ],
+            "Select at least two independent reader columns.": [
+                ""
+            ],
+            "Select distinct reader columns.": [
+                ""
+            ],
+            "A selected column is not in the data.": [
+                ""
+            ],
+            "Choose a reader workflow.": [
+                ""
+            ],
+            "Enter the exact nondiagnostic label.": [
+                ""
+            ],
+            "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
+                ""
+            ],
+            "Nondiagnostic and positive/negative reader labels must differ.": [
+                ""
+            ],
+            "No case rows remain after removing metadata.": [
+                ""
+            ],
+            "Reader positive and negative labels must differ.": [
+                ""
+            ],
+            "Reference positive and negative labels must differ.": [
+                ""
+            ],
+            "Reader labels must match available levels: {levels}": [
+                ""
+            ],
+            "Reference labels must match available levels: {levels}": [
+                ""
+            ],
+            "Specify positive and negative reader labels. Available: {levels}": [
+                ""
+            ],
+            "Positive: {positive} Negative: {negative}": [
+                ""
+            ],
+            "Numeric cutoff mode requires numeric scores.": [
+                ""
+            ],
+            "Reader scores contain infinite values. Correct them or mark them missing.": [
+                ""
+            ],
+            "Enter the prespecified clinical cutoff.": [
+                ""
+            ],
+            "Clinical cutoff must be one finite number.": [
+                ""
+            ],
+            "Near-cutoff width must be one finite number.": [
+                ""
+            ],
+            "Near-cutoff width must be nonnegative.": [
+                ""
+            ],
+            "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
+                ""
+            ],
+            "All ordinal readers must use the same declared level order.": [
+                ""
+            ],
+            "Enter the ordinal boundary category.": [
+                ""
+            ],
+            "Unknown ordinal boundary. Available: {levels}": [
+                ""
+            ],
+            "Every near-cutoff category must match a declared ordinal level.": [
+                ""
+            ],
+            "Unknown cutoff inequality.": [
+                ""
+            ],
+            "Positive when score {sign} {cutoff}": [
+                ""
+            ],
+            "Reference accuracy is off or no reference was selected.": [
+                ""
+            ],
+            "Specify both reference labels. Available: {levels}": [
+                ""
+            ],
+            "Column: {column} positive: {positive} negative: {negative}": [
+                ""
+            ],
+            "Every case row must have a patient/cluster ID.": [
+                ""
+            ],
+            "Enter both selected reader column names.": [
+                ""
+            ],
+            "The selected pair must name two distinct selected reader columns.": [
+                ""
+            ],
+            "Unmapped reader labels: {labels} Map them explicitly; they are not nondiagnostic.": [
+                ""
+            ],
+            "Select case ID, reader ID, modality and rating for long input.": [
+                ""
+            ],
+            "Select distinct columns for case ID, reader ID, modality and rating.": [
+                ""
+            ],
+            "A selected long-input column is not in the data.": [
+                ""
+            ],
+            "Case, reader and modality IDs must be nonempty on every row.": [
+                ""
+            ],
+            "Duplicate case x reader x modality records; resolve them before analysis.": [
+                ""
+            ],
+            "Enter baseline and comparison modalities. Available: {modalities}": [
+                ""
+            ],
+            "Select two distinct observed modality labels.": [
+                ""
+            ],
+            "Long input uses explicit IDs, not metadata rows.": [
+                ""
+            ],
+            "Reference must be consistent within each case, including missingness.": [
+                ""
+            ],
+            "Patient/cluster ID must be consistent within each case, including missingness.": [
+                ""
+            ],
+            "Unmapped long-input ratings. Map positive/negative labels or explicitly declare nondiagnostic results.": [
+                ""
+            ],
+            "Bootstrap not requested": [
+                ""
+            ],
+            "No complete eligible cases": [
+                ""
+            ],
+            "Ready": [
+                ""
+            ],
+            "Workflow": [
+                ""
+            ],
+            "Rule": [
+                ""
+            ],
+            "Ordinal order": [
+                ""
+            ],
+            "Near-cutoff definition": [
+                ""
+            ],
+            "Not requested": [
+                ""
+            ],
+            "Either reader within {width} of cutoff (inclusive)": [
+                ""
+            ],
+            "Either reader in: {levels}": [
+                ""
+            ],
+            "Sampling unit": [
+                ""
+            ],
+            "Independent case": [
+                ""
+            ],
+            "Cluster: {column}": [
+                ""
+            ],
+            "Bootstrap requested": [
+                ""
+            ],
+            "Bootstrap draws": [
+                ""
+            ],
+            "Seed": [
+                ""
+            ],
+            "Case rows": [
+                ""
+            ],
+            "Metadata rows removed": [
+                ""
+            ],
+            "Readers and weighting": [
+                ""
+            ],
+            "Fixed selected readers; specimen-weighted estimates": [
+                ""
+            ],
+            "Pair selection": [
+                ""
+            ],
+            "Display limit": [
+                ""
+            ],
+            "Case identifier": [
+                ""
+            ],
+            "Original row number": [
+                ""
+            ],
+            "Not specified; interpretation must be declared": [
+                ""
+            ],
+            "Target definition": [
+                ""
+            ],
+            "Nondiagnostic label": [
+                ""
+            ],
+            "Not declared": [
+                ""
+            ],
+            "Input format": [
+                ""
+            ],
+            "Intervals not requested": [
+                ""
+            ],
+            "Point estimate is undefined": [
+                ""
+            ],
+            "Exact binomial": [
+                ""
+            ],
+            "No eligible cases": [
+                ""
+            ],
+            "Cluster intervals require bootstrap": [
+                ""
+            ],
+            "Mean PPA and NPA": [
+                ""
+            ],
+            "Near cutoff": [
+                ""
+            ],
+            "All paired cases": [
+                ""
+            ],
+            "Positive": [
+                ""
+            ],
+            "Negative": [
+                ""
+            ],
+            "Select one reader pair, its accuracy reader, and reference labels.": [
+                ""
+            ],
+            "Positive-call agreement": [
+                ""
+            ],
+            "Negative-call agreement": [
+                ""
+            ],
+            "Definitive agreement": [
+                ""
+            ],
+            "Determinate-result yield": [
+                ""
+            ],
+            "(missing)": [
+                ""
+            ],
+            "Unavailable": [
+                ""
+            ],
+            "Observed readings with eligible reference": [
+                ""
+            ],
+            "Exact binomial; independent cases": [
+                ""
+            ],
+            "No eligible readings": [
+                ""
+            ],
+            "Select distinct baseline and comparison reader column names for transitions.": [
+                ""
+            ],
+            "Unchanged category": [
+                ""
+            ],
+            "Higher category": [
+                ""
+            ],
+            "Lower category": [
+                ""
+            ],
+            "Negative to positive": [
+                ""
+            ],
+            "Positive to negative": [
+                ""
+            ],
+            "Became determinate": [
+                ""
+            ],
+            "Became nondiagnostic": [
+                ""
+            ],
+            "Nondiagnostic in both": [
+                ""
+            ],
+            "Missing/unmapped pair": [
+                ""
+            ],
+            "Both determinate": [
+                ""
+            ],
+            "Both observed": [
+                ""
+            ],
+            "All case pairs": [
+                ""
+            ],
+            "Disease reference": [
+                ""
+            ],
+            "Expert consensus": [
+                ""
+            ],
+            "Comparative method": [
+                ""
+            ],
+            "Fewer than two sampling units": [
+                ""
+            ],
+            "Undefined bootstrap draws; CI unavailable": [
+                ""
+            ],
+            "Constant bootstrap distribution; CI unavailable": [
+                ""
+            ],
+            "Percentile bootstrap": [
+                ""
             ]
         }
     }
