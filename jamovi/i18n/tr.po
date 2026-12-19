@@ -43,6 +43,10 @@ msgstr ""
 "(1 × zayıf boyanma yüzdesi) + (2 × orta boyanma yüzdesi) + (3 × güçlü "
 "boyanma yüzdesi); aralık 0 ile 300 arası."
 
+#: R/pathagreement-reader-status.R
+msgid "(missing)"
+msgstr "(eksik)"
+
 #: R/utils-eventindicator.R
 msgid "(none)"
 msgstr ""
@@ -4070,6 +4074,14 @@ msgid ""
 "probability also depends on the pre-test probability."
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "A selected column is not in the data."
+msgstr "Seçilen sütunlardan biri veride yok."
+
+#: R/pathagreement-reader-long.R
+msgid "A selected long-input column is not in the data."
+msgstr "Seçilen uzun veri sütunlarından biri veride yok."
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "A significant Q or a large I-squared here contradicts the fixed-effect "
@@ -4629,12 +4641,25 @@ msgstr ""
 "olduğunda düşüktür; anlamsız sonuç yayın yanlılığının bulunmadığını "
 "göstermez."
 
+#: R/pathagreement-reader-transitions.R
+msgid "All case pairs"
+msgstr "Tüm olgu çiftleri"
+
 #: R/pathagreement.b.R
 msgid ""
 "All jointly complete cases fall into a single category (100% observed and "
 "100% chance agreement), so kappa is undefined (0/0)."
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "All ordinal readers must use the same declared level order."
+msgstr "Tüm sıralı değerlendiriciler aynı tanımlı düzey sırasını kullanmalıdır."
+
+#: R/pathagreement-reader-report.R
+msgid "All paired cases"
+msgstr "Tüm eşleştirilmiş olgular"
+
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerPairs/all.title
 msgid "All pairs"
 msgstr "Tüm çiftler"
@@ -5064,6 +5089,14 @@ msgstr ""
 msgid "BCa"
 msgstr "BCa"
 
+#: R/pathagreement-reader-transitions.R
+msgid "Became determinate"
+msgstr "Belirli hale geldi"
+
+#: R/pathagreement-reader-transitions.R
+msgid "Became nondiagnostic"
+msgstr "Tanısal olmayan hale geldi"
+
 #: pathagreement/options/positiveRule/lt.title
 msgid "Below cutoff"
 msgstr ""
@@ -5284,6 +5317,10 @@ msgstr "Bootstrap Güven Aralıkları"
 msgid "Bootstrap confidence intervals"
 msgstr "Bootstrap güven aralıkları"
 
+#: R/pathagreement-reader-report.R
+msgid "Bootstrap draws"
+msgstr "Bootstrap çekimleri"
+
 #: pathagreement/options/bootstrapCIType.title
 msgid "Bootstrap Interval Method"
 msgstr "Bootstrap Aralığı Yöntemi"
@@ -5295,6 +5332,15 @@ msgstr ""
 #: pathagreement/results/stabilityTable.columns.title
 msgid "Bootstrap Mean"
 msgstr ""
+
+#: R/pathagreement-reader-long.R
+#: R/pathagreement-reader-report.R
+msgid "Bootstrap not requested"
+msgstr "Bootstrap istenmedi"
+
+#: R/pathagreement-reader-report.R
+msgid "Bootstrap requested"
+msgstr "Bootstrap istendi"
 
 #: pathagreement/options/bootstrapSamples.title
 msgid "Bootstrap Samples"
@@ -5318,9 +5364,17 @@ msgstr ""
 "özgüllükle uyumludur ve aralarındaki korelasyon tanımlanamaz. Bu uyumdan "
 "eşik etkisi değerlendirilemez."
 
+#: R/pathagreement-reader-transitions.R
+msgid "Both determinate"
+msgstr "Her ikisi de belirli"
+
 #: pathagreement/results/cutoffAgreementTable.columns.title
 msgid "Both negative"
 msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Both observed"
+msgstr "Her ikisi de gözlendi"
 
 #: pathagreement/options/readerPopulation/both.title
 msgid "Both populations"
@@ -5472,9 +5526,17 @@ msgstr ""
 msgid "Case ID Variable (optional)"
 msgstr "Olgu Kimliği Değişkeni (isteğe bağlı)"
 
+#: R/pathagreement-reader-report.R
+msgid "Case identifier"
+msgstr "Olgu tanımlayıcısı"
+
 #: R/ihcheterogeneity.b.R
 msgid "Case mean (biomarker value)"
 msgstr "Vaka ortalaması (biyobelirteç değeri)"
+
+#: R/pathagreement-reader-report.R
+msgid "Case rows"
+msgstr "Olgu satırları"
 
 #: pathagreement/ui[7][0]/show_consensus_table.label
 msgid "Case-by-case consensus results"
@@ -5483,6 +5545,10 @@ msgstr ""
 #: pathagreement/ui[10][1][0].label
 msgid "Case-level analysis"
 msgstr ""
+
+#: R/pathagreement-reader-long.R
+msgid "Case, reader and modality IDs must be nonempty on every row."
+msgstr "Olgu, değerlendirici ve modalite kimlikleri her satırda dolu olmalıdır."
 
 #: R/pathagreement.b.R
 #: ihcheterogeneity/results/spatialanalysistable.columns.title
@@ -5781,6 +5847,10 @@ msgstr "Sansürleme kodlamasını kontrol edin"
 msgid "Choose a different column for each of TP, FP, FN and TN."
 msgstr "TP, FP, FN ve TN için ayrı birer sütun seçin."
 
+#: R/pathagreement-reader-data.R
+msgid "Choose a reader workflow."
+msgstr "Bir değerlendirici iş akışı seçin."
+
 #: R/waterfall.b.R
 msgid "Choose Input Type"
 msgstr "Giriş Türünü Seçin"
@@ -5882,6 +5952,10 @@ msgstr ""
 #: R/waterfall.b.R
 msgid "Clinical Context:"
 msgstr "Klinik Bağlam:"
+
+#: R/pathagreement-reader-data.R
+msgid "Clinical cutoff must be one finite number."
+msgstr "Klinik eşik tek bir sonlu sayı olmalıdır."
 
 #: R/diagnosticmeta.b.R
 msgid "Clinical Decision Making"
@@ -6026,10 +6100,19 @@ msgstr "Klinik çalışma verilerinin görselleştirilmesi"
 msgid "Closer to upper-left corner = better overall diagnostic accuracy"
 msgstr "Sol üst köşeye yakınlık = daha iyi genel tanısal doğruluk"
 
+#: R/pathagreement-reader-report.R
+#: R/pathagreement-reader-status.R
+msgid "Cluster intervals require bootstrap"
+msgstr "Küme aralıkları bootstrap gerektirir"
+
 #: R/pathagreement.b.R
 #: pathagreement/results/silhouettePlot.title
 msgid "Cluster Quality (Silhouette Plot)"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Cluster: {column}"
+msgstr "Küme: {column}"
 
 #: pathagreement/results/clusteringInterpretation.title
 msgid "Clustering Analysis Interpretation Guide"
@@ -6181,6 +6264,11 @@ msgstr ""
 "Çubukları RECIST kategorilerine (CR/PR/SD/PD) veya hasta gruplarına göre "
 "renklendirir"
 
+#: R/pathagreement-reader-data.R
+#: R/pathagreement-reader-long.R
+msgid "Column: {column} positive: {positive} negative: {negative}"
+msgstr "Sütun: {column} pozitif: {positive} negatif: {negative}"
+
 #: pathagreement/results/diagnosticStyleCombined.title
 msgid "Combined Dendrogram + Heatmap (Usubutun Style)"
 msgstr ""
@@ -6225,6 +6313,10 @@ msgstr ""
 msgid "Common Sources of Heterogeneity:"
 msgstr "Yaygın heterojenlik kaynakları:"
 
+#: R/pathagreement.b.R
+msgid "Comparative method"
+msgstr "Karşılaştırmalı yöntem"
+
 #: R/diagnosticmeta.b.R
 msgid "Compare triangle position to individual studies for consistency"
 msgstr "Tutarlılık için üçgenin konumunu çalışmalarla karşılaştırın"
@@ -6249,6 +6341,7 @@ msgstr ""
 msgid "Comparison"
 msgstr "Karşılaştırma"
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/referenceType/method.title
 msgid "Comparison method"
 msgstr "Karşılaştırma yöntemi"
@@ -6431,6 +6524,7 @@ msgstr ""
 "yanlılık ve çarpıklık düzeltmesi için bir olguyu dışarıda bırakma "
 "tahminlerini kullanır."
 
+#: R/pathagreement-reader-report.R
 #: diagnosticmeta/options/confidence_level.title
 msgid "Confidence level"
 msgstr "Güven düzeyi"
@@ -6578,7 +6672,11 @@ msgstr "Değişkenliğin gerçek farklardan mı şanstan mı kaynaklandığını
 #: pathagreement/results/cutoffAgreementTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Constant"
-msgstr ""
+msgstr "Sabit"
+
+#: R/utils-reader-resampling.R
+msgid "Constant bootstrap distribution; CI unavailable"
+msgstr "Sabit bootstrap dağılımı; GA kullanılamıyor"
 
 #: R/ihcheterogeneity.b.R
 msgid "Constant reference measurement"
@@ -7149,6 +7247,10 @@ msgstr ""
 msgid "Definitions of key statistical terms used in the analysis"
 msgstr "Analizde kullanılan temel istatistiksel terimlerin tanımları"
 
+#: R/pathagreement-reader-status.R
+msgid "Definitive agreement"
+msgstr "Kesin sonuç uyumu"
+
 #: pathagreement/results/clusterDendrogram.description
 msgid "Dendrogram showing hierarchical relationships between raters"
 msgstr ""
@@ -7219,6 +7321,10 @@ msgstr ""
 #: pathagreement/results/readerAccuracyTable.title
 msgid "Determinate Reader Comparison"
 msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Determinate-result yield"
+msgstr "Belirli sonuç verimi"
 
 #: diagnosticmeta/results/heterogeneity.columns.title
 #: pathagreement/results/characteristicAssociations.columns.title
@@ -7440,6 +7546,11 @@ msgid ""
 "condition."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Disease reference"
+msgstr "Hastalık referansı"
+
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/referenceType/disease.title
 msgid "Disease reference standard"
 msgstr "Hastalık referans standardı"
@@ -7447,6 +7558,10 @@ msgstr "Hastalık referans standardı"
 #: R/utils-eventindicator.R
 msgid "disease-free survival"
 msgstr "hastalıksız sağkalım"
+
+#: R/pathagreement-reader-report.R
+msgid "Display limit"
+msgstr "Görüntüleme sınırı"
 
 #: waterfall/options/showSpiderPlot.description.jamovi
 msgid ""
@@ -7546,6 +7661,12 @@ msgstr ""
 #: R/waterfall.b.R
 msgid "Drug efficacy evaluation"
 msgstr "İlaç etkinlik değerlendirmesi"
+
+#: R/pathagreement-reader-long.R
+msgid "Duplicate case x reader x modality records; resolve them before analysis."
+msgstr ""
+"Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce "
+"bunları giderin."
 
 #: swimmerplot/results/timelineData.columns.title
 msgid "Duration"
@@ -7683,7 +7804,13 @@ msgid ""
 "characteristics use Fisher's exact test (10,000 simulations, seeded) when "
 "any expected count is below 5; effect size is Cramér's V, or epsilon-squared "
 "for numeric characteristics."
-msgstr "Her test değerlendirici başına bir değer kullanır, dolayısıyla örneklem büyüklüğü değerlendirici sayısıdır; p-değerleri özellikler arasında düzeltilmez. Kategorik özelliklerde beklenen herhangi bir gözlem sayısı 5'in altında olduğunda Fisher'ın kesin testi (10.000 simülasyon, tohumlu) kullanılır; etki büyüklüğü kategorik özellikler için Cramér'in V değeri, sayısal özellikler için epsilon-karedir."
+msgstr ""
+"Her test değerlendirici başına bir değer kullanır, dolayısıyla örneklem "
+"büyüklüğü değerlendirici sayısıdır; p-değerleri özellikler arasında "
+"düzeltilmez. Kategorik özelliklerde beklenen herhangi bir gözlem sayısı 5'in "
+"altında olduğunda Fisher'ın kesin testi (10.000 simülasyon, tohumlu) "
+"kullanılır; etki büyüklüğü kategorik özellikler için Cramér'in V değeri, "
+"sayısal özellikler için epsilon-karedir."
 
 #: R/pathagreement.b.R
 msgid "Easy"
@@ -7708,6 +7835,14 @@ msgstr "Ya yüzde değişimi ya da ham ölçümler"
 #: R/waterfall.b.R
 msgid "Either percentage changes from baseline or raw tumor measurements"
 msgstr "Ya başlangıca göre yüzde değişimleri ya da ham tümör ölçümleri"
+
+#: R/pathagreement-reader-report.R
+msgid "Either reader in: {levels}"
+msgstr "Değerlendiricilerden herhangi biri şu düzeylerde: {levels}"
+
+#: R/pathagreement-reader-report.R
+msgid "Either reader within {width} of cutoff (inclusive)"
+msgstr "Değerlendiricilerden herhangi biri eşiğe {width} uzaklık içinde (sınır dahil)"
 
 #: R/pathagreement.b.R
 msgid "Enable diagnostic style analysis to view the combined visualization."
@@ -7778,6 +7913,28 @@ msgstr "Gelişmiş Özellikler:"
 #: R/swimmerplot.b.R
 msgid "Ensure all required variables are selected"
 msgstr "Tüm gerekli değişkenlerin seçildiğinden emin olun"
+
+#: R/pathagreement-reader-long.R
+msgid "Enter baseline and comparison modalities. Available: {modalities}"
+msgstr ""
+"Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: "
+"{modalities}"
+
+#: R/pathagreement-reader-data.R
+msgid "Enter both selected reader column names."
+msgstr "Seçilen iki değerlendirici sütununun adını da girin."
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the exact nondiagnostic label."
+msgstr "Tanısal olmayan sonucun etiketini tam olarak girin."
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the ordinal boundary category."
+msgstr "Sıralı sınır kategorisini girin."
+
+#: R/pathagreement-reader-data.R
+msgid "Enter the prespecified clinical cutoff."
+msgstr "Önceden belirlenmiş klinik eşiği girin."
 
 #: pathagreement/results/discordantCasesCluster.columns.title
 msgid "Entropy"
@@ -7991,6 +8148,10 @@ msgstr "Olay türü değişkeni"
 msgid "Events"
 msgstr "Olaylar"
 
+#: R/pathagreement-reader-data.R
+msgid "Every case row must have a patient/cluster ID."
+msgstr "Her olgu satırında bir hasta/küme kimliği bulunmalıdır."
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Every measurement takes only a few whole-number values (at most 5, or at "
@@ -8008,6 +8169,10 @@ msgstr ""
 "varsayar ve burada anlamlı değildir; bu nedenle örnekleme kararı verilmedi. "
 "Sıralı bir skorun uyumunu ağırlıklı kappa ya da aynı kategorideki olguların "
 "oranıyla değerlendirin; kaba aralıklı değerleri daha ince kaydedin."
+
+#: R/pathagreement-reader-data.R
+msgid "Every near-cutoff category must match a declared ordinal level."
+msgstr "Eşiğe yakın her kategori tanımlı bir sıralı düzeyle eşleşmelidir."
 
 #: R/waterfall.b.R
 msgid ""
@@ -8079,6 +8244,14 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid "Exact agreement %"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Exact binomial"
+msgstr "Kesin binom"
+
+#: R/pathagreement-reader-status.R
+msgid "Exact binomial; independent cases"
+msgstr "Kesin binom; bağımsız olgular"
 
 #: R/waterfall.b.R
 msgid ""
@@ -8173,6 +8346,11 @@ msgstr "Beklenen GA Genişliği (mevcut n)"
 msgid "Experience"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Expert consensus"
+msgstr "Uzman uzlaşısı"
+
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/referenceType/consensus.title
 msgid "Expert consensus comparator"
 msgstr "Uzman uzlaşısı karşılaştırıcısı"
@@ -8282,6 +8460,10 @@ msgstr "false_positives"
 msgid "Features Consistent With a Symmetric Funnel"
 msgstr "Simetrik huniyle uyumlu özellikler"
 
+#: R/utils-reader-resampling.R
+msgid "Fewer than two sampling units"
+msgstr "İkiden az örnekleme birimi"
+
 #: R/diagnosticmeta.b.R
 msgid "Fill them in and the meta-analysis will appear."
 msgstr "Seçimleri tamamladığınızda meta-analiz görünecektir."
@@ -8374,6 +8556,10 @@ msgstr ""
 #: diagnosticmeta/options/method/fixed.title
 msgid "Fixed effects"
 msgstr "Sabit etkiler"
+
+#: R/pathagreement-reader-report.R
+msgid "Fixed selected readers; specimen-weighted estimates"
+msgstr "Sabit seçili değerlendiriciler; örnek ağırlıklı kestirimler"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -8550,7 +8736,7 @@ msgstr ""
 
 #: pathagreement/options/sft.title
 msgid "Frequency Tables"
-msgstr ""
+msgstr "Frekans Tabloları"
 
 #: pathagreement/ui[5][0]/sft.label
 msgid "Frequency tables for each rater"
@@ -8697,13 +8883,13 @@ msgstr ""
 "Grup karşılaştırma testleri, her birinde en az bir değerlendirilebilir hasta "
 "bulunan en az iki grup gerektirir."
 
-#: waterfall/options/groupVar.title
-msgid "Group variable"
-msgstr "Grup değişkeni"
-
 #: waterfall/ui[0][3].label
 msgid "Group Variable"
 msgstr "Grup Değişkeni"
+
+#: waterfall/options/groupVar.title
+msgid "Group variable"
+msgstr "Grup değişkeni"
 
 #: swimmerplot/options/groupVar.title
 msgid "Grouping variable"
@@ -8897,6 +9083,10 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid "Higher"
 msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Higher category"
+msgstr "Daha yüksek kategori"
 
 #: R/ihcheterogeneity.b.R
 msgid "Higher CV band than %s"
@@ -9287,6 +9477,10 @@ msgstr ""
 msgid "Independence:"
 msgstr "Bağımsızlık:"
 
+#: R/pathagreement-reader-report.R
+msgid "Independent case"
+msgstr "Bağımsız olgu"
+
 #: pathagreement/results/readerDataSummary.columns.title
 msgid "Indeterminate"
 msgstr ""
@@ -9366,6 +9560,10 @@ msgstr "Bilgi"
 #: pathagreement/ui[12][0]/showInlineComments.label
 msgid "Inline statistical comments"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Input format"
+msgstr "Girdi biçimi"
 
 #: waterfall/ui[1][0].label
 msgid "Input Settings"
@@ -9463,6 +9661,7 @@ msgstr "Bölgeler Arası Ölçümler"
 msgid "Intercept"
 msgstr "Kesişim"
 
+#: R/pathagreement.b.R
 #: diagnosticmeta/results/publicationbias.columns.title
 #: ihcheterogeneity/results/compartmentTests.columns.title
 #: pathagreement/results/kappaTable.columns.title
@@ -9528,6 +9727,11 @@ msgid ""
 "categories and few clusters can make intervals unavailable."
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+#: R/pathagreement-reader-status.R
+msgid "Intervals not requested"
+msgstr "Aralıklar istenmedi"
+
 #: pathagreement/options/icc.title
 msgid "Intraclass Correlation Coefficient"
 msgstr ""
@@ -9588,6 +9792,7 @@ msgid "Its 95%% CI extends down to %s, below the threshold."
 msgstr "%%95 GA'sı eşiğin altında, %s değerine kadar iner."
 
 #: diagnosticmeta/options/color_palette/jamovi.title
+#: pathagreement/options/heatmapTheme/jamovi.title
 #: swimmerplot/options/plotTheme/jamovi.title
 #: swimmerplot/options/colorPalette/jamovi.title
 #: waterfall/options/colorScheme/jamovi.title
@@ -9826,6 +10031,10 @@ msgstr ""
 msgid "Log Diagnostic Odds Ratio"
 msgstr "Log Tanısal Odds Oranı"
 
+#: R/pathagreement-reader-long.R
+msgid "Long input uses explicit IDs, not metadata rows."
+msgstr "Uzun veri üstveri satırlarını değil, açık kimlikleri kullanır."
+
 #: pathagreement/options/rating.title
 msgid "Long-format rating"
 msgstr ""
@@ -9871,6 +10080,10 @@ msgstr "Düşük değişkenlik"
 #: ihcheterogeneity/results/samplingbiastable.columns.title
 msgid "Lower"
 msgstr "Alt"
+
+#: R/pathagreement-reader-transitions.R
+msgid "Lower category"
+msgstr "Daha düşük kategori"
 
 #: R/ihcheterogeneity.b.R
 msgid "Lower CV band than %s"
@@ -10060,6 +10273,10 @@ msgstr "Bölgeler Arası Ortalama Korelasyon"
 #: R/ihcheterogeneity.b.R
 msgid "Mean of all regions vs reference"
 msgstr "Tüm bölgelerin ortalaması ve referans"
+
+#: R/pathagreement-reader-report.R
+msgid "Mean PPA and NPA"
+msgstr "PPA ve NPA ortalaması"
 
 #: R/ihcheterogeneity.b.R
 msgid "Mean Regional-Reference Correlation"
@@ -10395,6 +10612,10 @@ msgid ""
 "META_specialty   | GYN     | GYN     | GEN"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "Metadata rows removed"
+msgstr "Çıkarılan üstveri satırları"
+
 #: R/pathagreement.b.R
 msgid ""
 "Metadata rows require a case ID variable. Select the variable containing "
@@ -10470,7 +10691,7 @@ msgstr "Takip süresi aralığının orta %50'si"
 
 #: R/pathagreement.b.R
 msgid "Mild"
-msgstr ""
+msgstr "Hafif"
 
 #: R/pathagreement.b.R
 msgid "Mild disagreement"
@@ -10713,6 +10934,10 @@ msgstr "Eksik çalışma tanımlayıcıları"
 #: R/waterfall.b.R
 msgid "Missing values are excluded from analysis"
 msgstr "Eksik değerler analizden hariç tutulur"
+
+#: R/pathagreement-reader-transitions.R
+msgid "Missing/unmapped pair"
+msgstr "Eksik/eşlenmemiş çift"
 
 #: R/pathagreement.b.R
 msgid "Mixed"
@@ -10979,17 +11204,38 @@ msgstr "Heterojenlik analizi sonuçlarının doğal dildeki özeti"
 msgid "Near"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "Near cutoff"
+msgstr "Eşiğe yakın"
+
 #: pathagreement/options/nearCutoffLevels.title
 msgid "Near-cutoff categories (separate with ;)"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Near-cutoff definition"
+msgstr "Eşiğe yakınlık tanımı"
 
 #: pathagreement/options/nearCutoffWidth.title
 msgid "Near-cutoff width (optional)"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Near-cutoff width must be nonnegative."
+msgstr "Eşiğe yakınlık genişliği negatif olamaz."
+
+#: R/pathagreement-reader-data.R
+msgid "Near-cutoff width must be one finite number."
+msgstr "Eşiğe yakınlık genişliği tek bir sonlu sayı olmalıdır."
+
 #: R/ihcheterogeneity.b.R
 msgid "Near-zero levels inflate the CV"
 msgstr "Sıfıra yakın düzeyler CV'yi şişiriyor"
+
+#: R/pathagreement-reader-report.R
+#: R/pathagreement-reader-status.R
+msgid "Negative"
+msgstr "Negatif"
 
 #: R/diagnosticmeta.b.R
 msgid "Negative counts: %d study/studies."
@@ -11007,6 +11253,10 @@ msgstr "Negatif LR"
 msgid "Negative match"
 msgstr "Negatif eşleşme"
 
+#: R/pathagreement-reader-transitions.R
+msgid "Negative to positive"
+msgstr "Negatiften pozitife"
+
 #: R/waterfall.b.R
 msgid "Negative tumor measurements"
 msgstr "Negatif tümör ölçümleri"
@@ -11023,6 +11273,10 @@ msgstr ""
 "Negatif değerler tespit edildi. Çoğu IHC biyobelirteci negatif olmayan "
 "değerlere sahip olmalıdır (örn. Ki67 %, H-skorları). Veri kodlamasını "
 "doğrulayın."
+
+#: R/pathagreement-reader-status.R
+msgid "Negative-call agreement"
+msgstr "Negatif çağrı uyumu"
 
 #: R/pathagreement.b.R
 msgid "negligible effect"
@@ -11073,6 +11327,10 @@ msgstr ""
 "Seçilen değerlendiricilerin tümünde eksiksiz olan hiçbir olgu yoktur. Kısmen "
 "gözlenen puanları destekleyen istenmiş analizler kullanılabilir veriyi "
 "kullandı; birlikte eksiksiz satırlar gerektiren analizler atlandı."
+
+#: R/pathagreement-reader-data.R
+msgid "No case rows remain after removing metadata."
+msgstr "Üstveri çıkarıldıktan sonra olgu satırı kalmadı."
 
 #: R/ihcheterogeneity.b.R
 msgid "No CI available for comparison"
@@ -11127,6 +11385,10 @@ msgid ""
 msgstr ""
 "Karşılaştırma yapılmadı: grup testleri objektif yanıt ve hastalık kontrolünü "
 "gruplar arasında karşılaştırır; yanıt/durum değişkeni seçilmemiştir."
+
+#: R/pathagreement-reader-long.R
+msgid "No complete eligible cases"
+msgstr "Tam ve uygun olgu yok"
 
 #: R/pathagreement.b.R
 msgid "No complete pairs to cross-tabulate."
@@ -11183,6 +11445,14 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid "No diseased or no non-diseased participants: %d study/studies."
 msgstr "Hastalıklı ya da hastalıksız katılımcı yok: %d çalışma."
+
+#: R/pathagreement-reader-report.R
+msgid "No eligible cases"
+msgstr "Uygun olgu yok"
+
+#: R/pathagreement-reader-status.R
+msgid "No eligible readings"
+msgstr "Uygun okuma yok"
 
 #: R/waterfall.b.R
 msgid ""
@@ -11608,6 +11878,20 @@ msgstr ""
 msgid "Non-zero values at time = 0"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Nondiagnostic and positive/negative reader labels must differ."
+msgstr ""
+"Tanısal olmayan etiket ile pozitif/negatif değerlendirici etiketleri farklı "
+"olmalıdır."
+
+#: R/pathagreement-reader-transitions.R
+msgid "Nondiagnostic in both"
+msgstr "Her ikisinde de tanısal olmayan"
+
+#: R/pathagreement-reader-report.R
+msgid "Nondiagnostic label"
+msgstr "Tanısal olmayan etiket"
+
 #: R/pathagreement.b.R
 msgid ""
 "Nondiagnostic readings remain in observed reference-class denominators and "
@@ -11725,6 +12009,10 @@ msgstr ""
 "Düzeye göre değişen bir fark açısından kontrol edilmedi (vaka veya farklı "
 "değer sayısı çok az): %s."
 
+#: R/pathagreement-reader-report.R
+msgid "Not declared"
+msgstr "Tanımlanmadı"
+
 #: R/pathagreement.b.R
 msgid "Not defined: a single-member group has no pair of raters to compare."
 msgstr ""
@@ -11840,10 +12128,15 @@ msgstr ""
 "ulaşılamadı (%%95 GA alt sınırı %.1f %s; %d / %d yanıt veren hastada "
 "progresyon gelişti)"
 
+#: R/pathagreement-reader-report.R
+msgid "Not requested"
+msgstr "İstenmedi"
+
 #: R/waterfall.b.R
 msgid "Not response-evaluable"
 msgstr "Yanıt açısından değerlendirilemez"
 
+#: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 msgid "Not selected"
 msgstr "Seçilmedi"
@@ -11857,6 +12150,10 @@ msgstr ""
 #: pathagreement/options/referenceType/legacy.title
 msgid "Not specified"
 msgstr "Belirtilmedi"
+
+#: R/pathagreement-reader-report.R
+msgid "Not specified; interpretation must be declared"
+msgstr "Belirtilmedi; yorum tanımlanmalıdır"
 
 #: waterfall/options/measurementUnit/unspecified.title
 msgid "Not stated (5 mm rule not applied)"
@@ -11897,6 +12194,7 @@ msgstr "Gösterim için hiçbir şey seçilmedi"
 msgid "Notices"
 msgstr "Bildirimler"
 
+#: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 msgid "NPA"
 msgstr ""
@@ -11959,6 +12257,10 @@ msgid ""
 "order. Percentage disagreement distance was used for these ratings."
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Numeric cutoff mode requires numeric scores."
+msgstr "Sayısal eşik modu sayısal puanlar gerektirir."
+
 #: pathagreement/options/readerScores.title
 msgid "Numeric reader scores"
 msgstr ""
@@ -12011,6 +12313,10 @@ msgstr ""
 #: pathagreement/results/readerMapping.title
 msgid "Observed Rating Mapping"
 msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Observed readings with eligible reference"
+msgstr "Uygun referansı olan gözlenmiş okumalar"
 
 #: R/ihcheterogeneity.b.R
 msgid "Observers:"
@@ -12309,6 +12615,14 @@ msgstr ""
 msgid "Ordinal clinical cutoff"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid ""
+"Ordinal cutoff mode requires ordered factors with a common declared level "
+"order."
+msgstr ""
+"Sıralı eşik modu, ortak ve tanımlı bir düzey sırasına sahip sıralı faktörler "
+"gerektirir."
+
 #: R/pathagreement.b.R
 msgid ""
 "Ordinal Krippendorff's alpha needs an order: the rating variables are "
@@ -12320,6 +12634,10 @@ msgstr ""
 "değişkenleri sırasız metin kategorileridir, bu nedenle nominal alfa "
 "raporlanır. Sıralı alfa elde etmek için jamovi'de değişkenlerin ölçüm türünü "
 "düzeyler klinik sırada olacak şekilde Sıralı (Ordinal) olarak ayarlayın."
+
+#: R/pathagreement-reader-report.R
+msgid "Ordinal order"
+msgstr "Sıralı düzey sırası"
 
 #: R/ihcheterogeneity.b.R
 msgid "Ordinal score or binned values"
@@ -12336,6 +12654,10 @@ msgstr ""
 #: pathagreement/results/readerOriginalAgreement.title
 msgid "Original Ordinal Score Agreement"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Original row number"
+msgstr "Özgün satır numarası"
 
 #: pathagreement/results/stabilityTable.columns.title
 msgid "Original Value"
@@ -12616,6 +12938,10 @@ msgstr ""
 msgid "Pair"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "Pair selection"
+msgstr "Çift seçimi"
+
 #: pathagreement/options/readerModalityComparison.title
 msgid "Paired fixed-reader modality comparison"
 msgstr ""
@@ -12854,6 +13180,12 @@ msgstr ""
 #: pathagreement/ui[0][5].label
 msgid "Patient/Cluster ID (optional)"
 msgstr "Hasta/Küme Kimliği (isteğe bağlı)"
+
+#: R/pathagreement-reader-long.R
+msgid ""
+"Patient/cluster ID must be consistent within each case, including "
+"missingness."
+msgstr "Hasta/küme kimliği, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
 
 #: R/waterfall.b.R
 #: swimmerplot/results/personTimeTable.columns.title
@@ -13095,6 +13427,10 @@ msgstr "Yüzdelik"
 msgid "percentile"
 msgstr "yüzdelik"
 
+#: R/utils-reader-resampling.R
+msgid "Percentile bootstrap"
+msgstr "Yüzdelik bootstrap"
+
 #: pathagreement/options/performClustering.title
 msgid "Perform Rater Clustering Analysis"
 msgstr ""
@@ -13246,6 +13582,11 @@ msgstr "Grafik açıklamaları ve yorumu"
 msgid "Plot theme"
 msgstr "Grafik teması"
 
+#: R/pathagreement-reader-report.R
+#: R/utils-reader-resampling.R
+msgid "Point estimate is undefined"
+msgstr "Nokta kestirimi tanımsız"
+
 #: R/diagnosticmeta.b.R
 msgid "Pooled estimate"
 msgstr "Havuzlanmış tahmin"
@@ -13373,6 +13714,7 @@ msgstr "Zayıf güvenilirlik bandı (ICC = %.2f)."
 msgid "Poorly separated group"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/results/readerAccuracyTable.columns.title
 #: pathagreement/results/cutoffAgreementTable.columns.title
 #: pathagreement/results/readerObservedAgreement.columns.title
@@ -13381,6 +13723,11 @@ msgstr ""
 #: pathagreement/results/readerTransitionsTable.columns.title
 msgid "Population"
 msgstr "Nüfus"
+
+#: R/pathagreement-reader-report.R
+#: R/pathagreement-reader-status.R
+msgid "Positive"
+msgstr "Pozitif"
 
 #: pathagreement/options/positiveRule.title
 msgid "Positive call when score is"
@@ -13398,6 +13745,22 @@ msgstr "Pozitif LR"
 msgid "Positive match"
 msgstr "Pozitif eşleşme"
 
+#: R/pathagreement-reader-transitions.R
+msgid "Positive to negative"
+msgstr "Pozitiften negatife"
+
+#: R/pathagreement-reader-data.R
+msgid "Positive when score {sign} {cutoff}"
+msgstr "Puan {sign} {cutoff} olduğunda pozitif"
+
+#: R/pathagreement-reader-status.R
+msgid "Positive-call agreement"
+msgstr "Pozitif çağrı uyumu"
+
+#: R/pathagreement-reader-data.R
+msgid "Positive: {positive} Negative: {negative}"
+msgstr "Pozitif: {positive} Negatif: {negative}"
+
 #: R/waterfall.b.R
 msgid ""
 "Possible causes: (1) Data entry errors; (2) Multi-lesion summation issues; "
@@ -13410,6 +13773,7 @@ msgstr ""
 "değişkenliği. Sonuçları yorumlamadan önce ham verileri doğrulayın. Uç "
 "değerler grafik ölçeklendirmesini ve istatistiksel özetleri bozabilir."
 
+#: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 msgid "PPA"
 msgstr ""
@@ -14096,6 +14460,10 @@ msgstr ""
 msgid "Reader input format"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Reader labels must match available levels: {levels}"
+msgstr "Değerlendirici etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
+
 #: pathagreement/options/readerNegative.title
 msgid "Reader negative label"
 msgstr "Değerlendirici negatif etiketi"
@@ -14104,18 +14472,33 @@ msgstr "Değerlendirici negatif etiketi"
 msgid "Reader pairs"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Reader positive and negative labels must differ."
+msgstr "Pozitif ve negatif değerlendirici etiketleri farklı olmalıdır."
+
 #: pathagreement/options/readerPositive.title
 msgid "Reader positive label"
 msgstr "Değerlendirici pozitif etiketi"
+
+#: R/pathagreement-reader-data.R
+msgid "Reader scores contain infinite values. Correct them or mark them missing."
+msgstr ""
+"Değerlendirici puanları sonsuz değerler içeriyor. Bunları düzeltin veya "
+"eksik olarak işaretleyin."
 
 #: pathagreement/options/readerWorkflow.title
 msgid "Reader workflow"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerModalityContrast.columns.title
 msgid "Readers"
 msgstr "Değerlendiriciler"
+
+#: R/pathagreement-reader-report.R
+msgid "Readers and weighting"
+msgstr "Değerlendiriciler ve ağırlıklandırma"
 
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerModalityContrast.columns.title
@@ -14125,6 +14508,10 @@ msgstr ""
 #: R/waterfall.b.R
 msgid "READY"
 msgstr "HAZIR"
+
+#: R/pathagreement-reader-report.R
+msgid "Ready"
+msgstr "Hazır"
 
 #: R/waterfall.b.R
 msgid "Ready to run! Results will appear below."
@@ -14197,9 +14584,14 @@ msgstr ""
 "aşağıdaki <em>Klinik kararlar için olabilirlik oranları</em> tablosuna bakın."
 
 #: R/ihcheterogeneity.b.R
+#: R/pathagreement-reader-report.R
 #: pathagreement/results/readerAvailability.columns.title
 msgid "Reference"
 msgstr "Referans"
+
+#: R/pathagreement-reader-data.R
+msgid "Reference accuracy is off or no reference was selected."
+msgstr "Referans doğruluğu kapalı veya referans seçilmedi."
 
 #: pathagreement/results/pathReferenceDefinition.title
 msgid "Reference and Target Definition"
@@ -14215,10 +14607,14 @@ msgid ""
 "ratings."
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
 #: pathagreement/options/referenceDescription.title
 msgid "Reference description"
 msgstr "Referans açıklaması"
 
+#: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
 #: pathagreement/options/referenceType.title
 msgid "Reference interpretation"
 msgstr "Referans yorumu"
@@ -14226,6 +14622,10 @@ msgstr "Referans yorumu"
 #: pathagreement/ui[2].label
 msgid "Reference Interpretation and Reader Study Design"
 msgstr "Referans Yorumlama ve Değerlendirici Çalışma Tasarımı"
+
+#: R/pathagreement-reader-data.R
+msgid "Reference labels must match available levels: {levels}"
+msgstr "Referans etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
 
 #: swimmerplot/ui[5][1][0].label
 msgid "Reference Lines"
@@ -14247,6 +14647,10 @@ msgstr "Referans Çizgileri:"
 msgid "Reference measurement:"
 msgstr "Referans ölçümü:"
 
+#: R/pathagreement-reader-long.R
+msgid "Reference must be consistent within each case, including missingness."
+msgstr "Referans, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
+
 #: pathagreement/options/referenceNegative.title
 msgid "Reference negative label"
 msgstr "Referans negatif etiketi"
@@ -14254,6 +14658,10 @@ msgstr "Referans negatif etiketi"
 #: pathagreement/results/readerAccuracyTable.columns.title
 msgid "Reference negative, reader positive"
 msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid "Reference positive and negative labels must differ."
+msgstr "Pozitif ve negatif referans etiketleri farklı olmalıdır."
 
 #: pathagreement/options/referencePositive.title
 msgid "Reference positive label"
@@ -14965,6 +15373,10 @@ msgstr ""
 msgid "Rows without patient ID"
 msgstr "Hasta kimliği olmayan satırlar"
 
+#: R/pathagreement-reader-report.R
+msgid "Rule"
+msgstr "Kural"
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "Rule-in power is governed by the positive likelihood ratio rather than by "
@@ -15165,6 +15577,10 @@ msgstr ""
 "ayarlama uygulamaz; örnekleme düzeni doku mimarisini izliyorsa, CV ve ICC "
 "tümörün bütününü değil o düzeni tanımlar."
 
+#: R/pathagreement-reader-report.R
+msgid "Sampling unit"
+msgstr "Örnekleme birimi"
+
 #: R/ihcheterogeneity.b.R
 #: ihcheterogeneity/results/variabilityplot.title
 msgid "Sampling Variability Analysis"
@@ -15269,6 +15685,10 @@ msgstr ""
 msgid "See the Clinical Assessment."
 msgstr "Klinik Değerlendirme bölümüne bakınız."
 
+#: R/pathagreement-reader-report.R
+msgid "Seed"
+msgstr "Rastgele Sayı Tohumu"
+
 #: R/swimmerplot-html.R
 msgid "Select 'Date Format':"
 msgstr "'Tarih Formatı'nı seçin:"
@@ -15301,6 +15721,36 @@ msgstr "Referans dışında en az bir bölgesel ölçüm seçiniz."
 msgid "Select at least one regional measurement to compare with the reference."
 msgstr "Referansla karşılaştırmak için en az bir bölgesel ölçüm seçin."
 
+#: R/pathagreement-reader-data.R
+msgid "Select at least two independent reader columns."
+msgstr "En az iki bağımsız değerlendirici sütunu seçin."
+
+#: R/pathagreement-reader-long.R
+msgid "Select case ID, reader ID, modality and rating for long input."
+msgstr "Uzun veri için olgu kimliği, değerlendirici kimliği, modalite ve puan seçin."
+
+#: R/pathagreement-reader-transitions.R
+msgid "Select distinct baseline and comparison reader column names for transitions."
+msgstr ""
+"Geçişler için birbirinden farklı başlangıç ve karşılaştırma değerlendirici "
+"sütunu adları seçin."
+
+#: R/pathagreement-reader-long.R
+msgid "Select distinct columns for case ID, reader ID, modality and rating."
+msgstr ""
+"Olgu kimliği, değerlendirici kimliği, modalite ve puan için birbirinden "
+"farklı sütunlar seçin."
+
+#: R/pathagreement-reader-data.R
+msgid "Select distinct reader columns."
+msgstr "Birbirinden farklı değerlendirici sütunları seçin."
+
+#: R/pathagreement-reader-report.R
+msgid "Select one reader pair, its accuracy reader, and reference labels."
+msgstr ""
+"Bir değerlendirici çifti, doğruluğu değerlendirilecek değerlendiriciyi ve "
+"referans etiketlerini seçin."
+
 #: R/waterfall.b.R
 msgid "Select Patient ID variable"
 msgstr "Hasta Kimliği değişkenini seçin"
@@ -15312,6 +15762,10 @@ msgstr "Yanıt Değişkenini Seçin"
 #: R/swimmerplot-html.R
 msgid "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)"
 msgstr "Uygun 'Zaman Birimi'ni seçin (Gün, Hafta, Ay veya Yıl)"
+
+#: R/pathagreement-reader-long.R
+msgid "Select two distinct observed modality labels."
+msgstr "Gözlenen modalite etiketlerinden birbirinden farklı ikisini seçin."
 
 #: R/pathagreement.b.R
 msgid "Selected"
@@ -15934,6 +16388,16 @@ msgstr ""
 "dörtte üçünde yanlış pozitif yok, bu yüzden aralıkları verilerden türetilmiş "
 "değil (bildirimlere bakın)."
 
+#: R/pathagreement-reader-data.R
+msgid "Specify both reference labels. Available: {levels}"
+msgstr "Her iki referans etiketini de belirtin. Mevcut düzeyler: {levels}"
+
+#: R/pathagreement-reader-data.R
+msgid "Specify positive and negative reader labels. Available: {levels}"
+msgstr ""
+"Pozitif ve negatif değerlendirici etiketlerini belirtin. Mevcut düzeyler: "
+"{levels}"
+
 #: R/waterfall.b.R
 msgid "Spider Plot"
 msgstr "Örümcek Grafiği"
@@ -16193,6 +16657,7 @@ msgstr ""
 "Gruplar arasında yanıt oranlarında istatistiksel olarak anlamlı fark (p < "
 "0.05)"
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/results/readerMapping.columns.title
 #: pathagreement/results/readerReferenceExclusions.columns.title
 msgid "Status"
@@ -16602,6 +17067,11 @@ msgstr ""
 #: pathagreement/options/targetDefinition.title
 msgid "Target condition or classification"
 msgstr ""
+
+#: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
+msgid "Target definition"
+msgstr "Hedef tanımı"
 
 #: R/pathagreement.b.R
 msgid "Target kappa must be strictly between 0 and 1 for sample-size planning."
@@ -17642,6 +18112,14 @@ msgstr ""
 "Kilometre taşı değerleri sayıdır (%s), ancak Zaman Girdi Türü Tarih/saat "
 "olarak seçilmiş."
 
+#: R/pathagreement-reader-data.R
+msgid ""
+"The nondiagnostic label must match a level of the reader columns. Available: "
+"{levels}"
+msgstr ""
+"Tanısal olmayan etiket, değerlendirici sütunlarının bir düzeyiyle "
+"eşleşmelidir. Mevcut düzeyler: {levels}"
+
 #: R/swimmerplot.b.R
 msgid ""
 "The objective-response row is absent because every patient in the comparison "
@@ -17798,6 +18276,8 @@ msgstr ""
 "Referans her vakada aynı değere sahiptir, bu nedenle bu farklar bölgeleri "
 "tek bir sabit sayıyla karşılaştırır; hiçbiri önemli olarak değerlendirilmez."
 
+#: R/pathagreement-reader-data.R
+#: R/pathagreement-reader-long.R
 #: R/pathagreement.b.R
 msgid "The reference must be a separate column from the reader ratings."
 msgstr "Referans, değerlendirici puanlarından ayrı bir sütunda bulunmalıdır."
@@ -17986,6 +18466,12 @@ msgid ""
 msgstr ""
 "Seçilen genel uyum yöntemi birlikte eksiksiz satırlar gerektirdiğinden "
 "hesaplanamadı."
+
+#: R/pathagreement-reader-data.R
+msgid "The selected pair must name two distinct selected reader columns."
+msgstr ""
+"Seçilen çift, seçili değerlendirici sütunlarından birbirinden farklı ikisini "
+"adlandırmalıdır."
 
 #: R/diagnosticmeta.b.R
 msgid "The sensitivity heterogeneity model failed: %s"
@@ -19048,9 +19534,17 @@ msgstr ""
 msgid "Unanimous only"
 msgstr "Yalnızca oy birliği"
 
+#: R/pathagreement-reader-status.R
+msgid "Unavailable"
+msgstr "Kullanılamıyor"
+
 #: pathagreement/results/readerReferenceExclusions.title
 msgid "Unavailable Reference Classifications"
 msgstr ""
+
+#: R/pathagreement-reader-transitions.R
+msgid "Unchanged category"
+msgstr "Değişmeyen kategori"
 
 #: R/swimmerplot.b.R
 msgid "Unconfirmed best response"
@@ -19064,6 +19558,10 @@ msgstr "Doğrulanmamış en iyi yanıt"
 #: pathagreement/results/readerModalityContrast.columns.title
 msgid "Undefined"
 msgstr ""
+
+#: R/utils-reader-resampling.R
+msgid "Undefined bootstrap draws; CI unavailable"
+msgstr "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
 
 #: R/pathagreement.b.R
 msgid "Under-diagnoses '{category}'"
@@ -19103,6 +19601,30 @@ msgstr "Bilinmeyen / değerlendirilemez"
 #: R/waterfall.b.R
 msgid "Unknown / not evaluable: n = %d (excluded from percentages)"
 msgstr "Bilinmeyen / değerlendirilemez: n = %d (yüzdelerden hariç tutuldu)"
+
+#: R/pathagreement-reader-data.R
+msgid "Unknown cutoff inequality."
+msgstr "Bilinmeyen eşik eşitsizliği."
+
+#: R/pathagreement-reader-data.R
+msgid "Unknown ordinal boundary. Available: {levels}"
+msgstr "Bilinmeyen sıralı sınır. Mevcut düzeyler: {levels}"
+
+#: R/pathagreement-reader-long.R
+msgid ""
+"Unmapped long-input ratings. Map positive/negative labels or explicitly "
+"declare nondiagnostic results."
+msgstr ""
+"Uzun veride eşlenmemiş puanlar var. Pozitif/negatif etiketleri eşleyin veya "
+"tanısal olmayan sonuçları açıkça tanımlayın."
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Unmapped reader labels: {labels} Map them explicitly; they are not "
+"nondiagnostic."
+msgstr ""
+"Eşlenmemiş değerlendirici etiketleri: {labels} Bunları açıkça eşleyin; "
+"tanısal olmayan sonuç sayılmazlar."
 
 #: R/diagnosticmeta.b.R
 msgid "Unnamed study"
@@ -19964,6 +20486,10 @@ msgstr ""
 msgid "Without baseline values, percentage changes cannot be calculated accurately"
 msgstr "Başlangıç değerleri olmadan yüzde değişimleri doğru şekilde hesaplanamaz"
 
+#: R/pathagreement-reader-report.R
+msgid "Workflow"
+msgstr "İş akışı"
+
 #: swimmerplot/options/timeUnit/years.title
 #: waterfall/options/timeUnitLabel/years.title
 msgid "Years"
@@ -20560,505 +21086,3 @@ msgstr "τ²"
 #~ "Yalnızca %d çalışma ile testin istatistiksel gücü yetersizdir (genellikle en "
 #~ "az 10 gereklidir), bu nedenle anlamlı olmayan bir sonuç yayın yanlılığının "
 #~ "olmadığını kanıtlamaz."
-
-#: R/pathagreement-reader-data.R
-msgid "Select at least two independent reader columns."
-msgstr "En az iki bağımsız değerlendirici sütunu seçin."
-
-#: R/pathagreement-reader-data.R
-msgid "Select distinct reader columns."
-msgstr "Birbirinden farklı değerlendirici sütunları seçin."
-
-#: R/pathagreement-reader-data.R
-msgid "A selected column is not in the data."
-msgstr "Seçilen sütunlardan biri veride yok."
-
-#: R/pathagreement-reader-data.R
-msgid "Choose a reader workflow."
-msgstr "Bir değerlendirici iş akışı seçin."
-
-#: R/pathagreement-reader-data.R
-msgid "Enter the exact nondiagnostic label."
-msgstr "Tanısal olmayan sonucun etiketini tam olarak girin."
-
-#: R/pathagreement-reader-data.R
-msgid ""
-"The nondiagnostic label must match a level of the reader columns. Available:"
-" {levels}"
-msgstr ""
-"Tanısal olmayan etiket, değerlendirici sütunlarının bir düzeyiyle "
-"eşleşmelidir. Mevcut düzeyler: {levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Nondiagnostic and positive/negative reader labels must differ."
-msgstr ""
-"Tanısal olmayan etiket ile pozitif/negatif değerlendirici etiketleri farklı "
-"olmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "No case rows remain after removing metadata."
-msgstr "Üstveri çıkarıldıktan sonra olgu satırı kalmadı."
-
-#: R/pathagreement-reader-data.R
-msgid "Reader positive and negative labels must differ."
-msgstr "Pozitif ve negatif değerlendirici etiketleri farklı olmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Reference positive and negative labels must differ."
-msgstr "Pozitif ve negatif referans etiketleri farklı olmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Reader labels must match available levels: {levels}"
-msgstr "Değerlendirici etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Reference labels must match available levels: {levels}"
-msgstr "Referans etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Specify positive and negative reader labels. Available: {levels}"
-msgstr ""
-"Pozitif ve negatif değerlendirici etiketlerini belirtin. Mevcut düzeyler: "
-"{levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Positive: {positive} Negative: {negative}"
-msgstr "Pozitif: {positive} Negatif: {negative}"
-
-#: R/pathagreement-reader-data.R
-msgid "Numeric cutoff mode requires numeric scores."
-msgstr "Sayısal eşik modu sayısal puanlar gerektirir."
-
-#: R/pathagreement-reader-data.R
-msgid ""
-"Reader scores contain infinite values. Correct them or mark them missing."
-msgstr ""
-"Değerlendirici puanları sonsuz değerler içeriyor. Bunları düzeltin veya "
-"eksik olarak işaretleyin."
-
-#: R/pathagreement-reader-data.R
-msgid "Enter the prespecified clinical cutoff."
-msgstr "Önceden belirlenmiş klinik eşiği girin."
-
-#: R/pathagreement-reader-data.R
-msgid "Clinical cutoff must be one finite number."
-msgstr "Klinik eşik tek bir sonlu sayı olmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Near-cutoff width must be one finite number."
-msgstr "Eşiğe yakınlık genişliği tek bir sonlu sayı olmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Near-cutoff width must be nonnegative."
-msgstr "Eşiğe yakınlık genişliği negatif olamaz."
-
-#: R/pathagreement-reader-data.R
-msgid ""
-"Ordinal cutoff mode requires ordered factors with a common declared level "
-"order."
-msgstr ""
-"Sıralı eşik modu, ortak ve tanımlı bir düzey sırasına sahip sıralı faktörler"
-" gerektirir."
-
-#: R/pathagreement-reader-data.R
-msgid "All ordinal readers must use the same declared level order."
-msgstr ""
-"Tüm sıralı değerlendiriciler aynı tanımlı düzey sırasını kullanmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Enter the ordinal boundary category."
-msgstr "Sıralı sınır kategorisini girin."
-
-#: R/pathagreement-reader-data.R
-msgid "Unknown ordinal boundary. Available: {levels}"
-msgstr "Bilinmeyen sıralı sınır. Mevcut düzeyler: {levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Every near-cutoff category must match a declared ordinal level."
-msgstr "Eşiğe yakın her kategori tanımlı bir sıralı düzeyle eşleşmelidir."
-
-#: R/pathagreement-reader-data.R
-msgid "Unknown cutoff inequality."
-msgstr "Bilinmeyen eşik eşitsizliği."
-
-#: R/pathagreement-reader-data.R
-msgid "Positive when score {sign} {cutoff}"
-msgstr "Puan {sign} {cutoff} olduğunda pozitif"
-
-#: R/pathagreement-reader-data.R
-msgid "Reference accuracy is off or no reference was selected."
-msgstr "Referans doğruluğu kapalı veya referans seçilmedi."
-
-#: R/pathagreement-reader-data.R
-msgid "Specify both reference labels. Available: {levels}"
-msgstr "Her iki referans etiketini de belirtin. Mevcut düzeyler: {levels}"
-
-#: R/pathagreement-reader-data.R
-msgid "Column: {column} positive: {positive} negative: {negative}"
-msgstr "Sütun: {column} pozitif: {positive} negatif: {negative}"
-
-#: R/pathagreement-reader-data.R
-msgid "Every case row must have a patient/cluster ID."
-msgstr "Her olgu satırında bir hasta/küme kimliği bulunmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid "Enter both selected reader column names."
-msgstr "Seçilen iki değerlendirici sütununun adını da girin."
-
-#: R/pathagreement-reader-data.R
-msgid "The selected pair must name two distinct selected reader columns."
-msgstr ""
-"Seçilen çift, seçili değerlendirici sütunlarından birbirinden farklı ikisini"
-" adlandırmalıdır."
-
-#: R/pathagreement-reader-data.R
-msgid ""
-"Unmapped reader labels: {labels} Map them explicitly; they are not "
-"nondiagnostic."
-msgstr ""
-"Eşlenmemiş değerlendirici etiketleri: {labels} Bunları açıkça eşleyin; "
-"tanısal olmayan sonuç sayılmazlar."
-
-#: R/pathagreement-reader-long.R
-msgid "Select case ID, reader ID, modality and rating for long input."
-msgstr ""
-"Uzun veri için olgu kimliği, değerlendirici kimliği, modalite ve puan seçin."
-
-#: R/pathagreement-reader-long.R
-msgid "Select distinct columns for case ID, reader ID, modality and rating."
-msgstr ""
-"Olgu kimliği, değerlendirici kimliği, modalite ve puan için birbirinden "
-"farklı sütunlar seçin."
-
-#: R/pathagreement-reader-long.R
-msgid "A selected long-input column is not in the data."
-msgstr "Seçilen uzun veri sütunlarından biri veride yok."
-
-#: R/pathagreement-reader-long.R
-msgid "Case, reader and modality IDs must be nonempty on every row."
-msgstr ""
-"Olgu, değerlendirici ve modalite kimlikleri her satırda dolu olmalıdır."
-
-#: R/pathagreement-reader-long.R
-msgid ""
-"Duplicate case x reader x modality records; resolve them before analysis."
-msgstr ""
-"Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce "
-"bunları giderin."
-
-#: R/pathagreement-reader-long.R
-msgid "Enter baseline and comparison modalities. Available: {modalities}"
-msgstr ""
-"Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: "
-"{modalities}"
-
-#: R/pathagreement-reader-long.R
-msgid "Select two distinct observed modality labels."
-msgstr "Gözlenen modalite etiketlerinden birbirinden farklı ikisini seçin."
-
-#: R/pathagreement-reader-long.R
-msgid "Long input uses explicit IDs, not metadata rows."
-msgstr "Uzun veri üstveri satırlarını değil, açık kimlikleri kullanır."
-
-#: R/pathagreement-reader-long.R
-msgid "Reference must be consistent within each case, including missingness."
-msgstr "Referans, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
-
-#: R/pathagreement-reader-long.R
-msgid ""
-"Patient/cluster ID must be consistent within each case, including "
-"missingness."
-msgstr ""
-"Hasta/küme kimliği, eksiklik durumu dahil, her olgu içinde tutarlı "
-"olmalıdır."
-
-#: R/pathagreement-reader-long.R
-msgid ""
-"Unmapped long-input ratings. Map positive/negative labels or explicitly "
-"declare nondiagnostic results."
-msgstr ""
-"Uzun veride eşlenmemiş puanlar var. Pozitif/negatif etiketleri eşleyin veya "
-"tanısal olmayan sonuçları açıkça tanımlayın."
-
-#: R/pathagreement-reader-long.R
-msgid "Bootstrap not requested"
-msgstr "Bootstrap istenmedi"
-
-#: R/pathagreement-reader-long.R
-msgid "No complete eligible cases"
-msgstr "Tam ve uygun olgu yok"
-
-#: R/pathagreement-reader-report.R
-msgid "Ready"
-msgstr "Hazır"
-
-#: R/pathagreement-reader-report.R
-msgid "Workflow"
-msgstr "İş akışı"
-
-#: R/pathagreement-reader-report.R
-msgid "Rule"
-msgstr "Kural"
-
-#: R/pathagreement-reader-report.R
-msgid "Ordinal order"
-msgstr "Sıralı düzey sırası"
-
-#: R/pathagreement-reader-report.R
-msgid "Near-cutoff definition"
-msgstr "Eşiğe yakınlık tanımı"
-
-#: R/pathagreement-reader-report.R
-msgid "Not requested"
-msgstr "İstenmedi"
-
-#: R/pathagreement-reader-report.R
-msgid "Either reader within {width} of cutoff (inclusive)"
-msgstr ""
-"Değerlendiricilerden herhangi biri eşiğe {width} uzaklık içinde (sınır "
-"dahil)"
-
-#: R/pathagreement-reader-report.R
-msgid "Either reader in: {levels}"
-msgstr "Değerlendiricilerden herhangi biri şu düzeylerde: {levels}"
-
-#: R/pathagreement-reader-report.R
-msgid "Sampling unit"
-msgstr "Örnekleme birimi"
-
-#: R/pathagreement-reader-report.R
-msgid "Independent case"
-msgstr "Bağımsız olgu"
-
-#: R/pathagreement-reader-report.R
-msgid "Cluster: {column}"
-msgstr "Küme: {column}"
-
-#: R/pathagreement-reader-report.R
-msgid "Bootstrap requested"
-msgstr "Bootstrap istendi"
-
-#: R/pathagreement-reader-report.R
-msgid "Bootstrap draws"
-msgstr "Bootstrap çekimleri"
-
-#: R/pathagreement-reader-report.R
-msgid "Seed"
-msgstr "Rastgele Sayı Tohumu"
-
-#: R/pathagreement-reader-report.R
-msgid "Case rows"
-msgstr "Olgu satırları"
-
-#: R/pathagreement-reader-report.R
-msgid "Metadata rows removed"
-msgstr "Çıkarılan üstveri satırları"
-
-#: R/pathagreement-reader-report.R
-msgid "Readers and weighting"
-msgstr "Değerlendiriciler ve ağırlıklandırma"
-
-#: R/pathagreement-reader-report.R
-msgid "Fixed selected readers; specimen-weighted estimates"
-msgstr "Sabit seçili değerlendiriciler; örnek ağırlıklı kestirimler"
-
-#: R/pathagreement-reader-report.R
-msgid "Pair selection"
-msgstr "Çift seçimi"
-
-#: R/pathagreement-reader-report.R
-msgid "Display limit"
-msgstr "Görüntüleme sınırı"
-
-#: R/pathagreement-reader-report.R
-msgid "Case identifier"
-msgstr "Olgu tanımlayıcısı"
-
-#: R/pathagreement-reader-report.R
-msgid "Original row number"
-msgstr "Özgün satır numarası"
-
-#: R/pathagreement-reader-report.R
-msgid "Not specified; interpretation must be declared"
-msgstr "Belirtilmedi; yorum tanımlanmalıdır"
-
-#: R/pathagreement-reader-report.R
-msgid "Target definition"
-msgstr "Hedef tanımı"
-
-#: R/pathagreement-reader-report.R
-msgid "Nondiagnostic label"
-msgstr "Tanısal olmayan etiket"
-
-#: R/pathagreement-reader-report.R
-msgid "Not declared"
-msgstr "Tanımlanmadı"
-
-#: R/pathagreement-reader-report.R
-msgid "Input format"
-msgstr "Girdi biçimi"
-
-#: R/pathagreement-reader-report.R
-msgid "Intervals not requested"
-msgstr "Aralıklar istenmedi"
-
-#: R/pathagreement-reader-report.R
-msgid "Point estimate is undefined"
-msgstr "Nokta kestirimi tanımsız"
-
-#: R/pathagreement-reader-report.R
-msgid "Exact binomial"
-msgstr "Kesin binom"
-
-#: R/pathagreement-reader-report.R
-msgid "No eligible cases"
-msgstr "Uygun olgu yok"
-
-#: R/pathagreement-reader-report.R
-msgid "Cluster intervals require bootstrap"
-msgstr "Küme aralıkları bootstrap gerektirir"
-
-#: R/pathagreement-reader-report.R
-msgid "Mean PPA and NPA"
-msgstr "PPA ve NPA ortalaması"
-
-#: R/pathagreement-reader-report.R
-msgid "Near cutoff"
-msgstr "Eşiğe yakın"
-
-#: R/pathagreement-reader-report.R
-msgid "All paired cases"
-msgstr "Tüm eşleştirilmiş olgular"
-
-#: R/pathagreement-reader-report.R
-msgid "Positive"
-msgstr "Pozitif"
-
-#: R/pathagreement-reader-report.R
-msgid "Negative"
-msgstr "Negatif"
-
-#: R/pathagreement-reader-report.R
-msgid "Select one reader pair, its accuracy reader, and reference labels."
-msgstr ""
-"Bir değerlendirici çifti, doğruluğu değerlendirilecek değerlendiriciyi ve "
-"referans etiketlerini seçin."
-
-#: R/pathagreement-reader-status.R
-msgid "Positive-call agreement"
-msgstr "Pozitif çağrı uyumu"
-
-#: R/pathagreement-reader-status.R
-msgid "Negative-call agreement"
-msgstr "Negatif çağrı uyumu"
-
-#: R/pathagreement-reader-status.R
-msgid "Definitive agreement"
-msgstr "Kesin sonuç uyumu"
-
-#: R/pathagreement-reader-status.R
-msgid "Determinate-result yield"
-msgstr "Belirli sonuç verimi"
-
-#: R/pathagreement-reader-status.R
-msgid "(missing)"
-msgstr "(eksik)"
-
-#: R/pathagreement-reader-status.R
-msgid "Unavailable"
-msgstr "Kullanılamıyor"
-
-#: R/pathagreement-reader-status.R
-msgid "Observed readings with eligible reference"
-msgstr "Uygun referansı olan gözlenmiş okumalar"
-
-#: R/pathagreement-reader-status.R
-msgid "Exact binomial; independent cases"
-msgstr "Kesin binom; bağımsız olgular"
-
-#: R/pathagreement-reader-status.R
-msgid "No eligible readings"
-msgstr "Uygun okuma yok"
-
-#: R/pathagreement-reader-transitions.R
-msgid ""
-"Select distinct baseline and comparison reader column names for transitions."
-msgstr ""
-"Geçişler için birbirinden farklı başlangıç ve karşılaştırma değerlendirici "
-"sütunu adları seçin."
-
-#: R/pathagreement-reader-transitions.R
-msgid "Unchanged category"
-msgstr "Değişmeyen kategori"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Higher category"
-msgstr "Daha yüksek kategori"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Lower category"
-msgstr "Daha düşük kategori"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Negative to positive"
-msgstr "Negatiften pozitife"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Positive to negative"
-msgstr "Pozitiften negatife"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Became determinate"
-msgstr "Belirli hale geldi"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Became nondiagnostic"
-msgstr "Tanısal olmayan hale geldi"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Nondiagnostic in both"
-msgstr "Her ikisinde de tanısal olmayan"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Missing/unmapped pair"
-msgstr "Eksik/eşlenmemiş çift"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Both determinate"
-msgstr "Her ikisi de belirli"
-
-#: R/pathagreement-reader-transitions.R
-msgid "Both observed"
-msgstr "Her ikisi de gözlendi"
-
-#: R/pathagreement-reader-transitions.R
-msgid "All case pairs"
-msgstr "Tüm olgu çiftleri"
-
-#: R/pathagreement.b.R
-msgid "Disease reference"
-msgstr "Hastalık referansı"
-
-#: R/pathagreement.b.R
-msgid "Expert consensus"
-msgstr "Uzman uzlaşısı"
-
-#: R/pathagreement.b.R
-msgid "Comparative method"
-msgstr "Karşılaştırmalı yöntem"
-
-#: R/utils-reader-resampling.R
-msgid "Fewer than two sampling units"
-msgstr "İkiden az örnekleme birimi"
-
-#: R/utils-reader-resampling.R
-msgid "Undefined bootstrap draws; CI unavailable"
-msgstr "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
-
-#: R/utils-reader-resampling.R
-msgid "Constant bootstrap distribution; CI unavailable"
-msgstr "Sabit bootstrap dağılımı; GA kullanılamıyor"
-
-#: R/utils-reader-resampling.R
-msgid "Percentile bootstrap"
-msgstr "Yüzdelik bootstrap"

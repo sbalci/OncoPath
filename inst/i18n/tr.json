@@ -28,6 +28,9 @@
             "(1 × % weak) + (2 × % moderate) + (3 × % strong) staining; range 0 to 300.": [
                 "(1 × zayıf boyanma yüzdesi) + (2 × orta boyanma yüzdesi) + (3 × güçlü boyanma yüzdesi); aralık 0 ile 300 arası."
             ],
+            "(missing)": [
+                "(eksik)"
+            ],
             "(none)": [
                 ""
             ],
@@ -1804,6 +1807,12 @@
             "A positive result multiplies the pre-test odds by %sx; the post-test probability also depends on the pre-test probability.": [
                 ""
             ],
+            "A selected column is not in the data.": [
+                "Seçilen sütunlardan biri veride yok."
+            ],
+            "A selected long-input column is not in the data.": [
+                "Seçilen uzun veri sütunlarından biri veride yok."
+            ],
             "A significant Q or a large I-squared here contradicts the fixed-effect assumption: switch to REML.": [
                 "Burada anlamlı Q veya yüksek I-kare, sabit etki varsayımıyla çelişir: REML'e geçin."
             ],
@@ -2077,8 +2086,17 @@
             "All asymmetry tests have low power, particularly when the diagnostic odds ratio is heterogeneous, so a non-significant result does not establish that publication bias is absent.": [
                 "Tüm asimetri testlerinin gücü, özellikle tanısal odds oranı heterojen olduğunda düşüktür; anlamsız sonuç yayın yanlılığının bulunmadığını göstermez."
             ],
+            "All case pairs": [
+                "Tüm olgu çiftleri"
+            ],
             "All jointly complete cases fall into a single category (100% observed and 100% chance agreement), so kappa is undefined (0/0).": [
                 ""
+            ],
+            "All ordinal readers must use the same declared level order.": [
+                "Tüm sıralı değerlendiriciler aynı tanımlı düzey sırasını kullanmalıdır."
+            ],
+            "All paired cases": [
+                "Tüm eşleştirilmiş olgular"
             ],
             "All pairs": [
                 "Tüm çiftler"
@@ -2356,6 +2374,12 @@
             "BCa": [
                 "BCa"
             ],
+            "Became determinate": [
+                "Belirli hale geldi"
+            ],
+            "Became nondiagnostic": [
+                "Tanısal olmayan hale geldi"
+            ],
             "Below cutoff": [
                 ""
             ],
@@ -2482,6 +2506,9 @@
             "Bootstrap confidence intervals": [
                 "Bootstrap güven aralıkları"
             ],
+            "Bootstrap draws": [
+                "Bootstrap çekimleri"
+            ],
             "Bootstrap Interval Method": [
                 "Bootstrap Aralığı Yöntemi"
             ],
@@ -2490,6 +2517,12 @@
             ],
             "Bootstrap Mean": [
                 ""
+            ],
+            "Bootstrap not requested": [
+                "Bootstrap istenmedi"
+            ],
+            "Bootstrap requested": [
+                "Bootstrap istendi"
             ],
             "Bootstrap Samples": [
                 ""
@@ -2503,8 +2536,14 @@
             "Both are effectively zero, so the studies are consistent with a single common sensitivity and specificity and the correlation between them is not identifiable - no threshold effect can be assessed from this fit.": [
                 "Her ikisi de pratik olarak sıfırdır; çalışmalar tek bir ortak duyarlılık ve özgüllükle uyumludur ve aralarındaki korelasyon tanımlanamaz. Bu uyumdan eşik etkisi değerlendirilemez."
             ],
+            "Both determinate": [
+                "Her ikisi de belirli"
+            ],
             "Both negative": [
                 ""
+            ],
+            "Both observed": [
+                "Her ikisi de gözlendi"
             ],
             "Both populations": [
                 ""
@@ -2599,14 +2638,23 @@
             "Case ID Variable (optional)": [
                 "Olgu Kimliği Değişkeni (isteğe bağlı)"
             ],
+            "Case identifier": [
+                "Olgu tanımlayıcısı"
+            ],
             "Case mean (biomarker value)": [
                 "Vaka ortalaması (biyobelirteç değeri)"
+            ],
+            "Case rows": [
+                "Olgu satırları"
             ],
             "Case-by-case consensus results": [
                 ""
             ],
             "Case-level analysis": [
                 ""
+            ],
+            "Case, reader and modality IDs must be nonempty on every row.": [
+                "Olgu, değerlendirici ve modalite kimlikleri her satırda dolu olmalıdır."
             ],
             "Cases": [
                 "Olgu"
@@ -2776,6 +2824,9 @@
             "Choose a different column for each of TP, FP, FN and TN.": [
                 "TP, FP, FN ve TN için ayrı birer sütun seçin."
             ],
+            "Choose a reader workflow.": [
+                "Bir değerlendirici iş akışı seçin."
+            ],
             "Choose Input Type": [
                 "Giriş Türünü Seçin"
             ],
@@ -2826,6 +2877,9 @@
             ],
             "Clinical Context:": [
                 "Klinik Bağlam:"
+            ],
+            "Clinical cutoff must be one finite number.": [
+                "Klinik eşik tek bir sonlu sayı olmalıdır."
             ],
             "Clinical Decision Making": [
                 "Klinik karar verme"
@@ -2917,8 +2971,14 @@
             "Closer to upper-left corner = better overall diagnostic accuracy": [
                 "Sol üst köşeye yakınlık = daha iyi genel tanısal doğruluk"
             ],
+            "Cluster intervals require bootstrap": [
+                "Küme aralıkları bootstrap gerektirir"
+            ],
             "Cluster Quality (Silhouette Plot)": [
                 ""
+            ],
+            "Cluster: {column}": [
+                "Küme: {column}"
             ],
             "Clustering Analysis Interpretation Guide": [
                 ""
@@ -3013,6 +3073,9 @@
             "Colors bars by RECIST categories (CR/PR/SD/PD) or patient groups": [
                 "Çubukları RECIST kategorilerine (CR/PR/SD/PD) veya hasta gruplarına göre renklendirir"
             ],
+            "Column: {column} positive: {positive} negative: {negative}": [
+                "Sütun: {column} pozitif: {positive} negatif: {negative}"
+            ],
             "Combined Dendrogram + Heatmap (Usubutun Style)": [
                 ""
             ],
@@ -3033,6 +3096,9 @@
             ],
             "Common Sources of Heterogeneity:": [
                 "Yaygın heterojenlik kaynakları:"
+            ],
+            "Comparative method": [
+                "Karşılaştırmalı yöntem"
             ],
             "Compare triangle position to individual studies for consistency": [
                 "Tutarlılık için üçgenin konumunu çalışmalarla karşılaştırın"
@@ -3248,7 +3314,10 @@
                 "Değişkenliğin gerçek farklardan mı şanstan mı kaynaklandığını değerlendirin"
             ],
             "Constant": [
-                ""
+                "Sabit"
+            ],
+            "Constant bootstrap distribution; CI unavailable": [
+                "Sabit bootstrap dağılımı; GA kullanılamıyor"
             ],
             "Constant reference measurement": [
                 "Sabit referans ölçümü"
@@ -3574,6 +3643,9 @@
             "Definitions of key statistical terms used in the analysis": [
                 "Analizde kullanılan temel istatistiksel terimlerin tanımları"
             ],
+            "Definitive agreement": [
+                "Kesin sonuç uyumu"
+            ],
             "Dendrogram showing hierarchical relationships between raters": [
                 ""
             ],
@@ -3603,6 +3675,9 @@
             ],
             "Determinate Reader Comparison": [
                 ""
+            ],
+            "Determinate-result yield": [
+                "Belirli sonuç verimi"
             ],
             "df": [
                 "sd"
@@ -3745,11 +3820,17 @@
             "Disease interpretation assumes the selected reference establishes the target condition.": [
                 ""
             ],
+            "Disease reference": [
+                "Hastalık referansı"
+            ],
             "Disease reference standard": [
                 "Hastalık referans standardı"
             ],
             "disease-free survival": [
                 "hastalıksız sağkalım"
+            ],
+            "Display limit": [
+                "Görüntüleme sınırı"
             ],
             "Display spider plot showing response trajectories over time (requires time variable).": [
                 "Zaman içindeki yanıt gidişatını gösteren örümcek grafiğini görüntüleyin (zaman değişkeni gerektirir)."
@@ -3792,6 +3873,9 @@
             ],
             "Drug efficacy evaluation": [
                 "İlaç etkinlik değerlendirmesi"
+            ],
+            "Duplicate case x reader x modality records; resolve them before analysis.": [
+                "Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce bunları giderin."
             ],
             "Duration": [
                 "Süre"
@@ -3859,6 +3943,12 @@
             "Either percentage changes from baseline or raw tumor measurements": [
                 "Ya başlangıca göre yüzde değişimleri ya da ham tümör ölçümleri"
             ],
+            "Either reader in: {levels}": [
+                "Değerlendiricilerden herhangi biri şu düzeylerde: {levels}"
+            ],
+            "Either reader within {width} of cutoff (inclusive)": [
+                "Değerlendiricilerden herhangi biri eşiğe {width} uzaklık içinde (sınır dahil)"
+            ],
             "Enable diagnostic style analysis to view the combined visualization.": [
                 ""
             ],
@@ -3906,6 +3996,21 @@
             ],
             "Ensure all required variables are selected": [
                 "Tüm gerekli değişkenlerin seçildiğinden emin olun"
+            ],
+            "Enter baseline and comparison modalities. Available: {modalities}": [
+                "Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: {modalities}"
+            ],
+            "Enter both selected reader column names.": [
+                "Seçilen iki değerlendirici sütununun adını da girin."
+            ],
+            "Enter the exact nondiagnostic label.": [
+                "Tanısal olmayan sonucun etiketini tam olarak girin."
+            ],
+            "Enter the ordinal boundary category.": [
+                "Sıralı sınır kategorisini girin."
+            ],
+            "Enter the prespecified clinical cutoff.": [
+                "Önceden belirlenmiş klinik eşiği girin."
             ],
             "Entropy": [
                 ""
@@ -4039,8 +4144,14 @@
             "Events": [
                 "Olaylar"
             ],
+            "Every case row must have a patient/cluster ID.": [
+                "Her olgu satırında bir hasta/küme kimliği bulunmalıdır."
+            ],
             "Every measurement takes only a few whole-number values (at most 5, or at most 9 between 0 and 12), so the measurements look like an ordinal score (for example HER2 0 to 3+ or an Allred score) or coarsely binned values. The CV, the percentage differences and their grades assume a finely measured continuous scale and are not meaningful here, so no sampling verdict is given. Assess agreement of an ordinal score with weighted kappa or the proportion of cases in the same category; record binned values more finely.": [
                 "Her ölçüm yalnızca birkaç tam sayı değeri alıyor (en çok 5 ya da 0 ile 12 arasında en çok 9); bu nedenle ölçümler sıralı bir skora (örneğin HER2 0-3+ ya da Allred skoru) veya kaba aralıklarla kaydedilmiş değerlere benziyor. CV, yüzde farklar ve bunların dereceleri ince ölçülmüş sürekli bir ölçek varsayar ve burada anlamlı değildir; bu nedenle örnekleme kararı verilmedi. Sıralı bir skorun uyumunu ağırlıklı kappa ya da aynı kategorideki olguların oranıyla değerlendirin; kaba aralıklı değerleri daha ince kaydedin."
+            ],
+            "Every near-cutoff category must match a declared ordinal level.": [
+                "Eşiğe yakın her kategori tanımlı bir sıralı düzeyle eşleşmelidir."
             ],
             "Every patient's earliest row is 0%% at time %s rather than time 0. If these rows are baselines, recode the baseline time as 0: rows after time 0 are treated as assessments, so a 0%% baseline row takes part in the best response and hides progression.": [
                 "Her hastanın en erken satırı zaman 0 yerine zaman = %s noktasında %%0 değerindedir. Bu satırlar başlangıç ise başlangıç zamanını 0 olarak yeniden kodlayın: zaman 0 sonrasındaki satırlar değerlendirme olarak ele alınır, bu nedenle %%0 değerindeki başlangıç satırı en iyi yanıta katılır ve progresyonu gizler."
@@ -4062,6 +4173,12 @@
             ],
             "Exact agreement %": [
                 ""
+            ],
+            "Exact binomial": [
+                "Kesin binom"
+            ],
+            "Exact binomial; independent cases": [
+                "Kesin binom; bağımsız olgular"
             ],
             "Exact confidence interval for proportions (more accurate than normal approximation)": [
                 "Oranlar için kesin güven aralığı (normal yaklaşımdan daha doğru)"
@@ -4119,6 +4236,9 @@
             ],
             "Experience": [
                 ""
+            ],
+            "Expert consensus": [
+                "Uzman uzlaşısı"
             ],
             "Expert consensus comparator": [
                 "Uzman uzlaşısı karşılaştırıcısı"
@@ -4195,6 +4315,9 @@
             "Features Consistent With a Symmetric Funnel": [
                 "Simetrik huniyle uyumlu özellikler"
             ],
+            "Fewer than two sampling units": [
+                "İkiden az örnekleme birimi"
+            ],
             "Fill them in and the meta-analysis will appear.": [
                 "Seçimleri tamamladığınızda meta-analiz görünecektir."
             ],
@@ -4245,6 +4368,9 @@
             ],
             "Fixed effects": [
                 "Sabit etkiler"
+            ],
+            "Fixed selected readers; specimen-weighted estimates": [
+                "Sabit seçili değerlendiriciler; örnek ağırlıklı kestirimler"
             ],
             "Fixed-effect confidence intervals were computed from the fitted Reitsma covariance matrix.": [
                 "Sabit etki güven aralıkları uyarlanan Reitsma kovaryans matrisinden hesaplanmıştır."
@@ -4346,7 +4472,7 @@
                 ""
             ],
             "Frequency Tables": [
-                ""
+                "Frekans Tabloları"
             ],
             "Frequency tables for each rater": [
                 ""
@@ -4441,11 +4567,11 @@
             "Group comparison tests need at least two groups, each with at least one evaluable patient.": [
                 "Grup karşılaştırma testleri, her birinde en az bir değerlendirilebilir hasta bulunan en az iki grup gerektirir."
             ],
-            "Group variable": [
-                "Grup değişkeni"
-            ],
             "Group Variable": [
                 "Grup Değişkeni"
+            ],
+            "Group variable": [
+                "Grup değişkeni"
             ],
             "Grouping variable": [
                 "Gruplama değişkeni"
@@ -4572,6 +4698,9 @@
             ],
             "Higher": [
                 ""
+            ],
+            "Higher category": [
+                "Daha yüksek kategori"
             ],
             "Higher CV band than %s": [
                 "%s ile karşılaştırıldığında daha yüksek CV kategorisi"
@@ -4774,6 +4903,9 @@
             "Independence:": [
                 "Bağımsızlık:"
             ],
+            "Independent case": [
+                "Bağımsız olgu"
+            ],
             "Indeterminate": [
                 ""
             ],
@@ -4815,6 +4947,9 @@
             ],
             "Inline statistical comments": [
                 ""
+            ],
+            "Input format": [
+                "Girdi biçimi"
             ],
             "Input Settings": [
                 ""
@@ -4902,6 +5037,9 @@
             ],
             "Intervals concern the selected fixed readers. Exact binomial intervals assume independent cases. Bootstrap intervals resample whole cases or patient clusters and preserve specimen weighting. Undefined or constant resampling distributions suppress the affected interval; attempted and invalid draw counts are shown. Percentile bootstrap intervals are exploratory: simulation found undercoverage even with 60 clusters. Rare categories and few clusters can make intervals unavailable.": [
                 ""
+            ],
+            "Intervals not requested": [
+                "Aralıklar istenmedi"
             ],
             "Intraclass Correlation Coefficient": [
                 ""
@@ -5089,6 +5227,9 @@
             "Log Diagnostic Odds Ratio": [
                 "Log Tanısal Odds Oranı"
             ],
+            "Long input uses explicit IDs, not metadata rows.": [
+                "Uzun veri üstveri satırlarını değil, açık kimlikleri kullanır."
+            ],
             "Long-format rating": [
                 ""
             ],
@@ -5118,6 +5259,9 @@
             ],
             "Lower": [
                 "Alt"
+            ],
+            "Lower category": [
+                "Daha düşük kategori"
             ],
             "Lower CV band than %s": [
                 "%s ile karşılaştırıldığında daha düşük CV kategorisi"
@@ -5235,6 +5379,9 @@
             ],
             "Mean of all regions vs reference": [
                 "Tüm bölgelerin ortalaması ve referans"
+            ],
+            "Mean PPA and NPA": [
+                "PPA ve NPA ortalaması"
             ],
             "Mean Regional-Reference Correlation": [
                 "Bölgesel-Referans Ortalama Korelasyonu"
@@ -5428,6 +5575,9 @@
             "Metadata Rows Method Guide:\n\nIf you checked \"Use metadata rows\" above, your dataset should include special rows:\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
                 ""
             ],
+            "Metadata rows removed": [
+                "Çıkarılan üstveri satırları"
+            ],
             "Metadata rows require a case ID variable. Select the variable containing META_ identifiers and run the analysis again.": [
                 ""
             ],
@@ -5471,7 +5621,7 @@
                 "Takip süresi aralığının orta %50'si"
             ],
             "Mild": [
-                ""
+                "Hafif"
             ],
             "Mild disagreement": [
                 ""
@@ -5632,6 +5782,9 @@
             "Missing values are excluded from analysis": [
                 "Eksik değerler analizden hariç tutulur"
             ],
+            "Missing/unmapped pair": [
+                "Eksik/eşlenmemiş çift"
+            ],
             "Mixed": [
                 ""
             ],
@@ -5791,14 +5944,29 @@
             "Near": [
                 ""
             ],
+            "Near cutoff": [
+                "Eşiğe yakın"
+            ],
             "Near-cutoff categories (separate with ;)": [
                 ""
+            ],
+            "Near-cutoff definition": [
+                "Eşiğe yakınlık tanımı"
             ],
             "Near-cutoff width (optional)": [
                 ""
             ],
+            "Near-cutoff width must be nonnegative.": [
+                "Eşiğe yakınlık genişliği negatif olamaz."
+            ],
+            "Near-cutoff width must be one finite number.": [
+                "Eşiğe yakınlık genişliği tek bir sonlu sayı olmalıdır."
+            ],
             "Near-zero levels inflate the CV": [
                 "Sıfıra yakın düzeyler CV'yi şişiriyor"
+            ],
+            "Negative": [
+                "Negatif"
             ],
             "Negative counts: %d study/studies.": [
                 "Negatif sayımlar: %d çalışma."
@@ -5812,6 +5980,9 @@
             "Negative match": [
                 "Negatif eşleşme"
             ],
+            "Negative to positive": [
+                "Negatiften pozitife"
+            ],
             "Negative tumor measurements": [
                 "Negatif tümör ölçümleri"
             ],
@@ -5820,6 +5991,9 @@
             ],
             "Negative values detected. Most IHC biomarkers should have non-negative values (e.g., Ki67 %, H-scores). Verify data coding.": [
                 "Negatif değerler tespit edildi. Çoğu IHC biyobelirteci negatif olmayan değerlere sahip olmalıdır (örn. Ki67 %, H-skorları). Veri kodlamasını doğrulayın."
+            ],
+            "Negative-call agreement": [
+                "Negatif çağrı uyumu"
             ],
             "negligible effect": [
                 ""
@@ -5845,6 +6019,9 @@
             "No case is complete across all selected raters. Requested analyses that support partially observed ratings used the available data; analyses requiring jointly complete rows were skipped.": [
                 "Seçilen değerlendiricilerin tümünde eksiksiz olan hiçbir olgu yoktur. Kısmen gözlenen puanları destekleyen istenmiş analizler kullanılabilir veriyi kullandı; birlikte eksiksiz satırlar gerektiren analizler atlandı."
             ],
+            "No case rows remain after removing metadata.": [
+                "Üstveri çıkarıldıktan sonra olgu satırı kalmadı."
+            ],
             "No CI available for comparison": [
                 "Karşılaştırma için GA mevcut değil"
             ],
@@ -5868,6 +6045,9 @@
             ],
             "No comparison was run: the group tests compare objective response and disease control between groups, and no Response/Status variable is selected.": [
                 "Karşılaştırma yapılmadı: grup testleri objektif yanıt ve hastalık kontrolünü gruplar arasında karşılaştırır; yanıt/durum değişkeni seçilmemiştir."
+            ],
+            "No complete eligible cases": [
+                "Tam ve uygun olgu yok"
             ],
             "No complete pairs to cross-tabulate.": [
                 ""
@@ -5895,6 +6075,12 @@
             ],
             "No diseased or no non-diseased participants: %d study/studies.": [
                 "Hastalıklı ya da hastalıksız katılımcı yok: %d çalışma."
+            ],
+            "No eligible cases": [
+                "Uygun olgu yok"
+            ],
+            "No eligible readings": [
+                "Uygun okuma yok"
             ],
             "No evaluable patients: response rates cannot be reported. See the Important Information panel for why patients were not evaluable.": [
                 "Değerlendirilebilir hasta yok: yanıt oranları raporlanamaz. Hastaların neden değerlendirilemediğini görmek için Önemli Bilgiler paneline bakın."
@@ -6061,6 +6247,15 @@
             "Non-zero values at time = 0": [
                 ""
             ],
+            "Nondiagnostic and positive/negative reader labels must differ.": [
+                "Tanısal olmayan etiket ile pozitif/negatif değerlendirici etiketleri farklı olmalıdır."
+            ],
+            "Nondiagnostic in both": [
+                "Her ikisinde de tanısal olmayan"
+            ],
+            "Nondiagnostic label": [
+                "Tanısal olmayan etiket"
+            ],
             "Nondiagnostic readings remain in observed reference-class denominators and do not count as matches. Missing readings and unavailable reference classifications are excluded. These estimates do not replace the determinate binary table and are not inputs to binary likelihood ratios or disease-risk calculations.": [
                 ""
             ],
@@ -6120,6 +6315,9 @@
             ],
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
                 "Düzeye göre değişen bir fark açısından kontrol edilmedi (vaka veya farklı değer sayısı çok az): %s."
+            ],
+            "Not declared": [
+                "Tanımlanmadı"
             ],
             "Not defined: a single-member group has no pair of raters to compare.": [
                 "Tanımlı değil: tek üyeli bir grupta karşılaştırılacak değerlendirici çifti yoktur."
@@ -6193,6 +6391,9 @@
             "not reached (95%% CI lower limit %.1f %s; %d of %d responders progressed)": [
                 "ulaşılamadı (%%95 GA alt sınırı %.1f %s; %d / %d yanıt veren hastada progresyon gelişti)"
             ],
+            "Not requested": [
+                "İstenmedi"
+            ],
             "Not response-evaluable": [
                 "Yanıt açısından değerlendirilemez"
             ],
@@ -6204,6 +6405,9 @@
             ],
             "Not specified": [
                 "Belirtilmedi"
+            ],
+            "Not specified; interpretation must be declared": [
+                "Belirtilmedi; yorum tanımlanmalıdır"
             ],
             "Not stated (5 mm rule not applied)": [
                 "Belirtilmedi (5 mm kuralı uygulanmaz)"
@@ -6262,6 +6466,9 @@
             "Numeric clustering distances require ordered factors with the same category order. Percentage disagreement distance was used for these ratings.": [
                 ""
             ],
+            "Numeric cutoff mode requires numeric scores.": [
+                "Sayısal eşik modu sayısal puanlar gerektirir."
+            ],
             "Numeric reader scores": [
                 ""
             ],
@@ -6297,6 +6504,9 @@
             ],
             "Observed Rating Mapping": [
                 ""
+            ],
+            "Observed readings with eligible reference": [
+                "Uygun referansı olan gözlenmiş okumalar"
             ],
             "Observers:": [
                 "Gözlemciler:"
@@ -6415,8 +6625,14 @@
             "Ordinal clinical cutoff": [
                 ""
             ],
+            "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
+                "Sıralı eşik modu, ortak ve tanımlı bir düzey sırasına sahip sıralı faktörler gerektirir."
+            ],
             "Ordinal Krippendorff's alpha needs an order: the rating variables are unordered text categories, so nominal alpha is reported. Set the variables' measure type to Ordinal in jamovi, with the levels in clinical order, to obtain ordinal alpha.": [
                 "Sıralı Krippendorff alfası bir sıralama gerektirir: değerlendirme değişkenleri sırasız metin kategorileridir, bu nedenle nominal alfa raporlanır. Sıralı alfa elde etmek için jamovi'de değişkenlerin ölçüm türünü düzeyler klinik sırada olacak şekilde Sıralı (Ordinal) olarak ayarlayın."
+            ],
+            "Ordinal order": [
+                "Sıralı düzey sırası"
             ],
             "Ordinal score or binned values": [
                 "Sıralı skor ya da kaba aralıklı değerler"
@@ -6426,6 +6642,9 @@
             ],
             "Original Ordinal Score Agreement": [
                 ""
+            ],
+            "Original row number": [
+                "Özgün satır numarası"
             ],
             "Original Value": [
                 "Özgün değer"
@@ -6565,6 +6784,9 @@
             "Pair": [
                 ""
             ],
+            "Pair selection": [
+                "Çift seçimi"
+            ],
             "Paired fixed-reader modality comparison": [
                 ""
             ],
@@ -6700,6 +6922,9 @@
             "Patient/Cluster ID (optional)": [
                 "Hasta/Küme Kimliği (isteğe bağlı)"
             ],
+            "Patient/cluster ID must be consistent within each case, including missingness.": [
+                "Hasta/küme kimliği, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
+            ],
             "Patients": [
                 "Hastalar"
             ],
@@ -6805,6 +7030,9 @@
             "percentile": [
                 "yüzdelik"
             ],
+            "Percentile bootstrap": [
+                "Yüzdelik bootstrap"
+            ],
             "Perform Rater Clustering Analysis": [
                 ""
             ],
@@ -6889,6 +7117,9 @@
             "Plot theme": [
                 "Grafik teması"
             ],
+            "Point estimate is undefined": [
+                "Nokta kestirimi tanımsız"
+            ],
             "Pooled estimate": [
                 "Havuzlanmış tahmin"
             ],
@@ -6952,6 +7183,9 @@
             "Population": [
                 "Nüfus"
             ],
+            "Positive": [
+                "Pozitif"
+            ],
             "Positive call when score is": [
                 ""
             ],
@@ -6963,6 +7197,18 @@
             ],
             "Positive match": [
                 "Pozitif eşleşme"
+            ],
+            "Positive to negative": [
+                "Pozitiften negatife"
+            ],
+            "Positive when score {sign} {cutoff}": [
+                "Puan {sign} {cutoff} olduğunda pozitif"
+            ],
+            "Positive-call agreement": [
+                "Pozitif çağrı uyumu"
+            ],
+            "Positive: {positive} Negative: {negative}": [
+                "Pozitif: {positive} Negatif: {negative}"
             ],
             "Possible causes: (1) Data entry errors; (2) Multi-lesion summation issues; (3) New lesions added during followup; (4) Measurement variability. Verify raw data before interpreting results. Extreme values can distort plot scaling and statistical summaries.": [
                 "Olası nedenler: (1) Veri girişi hataları; (2) Çoklu lezyon toplama sorunları; (3) Takip sırasında eklenen yeni lezyonlar; (4) Ölçüm değişkenliği. Sonuçları yorumlamadan önce ham verileri doğrulayın. Uç değerler grafik ölçeklendirmesini ve istatistiksel özetleri bozabilir."
@@ -7378,14 +7624,23 @@
             "Reader input format": [
                 ""
             ],
+            "Reader labels must match available levels: {levels}": [
+                "Değerlendirici etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
+            ],
             "Reader negative label": [
                 "Değerlendirici negatif etiketi"
             ],
             "Reader pairs": [
                 ""
             ],
+            "Reader positive and negative labels must differ.": [
+                "Pozitif ve negatif değerlendirici etiketleri farklı olmalıdır."
+            ],
             "Reader positive label": [
                 "Değerlendirici pozitif etiketi"
+            ],
+            "Reader scores contain infinite values. Correct them or mark them missing.": [
+                "Değerlendirici puanları sonsuz değerler içeriyor. Bunları düzeltin veya eksik olarak işaretleyin."
             ],
             "Reader workflow": [
                 ""
@@ -7393,11 +7648,17 @@
             "Readers": [
                 "Değerlendiriciler"
             ],
+            "Readers and weighting": [
+                "Değerlendiriciler ve ağırlıklandırma"
+            ],
             "Readings": [
                 ""
             ],
             "READY": [
                 "HAZIR"
+            ],
+            "Ready": [
+                "Hazır"
             ],
             "Ready to run! Results will appear below.": [
                 "Çalıştırmaya hazır! Sonuçlar aşağıda görünecektir."
@@ -7450,6 +7711,9 @@
             "Reference": [
                 "Referans"
             ],
+            "Reference accuracy is off or no reference was selected.": [
+                "Referans doğruluğu kapalı veya referans seçilmedi."
+            ],
             "Reference and Target Definition": [
                 ""
             ],
@@ -7468,6 +7732,9 @@
             "Reference Interpretation and Reader Study Design": [
                 "Referans Yorumlama ve Değerlendirici Çalışma Tasarımı"
             ],
+            "Reference labels must match available levels: {levels}": [
+                "Referans etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
+            ],
             "Reference Lines": [
                 "Referans Çizgileri"
             ],
@@ -7483,11 +7750,17 @@
             "Reference measurement:": [
                 "Referans ölçümü:"
             ],
+            "Reference must be consistent within each case, including missingness.": [
+                "Referans, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
+            ],
             "Reference negative label": [
                 "Referans negatif etiketi"
             ],
             "Reference negative, reader positive": [
                 ""
+            ],
+            "Reference positive and negative labels must differ.": [
+                "Pozitif ve negatif referans etiketleri farklı olmalıdır."
             ],
             "Reference positive label": [
                 "Referans pozitif etiketi"
@@ -7876,6 +8149,9 @@
             "Rows without patient ID": [
                 "Hasta kimliği olmayan satırlar"
             ],
+            "Rule": [
+                "Kural"
+            ],
             "Rule-in power is governed by the positive likelihood ratio rather than by specificity alone, and LR+ is not estimable here.": [
                 "Kural koyma (doğrulama) gücü yalnızca özgüllükle değil pozitif olabilirlik oranıyla belirlenir ve POO burada tahmin edilememektedir."
             ],
@@ -7975,6 +8251,9 @@
             "Sampling strategy recorded as systematic. The analysis treats the regions as exchangeable measurements of each case and applies no design-based adjustment; if the sampling pattern follows tissue architecture, the CV and ICC describe that pattern rather than the tumor as a whole.": [
                 "Örnekleme stratejisi sistematik olarak kaydedildi. Analiz, bölgeleri her vakanın değiştirilebilir ölçümleri olarak ele alır ve tasarıma dayalı hiçbir ayarlama uygulamaz; örnekleme düzeni doku mimarisini izliyorsa, CV ve ICC tümörün bütününü değil o düzeni tanımlar."
             ],
+            "Sampling unit": [
+                "Örnekleme birimi"
+            ],
             "Sampling Variability Analysis": [
                 "Örnekleme Değişkenliği Analizi"
             ],
@@ -8035,6 +8314,9 @@
             "See the Clinical Assessment.": [
                 "Klinik Değerlendirme bölümüne bakınız."
             ],
+            "Seed": [
+                "Rastgele Sayı Tohumu"
+            ],
             "Select 'Date Format':": [
                 "'Tarih Formatı'nı seçin:"
             ],
@@ -8053,6 +8335,24 @@
             "Select at least one regional measurement to compare with the reference.": [
                 "Referansla karşılaştırmak için en az bir bölgesel ölçüm seçin."
             ],
+            "Select at least two independent reader columns.": [
+                "En az iki bağımsız değerlendirici sütunu seçin."
+            ],
+            "Select case ID, reader ID, modality and rating for long input.": [
+                "Uzun veri için olgu kimliği, değerlendirici kimliği, modalite ve puan seçin."
+            ],
+            "Select distinct baseline and comparison reader column names for transitions.": [
+                "Geçişler için birbirinden farklı başlangıç ve karşılaştırma değerlendirici sütunu adları seçin."
+            ],
+            "Select distinct columns for case ID, reader ID, modality and rating.": [
+                "Olgu kimliği, değerlendirici kimliği, modalite ve puan için birbirinden farklı sütunlar seçin."
+            ],
+            "Select distinct reader columns.": [
+                "Birbirinden farklı değerlendirici sütunları seçin."
+            ],
+            "Select one reader pair, its accuracy reader, and reference labels.": [
+                "Bir değerlendirici çifti, doğruluğu değerlendirilecek değerlendiriciyi ve referans etiketlerini seçin."
+            ],
             "Select Patient ID variable": [
                 "Hasta Kimliği değişkenini seçin"
             ],
@@ -8061,6 +8361,9 @@
             ],
             "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)": [
                 "Uygun 'Zaman Birimi'ni seçin (Gün, Hafta, Ay veya Yıl)"
+            ],
+            "Select two distinct observed modality labels.": [
+                "Gözlenen modalite etiketlerinden birbirinden farklı ikisini seçin."
             ],
             "Selected": [
                 "Seçildi"
@@ -8388,6 +8691,12 @@
             ],
             "Specificity, LR+ and DOR rest on the continuity correction: at least three quarters of the studies have no false positives, so their intervals are not data-derived (see the notices).": [
                 "Özgüllük, LR+ ve DOR süreklilik düzeltmesine dayanıyor: çalışmaların en az dörtte üçünde yanlış pozitif yok, bu yüzden aralıkları verilerden türetilmiş değil (bildirimlere bakın)."
+            ],
+            "Specify both reference labels. Available: {levels}": [
+                "Her iki referans etiketini de belirtin. Mevcut düzeyler: {levels}"
+            ],
+            "Specify positive and negative reader labels. Available: {levels}": [
+                "Pozitif ve negatif değerlendirici etiketlerini belirtin. Mevcut düzeyler: {levels}"
             ],
             "Spider Plot": [
                 "Örümcek Grafiği"
@@ -8779,6 +9088,9 @@
             "Target condition or classification": [
                 ""
             ],
+            "Target definition": [
+                "Hedef tanımı"
+            ],
             "Target kappa must be strictly between 0 and 1 for sample-size planning.": [
                 ""
             ],
@@ -9151,6 +9463,9 @@
             "The milestone values are numbers (%s), but Time Input Type is Date/time.": [
                 "Kilometre taşı değerleri sayıdır (%s), ancak Zaman Girdi Türü Tarih/saat olarak seçilmiş."
             ],
+            "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
+                "Tanısal olmayan etiket, değerlendirici sütunlarının bir düzeyiyle eşleşmelidir. Mevcut düzeyler: {levels}"
+            ],
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
@@ -9267,6 +9582,9 @@
             ],
             "The selected overall agreement method requires jointly complete rows, so it could not be calculated.": [
                 "Seçilen genel uyum yöntemi birlikte eksiksiz satırlar gerektirdiğinden hesaplanamadı."
+            ],
+            "The selected pair must name two distinct selected reader columns.": [
+                "Seçilen çift, seçili değerlendirici sütunlarından birbirinden farklı ikisini adlandırmalıdır."
             ],
             "The sensitivity heterogeneity model failed: %s": [
                 "Duyarlılık heterojenlik modeli başarısız: %s"
@@ -9772,14 +10090,23 @@
             "Unanimous only": [
                 "Yalnızca oy birliği"
             ],
+            "Unavailable": [
+                "Kullanılamıyor"
+            ],
             "Unavailable Reference Classifications": [
                 ""
+            ],
+            "Unchanged category": [
+                "Değişmeyen kategori"
             ],
             "Unconfirmed best response": [
                 "Doğrulanmamış en iyi yanıt"
             ],
             "Undefined": [
                 ""
+            ],
+            "Undefined bootstrap draws; CI unavailable": [
+                "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
             ],
             "Under-diagnoses '{category}'": [
                 ""
@@ -9807,6 +10134,18 @@
             ],
             "Unknown / not evaluable: n = %d (excluded from percentages)": [
                 "Bilinmeyen / değerlendirilemez: n = %d (yüzdelerden hariç tutuldu)"
+            ],
+            "Unknown cutoff inequality.": [
+                "Bilinmeyen eşik eşitsizliği."
+            ],
+            "Unknown ordinal boundary. Available: {levels}": [
+                "Bilinmeyen sıralı sınır. Mevcut düzeyler: {levels}"
+            ],
+            "Unmapped long-input ratings. Map positive/negative labels or explicitly declare nondiagnostic results.": [
+                "Uzun veride eşlenmemiş puanlar var. Pozitif/negatif etiketleri eşleyin veya tanısal olmayan sonuçları açıkça tanımlayın."
+            ],
+            "Unmapped reader labels: {labels} Map them explicitly; they are not nondiagnostic.": [
+                "Eşlenmemiş değerlendirici etiketleri: {labels} Bunları açıkça eşleyin; tanısal olmayan sonuç sayılmazlar."
             ],
             "Unnamed study": [
                 "Adsız çalışma"
@@ -10237,6 +10576,9 @@
             "Without baseline values, percentage changes cannot be calculated accurately": [
                 "Başlangıç değerleri olmadan yüzde değişimleri doğru şekilde hesaplanamaz"
             ],
+            "Workflow": [
+                "İş akışı"
+            ],
             "Years": [
                 "Yıl"
             ],
@@ -10299,348 +10641,6 @@
             ],
             "τ²": [
                 "τ²"
-            ],
-            "Select at least two independent reader columns.": [
-                "En az iki bağımsız değerlendirici sütunu seçin."
-            ],
-            "Select distinct reader columns.": [
-                "Birbirinden farklı değerlendirici sütunları seçin."
-            ],
-            "A selected column is not in the data.": [
-                "Seçilen sütunlardan biri veride yok."
-            ],
-            "Choose a reader workflow.": [
-                "Bir değerlendirici iş akışı seçin."
-            ],
-            "Enter the exact nondiagnostic label.": [
-                "Tanısal olmayan sonucun etiketini tam olarak girin."
-            ],
-            "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
-                "Tanısal olmayan etiket, değerlendirici sütunlarının bir düzeyiyle eşleşmelidir. Mevcut düzeyler: {levels}"
-            ],
-            "Nondiagnostic and positive/negative reader labels must differ.": [
-                "Tanısal olmayan etiket ile pozitif/negatif değerlendirici etiketleri farklı olmalıdır."
-            ],
-            "No case rows remain after removing metadata.": [
-                "Üstveri çıkarıldıktan sonra olgu satırı kalmadı."
-            ],
-            "Reader positive and negative labels must differ.": [
-                "Pozitif ve negatif değerlendirici etiketleri farklı olmalıdır."
-            ],
-            "Reference positive and negative labels must differ.": [
-                "Pozitif ve negatif referans etiketleri farklı olmalıdır."
-            ],
-            "Reader labels must match available levels: {levels}": [
-                "Değerlendirici etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
-            ],
-            "Reference labels must match available levels: {levels}": [
-                "Referans etiketleri mevcut düzeylerle eşleşmelidir: {levels}"
-            ],
-            "Specify positive and negative reader labels. Available: {levels}": [
-                "Pozitif ve negatif değerlendirici etiketlerini belirtin. Mevcut düzeyler: {levels}"
-            ],
-            "Positive: {positive} Negative: {negative}": [
-                "Pozitif: {positive} Negatif: {negative}"
-            ],
-            "Numeric cutoff mode requires numeric scores.": [
-                "Sayısal eşik modu sayısal puanlar gerektirir."
-            ],
-            "Reader scores contain infinite values. Correct them or mark them missing.": [
-                "Değerlendirici puanları sonsuz değerler içeriyor. Bunları düzeltin veya eksik olarak işaretleyin."
-            ],
-            "Enter the prespecified clinical cutoff.": [
-                "Önceden belirlenmiş klinik eşiği girin."
-            ],
-            "Clinical cutoff must be one finite number.": [
-                "Klinik eşik tek bir sonlu sayı olmalıdır."
-            ],
-            "Near-cutoff width must be one finite number.": [
-                "Eşiğe yakınlık genişliği tek bir sonlu sayı olmalıdır."
-            ],
-            "Near-cutoff width must be nonnegative.": [
-                "Eşiğe yakınlık genişliği negatif olamaz."
-            ],
-            "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
-                "Sıralı eşik modu, ortak ve tanımlı bir düzey sırasına sahip sıralı faktörler gerektirir."
-            ],
-            "All ordinal readers must use the same declared level order.": [
-                "Tüm sıralı değerlendiriciler aynı tanımlı düzey sırasını kullanmalıdır."
-            ],
-            "Enter the ordinal boundary category.": [
-                "Sıralı sınır kategorisini girin."
-            ],
-            "Unknown ordinal boundary. Available: {levels}": [
-                "Bilinmeyen sıralı sınır. Mevcut düzeyler: {levels}"
-            ],
-            "Every near-cutoff category must match a declared ordinal level.": [
-                "Eşiğe yakın her kategori tanımlı bir sıralı düzeyle eşleşmelidir."
-            ],
-            "Unknown cutoff inequality.": [
-                "Bilinmeyen eşik eşitsizliği."
-            ],
-            "Positive when score {sign} {cutoff}": [
-                "Puan {sign} {cutoff} olduğunda pozitif"
-            ],
-            "Reference accuracy is off or no reference was selected.": [
-                "Referans doğruluğu kapalı veya referans seçilmedi."
-            ],
-            "Specify both reference labels. Available: {levels}": [
-                "Her iki referans etiketini de belirtin. Mevcut düzeyler: {levels}"
-            ],
-            "Column: {column} positive: {positive} negative: {negative}": [
-                "Sütun: {column} pozitif: {positive} negatif: {negative}"
-            ],
-            "Every case row must have a patient/cluster ID.": [
-                "Her olgu satırında bir hasta/küme kimliği bulunmalıdır."
-            ],
-            "Enter both selected reader column names.": [
-                "Seçilen iki değerlendirici sütununun adını da girin."
-            ],
-            "The selected pair must name two distinct selected reader columns.": [
-                "Seçilen çift, seçili değerlendirici sütunlarından birbirinden farklı ikisini adlandırmalıdır."
-            ],
-            "Unmapped reader labels: {labels} Map them explicitly; they are not nondiagnostic.": [
-                "Eşlenmemiş değerlendirici etiketleri: {labels} Bunları açıkça eşleyin; tanısal olmayan sonuç sayılmazlar."
-            ],
-            "Select case ID, reader ID, modality and rating for long input.": [
-                "Uzun veri için olgu kimliği, değerlendirici kimliği, modalite ve puan seçin."
-            ],
-            "Select distinct columns for case ID, reader ID, modality and rating.": [
-                "Olgu kimliği, değerlendirici kimliği, modalite ve puan için birbirinden farklı sütunlar seçin."
-            ],
-            "A selected long-input column is not in the data.": [
-                "Seçilen uzun veri sütunlarından biri veride yok."
-            ],
-            "Case, reader and modality IDs must be nonempty on every row.": [
-                "Olgu, değerlendirici ve modalite kimlikleri her satırda dolu olmalıdır."
-            ],
-            "Duplicate case x reader x modality records; resolve them before analysis.": [
-                "Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce bunları giderin."
-            ],
-            "Enter baseline and comparison modalities. Available: {modalities}": [
-                "Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: {modalities}"
-            ],
-            "Select two distinct observed modality labels.": [
-                "Gözlenen modalite etiketlerinden birbirinden farklı ikisini seçin."
-            ],
-            "Long input uses explicit IDs, not metadata rows.": [
-                "Uzun veri üstveri satırlarını değil, açık kimlikleri kullanır."
-            ],
-            "Reference must be consistent within each case, including missingness.": [
-                "Referans, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
-            ],
-            "Patient/cluster ID must be consistent within each case, including missingness.": [
-                "Hasta/küme kimliği, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
-            ],
-            "Unmapped long-input ratings. Map positive/negative labels or explicitly declare nondiagnostic results.": [
-                "Uzun veride eşlenmemiş puanlar var. Pozitif/negatif etiketleri eşleyin veya tanısal olmayan sonuçları açıkça tanımlayın."
-            ],
-            "Bootstrap not requested": [
-                "Bootstrap istenmedi"
-            ],
-            "No complete eligible cases": [
-                "Tam ve uygun olgu yok"
-            ],
-            "Ready": [
-                "Hazır"
-            ],
-            "Workflow": [
-                "İş akışı"
-            ],
-            "Rule": [
-                "Kural"
-            ],
-            "Ordinal order": [
-                "Sıralı düzey sırası"
-            ],
-            "Near-cutoff definition": [
-                "Eşiğe yakınlık tanımı"
-            ],
-            "Not requested": [
-                "İstenmedi"
-            ],
-            "Either reader within {width} of cutoff (inclusive)": [
-                "Değerlendiricilerden herhangi biri eşiğe {width} uzaklık içinde (sınır dahil)"
-            ],
-            "Either reader in: {levels}": [
-                "Değerlendiricilerden herhangi biri şu düzeylerde: {levels}"
-            ],
-            "Sampling unit": [
-                "Örnekleme birimi"
-            ],
-            "Independent case": [
-                "Bağımsız olgu"
-            ],
-            "Cluster: {column}": [
-                "Küme: {column}"
-            ],
-            "Bootstrap requested": [
-                "Bootstrap istendi"
-            ],
-            "Bootstrap draws": [
-                "Bootstrap çekimleri"
-            ],
-            "Seed": [
-                "Rastgele Sayı Tohumu"
-            ],
-            "Case rows": [
-                "Olgu satırları"
-            ],
-            "Metadata rows removed": [
-                "Çıkarılan üstveri satırları"
-            ],
-            "Readers and weighting": [
-                "Değerlendiriciler ve ağırlıklandırma"
-            ],
-            "Fixed selected readers; specimen-weighted estimates": [
-                "Sabit seçili değerlendiriciler; örnek ağırlıklı kestirimler"
-            ],
-            "Pair selection": [
-                "Çift seçimi"
-            ],
-            "Display limit": [
-                "Görüntüleme sınırı"
-            ],
-            "Case identifier": [
-                "Olgu tanımlayıcısı"
-            ],
-            "Original row number": [
-                "Özgün satır numarası"
-            ],
-            "Not specified; interpretation must be declared": [
-                "Belirtilmedi; yorum tanımlanmalıdır"
-            ],
-            "Target definition": [
-                "Hedef tanımı"
-            ],
-            "Nondiagnostic label": [
-                "Tanısal olmayan etiket"
-            ],
-            "Not declared": [
-                "Tanımlanmadı"
-            ],
-            "Input format": [
-                "Girdi biçimi"
-            ],
-            "Intervals not requested": [
-                "Aralıklar istenmedi"
-            ],
-            "Point estimate is undefined": [
-                "Nokta kestirimi tanımsız"
-            ],
-            "Exact binomial": [
-                "Kesin binom"
-            ],
-            "No eligible cases": [
-                "Uygun olgu yok"
-            ],
-            "Cluster intervals require bootstrap": [
-                "Küme aralıkları bootstrap gerektirir"
-            ],
-            "Mean PPA and NPA": [
-                "PPA ve NPA ortalaması"
-            ],
-            "Near cutoff": [
-                "Eşiğe yakın"
-            ],
-            "All paired cases": [
-                "Tüm eşleştirilmiş olgular"
-            ],
-            "Positive": [
-                "Pozitif"
-            ],
-            "Negative": [
-                "Negatif"
-            ],
-            "Select one reader pair, its accuracy reader, and reference labels.": [
-                "Bir değerlendirici çifti, doğruluğu değerlendirilecek değerlendiriciyi ve referans etiketlerini seçin."
-            ],
-            "Positive-call agreement": [
-                "Pozitif çağrı uyumu"
-            ],
-            "Negative-call agreement": [
-                "Negatif çağrı uyumu"
-            ],
-            "Definitive agreement": [
-                "Kesin sonuç uyumu"
-            ],
-            "Determinate-result yield": [
-                "Belirli sonuç verimi"
-            ],
-            "(missing)": [
-                "(eksik)"
-            ],
-            "Unavailable": [
-                "Kullanılamıyor"
-            ],
-            "Observed readings with eligible reference": [
-                "Uygun referansı olan gözlenmiş okumalar"
-            ],
-            "Exact binomial; independent cases": [
-                "Kesin binom; bağımsız olgular"
-            ],
-            "No eligible readings": [
-                "Uygun okuma yok"
-            ],
-            "Select distinct baseline and comparison reader column names for transitions.": [
-                "Geçişler için birbirinden farklı başlangıç ve karşılaştırma değerlendirici sütunu adları seçin."
-            ],
-            "Unchanged category": [
-                "Değişmeyen kategori"
-            ],
-            "Higher category": [
-                "Daha yüksek kategori"
-            ],
-            "Lower category": [
-                "Daha düşük kategori"
-            ],
-            "Negative to positive": [
-                "Negatiften pozitife"
-            ],
-            "Positive to negative": [
-                "Pozitiften negatife"
-            ],
-            "Became determinate": [
-                "Belirli hale geldi"
-            ],
-            "Became nondiagnostic": [
-                "Tanısal olmayan hale geldi"
-            ],
-            "Nondiagnostic in both": [
-                "Her ikisinde de tanısal olmayan"
-            ],
-            "Missing/unmapped pair": [
-                "Eksik/eşlenmemiş çift"
-            ],
-            "Both determinate": [
-                "Her ikisi de belirli"
-            ],
-            "Both observed": [
-                "Her ikisi de gözlendi"
-            ],
-            "All case pairs": [
-                "Tüm olgu çiftleri"
-            ],
-            "Disease reference": [
-                "Hastalık referansı"
-            ],
-            "Expert consensus": [
-                "Uzman uzlaşısı"
-            ],
-            "Comparative method": [
-                "Karşılaştırmalı yöntem"
-            ],
-            "Fewer than two sampling units": [
-                "İkiden az örnekleme birimi"
-            ],
-            "Undefined bootstrap draws; CI unavailable": [
-                "Tanımsız bootstrap çekimleri; GA kullanılamıyor"
-            ],
-            "Constant bootstrap distribution; CI unavailable": [
-                "Sabit bootstrap dağılımı; GA kullanılamıyor"
-            ],
-            "Percentile bootstrap": [
-                "Yüzdelik bootstrap"
             ]
         }
     }

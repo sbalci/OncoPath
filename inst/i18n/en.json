@@ -28,6 +28,9 @@
             "(1 × % weak) + (2 × % moderate) + (3 × % strong) staining; range 0 to 300.": [
                 ""
             ],
+            "(missing)": [
+                ""
+            ],
             "(none)": [
                 ""
             ],
@@ -1804,6 +1807,12 @@
             "A positive result multiplies the pre-test odds by %sx; the post-test probability also depends on the pre-test probability.": [
                 ""
             ],
+            "A selected column is not in the data.": [
+                ""
+            ],
+            "A selected long-input column is not in the data.": [
+                ""
+            ],
             "A significant Q or a large I-squared here contradicts the fixed-effect assumption: switch to REML.": [
                 ""
             ],
@@ -2077,7 +2086,16 @@
             "All asymmetry tests have low power, particularly when the diagnostic odds ratio is heterogeneous, so a non-significant result does not establish that publication bias is absent.": [
                 ""
             ],
+            "All case pairs": [
+                ""
+            ],
             "All jointly complete cases fall into a single category (100% observed and 100% chance agreement), so kappa is undefined (0/0).": [
+                ""
+            ],
+            "All ordinal readers must use the same declared level order.": [
+                ""
+            ],
+            "All paired cases": [
                 ""
             ],
             "All pairs": [
@@ -2356,6 +2374,12 @@
             "BCa": [
                 ""
             ],
+            "Became determinate": [
+                ""
+            ],
+            "Became nondiagnostic": [
+                ""
+            ],
             "Below cutoff": [
                 ""
             ],
@@ -2482,6 +2506,9 @@
             "Bootstrap confidence intervals": [
                 ""
             ],
+            "Bootstrap draws": [
+                ""
+            ],
             "Bootstrap Interval Method": [
                 ""
             ],
@@ -2489,6 +2516,12 @@
                 ""
             ],
             "Bootstrap Mean": [
+                ""
+            ],
+            "Bootstrap not requested": [
+                ""
+            ],
+            "Bootstrap requested": [
                 ""
             ],
             "Bootstrap Samples": [
@@ -2503,7 +2536,13 @@
             "Both are effectively zero, so the studies are consistent with a single common sensitivity and specificity and the correlation between them is not identifiable - no threshold effect can be assessed from this fit.": [
                 ""
             ],
+            "Both determinate": [
+                ""
+            ],
             "Both negative": [
+                ""
+            ],
+            "Both observed": [
                 ""
             ],
             "Both populations": [
@@ -2599,13 +2638,22 @@
             "Case ID Variable (optional)": [
                 ""
             ],
+            "Case identifier": [
+                ""
+            ],
             "Case mean (biomarker value)": [
+                ""
+            ],
+            "Case rows": [
                 ""
             ],
             "Case-by-case consensus results": [
                 ""
             ],
             "Case-level analysis": [
+                ""
+            ],
+            "Case, reader and modality IDs must be nonempty on every row.": [
                 ""
             ],
             "Cases": [
@@ -2776,6 +2824,9 @@
             "Choose a different column for each of TP, FP, FN and TN.": [
                 ""
             ],
+            "Choose a reader workflow.": [
+                ""
+            ],
             "Choose Input Type": [
                 ""
             ],
@@ -2825,6 +2876,9 @@
                 ""
             ],
             "Clinical Context:": [
+                ""
+            ],
+            "Clinical cutoff must be one finite number.": [
                 ""
             ],
             "Clinical Decision Making": [
@@ -2917,7 +2971,13 @@
             "Closer to upper-left corner = better overall diagnostic accuracy": [
                 ""
             ],
+            "Cluster intervals require bootstrap": [
+                ""
+            ],
             "Cluster Quality (Silhouette Plot)": [
+                ""
+            ],
+            "Cluster: {column}": [
                 ""
             ],
             "Clustering Analysis Interpretation Guide": [
@@ -3013,6 +3073,9 @@
             "Colors bars by RECIST categories (CR/PR/SD/PD) or patient groups": [
                 ""
             ],
+            "Column: {column} positive: {positive} negative: {negative}": [
+                ""
+            ],
             "Combined Dendrogram + Heatmap (Usubutun Style)": [
                 ""
             ],
@@ -3032,6 +3095,9 @@
                 ""
             ],
             "Common Sources of Heterogeneity:": [
+                ""
+            ],
+            "Comparative method": [
                 ""
             ],
             "Compare triangle position to individual studies for consistency": [
@@ -3248,6 +3314,9 @@
                 ""
             ],
             "Constant": [
+                ""
+            ],
+            "Constant bootstrap distribution; CI unavailable": [
                 ""
             ],
             "Constant reference measurement": [
@@ -3574,6 +3643,9 @@
             "Definitions of key statistical terms used in the analysis": [
                 ""
             ],
+            "Definitive agreement": [
+                ""
+            ],
             "Dendrogram showing hierarchical relationships between raters": [
                 ""
             ],
@@ -3602,6 +3674,9 @@
                 ""
             ],
             "Determinate Reader Comparison": [
+                ""
+            ],
+            "Determinate-result yield": [
                 ""
             ],
             "df": [
@@ -3745,10 +3820,16 @@
             "Disease interpretation assumes the selected reference establishes the target condition.": [
                 ""
             ],
+            "Disease reference": [
+                ""
+            ],
             "Disease reference standard": [
                 "Disease reference standard"
             ],
             "disease-free survival": [
+                ""
+            ],
+            "Display limit": [
                 ""
             ],
             "Display spider plot showing response trajectories over time (requires time variable).": [
@@ -3791,6 +3872,9 @@
                 ""
             ],
             "Drug efficacy evaluation": [
+                ""
+            ],
+            "Duplicate case x reader x modality records; resolve them before analysis.": [
                 ""
             ],
             "Duration": [
@@ -3859,6 +3943,12 @@
             "Either percentage changes from baseline or raw tumor measurements": [
                 ""
             ],
+            "Either reader in: {levels}": [
+                ""
+            ],
+            "Either reader within {width} of cutoff (inclusive)": [
+                ""
+            ],
             "Enable diagnostic style analysis to view the combined visualization.": [
                 ""
             ],
@@ -3905,6 +3995,21 @@
                 ""
             ],
             "Ensure all required variables are selected": [
+                ""
+            ],
+            "Enter baseline and comparison modalities. Available: {modalities}": [
+                ""
+            ],
+            "Enter both selected reader column names.": [
+                ""
+            ],
+            "Enter the exact nondiagnostic label.": [
+                ""
+            ],
+            "Enter the ordinal boundary category.": [
+                ""
+            ],
+            "Enter the prespecified clinical cutoff.": [
                 ""
             ],
             "Entropy": [
@@ -4039,7 +4144,13 @@
             "Events": [
                 ""
             ],
+            "Every case row must have a patient/cluster ID.": [
+                ""
+            ],
             "Every measurement takes only a few whole-number values (at most 5, or at most 9 between 0 and 12), so the measurements look like an ordinal score (for example HER2 0 to 3+ or an Allred score) or coarsely binned values. The CV, the percentage differences and their grades assume a finely measured continuous scale and are not meaningful here, so no sampling verdict is given. Assess agreement of an ordinal score with weighted kappa or the proportion of cases in the same category; record binned values more finely.": [
+                ""
+            ],
+            "Every near-cutoff category must match a declared ordinal level.": [
                 ""
             ],
             "Every patient's earliest row is 0%% at time %s rather than time 0. If these rows are baselines, recode the baseline time as 0: rows after time 0 are treated as assessments, so a 0%% baseline row takes part in the best response and hides progression.": [
@@ -4061,6 +4172,12 @@
                 ""
             ],
             "Exact agreement %": [
+                ""
+            ],
+            "Exact binomial": [
+                ""
+            ],
+            "Exact binomial; independent cases": [
                 ""
             ],
             "Exact confidence interval for proportions (more accurate than normal approximation)": [
@@ -4118,6 +4235,9 @@
                 ""
             ],
             "Experience": [
+                ""
+            ],
+            "Expert consensus": [
                 ""
             ],
             "Expert consensus comparator": [
@@ -4195,6 +4315,9 @@
             "Features Consistent With a Symmetric Funnel": [
                 ""
             ],
+            "Fewer than two sampling units": [
+                ""
+            ],
             "Fill them in and the meta-analysis will appear.": [
                 ""
             ],
@@ -4244,6 +4367,9 @@
                 ""
             ],
             "Fixed effects": [
+                ""
+            ],
+            "Fixed selected readers; specimen-weighted estimates": [
                 ""
             ],
             "Fixed-effect confidence intervals were computed from the fitted Reitsma covariance matrix.": [
@@ -4441,10 +4567,10 @@
             "Group comparison tests need at least two groups, each with at least one evaluable patient.": [
                 ""
             ],
-            "Group variable": [
+            "Group Variable": [
                 ""
             ],
-            "Group Variable": [
+            "Group variable": [
                 ""
             ],
             "Grouping variable": [
@@ -4571,6 +4697,9 @@
                 ""
             ],
             "Higher": [
+                ""
+            ],
+            "Higher category": [
                 ""
             ],
             "Higher CV band than %s": [
@@ -4774,6 +4903,9 @@
             "Independence:": [
                 ""
             ],
+            "Independent case": [
+                ""
+            ],
             "Indeterminate": [
                 ""
             ],
@@ -4814,6 +4946,9 @@
                 ""
             ],
             "Inline statistical comments": [
+                ""
+            ],
+            "Input format": [
                 ""
             ],
             "Input Settings": [
@@ -4901,6 +5036,9 @@
                 ""
             ],
             "Intervals concern the selected fixed readers. Exact binomial intervals assume independent cases. Bootstrap intervals resample whole cases or patient clusters and preserve specimen weighting. Undefined or constant resampling distributions suppress the affected interval; attempted and invalid draw counts are shown. Percentile bootstrap intervals are exploratory: simulation found undercoverage even with 60 clusters. Rare categories and few clusters can make intervals unavailable.": [
+                ""
+            ],
+            "Intervals not requested": [
                 ""
             ],
             "Intraclass Correlation Coefficient": [
@@ -5089,6 +5227,9 @@
             "Log Diagnostic Odds Ratio": [
                 ""
             ],
+            "Long input uses explicit IDs, not metadata rows.": [
+                ""
+            ],
             "Long-format rating": [
                 ""
             ],
@@ -5117,6 +5258,9 @@
                 ""
             ],
             "Lower": [
+                ""
+            ],
+            "Lower category": [
                 ""
             ],
             "Lower CV band than %s": [
@@ -5234,6 +5378,9 @@
                 ""
             ],
             "Mean of all regions vs reference": [
+                ""
+            ],
+            "Mean PPA and NPA": [
                 ""
             ],
             "Mean Regional-Reference Correlation": [
@@ -5426,6 +5573,9 @@
                 ""
             ],
             "Metadata Rows Method Guide:\n\nIf you checked \"Use metadata rows\" above, your dataset should include special rows:\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
+                ""
+            ],
+            "Metadata rows removed": [
                 ""
             ],
             "Metadata rows require a case ID variable. Select the variable containing META_ identifiers and run the analysis again.": [
@@ -5632,6 +5782,9 @@
             "Missing values are excluded from analysis": [
                 ""
             ],
+            "Missing/unmapped pair": [
+                ""
+            ],
             "Mixed": [
                 ""
             ],
@@ -5791,13 +5944,28 @@
             "Near": [
                 ""
             ],
+            "Near cutoff": [
+                ""
+            ],
             "Near-cutoff categories (separate with ;)": [
+                ""
+            ],
+            "Near-cutoff definition": [
                 ""
             ],
             "Near-cutoff width (optional)": [
                 ""
             ],
+            "Near-cutoff width must be nonnegative.": [
+                ""
+            ],
+            "Near-cutoff width must be one finite number.": [
+                ""
+            ],
             "Near-zero levels inflate the CV": [
+                ""
+            ],
+            "Negative": [
                 ""
             ],
             "Negative counts: %d study/studies.": [
@@ -5812,6 +5980,9 @@
             "Negative match": [
                 ""
             ],
+            "Negative to positive": [
+                ""
+            ],
             "Negative tumor measurements": [
                 ""
             ],
@@ -5819,6 +5990,9 @@
                 ""
             ],
             "Negative values detected. Most IHC biomarkers should have non-negative values (e.g., Ki67 %, H-scores). Verify data coding.": [
+                ""
+            ],
+            "Negative-call agreement": [
                 ""
             ],
             "negligible effect": [
@@ -5845,6 +6019,9 @@
             "No case is complete across all selected raters. Requested analyses that support partially observed ratings used the available data; analyses requiring jointly complete rows were skipped.": [
                 ""
             ],
+            "No case rows remain after removing metadata.": [
+                ""
+            ],
             "No CI available for comparison": [
                 ""
             ],
@@ -5867,6 +6044,9 @@
                 ""
             ],
             "No comparison was run: the group tests compare objective response and disease control between groups, and no Response/Status variable is selected.": [
+                ""
+            ],
+            "No complete eligible cases": [
                 ""
             ],
             "No complete pairs to cross-tabulate.": [
@@ -5894,6 +6074,12 @@
                 ""
             ],
             "No diseased or no non-diseased participants: %d study/studies.": [
+                ""
+            ],
+            "No eligible cases": [
+                ""
+            ],
+            "No eligible readings": [
                 ""
             ],
             "No evaluable patients: response rates cannot be reported. See the Important Information panel for why patients were not evaluable.": [
@@ -6061,6 +6247,15 @@
             "Non-zero values at time = 0": [
                 ""
             ],
+            "Nondiagnostic and positive/negative reader labels must differ.": [
+                ""
+            ],
+            "Nondiagnostic in both": [
+                ""
+            ],
+            "Nondiagnostic label": [
+                ""
+            ],
             "Nondiagnostic readings remain in observed reference-class denominators and do not count as matches. Missing readings and unavailable reference classifications are excluded. These estimates do not replace the determinate binary table and are not inputs to binary likelihood ratios or disease-risk calculations.": [
                 ""
             ],
@@ -6119,6 +6314,9 @@
                 ""
             ],
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
+                ""
+            ],
+            "Not declared": [
                 ""
             ],
             "Not defined: a single-member group has no pair of raters to compare.": [
@@ -6193,6 +6391,9 @@
             "not reached (95%% CI lower limit %.1f %s; %d of %d responders progressed)": [
                 ""
             ],
+            "Not requested": [
+                ""
+            ],
             "Not response-evaluable": [
                 ""
             ],
@@ -6204,6 +6405,9 @@
             ],
             "Not specified": [
                 "Not specified"
+            ],
+            "Not specified; interpretation must be declared": [
+                ""
             ],
             "Not stated (5 mm rule not applied)": [
                 ""
@@ -6262,6 +6466,9 @@
             "Numeric clustering distances require ordered factors with the same category order. Percentage disagreement distance was used for these ratings.": [
                 ""
             ],
+            "Numeric cutoff mode requires numeric scores.": [
+                ""
+            ],
             "Numeric reader scores": [
                 ""
             ],
@@ -6296,6 +6503,9 @@
                 ""
             ],
             "Observed Rating Mapping": [
+                ""
+            ],
+            "Observed readings with eligible reference": [
                 ""
             ],
             "Observers:": [
@@ -6415,7 +6625,13 @@
             "Ordinal clinical cutoff": [
                 ""
             ],
+            "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
+                ""
+            ],
             "Ordinal Krippendorff's alpha needs an order: the rating variables are unordered text categories, so nominal alpha is reported. Set the variables' measure type to Ordinal in jamovi, with the levels in clinical order, to obtain ordinal alpha.": [
+                ""
+            ],
+            "Ordinal order": [
                 ""
             ],
             "Ordinal score or binned values": [
@@ -6425,6 +6641,9 @@
                 ""
             ],
             "Original Ordinal Score Agreement": [
+                ""
+            ],
+            "Original row number": [
                 ""
             ],
             "Original Value": [
@@ -6565,6 +6784,9 @@
             "Pair": [
                 ""
             ],
+            "Pair selection": [
+                ""
+            ],
             "Paired fixed-reader modality comparison": [
                 ""
             ],
@@ -6700,6 +6922,9 @@
             "Patient/Cluster ID (optional)": [
                 ""
             ],
+            "Patient/cluster ID must be consistent within each case, including missingness.": [
+                ""
+            ],
             "Patients": [
                 ""
             ],
@@ -6805,6 +7030,9 @@
             "percentile": [
                 ""
             ],
+            "Percentile bootstrap": [
+                ""
+            ],
             "Perform Rater Clustering Analysis": [
                 ""
             ],
@@ -6889,6 +7117,9 @@
             "Plot theme": [
                 ""
             ],
+            "Point estimate is undefined": [
+                ""
+            ],
             "Pooled estimate": [
                 ""
             ],
@@ -6952,6 +7183,9 @@
             "Population": [
                 ""
             ],
+            "Positive": [
+                ""
+            ],
             "Positive call when score is": [
                 ""
             ],
@@ -6962,6 +7196,18 @@
                 ""
             ],
             "Positive match": [
+                ""
+            ],
+            "Positive to negative": [
+                ""
+            ],
+            "Positive when score {sign} {cutoff}": [
+                ""
+            ],
+            "Positive-call agreement": [
+                ""
+            ],
+            "Positive: {positive} Negative: {negative}": [
                 ""
             ],
             "Possible causes: (1) Data entry errors; (2) Multi-lesion summation issues; (3) New lesions added during followup; (4) Measurement variability. Verify raw data before interpreting results. Extreme values can distort plot scaling and statistical summaries.": [
@@ -7378,14 +7624,23 @@
             "Reader input format": [
                 ""
             ],
+            "Reader labels must match available levels: {levels}": [
+                ""
+            ],
             "Reader negative label": [
                 "Reader negative label"
             ],
             "Reader pairs": [
                 ""
             ],
+            "Reader positive and negative labels must differ.": [
+                ""
+            ],
             "Reader positive label": [
                 "Reader positive label"
+            ],
+            "Reader scores contain infinite values. Correct them or mark them missing.": [
+                ""
             ],
             "Reader workflow": [
                 ""
@@ -7393,10 +7648,16 @@
             "Readers": [
                 ""
             ],
+            "Readers and weighting": [
+                ""
+            ],
             "Readings": [
                 ""
             ],
             "READY": [
+                ""
+            ],
+            "Ready": [
                 ""
             ],
             "Ready to run! Results will appear below.": [
@@ -7450,6 +7711,9 @@
             "Reference": [
                 ""
             ],
+            "Reference accuracy is off or no reference was selected.": [
+                ""
+            ],
             "Reference and Target Definition": [
                 ""
             ],
@@ -7468,6 +7732,9 @@
             "Reference Interpretation and Reader Study Design": [
                 ""
             ],
+            "Reference labels must match available levels: {levels}": [
+                ""
+            ],
             "Reference Lines": [
                 ""
             ],
@@ -7483,10 +7750,16 @@
             "Reference measurement:": [
                 ""
             ],
+            "Reference must be consistent within each case, including missingness.": [
+                ""
+            ],
             "Reference negative label": [
                 "Reference negative label"
             ],
             "Reference negative, reader positive": [
+                ""
+            ],
+            "Reference positive and negative labels must differ.": [
                 ""
             ],
             "Reference positive label": [
@@ -7876,6 +8149,9 @@
             "Rows without patient ID": [
                 ""
             ],
+            "Rule": [
+                ""
+            ],
             "Rule-in power is governed by the positive likelihood ratio rather than by specificity alone, and LR+ is not estimable here.": [
                 ""
             ],
@@ -7975,6 +8251,9 @@
             "Sampling strategy recorded as systematic. The analysis treats the regions as exchangeable measurements of each case and applies no design-based adjustment; if the sampling pattern follows tissue architecture, the CV and ICC describe that pattern rather than the tumor as a whole.": [
                 ""
             ],
+            "Sampling unit": [
+                ""
+            ],
             "Sampling Variability Analysis": [
                 ""
             ],
@@ -8035,6 +8314,9 @@
             "See the Clinical Assessment.": [
                 ""
             ],
+            "Seed": [
+                ""
+            ],
             "Select 'Date Format':": [
                 ""
             ],
@@ -8053,6 +8335,24 @@
             "Select at least one regional measurement to compare with the reference.": [
                 ""
             ],
+            "Select at least two independent reader columns.": [
+                ""
+            ],
+            "Select case ID, reader ID, modality and rating for long input.": [
+                ""
+            ],
+            "Select distinct baseline and comparison reader column names for transitions.": [
+                ""
+            ],
+            "Select distinct columns for case ID, reader ID, modality and rating.": [
+                ""
+            ],
+            "Select distinct reader columns.": [
+                ""
+            ],
+            "Select one reader pair, its accuracy reader, and reference labels.": [
+                ""
+            ],
             "Select Patient ID variable": [
                 ""
             ],
@@ -8060,6 +8360,9 @@
                 ""
             ],
             "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)": [
+                ""
+            ],
+            "Select two distinct observed modality labels.": [
                 ""
             ],
             "Selected": [
@@ -8387,6 +8690,12 @@
                 ""
             ],
             "Specificity, LR+ and DOR rest on the continuity correction: at least three quarters of the studies have no false positives, so their intervals are not data-derived (see the notices).": [
+                ""
+            ],
+            "Specify both reference labels. Available: {levels}": [
+                ""
+            ],
+            "Specify positive and negative reader labels. Available: {levels}": [
                 ""
             ],
             "Spider Plot": [
@@ -8779,6 +9088,9 @@
             "Target condition or classification": [
                 ""
             ],
+            "Target definition": [
+                ""
+            ],
             "Target kappa must be strictly between 0 and 1 for sample-size planning.": [
                 ""
             ],
@@ -9151,6 +9463,9 @@
             "The milestone values are numbers (%s), but Time Input Type is Date/time.": [
                 ""
             ],
+            "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
+                ""
+            ],
             "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
@@ -9266,6 +9581,9 @@
                 ""
             ],
             "The selected overall agreement method requires jointly complete rows, so it could not be calculated.": [
+                ""
+            ],
+            "The selected pair must name two distinct selected reader columns.": [
                 ""
             ],
             "The sensitivity heterogeneity model failed: %s": [
@@ -9772,13 +10090,22 @@
             "Unanimous only": [
                 ""
             ],
+            "Unavailable": [
+                ""
+            ],
             "Unavailable Reference Classifications": [
+                ""
+            ],
+            "Unchanged category": [
                 ""
             ],
             "Unconfirmed best response": [
                 ""
             ],
             "Undefined": [
+                ""
+            ],
+            "Undefined bootstrap draws; CI unavailable": [
                 ""
             ],
             "Under-diagnoses '{category}'": [
@@ -9806,6 +10133,18 @@
                 ""
             ],
             "Unknown / not evaluable: n = %d (excluded from percentages)": [
+                ""
+            ],
+            "Unknown cutoff inequality.": [
+                ""
+            ],
+            "Unknown ordinal boundary. Available: {levels}": [
+                ""
+            ],
+            "Unmapped long-input ratings. Map positive/negative labels or explicitly declare nondiagnostic results.": [
+                ""
+            ],
+            "Unmapped reader labels: {labels} Map them explicitly; they are not nondiagnostic.": [
                 ""
             ],
             "Unnamed study": [
@@ -10237,6 +10576,9 @@
             "Without baseline values, percentage changes cannot be calculated accurately": [
                 ""
             ],
+            "Workflow": [
+                ""
+            ],
             "Years": [
                 ""
             ],
@@ -10298,348 +10640,6 @@
                 ""
             ],
             "τ²": [
-                ""
-            ],
-            "Select at least two independent reader columns.": [
-                ""
-            ],
-            "Select distinct reader columns.": [
-                ""
-            ],
-            "A selected column is not in the data.": [
-                ""
-            ],
-            "Choose a reader workflow.": [
-                ""
-            ],
-            "Enter the exact nondiagnostic label.": [
-                ""
-            ],
-            "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
-                ""
-            ],
-            "Nondiagnostic and positive/negative reader labels must differ.": [
-                ""
-            ],
-            "No case rows remain after removing metadata.": [
-                ""
-            ],
-            "Reader positive and negative labels must differ.": [
-                ""
-            ],
-            "Reference positive and negative labels must differ.": [
-                ""
-            ],
-            "Reader labels must match available levels: {levels}": [
-                ""
-            ],
-            "Reference labels must match available levels: {levels}": [
-                ""
-            ],
-            "Specify positive and negative reader labels. Available: {levels}": [
-                ""
-            ],
-            "Positive: {positive} Negative: {negative}": [
-                ""
-            ],
-            "Numeric cutoff mode requires numeric scores.": [
-                ""
-            ],
-            "Reader scores contain infinite values. Correct them or mark them missing.": [
-                ""
-            ],
-            "Enter the prespecified clinical cutoff.": [
-                ""
-            ],
-            "Clinical cutoff must be one finite number.": [
-                ""
-            ],
-            "Near-cutoff width must be one finite number.": [
-                ""
-            ],
-            "Near-cutoff width must be nonnegative.": [
-                ""
-            ],
-            "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
-                ""
-            ],
-            "All ordinal readers must use the same declared level order.": [
-                ""
-            ],
-            "Enter the ordinal boundary category.": [
-                ""
-            ],
-            "Unknown ordinal boundary. Available: {levels}": [
-                ""
-            ],
-            "Every near-cutoff category must match a declared ordinal level.": [
-                ""
-            ],
-            "Unknown cutoff inequality.": [
-                ""
-            ],
-            "Positive when score {sign} {cutoff}": [
-                ""
-            ],
-            "Reference accuracy is off or no reference was selected.": [
-                ""
-            ],
-            "Specify both reference labels. Available: {levels}": [
-                ""
-            ],
-            "Column: {column} positive: {positive} negative: {negative}": [
-                ""
-            ],
-            "Every case row must have a patient/cluster ID.": [
-                ""
-            ],
-            "Enter both selected reader column names.": [
-                ""
-            ],
-            "The selected pair must name two distinct selected reader columns.": [
-                ""
-            ],
-            "Unmapped reader labels: {labels} Map them explicitly; they are not nondiagnostic.": [
-                ""
-            ],
-            "Select case ID, reader ID, modality and rating for long input.": [
-                ""
-            ],
-            "Select distinct columns for case ID, reader ID, modality and rating.": [
-                ""
-            ],
-            "A selected long-input column is not in the data.": [
-                ""
-            ],
-            "Case, reader and modality IDs must be nonempty on every row.": [
-                ""
-            ],
-            "Duplicate case x reader x modality records; resolve them before analysis.": [
-                ""
-            ],
-            "Enter baseline and comparison modalities. Available: {modalities}": [
-                ""
-            ],
-            "Select two distinct observed modality labels.": [
-                ""
-            ],
-            "Long input uses explicit IDs, not metadata rows.": [
-                ""
-            ],
-            "Reference must be consistent within each case, including missingness.": [
-                ""
-            ],
-            "Patient/cluster ID must be consistent within each case, including missingness.": [
-                ""
-            ],
-            "Unmapped long-input ratings. Map positive/negative labels or explicitly declare nondiagnostic results.": [
-                ""
-            ],
-            "Bootstrap not requested": [
-                ""
-            ],
-            "No complete eligible cases": [
-                ""
-            ],
-            "Ready": [
-                ""
-            ],
-            "Workflow": [
-                ""
-            ],
-            "Rule": [
-                ""
-            ],
-            "Ordinal order": [
-                ""
-            ],
-            "Near-cutoff definition": [
-                ""
-            ],
-            "Not requested": [
-                ""
-            ],
-            "Either reader within {width} of cutoff (inclusive)": [
-                ""
-            ],
-            "Either reader in: {levels}": [
-                ""
-            ],
-            "Sampling unit": [
-                ""
-            ],
-            "Independent case": [
-                ""
-            ],
-            "Cluster: {column}": [
-                ""
-            ],
-            "Bootstrap requested": [
-                ""
-            ],
-            "Bootstrap draws": [
-                ""
-            ],
-            "Seed": [
-                ""
-            ],
-            "Case rows": [
-                ""
-            ],
-            "Metadata rows removed": [
-                ""
-            ],
-            "Readers and weighting": [
-                ""
-            ],
-            "Fixed selected readers; specimen-weighted estimates": [
-                ""
-            ],
-            "Pair selection": [
-                ""
-            ],
-            "Display limit": [
-                ""
-            ],
-            "Case identifier": [
-                ""
-            ],
-            "Original row number": [
-                ""
-            ],
-            "Not specified; interpretation must be declared": [
-                ""
-            ],
-            "Target definition": [
-                ""
-            ],
-            "Nondiagnostic label": [
-                ""
-            ],
-            "Not declared": [
-                ""
-            ],
-            "Input format": [
-                ""
-            ],
-            "Intervals not requested": [
-                ""
-            ],
-            "Point estimate is undefined": [
-                ""
-            ],
-            "Exact binomial": [
-                ""
-            ],
-            "No eligible cases": [
-                ""
-            ],
-            "Cluster intervals require bootstrap": [
-                ""
-            ],
-            "Mean PPA and NPA": [
-                ""
-            ],
-            "Near cutoff": [
-                ""
-            ],
-            "All paired cases": [
-                ""
-            ],
-            "Positive": [
-                ""
-            ],
-            "Negative": [
-                ""
-            ],
-            "Select one reader pair, its accuracy reader, and reference labels.": [
-                ""
-            ],
-            "Positive-call agreement": [
-                ""
-            ],
-            "Negative-call agreement": [
-                ""
-            ],
-            "Definitive agreement": [
-                ""
-            ],
-            "Determinate-result yield": [
-                ""
-            ],
-            "(missing)": [
-                ""
-            ],
-            "Unavailable": [
-                ""
-            ],
-            "Observed readings with eligible reference": [
-                ""
-            ],
-            "Exact binomial; independent cases": [
-                ""
-            ],
-            "No eligible readings": [
-                ""
-            ],
-            "Select distinct baseline and comparison reader column names for transitions.": [
-                ""
-            ],
-            "Unchanged category": [
-                ""
-            ],
-            "Higher category": [
-                ""
-            ],
-            "Lower category": [
-                ""
-            ],
-            "Negative to positive": [
-                ""
-            ],
-            "Positive to negative": [
-                ""
-            ],
-            "Became determinate": [
-                ""
-            ],
-            "Became nondiagnostic": [
-                ""
-            ],
-            "Nondiagnostic in both": [
-                ""
-            ],
-            "Missing/unmapped pair": [
-                ""
-            ],
-            "Both determinate": [
-                ""
-            ],
-            "Both observed": [
-                ""
-            ],
-            "All case pairs": [
-                ""
-            ],
-            "Disease reference": [
-                ""
-            ],
-            "Expert consensus": [
-                ""
-            ],
-            "Comparative method": [
-                ""
-            ],
-            "Fewer than two sampling units": [
-                ""
-            ],
-            "Undefined bootstrap draws; CI unavailable": [
-                ""
-            ],
-            "Constant bootstrap distribution; CI unavailable": [
-                ""
-            ],
-            "Percentile bootstrap": [
                 ""
             ]
         }
