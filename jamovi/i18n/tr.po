@@ -11202,7 +11202,7 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Minimal evidence against disease"
-msgstr "Hastalık aleyhine minimal kanıt"
+msgstr "Hastalığa karşı minimal kanıt"
 
 #: R/diagnosticmeta.b.R
 msgid "Minimal evidence for disease"
