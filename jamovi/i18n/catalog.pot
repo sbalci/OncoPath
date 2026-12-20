@@ -144,6 +144,13 @@ msgid ""
 "labels, so ordinal distances were used."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"{scale} Krippendorff's alpha requires numeric categories with an ordering; "
+"these rating variables are unordered text categories, so nominal alpha is "
+"reported."
+msgstr ""
+
 #: R/utils-followup.R
 msgid "{txt} ({v1}% CI {ciLower} to {ciUpper})"
 msgstr ""
@@ -551,8 +558,9 @@ msgstr ""
 msgid ""
 "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage "
 "mode, time = 0 is the baseline (0%% by definition); non-zero values at time "
-"= 0 are excluded from post-baseline best response but still anchor the "
-"progression nadir, which can trigger premature progression."
+"= 0 are excluded from post-baseline best response. Negative values can lower "
+"the progression nadir and trigger premature progression; positive values are "
+"capped at the 100%% baseline nadir."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -563,10 +571,10 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"%d patient(s) have an event recorded on an earlier episode and a censored "
-"status on a later episode. The status at the latest episode is used for "
-"reverse Kaplan-Meier follow-up and status arrows; verify that follow-up "
-"coding is terminal."
+"%d patient(s) have conflicting event and censored statuses at the same or "
+"earlier episode end time. The status at the latest episode is used for "
+"reverse Kaplan-Meier follow-up and status arrows (with event taking "
+"precedence at ties); verify that follow-up coding is terminal."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -759,6 +767,12 @@ msgid ""
 "and between %s%% and %s%% for specificity."
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Fixed-effects pooling was used; between-study heterogeneity was not "
+"modeled and no prediction interval is reported."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "%s is the reference measurement and was also selected as a regional "
@@ -771,6 +785,25 @@ msgid ""
 "parameter(s) (%d residual degrees of freedom). The usual recommendation is "
 "at least 10 studies per covariate, so estimates may be unstable and "
 "confidence intervals unreliable. Report this as exploratory only."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false negatives and no false positives, so "
+"pooled sensitivity, specificity, and likelihood ratios are largely "
+"determined by the continuity correction."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false negatives, so pooled sensitivity and "
+"negative LR are largely determined by the continuity correction."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false positives, so pooled specificity and "
+"positive LR are largely determined by the continuity correction."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -2430,9 +2463,9 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<strong>Fixed Effects:</strong> Use when between-study heterogeneity is "
-"minimal or you want to assume all studies estimate the same underlying "
-"effect size."
+"<strong>Fixed Effects:</strong> Use only when a common sensitivity and "
+"specificity are substantively justified across all studies, not merely "
+"because observed heterogeneity appears small."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -2527,8 +2560,9 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - pooling "
-"questionable"
+"<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - investigate "
+"sources via SROC and meta-regression rather than relying on the pooled point "
+"estimate alone"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -2612,6 +2646,12 @@ msgstr ""
 msgid ""
 "<strong>Negative Likelihood Ratio:</strong> %s - Interpretation unstable "
 "(sensitivity ≈ 100%%)."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>Negative Likelihood Ratio:</strong> %s - Largely set by the "
+"continuity correction (most studies report no false negatives); not graded."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -2742,6 +2782,12 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"<strong>Positive Likelihood Ratio:</strong> %s - Largely set by the "
+"continuity correction (most studies report no false positives); not graded."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "<strong>Positive Likelihood Ratio:</strong> Not estimable with the current "
 "data (specificity ≈ 100% or model unstable)."
 msgstr ""
@@ -2839,6 +2885,12 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"<strong>Sensitivity:</strong> %s%% - Largely set by the continuity "
+"correction (most studies report no false negatives)"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "<strong>Sensitivity:</strong> %s%% - The test correctly identifies %.0f out "
 "of 1,000 patients with disease"
 msgstr ""
@@ -2871,6 +2923,12 @@ msgstr ""
 msgid ""
 "<strong>Specificity:</strong> %s%% - Fewer than 1 in 1,000 healthy "
 "individuals test positive"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>Specificity:</strong> %s%% - Largely set by the continuity "
+"correction (most studies report no false positives)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -3014,7 +3072,10 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>Use this when:</strong> Studies use the same diagnostic threshold"
+msgid ""
+"<strong>Use this when:</strong> Pooling diagnostic accuracy studies with "
+"either a common or varying diagnostic threshold (read the SROC curve and "
+"prediction region when thresholds vary)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -3311,6 +3372,13 @@ msgid ""
 "case."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A blank slope p-value with a reported slope indicates a deterministic (exact "
+"linear) relation with zero residual variance, so no standard error or "
+"p-value is computed."
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "A clinical summary could not be generated because no kappa result is "
@@ -3483,9 +3551,17 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: although the fitted "
-"difference between region '%s' and its comparison stays within ±%s at both "
+"difference between region '%s' and the reference stays within ±%s at both "
 "ends (%s at %s and %s at %s), the overall percentage difference is %s%% "
 "(%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: although the fitted "
+"difference between regions '%s' and '%s' stays within ±%s at both ends (%s "
+"at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% "
+"to %s%%), which is inconclusive at the %s%% margin."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3513,8 +3589,22 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: region '%s' differs "
+"by an estimated %s%% of the comparison mean (%s%% CI %s%% to %s%%), which "
+"straddles the %s%% margin after multiplicity adjustment."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: region '%s' differs "
 "by an estimated %s%% of the comparison mean (90%% CI %s%% to %s%%); "
 "agreement within the %s%% margin needs the whole 90%% CI inside it."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: regions '%s' and "
+"'%s' differ by an estimated %s%% of their mean (%s%% CI %s%% to %s%%), which "
+"straddles the %s%% margin after multiplicity adjustment."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3527,10 +3617,32 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: the difference "
-"between region '%s' and its comparison changes with the level, an estimated "
+"between region '%s' and the reference changes with the level, an estimated "
 "%s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at "
 "%s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside "
 "it."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between region '%s' and the reference follows an exact linear relation with "
+"the level (%s at %s and %s at %s, no residual variance; margin ±%s)."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between regions '%s' and '%s' changes with the level, an estimated %s where "
+"the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% "
+"CI %s to %s); agreement within the ±%s margin needs both CIs inside it."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between regions '%s' and '%s' follows an exact linear relation with the "
+"level (%s at %s and %s at %s, no residual variance; margin ±%s)."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3540,6 +3652,28 @@ msgid ""
 "estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) "
 "and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both "
 "CIs inside it."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between the mean of all regions and the reference follows an exact linear "
+"relation with the level (%s at %s and %s at %s, no residual variance; margin "
+"±%s)."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference is "
+"an exact constant proportion of the comparison value across cases (estimate "
+"%s%%), so the Fieller percentage CI is degenerate."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the mean of all "
+"regions differs by an estimated %s%% of the reference mean (%s%% CI %s%% to "
+"%s%%), which straddles the %s%% margin after multiplicity adjustment."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3620,6 +3754,7 @@ msgstr ""
 msgid "Accuracy case population"
 msgstr ""
 
+#: R/pathagreement.b.R
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Accuracy Level"
 msgstr ""
@@ -4308,6 +4443,7 @@ msgstr ""
 msgid "Avg Within-Group Agreement %"
 msgstr ""
 
+#: R/pathagreement.b.R
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Ba"
 msgstr ""
@@ -4868,14 +5004,6 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
-"Categories are the final response categories (same as the Response "
-"Categories table). Person-time is follow-up to the last measured assessment. "
-"The DoR column is the Kaplan-Meier median duration of response within the "
-"category."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid ""
 "Categories are thresholds applied to one tumor burden value per patient and "
 "visit (CR -100%, PR at least -30%, PD at least +20%)."
 msgstr ""
@@ -5005,15 +5133,21 @@ msgid "Centimeters (cm)"
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Change 'Time Input Type' from 'Date/time' to 'Raw values'"
+msgid "Change 'Time input type' from 'Date/time' to 'Raw values (numeric)'"
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Change 'Time Input Type' from 'Raw values' to 'Date/time'"
+msgid "Change 'Time input type' from 'Raw values (numeric)' to 'Date/time'"
 msgstr ""
 
 #: R/waterfall.b.R
 msgid "Change in Tumor Size (%)"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Changes linearly with the level (exact relation, no residual): %s at %s, %s "
+"at %s; inconclusive at the ±%s margin"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -5071,7 +5205,7 @@ msgid "Choose a reader workflow."
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "Choose Input Type"
+msgid "Choose Input type"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -5092,11 +5226,11 @@ msgid ""
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Choose your preferred 'Time Display' mode"
+msgid "Choose your preferred 'Time display mode'"
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Choose your preferred 'Time Display' mode (Relative or Absolute)"
+msgid "Choose your preferred 'Time display mode' (Relative or Absolute)"
 msgstr ""
 
 #: diagnosticmeta/results/bivariateresults.columns.title
@@ -5509,6 +5643,10 @@ msgstr ""
 msgid "Comparative method"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Comparator"
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "Compare triangle position to individual studies for consistency"
 msgstr ""
@@ -5649,6 +5787,10 @@ msgstr ""
 
 #: ihcheterogeneity/options/analysis_type/comprehensive.title
 msgid "Comprehensive analysis"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Concordance Level"
 msgstr ""
 
 #: pathagreement/results/referenceComparison.columns.title
@@ -5853,6 +5995,12 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Continuous biomarker values (percentages, scores or quantitative units)."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Continuous percentage-margin bias testing was not applied because the "
+"measurements are ordinal or coarsely binned."
 msgstr ""
 
 #: ihcheterogeneity/results/variancetable.columns.title
@@ -6686,17 +6834,6 @@ msgstr ""
 msgid "DONE"
 msgstr ""
 
-#: R/waterfall.b.R
-msgid ""
-"DoR is measured from first response to progression over the nadir "
-"(reappearance after a complete response counts as progression); responders "
-"still in response are censored at their last measured assessment. There is "
-"no death input, so deaths without progression are censored rather than "
-"counted as events, and DoR can be longer than under the standard "
-"progression-or-death definition. The Kaplan-Meier median accounts for this "
-"censoring and is the preferred summary."
-msgstr ""
-
 #: waterfall/options/showBaseline.description.jamovi
 msgid "Draw a horizontal reference line at 0% change to mark the baseline."
 msgstr ""
@@ -6731,6 +6868,10 @@ msgstr ""
 
 #: R/pathagreement-reader-long.R
 msgid "Duplicate case x reader x modality records; resolve them before analysis."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Duplicate milestone variable ignored"
 msgstr ""
 
 #: swimmerplot/results/timelineData.columns.title
@@ -7033,6 +7174,13 @@ msgstr ""
 #: R/waterfall.b.R
 msgid ""
 "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each "
+"patient must have exactly one baseline row. Keep a single time = 0 value per "
+"patient."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each "
 "patient must have exactly one baseline; duplicate baselines multiply that "
 "patient's visit rows in the join and produce conflicting percent changes. "
 "Keep a single time = 0 measurement per patient."
@@ -7211,8 +7359,8 @@ msgid ""
 "Every response value is 0 or above. Read as percent changes, no tumor "
 "shrank, so no patient can be a complete or partial response. If 100 means no "
 "change (tumor size as a percent of baseline), subtract 100 from every value. "
-"If these are raw tumor sizes, set Data input type to Raw measurements with a "
-"time variable whose baseline is 0. If they are genuine percent changes, the "
+"If these are raw tumor sizes, set Input type to Raw measurements with a time "
+"variable whose baseline is 0. If they are genuine percent changes, the "
 "categories stand."
 msgstr ""
 
@@ -7458,7 +7606,7 @@ msgid "Fill them in and the waterfall plot will appear."
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "Fill them in under Core Data Variables and the plot will appear."
+msgid "Fill them in at the top of the panel and the plot will appear."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -7467,6 +7615,10 @@ msgstr ""
 
 #: pathagreement/results/cutoffAgreementTable.columns.title
 msgid "First positive"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "First rater against the comparator"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -7623,6 +7775,27 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "For date/time data, ensure correct format is selected"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"For logit false-positive rate (tau-squared = %.3f), the interval is wide "
+"mainly because the estimated between-study variance is smaller than the "
+"uncertainty in the pooled mean itself (only %d studies); more studies would "
+"narrow it."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"For logit sensitivity (tau-squared = %.3f), the interval is wide mainly "
+"because the estimated between-study variance is smaller than the uncertainty "
+"in the pooled mean itself (only %d studies); more studies would narrow it."
+msgstr ""
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"For numeric cutoff workflows, the nondiagnostic code must be a single finite "
+"number (got '{level}')."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -7828,6 +8001,13 @@ msgstr ""
 msgid ""
 "Group comparison tests need at least two groups, each with at least one "
 "evaluable patient."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Group kappa values in this table use unweighted Cohen's (2 raters) or "
+"Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or "
+"Krippendorff options selected."
 msgstr ""
 
 #: waterfall/ui[0][3].label
@@ -8047,11 +8227,14 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "Holling proportional-hazards SROC model fitted with adjusted profile maximum "
-"likelihood. The p-value for theta tests H0: theta = 1 (accuracy no better "
-"than chance); theta < 1 indicates discrimination and theta near 0 a "
-"near-perfect test (AUC = 1/(1 + theta)). No p-value is shown for the "
-"between-study variance: a Wald test of a variance against zero is invalid at "
-"the boundary of its parameter space."
+"likelihood (always random-effects APMLE, independent of the Estimation "
+"method and Confidence level options). It reports global AUC = 1/(1 + theta) "
+"extrapolated over FPR 0 to 1, unlike the bivariate SROC curve which is "
+"restricted to the observed FPR range. The p-value for theta tests H0: theta "
+"= 1 (accuracy no better than chance); theta < 1 indicates discrimination and "
+"theta near 0 a near-perfect test. No p-value is shown for the between-study "
+"variance: a Wald test of a variance against zero is invalid at the boundary "
+"of its parameter space."
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -8179,7 +8362,7 @@ msgid "If no other explanation fits, pooled estimates may be overoptimistic"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "Ignores censoring; n=%d with duration data"
+msgid "Ignores censoring; %s; n=%d with duration data"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -8709,12 +8892,30 @@ msgstr ""
 msgid "Kappa Statistics"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Kappa vs Comparator"
+msgstr ""
+
+#: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
 msgid "Kappa vs Gold Standard"
 msgstr ""
 
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Kappa vs Reference"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Kappa vs reference in this table uses unweighted Cohen's kappa regardless of "
+"the weighting, Conger, or Krippendorff options selected for the primary "
+"table."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Kappa vs reference uses unweighted Cohen's kappa regardless of the "
+"weighting, Conger, or Krippendorff options selected."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -9118,6 +9319,7 @@ msgid "Mean of all regions vs reference"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
 msgid "Mean PPA and NPA"
 msgstr ""
 
@@ -9258,17 +9460,19 @@ msgid "Median not reached (only %d of %d responders progressed); %s"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "median observed follow-up duration"
+msgid ""
+"median observed duration (censoring coding not chosen; censoring not "
+"accounted for)"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "median observed follow-up duration (censoring coding not chosen)"
+msgid "median observed duration (censoring not accounted for)"
 msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"median observed follow-up duration (censoring variable not readable with "
-"this coding)"
+"median observed duration (censoring variable not readable with this coding; "
+"censoring not accounted for)"
 msgstr ""
 
 #: R/utils-followup.R
@@ -9279,6 +9483,12 @@ msgstr ""
 msgid ""
 "median observed time (the reverse Kaplan-Meier median follow-up could not be "
 "estimated, so this is not the length of follow-up)"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid ""
+"median observed time to event (all patients had the event; reverse "
+"Kaplan-Meier follow-up is undefined)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -9313,8 +9523,8 @@ msgstr ""
 #: R/swimmerplot.b.R
 msgid ""
 "Median/Protocol reference lines measure a duration from each patient's own "
-"start, so they cannot be placed on an absolute axis where patients begin at "
-"different points."
+"start, so they cannot be placed on an absolute axis whose origin is not "
+"shared at zero."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -9646,6 +9856,12 @@ msgid ""
 msgstr ""
 
 #: R/swimmerplot.b.R
+msgid ""
+"Milestone slot(s) %s use a variable already assigned to an earlier milestone "
+"slot and were skipped to avoid double-counting."
+msgstr ""
+
+#: R/swimmerplot.b.R
 msgid "Milestone slots not shown"
 msgstr ""
 
@@ -9684,6 +9900,14 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Minimal disagreement"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Minimal evidence against disease"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Minimal evidence for disease"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -9769,6 +9993,13 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Model Choice: Random vs Fixed Effects"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Models threshold variation across studies through the correlation between "
+"sensitivity and specificity (equivalent to Rutter-Gatsonis HSROC; Harbord et "
+"al. 2007)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -10283,6 +10514,16 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
+"No patient had a recorded censoring/event status at the latest episode, so "
+"reverse Kaplan-Meier follow-up could not be estimated."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "No patient had a recorded censoring/event status at the latest episode."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid ""
 "No patient has a CR, PR, SD or PD response, so there is no assessed response "
 "to base Objective Response Rate and Disease Control Rate on, and both are "
 "omitted rather than reported as 0%."
@@ -10302,16 +10543,18 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"No patient was censored, so the reversed curve has no events and never "
-"reaches 50%. Every patient was observed to the terminal outcome, so the "
-"observed times are the complete follow-up."
+"No patient was censored, so the reversed Kaplan-Meier curve has no events "
+"and never reaches 50%. Because every patient reached the terminal outcome, "
+"potential study follow-up is not identifiable from event times alone; the "
+"value shown is the median observed time to event."
 msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
 "No patient with a recorded censoring status was censored, so the reversed "
-"curve has no events and never reaches 50%. The observed median shown covers "
-"every patient, including those with no recorded status."
+"Kaplan-Meier curve has no events and never reaches 50%. Potential study "
+"follow-up is not identifiable from event times alone; the observed median "
+"shown covers every patient, including those with no recorded status."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -10441,9 +10684,10 @@ msgstr ""
 
 #: R/utils-followup.R
 msgid ""
-"no subject was censored, so the reversed curve has no events and never "
-"reaches 50%. Every subject was observed to the terminal outcome, so the "
-"observed times ARE the complete follow-up"
+"no subject was censored, so the reversed Kaplan-Meier curve has no events "
+"and never reaches 50%. Because every subject reached the terminal outcome, "
+"potential study follow-up is not identifiable from event times alone; the "
+"value shown is the median observed time to event"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -10663,6 +10907,7 @@ msgid ""
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+#: R/pathagreement.b.R
 #: R/waterfall.b.R
 msgid "Not estimable"
 msgstr ""
@@ -10675,6 +10920,10 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Not estimable - see note"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Not estimable (< 2 overlapping cases)"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -10730,6 +10979,13 @@ msgid "Not graded:"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"Not graded: continuous percentage-margin bias testing was not applied "
+"because the measurements are ordinal or coarsely binned. Use weighted kappa "
+"or category agreement instead."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
 msgid "Not graded: ordinal or binned values"
 msgstr ""
 
@@ -10782,6 +11038,18 @@ msgstr ""
 
 #: R/utils-notices.R
 msgid "Note"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance "
+"of the pooled mean."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Note: for logit sensitivity, tau-squared (%.3f) exceeds the variance of the "
+"pooled mean."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -11538,6 +11806,10 @@ msgid ""
 "pair. Pair-specific sample sizes: {counts}."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "pairwise coefficient for this rater pair only; see table for all pairs."
+msgstr ""
+
 #: pathagreement/options/multiraterMethod/cohen.title
 msgid "Pairwise Cohen's Kappa (2 raters)"
 msgstr ""
@@ -11675,8 +11947,7 @@ msgstr ""
 msgid ""
 "Patient timelines were analyzed using swimmer plots to visualize treatment "
 "courses and clinical outcomes. The study included %s with a %s of %s; "
-"observed durations ranged from %.1f to %.1f %s. Total person-time was %.1f "
-"%s."
+"observed durations ranged from %.1f to %.1f %s."
 msgstr ""
 
 #: pathagreement/ui[0][5].label
@@ -11697,9 +11968,9 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"Patients are ordered by the Sort Variable '%s'. The Sort Order setting is "
-"not applied while a Sort Variable is selected; clear it to sort by duration, "
-"patient ID or response."
+"Patients are ordered by 'Sort by Variable (optional)' ('%s'). The 'Sort "
+"order' setting is not applied while a sort variable is selected; clear it to "
+"sort by duration, patient ID or response."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -11934,14 +12205,14 @@ msgid "Person-Time:"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "Plain median of the observed durations, because no patient was censored."
-msgstr ""
-
-#: R/swimmerplot.b.R
 msgid ""
 "Plain median of the observed durations, because the reverse Kaplan-Meier "
 "estimate was not available. Read it as the median time to "
 "event-or-censoring, not as the length of follow-up."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Plain median of the observed times to event, because no patient was censored."
 msgstr ""
 
 #: ihcheterogeneity/options/showSummary.title
@@ -12030,9 +12301,7 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "Pooled from %d studies comprising %s participants (%s with the target "
-"condition, %s without). Intervals are %d%% confidence intervals; sensitivity "
-"and specificity are percentages, the likelihood ratios and the diagnostic "
-"odds ratio are ratios."
+"condition, %s without). Intervals are %d%% confidence intervals."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -12253,10 +12522,6 @@ msgstr ""
 
 #: pathagreement/results/styleSummaryTable.columns.title
 msgid "Predominant Training"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "Preferred for meta-analyses with <em>homogeneous thresholds</em>"
 msgstr ""
 
 #: pathagreement/options/clinicalCutoff.title
@@ -12709,6 +12974,12 @@ msgstr ""
 msgid "Ratio"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Ratio Krippendorff's alpha requires non-negative values; negative category "
+"values were found, so ratio alpha is not defined."
+msgstr ""
+
 #: waterfall/ui[1][0]/measurementUnit.label
 msgid "Raw measurement unit"
 msgstr ""
@@ -12882,7 +13153,7 @@ msgid "RECIST categories (CR/PR/SD/PD)"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "RECIST PR or better; n=%d responders"
+msgid "RECIST PR or better; %s; n=%d responders"
 msgstr ""
 
 #: waterfall/options/showThresholds.title
@@ -13482,6 +13753,18 @@ msgid "Response Measurement"
 msgstr ""
 
 #: R/waterfall.b.R
+msgid "Response Measurement is still empty."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "Response measurement selected"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "Response Measurement:"
+msgstr ""
+
+#: R/waterfall.b.R
 msgid "Response Metrics"
 msgstr ""
 
@@ -13517,14 +13800,6 @@ msgstr ""
 msgid "Response value (raw or percentage)"
 msgstr ""
 
-#: R/waterfall.b.R
-msgid "Response Value is still empty."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid "Response Value:"
-msgstr ""
-
 #: R/swimmerplot-html.R
 msgid ""
 "Response values are read as RECIST categories (CR, PR, SD, PD, NE) or their "
@@ -13533,10 +13808,6 @@ msgstr ""
 
 #: R/swimmerplot-html.R
 msgid "Response Variable (optional):"
-msgstr ""
-
-#: R/waterfall.b.R
-msgid "Response variable selected"
 msgstr ""
 
 #: waterfall/options/responseVar.description.jamovi
@@ -13589,6 +13860,10 @@ msgid ""
 "Reverse Kaplan-Meier when the censoring coding is known and its median can "
 "be estimated; otherwise the plain median of observed durations. The row "
 "label says which one was used."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Reversed direction (check coding and test direction)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -13920,7 +14195,7 @@ msgid "Seed"
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Select 'Date Format':"
+msgid "Select 'Date format in data':"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -13976,11 +14251,11 @@ msgid "Select Patient ID variable"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "Select Response Variable"
+msgid "Select Response Measurement"
 msgstr ""
 
 #: R/swimmerplot-html.R
-msgid "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)"
+msgid "Select the appropriate 'Time unit' (Days, Weeks, Months, or Years)"
 msgstr ""
 
 #: R/pathagreement-reader-long.R
@@ -14009,6 +14284,12 @@ msgid ""
 "Levels available: {declared}."
 msgstr ""
 
+#: R/utils-eventindicator.R
+msgid ""
+"Selected Event Level '{outcomeLevel}' is not numeric for '{outcomeName}'. "
+"Values found: {v1}."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 #: R/pathagreement.b.R
 #: pathagreement/results/categoryTable.columns.title
@@ -14027,8 +14308,9 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "Sensitivity and specificity are test characteristics; predictive values "
-"depend on disease prevalence. Values calculated from pooled sensitivity "
-"(%s%%) and specificity (%s%%)."
+"depend on disease prevalence. Values are plug-in estimates from pooled "
+"sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or "
+"establishing local calibration."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -14648,6 +14930,13 @@ msgstr ""
 msgid "Standard Kappa"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Standard kappa in this table is unweighted Cohen's (2 raters) or Fleiss' (3+ "
+"raters) kappa regardless of the weighting, Conger, or Krippendorff options "
+"selected."
+msgstr ""
+
 #: swimmerplot/results/timelineData.columns.title
 msgid "Start"
 msgstr ""
@@ -15023,8 +15312,8 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"Switch Time Display to 'Relative (all start from 0)' to show them, or use "
-"'Custom time'."
+"Switch 'Time display mode' to 'Relative (all start from 0)' to show them, or "
+"use 'Custom time'."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -15536,7 +15825,7 @@ msgstr ""
 #: R/waterfall.b.R
 msgid ""
 "The data input type is Percentage changes, but the time = 0 values are not "
-"0%: these look like raw tumor measurements. Set Data Input Type to Raw "
+"0%: these look like raw tumor measurements. Set Input type to Raw "
 "measurements so percent changes are computed from the baseline."
 msgstr ""
 
@@ -15904,6 +16193,18 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The mean Spearman correlation between regional measurements was %s (range %s "
+"to %s across pairs), below the %s threshold set for this analysis."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The mean Spearman correlation between regional measurements was %s (range %s "
+"to %s across pairs), which meets the %s threshold set for this analysis."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The mean Spearman correlation between regional measurements was %s, below "
 "the %s threshold set for this analysis."
 msgstr ""
@@ -15928,6 +16229,14 @@ msgid ""
 "The measurements look like an ordinal score or coarsely binned values, so "
 "per-case CV tests should be interpreted with caution; compare category "
 "distributions or agreement instead."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The measurements look like an ordinal score or coarsely binned values, so "
+"the continuous percentage-margin rules (90% equivalence CI and Bonferroni "
+"materiality CI) were not applied. Assess agreement with weighted kappa or "
+"category agreement."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -15983,9 +16292,23 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity "
+"correction because most studies report no false negatives, so sensitivity is "
+"not translated into missed-patient counts and LR- is not graded."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The pooled sensitivity (%s%%) is set largely by the continuity correction, "
 "because most studies report no false negatives, so it is not translated into "
 "a count of missed patients."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The pooled specificity (%s%%) and LR+ (%s) are largely set by the continuity "
+"correction because most studies report no false positives, so specificity is "
+"not translated into false-alarm counts and LR+ is not graded."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -16272,6 +16595,25 @@ msgid ""
 "%s, which meets the %s threshold set for this analysis."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s), below the %s threshold set for this analysis."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s), which meets the %s threshold set for this analysis."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s); the point estimate meets the %s threshold set for this "
+"analysis, but the lower confidence limit does not."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "The specificity heterogeneity model failed: %s"
 msgstr ""
@@ -16491,11 +16833,10 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"This interval is wide, but the estimated between-study variance (tau-squared "
-"= %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller "
-"than the uncertainty in the pooled mean itself: most of the width comes from "
-"having only %d studies, not from the studies disagreeing. More studies would "
-"narrow it."
+"This interval is wide mainly because the estimated between-study variance "
+"(tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive "
+"rate) is smaller than the uncertainty in the pooled mean itself (only %d "
+"studies); more studies would narrow it."
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -16721,16 +17062,36 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
+"Time values are in %s. Categories are the final response categories (same as "
+"the Response Categories table). Person-time is follow-up to the last "
+"measured assessment. The DoR column is the Kaplan-Meier median duration of "
+"response within the category."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"Time values are in %s. DoR is measured from first response to progression "
+"over the nadir (reappearance after a complete response counts as "
+"progression); responders still in response are censored at their last "
+"measured assessment. There is no death input, so deaths without progression "
+"are censored rather than counted as events, and DoR can be longer than under "
+"the standard progression-or-death definition. The Kaplan-Meier median "
+"accounts for this censoring and is the preferred summary."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
 "Time variable '%s' not found in the data. Please ensure the time variable is "
 "correctly specified."
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "Time Variable (if needed)"
-msgstr ""
-
 #: waterfall/ui[0][2].label
 msgid "Time Variable (if used)"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "Time Variable (if used):"
 msgstr ""
 
 #: waterfall/options/timeVar.title
@@ -16822,7 +17183,7 @@ msgid ""
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "To start analysis select <b>Patient ID</b> and <b>Response Value</b>"
+msgid "To start analysis select <b>Patient ID</b> and <b>Response Measurement</b>"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -16889,7 +17250,11 @@ msgid "Total Person-Time"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "Total person-time: %.1f %s. Average follow-up per patient: %.1f %s."
+msgid "Total person-time was %.1f %s."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Total person-time: %.1f %s. Mean person-time per patient: %.1f %s."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -17048,8 +17413,8 @@ msgstr ""
 msgid ""
 "Two separate UNIVARIATE meta-regression models were fitted (logit "
 "sensitivity and logit specificity), not a joint bivariate meta-regression, "
-"using %s estimation with the Knapp-Hartung adjustment (test statistics are "
-"t, not z)."
+"using %s estimation with the modified Knapp-Hartung adjustment (test "
+"statistics are t, not z; residual variance factor truncated at 1)."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -17139,6 +17504,10 @@ msgstr ""
 msgid "Understanding Bivariate and Proportional-Hazards SROC Models"
 msgstr ""
 
+#: R/diagnosticmeta.b.R
+msgid "Uninformative (leaves post-test odds unchanged)"
+msgstr ""
+
 #: R/swimmerplot-html.R
 #: R/waterfall.b.R
 msgid "Unique identifier for each patient"
@@ -17221,7 +17590,7 @@ msgid "Usage:"
 msgstr ""
 
 #: R/swimmerplot.b.R
-msgid "Use 'Custom time' with 'Custom Reference Date' or a time offset instead."
+msgid "Use 'Custom time' with 'Custom reference date' or a time offset instead."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -17286,8 +17655,8 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"Uses adjusted profile maximum likelihood and is suitable for smaller study "
-"sets"
+"Uses adjusted profile maximum likelihood (can be sensitive to convergence in "
+"small or sparse high-accuracy study sets)"
 msgstr ""
 
 #: pathagreement/results/readerAccuracyTable.columns.title
@@ -17894,6 +18263,12 @@ msgstr ""
 msgid "Within-Case Variance (Sampling)"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Within-compartment spread of absolute deviations is zero (distinct constant "
+"spreads across compartments), so the F-test is undefined."
+msgstr ""
+
 #: pathagreement/results/diagnosticStyleTable.columns.title
 #: pathagreement/results/styleGroupSummary.columns.title
 msgid "Within-Group Agreement %"
@@ -18023,6 +18398,10 @@ msgstr ""
 
 #: diagnosticmeta/options/zero_cell_correction.title
 msgid "Zero-cell correction method"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Zero-duration follow-up"
 msgstr ""
 
 #: diagnosticmeta/results/heterogeneity.columns.title

@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -148,7 +148,7 @@
 <li>Kappa values are prevalence-dependent; read observed agreement, Gwet’s AC1/AC2, PABAK, and near-cutoff discordance alongside kappa, and treat percentile cluster bootstrap intervals and the exploratory kappa-balanced score as exploratory.</li>
 <li>Diagnostic pooling does not remove bias, cohort overlap or differences in threshold and case mix. Predictive values use pooled point estimates at an assumed prevalence, without uncertainty propagation.</li>
 </ul>
-<p>Version 1.1.8 corrects visit handling in waterfall and swimmer plots, pooled IHC comparisons with incomplete regions, and diagnostic meta-analysis interpretation. Pathology Interrater Reliability now fills case-dependent tables when jamovi starts the analysis without data rows and requires a separate reference column. Re-run affected analyses in saved workbooks. See the <a href="https://www.serdarbalci.com/OncoPath/news/index.html">release notes</a> for details.</p>
+<p>Version 1.2.0 completes a critical pre-release audit across all five analyses (fixing statistical, logical, plotting, and clinical-reporting edge cases), adds the top-level variable selector layout and ribbon icon, expands <code>diagnosticmeta</code> likelihood-ratio guidance, switches meta-regression to modified Knapp-Hartung (<code>test = "adhoc"</code>), and updates all vignettes and Turkish translations. Re-run affected analyses in saved workbooks. See the <a href="https://www.serdarbalci.com/OncoPath/news/index.html">release notes</a> for details.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -167,7 +167,7 @@
 </h3>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("remotes")</span></span>
-<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/remotes/man/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"sbalci/OncoPath"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">remotes</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"sbalci/OncoPath"</span><span class="op">)</span></span></code></pre></div>
 <hr>
 </div>
 </div>
@@ -357,7 +357,7 @@
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="dt">title</span>  = {OncoPath: Oncology and Pathology Analyses for jamovi},</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="dt">author</span> = {Serdar Balci},</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.1.8},</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="dt">note</span>   = {R package and jamovi module version 1.2.0},</span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="dt">url</span>    = {https://www.serdarbalci.com/OncoPath/}</span>
 <span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>}</span></code></pre></div>
 <p>OncoPath has no DOI of its own. The ClinicoPath project, from which it is distributed, is archived on Zenodo as <a href="https://doi.org/10.5281/zenodo.3997188" class="external-link">10.5281/zenodo.3997188</a>.</p>

@@ -94,6 +94,9 @@
             "{scale} Krippendorff's alpha needs numeric categories; these categories are labels, so ordinal distances were used.": [
                 ""
             ],
+            "{scale} Krippendorff's alpha requires numeric categories with an ordering; these rating variables are unordered text categories, so nominal alpha is reported.": [
+                ""
+            ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
                 ""
             ],
@@ -283,13 +286,13 @@
             "%d patient(s) have a negative raw measurement, which is not a possible tumor size: %s. A negative baseline inverts the sign of the percent change, so a growing tumor would be reported as a response. These patients are reported as \"Unknown\" rather than guessed at. Check the measurement column for data-entry errors.": [
                 ""
             ],
-            "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage mode, time = 0 is the baseline (0%% by definition); non-zero values at time = 0 are excluded from post-baseline best response but still anchor the progression nadir, which can trigger premature progression.": [
+            "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage mode, time = 0 is the baseline (0%% by definition); non-zero values at time = 0 are excluded from post-baseline best response. Negative values can lower the progression nadir and trigger premature progression; positive values are capped at the 100%% baseline nadir.": [
                 ""
             ],
             "%d patient(s) have a supplied category of NE or Unknown and are reported as not evaluable: %s.": [
                 ""
             ],
-            "%d patient(s) have an event recorded on an earlier episode and a censored status on a later episode. The status at the latest episode is used for reverse Kaplan-Meier follow-up and status arrows; verify that follow-up coding is terminal.": [
+            "%d patient(s) have conflicting event and censored statuses at the same or earlier episode end time. The status at the latest episode is used for reverse Kaplan-Meier follow-up and status arrows (with event taking precedence at ties); verify that follow-up coding is terminal.": [
                 ""
             ],
             "%d patient(s) have conflicting non-missing group values, so the group comparison was not run. Group comparisons require one fixed group per patient. Select a patient-level grouping variable or remove the grouping selection; episode-specific groups cannot define independent patient groups. The rest of the analysis is unaffected.": [
@@ -376,10 +379,22 @@
             "%s A new study is predicted to fall between %s%% and %s%% for sensitivity and between %s%% and %s%% for specificity.": [
                 ""
             ],
+            "%s Fixed-effects pooling was used; between-study heterogeneity was not modeled and no prediction interval is reported.": [
+                ""
+            ],
             "%s is the reference measurement and was also selected as a regional measurement; it is analyzed as the reference only.": [
                 ""
             ],
             "%s meta-regression on %d studies with a covariate contributing %d model parameter(s) (%d residual degrees of freedom). The usual recommendation is at least 10 studies per covariate, so estimates may be unstable and confidence intervals unreliable. Report this as exploratory only.": [
+                ""
+            ],
+            "%s Most studies reported no false negatives and no false positives, so pooled sensitivity, specificity, and likelihood ratios are largely determined by the continuity correction.": [
+                ""
+            ],
+            "%s Most studies reported no false negatives, so pooled sensitivity and negative LR are largely determined by the continuity correction.": [
+                ""
+            ],
+            "%s Most studies reported no false positives, so pooled specificity and positive LR are largely determined by the continuity correction.": [
                 ""
             ],
             "%s Positive LR %s%s and negative LR %s%s.": [
@@ -1282,7 +1297,7 @@
             "<strong>Fixed Effects:</strong> Assumes every study shares the exact same sensitivity and specificity (τ² = 0). Under this assumption, the SROC curve and prediction region are undefined, and confidence intervals are narrower by construction.": [
                 ""
             ],
-            "<strong>Fixed Effects:</strong> Use when between-study heterogeneity is minimal or you want to assume all studies estimate the same underlying effect size.": [
+            "<strong>Fixed Effects:</strong> Use only when a common sensitivity and specificity are substantively justified across all studies, not merely because observed heterogeneity appears small.": [
                 ""
             ],
             "<strong>Forest Plot:</strong> Displays individual study results for sensitivity and specificity with confidence intervals. Each study is represented by a point (estimate) with horizontal lines (confidence intervals).": [
@@ -1330,7 +1345,7 @@
             "<strong>I[[SUP2]] 25-50%:</strong> Moderate heterogeneity - investigate potential sources": [
                 ""
             ],
-            "<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - pooling questionable": [
+            "<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - investigate sources via SROC and meta-regression rather than relying on the pooled point estimate alone": [
                 ""
             ],
             "<strong>Important:</strong> Sensitivity and specificity are test characteristics, but clinicians need predictive values that depend on disease prevalence in their population. See the <em>Predictive Values by Prevalence</em> table below for estimated PPV and NPV across typical prevalence settings based on the pooled accuracy of this meta-analysis.": [
@@ -1376,6 +1391,9 @@
                 ""
             ],
             "<strong>Negative Likelihood Ratio:</strong> %s - Interpretation unstable (sensitivity ≈ 100%%).": [
+                ""
+            ],
+            "<strong>Negative Likelihood Ratio:</strong> %s - Largely set by the continuity correction (most studies report no false negatives); not graded.": [
                 ""
             ],
             "<strong>Negative Likelihood Ratio:</strong> Not estimable with the current data. LR- is (1 - sensitivity) / specificity, so it needs a pooled specificity above zero and finite pooled estimates; here the pooled specificity is 0 or an estimate did not converge. Read the pooled specificity and its confidence interval in the summary above to see which.": [
@@ -1438,6 +1456,9 @@
             "<strong>Positive Likelihood Ratio:</strong> %s - A positive test is less likely in disease than healthy (below chance; check column assignment)": [
                 ""
             ],
+            "<strong>Positive Likelihood Ratio:</strong> %s - Largely set by the continuity correction (most studies report no false positives); not graded.": [
+                ""
+            ],
             "<strong>Positive Likelihood Ratio:</strong> Not estimable with the current data (specificity ≈ 100% or model unstable).": [
                 ""
             ],
@@ -1486,6 +1507,9 @@
             "<strong>Screening Applications:</strong> Prioritize sensitivity; the level needed depends on prevalence and on the cost of a missed case, not on a fixed band": [
                 ""
             ],
+            "<strong>Sensitivity:</strong> %s%% - Largely set by the continuity correction (most studies report no false negatives)": [
+                ""
+            ],
             "<strong>Sensitivity:</strong> %s%% - The test correctly identifies %.0f out of 1,000 patients with disease": [
                 ""
             ],
@@ -1505,6 +1529,9 @@
                 ""
             ],
             "<strong>Specificity:</strong> %s%% - Fewer than 1 in 1,000 healthy individuals test positive": [
+                ""
+            ],
+            "<strong>Specificity:</strong> %s%% - Largely set by the continuity correction (most studies report no false positives)": [
                 ""
             ],
             "<strong>Specificity:</strong> %s%% - The test correctly identifies %.0f out of 1,000 healthy individuals": [
@@ -1585,7 +1612,7 @@
             "<strong>Use this plot to:</strong> Compare the studies' operating points, see the trade-off between sensitivity and specificity across them, and assess consistency across study populations and settings. The curve summarizes studies with unknown and differing positivity thresholds and carries no threshold values, so it does not identify a cut-off for a laboratory to adopt.": [
                 ""
             ],
-            "<strong>Use this when:</strong> Studies use the same diagnostic threshold": [
+            "<strong>Use this when:</strong> Pooling diagnostic accuracy studies with either a common or varying diagnostic threshold (read the SROC curve and prediction region when thresholds vary)": [
                 ""
             ],
             "<strong>Variable Performance:</strong> high heterogeneity indicates that accuracy differed across the included populations and protocols": [
@@ -1744,6 +1771,9 @@
             "A blank slope means that no level check was possible: fewer than 5 cases or 5 distinct levels, or both measurements with fewer than 5 distinct values (an ordinal score has no meaningful slope), or the same difference in every case.": [
                 ""
             ],
+            "A blank slope p-value with a reported slope indicates a deterministic (exact linear) relation with zero residual variance, so no standard error or p-value is computed.": [
+                ""
+            ],
             "A clinical summary could not be generated because no kappa result is available for these data.": [
                 ""
             ],
@@ -1825,7 +1855,10 @@
             "A systematic difference is present, and averaging more regions removes neither an offset nor a difference that changes with the level. Address the systematic difference first.": [
                 ""
             ],
-            "A systematic difference was neither ruled out nor shown: although the fitted difference between region '%s' and its comparison stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
+            "A systematic difference was neither ruled out nor shown: although the fitted difference between region '%s' and the reference stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: although the fitted difference between regions '%s' and '%s' stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
                 ""
             ],
             "A systematic difference was neither ruled out nor shown: although the fitted difference between the mean of all regions and the reference stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
@@ -1837,16 +1870,40 @@
             "A systematic difference was neither ruled out nor shown: its percentage CI cannot be computed because the comparison mean cannot be distinguished from zero (estimate %s%%).": [
                 ""
             ],
+            "A systematic difference was neither ruled out nor shown: region '%s' differs by an estimated %s%% of the comparison mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
+                ""
+            ],
             "A systematic difference was neither ruled out nor shown: region '%s' differs by an estimated %s%% of the comparison mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: regions '%s' and '%s' differ by an estimated %s%% of their mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
                 ""
             ],
             "A systematic difference was neither ruled out nor shown: regions '%s' and '%s' differ by an estimated %s%% of their mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
                 ""
             ],
-            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and its comparison changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and the reference changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and the reference follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between regions '%s' and '%s' changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between regions '%s' and '%s' follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
                 ""
             ],
             "A systematic difference was neither ruled out nor shown: the difference between the mean of all regions and the reference changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between the mean of all regions and the reference follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference is an exact constant proportion of the comparison value across cases (estimate %s%%), so the Fieller percentage CI is degenerate.": [
+                ""
+            ],
+            "A systematic difference was neither ruled out nor shown: the mean of all regions differs by an estimated %s%% of the reference mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
                 ""
             ],
             "A systematic difference was neither ruled out nor shown: the mean of all regions differs by an estimated %s%% of the reference mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
@@ -2701,9 +2758,6 @@
             "Categories": [
                 "Categories"
             ],
-            "Categories are the final response categories (same as the Response Categories table). Person-time is follow-up to the last measured assessment. The DoR column is the Kaplan-Meier median duration of response within the category.": [
-                ""
-            ],
             "Categories are thresholds applied to one tumor burden value per patient and visit (CR -100%, PR at least -30%, PD at least +20%).": [
                 ""
             ],
@@ -2785,13 +2839,16 @@
             "Centimeters (cm)": [
                 ""
             ],
-            "Change 'Time Input Type' from 'Date/time' to 'Raw values'": [
+            "Change 'Time input type' from 'Date/time' to 'Raw values (numeric)'": [
                 ""
             ],
-            "Change 'Time Input Type' from 'Raw values' to 'Date/time'": [
+            "Change 'Time input type' from 'Raw values (numeric)' to 'Date/time'": [
                 ""
             ],
             "Change in Tumor Size (%)": [
+                ""
+            ],
+            "Changes linearly with the level (exact relation, no residual): %s at %s, %s at %s; inconclusive at the ±%s margin": [
                 ""
             ],
             "Changes with the level (the mean of the two measurements): %s at %s (90%% CI %s to %s), %s at %s (90%% CI %s to %s); inconclusive at the ±%s margin": [
@@ -2827,7 +2884,7 @@
             "Choose a reader workflow.": [
                 ""
             ],
-            "Choose Input Type": [
+            "Choose Input type": [
                 ""
             ],
             "Choose the censoring coding": [
@@ -2839,10 +2896,10 @@
             "Choose your data format: - Percentage Changes: Pre-calculated changes from baseline (-30 = 30 percent shrinkage) - Raw Measurements: Actual tumor sizes (requires Time Variable for baseline calculation) Most oncology studies use percentage changes. Use raw measurements only if you have actual tumor measurements and want automatic percentage calculation.": [
                 ""
             ],
-            "Choose your preferred 'Time Display' mode": [
+            "Choose your preferred 'Time display mode'": [
                 ""
             ],
-            "Choose your preferred 'Time Display' mode (Relative or Absolute)": [
+            "Choose your preferred 'Time display mode' (Relative or Absolute)": [
                 ""
             ],
             "CI Lower": [
@@ -3100,6 +3157,9 @@
             "Comparative method": [
                 ""
             ],
+            "Comparator": [
+                ""
+            ],
             "Compare triangle position to individual studies for consistency": [
                 ""
             ],
@@ -3188,6 +3248,9 @@
                 ""
             ],
             "Comprehensive analysis": [
+                ""
+            ],
+            "Concordance Level": [
                 ""
             ],
             "Conditional CI Lower": [
@@ -3323,6 +3386,9 @@
                 ""
             ],
             "Continuous biomarker values (percentages, scores or quantitative units).": [
+                ""
+            ],
+            "Continuous percentage-margin bias testing was not applied because the measurements are ordinal or coarsely binned.": [
                 ""
             ],
             "Contribution to Total Variance": [
@@ -3856,9 +3922,6 @@
             "DONE": [
                 ""
             ],
-            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
-                ""
-            ],
             "Draw a horizontal reference line at 0% change to mark the baseline.": [
                 ""
             ],
@@ -3875,6 +3938,9 @@
                 ""
             ],
             "Duplicate case x reader x modality records; resolve them before analysis.": [
+                ""
+            ],
+            "Duplicate milestone variable ignored": [
                 ""
             ],
             "Duration": [
@@ -4054,6 +4120,9 @@
             "Error processing core variables: {message}": [
                 ""
             ],
+            "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each patient must have exactly one baseline row. Keep a single time = 0 value per patient.": [
+                ""
+            ],
             "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each patient must have exactly one baseline; duplicate baselines multiply that patient's visit rows in the join and produce conflicting percent changes. Keep a single time = 0 measurement per patient.": [
                 ""
             ],
@@ -4162,7 +4231,7 @@
             "Every regional measurement equalled its comparison in every case.": [
                 ""
             ],
-            "Every response value is 0 or above. Read as percent changes, no tumor shrank, so no patient can be a complete or partial response. If 100 means no change (tumor size as a percent of baseline), subtract 100 from every value. If these are raw tumor sizes, set Data input type to Raw measurements with a time variable whose baseline is 0. If they are genuine percent changes, the categories stand.": [
+            "Every response value is 0 or above. Read as percent changes, no tumor shrank, so no patient can be a complete or partial response. If 100 means no change (tumor size as a percent of baseline), subtract 100 from every value. If these are raw tumor sizes, set Input type to Raw measurements with a time variable whose baseline is 0. If they are genuine percent changes, the categories stand.": [
                 ""
             ],
             "Every response value lies between -1 and 1. Percent change must be entered as -35 for a 35% decrease; these look like proportions (for example from a spreadsheet percent format), which makes every patient stable disease. Multiply the values by 100.": [
@@ -4324,13 +4393,16 @@
             "Fill them in and the waterfall plot will appear.": [
                 ""
             ],
-            "Fill them in under Core Data Variables and the plot will appear.": [
+            "Fill them in at the top of the panel and the plot will appear.": [
                 ""
             ],
             "Findings may not generalise to other biomarkers or tissue types.": [
                 ""
             ],
             "First positive": [
+                ""
+            ],
+            "First rater against the comparator": [
                 ""
             ],
             "First rater against the reference standard": [
@@ -4424,6 +4496,15 @@
                 ""
             ],
             "For date/time data, ensure correct format is selected": [
+                ""
+            ],
+            "For logit false-positive rate (tau-squared = %.3f), the interval is wide mainly because the estimated between-study variance is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
+                ""
+            ],
+            "For logit sensitivity (tau-squared = %.3f), the interval is wide mainly because the estimated between-study variance is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
+                ""
+            ],
+            "For numeric cutoff workflows, the nondiagnostic code must be a single finite number (got '{level}').": [
                 ""
             ],
             "For patients with more than one different response recorded, best response was the best category recorded up to and including the first progression; those responses were not confirmed and no minimum duration was required for stable disease.": [
@@ -4565,6 +4646,9 @@
                 ""
             ],
             "Group comparison tests need at least two groups, each with at least one evaluable patient.": [
+                ""
+            ],
+            "Group kappa values in this table use unweighted Cohen's (2 raters) or Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
                 ""
             ],
             "Group Variable": [
@@ -4714,7 +4798,7 @@
             "Highly consistent diagnostic style": [
                 ""
             ],
-            "Holling proportional-hazards SROC model fitted with adjusted profile maximum likelihood. The p-value for theta tests H0: theta = 1 (accuracy no better than chance); theta < 1 indicates discrimination and theta near 0 a near-perfect test (AUC = 1/(1 + theta)). No p-value is shown for the between-study variance: a Wald test of a variance against zero is invalid at the boundary of its parameter space.": [
+            "Holling proportional-hazards SROC model fitted with adjusted profile maximum likelihood (always random-effects APMLE, independent of the Estimation method and Confidence level options). It reports global AUC = 1/(1 + theta) extrapolated over FPR 0 to 1, unlike the bivariate SROC curve which is restricted to the observed FPR range. The p-value for theta tests H0: theta = 1 (accuracy no better than chance); theta < 1 indicates discrimination and theta near 0 a near-perfect test. No p-value is shown for the between-study variance: a Wald test of a variance against zero is invalid at the boundary of its parameter space.": [
                 ""
             ],
             "Horizontal bars representing individual patient treatment courses": [
@@ -4792,7 +4876,7 @@
             "If no other explanation fits, pooled estimates may be overoptimistic": [
                 ""
             ],
-            "Ignores censoring; n=%d with duration data": [
+            "Ignores censoring; %s; n=%d with duration data": [
                 ""
             ],
             "Ignores systematic offset; compare with absolute agreement above": [
@@ -5101,10 +5185,19 @@
             "Kappa Statistics": [
                 ""
             ],
+            "Kappa vs Comparator": [
+                ""
+            ],
             "Kappa vs Gold Standard": [
                 ""
             ],
             "Kappa vs Reference": [
+                ""
+            ],
+            "Kappa vs reference in this table uses unweighted Cohen's kappa regardless of the weighting, Conger, or Krippendorff options selected for the primary table.": [
+                ""
+            ],
+            "Kappa vs reference uses unweighted Cohen's kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
                 ""
             ],
             "Keep 'RECIST thresholds' on to see the -30% and +20% lines on the plots": [
@@ -5470,19 +5563,22 @@
             "Median not reached (only %d of %d responders progressed); %s": [
                 ""
             ],
-            "median observed follow-up duration": [
+            "median observed duration (censoring coding not chosen; censoring not accounted for)": [
                 ""
             ],
-            "median observed follow-up duration (censoring coding not chosen)": [
+            "median observed duration (censoring not accounted for)": [
                 ""
             ],
-            "median observed follow-up duration (censoring variable not readable with this coding)": [
+            "median observed duration (censoring variable not readable with this coding; censoring not accounted for)": [
                 ""
             ],
             "Median observed time (reverse Kaplan-Meier not estimable)": [
                 ""
             ],
             "median observed time (the reverse Kaplan-Meier median follow-up could not be estimated, so this is not the length of follow-up)": [
+                ""
+            ],
+            "median observed time to event (all patients had the event; reverse Kaplan-Meier follow-up is undefined)": [
                 ""
             ],
             "Median per-case CV (%)": [
@@ -5506,7 +5602,7 @@
             "Median: %.1f%%": [
                 ""
             ],
-            "Median/Protocol reference lines measure a duration from each patient's own start, so they cannot be placed on an absolute axis where patients begin at different points.": [
+            "Median/Protocol reference lines measure a duration from each patient's own start, so they cannot be placed on an absolute axis whose origin is not shared at zero.": [
                 ""
             ],
             "Meets the conventional 0.80 reliability threshold": [
@@ -5713,6 +5809,9 @@
             "Milestone slot(s) %s share a name, so each is labeled with the variable it came from to keep them apart in the summary.": [
                 ""
             ],
+            "Milestone slot(s) %s use a variable already assigned to an earlier milestone slot and were skipped to avoid double-counting.": [
+                ""
+            ],
             "Milestone slots not shown": [
                 ""
             ],
@@ -5741,6 +5840,12 @@
                 ""
             ],
             "Minimal disagreement": [
+                ""
+            ],
+            "Minimal evidence against disease": [
+                ""
+            ],
+            "Minimal evidence for disease": [
                 ""
             ],
             "Minimum 3 studies with 2[[TIMES]]2 diagnostic data": [
@@ -5804,6 +5909,9 @@
                 ""
             ],
             "Model Choice: Random vs Fixed Effects": [
+                ""
+            ],
+            "Models threshold variation across studies through the correlation between sensitivity and specificity (equivalent to Rutter-Gatsonis HSROC; Harbord et al. 2007)": [
                 ""
             ],
             "Moderate": [
@@ -6124,6 +6232,12 @@
             "No patient had a CR, PR, SD or PD response, so objective response and disease control rates were not calculated.": [
                 ""
             ],
+            "No patient had a recorded censoring/event status at the latest episode, so reverse Kaplan-Meier follow-up could not be estimated.": [
+                ""
+            ],
+            "No patient had a recorded censoring/event status at the latest episode.": [
+                ""
+            ],
             "No patient has a CR, PR, SD or PD response, so there is no assessed response to base Objective Response Rate and Disease Control Rate on, and both are omitted rather than reported as 0%.": [
                 ""
             ],
@@ -6133,10 +6247,10 @@
             "No patient reached a response (PR or better, <= -30%) after baseline, so time to response and duration of response are not estimable.": [
                 ""
             ],
-            "No patient was censored, so the reversed curve has no events and never reaches 50%. Every patient was observed to the terminal outcome, so the observed times are the complete follow-up.": [
+            "No patient was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Because every patient reached the terminal outcome, potential study follow-up is not identifiable from event times alone; the value shown is the median observed time to event.": [
                 ""
             ],
-            "No patient with a recorded censoring status was censored, so the reversed curve has no events and never reaches 50%. The observed median shown covers every patient, including those with no recorded status.": [
+            "No patient with a recorded censoring status was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Potential study follow-up is not identifiable from event times alone; the observed median shown covers every patient, including those with no recorded status.": [
                 ""
             ],
             "No patients with valid response data found.": [
@@ -6202,7 +6316,7 @@
             "No statistically significant difference in response rates was detected; this does not establish that the rates are equal, as the test may lack power": [
                 ""
             ],
-            "no subject was censored, so the reversed curve has no events and never reaches 50%. Every subject was observed to the terminal outcome, so the observed times ARE the complete follow-up": [
+            "no subject was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Because every subject reached the terminal outcome, potential study follow-up is not identifiable from event times alone; the value shown is the median observed time to event": [
                 ""
             ],
             "No summary point or SROC curve: the bivariate model could not be fitted. Only the individual studies are shown.": [
@@ -6340,6 +6454,9 @@
             "Not estimable - see note": [
                 ""
             ],
+            "Not estimable (< 2 overlapping cases)": [
+                ""
+            ],
             "not estimable (a zero cell)": [
                 ""
             ],
@@ -6374,6 +6491,9 @@
                 ""
             ],
             "Not graded:": [
+                ""
+            ],
+            "Not graded: continuous percentage-margin bias testing was not applied because the measurements are ordinal or coarsely binned. Use weighted kappa or category agreement instead.": [
                 ""
             ],
             "Not graded: ordinal or binned values": [
@@ -6413,6 +6533,12 @@
                 ""
             ],
             "Note": [
+                ""
+            ],
+            "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
+                ""
+            ],
+            "Note: for logit sensitivity, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
                 ""
             ],
             "Note: Stratified sampling was reported. This analysis applies NO design-based adjustment: all estimates treat the measurements as a simple sample, so stratification effects (if any) remain in the results.": [
@@ -6829,6 +6955,9 @@
             "Pairwise available-case analysis used every case rated by both members of a pair. Pair-specific sample sizes: {counts}.": [
                 ""
             ],
+            "pairwise coefficient for this rater pair only; see table for all pairs.": [
+                ""
+            ],
             "Pairwise Cohen's Kappa (2 raters)": [
                 ""
             ],
@@ -6916,7 +7045,7 @@
             "Patient Timeline Visualization": [
                 ""
             ],
-            "Patient timelines were analyzed using swimmer plots to visualize treatment courses and clinical outcomes. The study included %s with a %s of %s; observed durations ranged from %.1f to %.1f %s. Total person-time was %.1f %s.": [
+            "Patient timelines were analyzed using swimmer plots to visualize treatment courses and clinical outcomes. The study included %s with a %s of %s; observed durations ranged from %.1f to %.1f %s.": [
                 ""
             ],
             "Patient/Cluster ID (optional)": [
@@ -6928,7 +7057,7 @@
             "Patients": [
                 ""
             ],
-            "Patients are ordered by the Sort Variable '%s'. The Sort Order setting is not applied while a Sort Variable is selected; clear it to sort by duration, patient ID or response.": [
+            "Patients are ordered by 'Sort by Variable (optional)' ('%s'). The 'Sort order' setting is not applied while a sort variable is selected; clear it to sort by duration, patient ID or response.": [
                 ""
             ],
             "Patients excluded": [
@@ -7063,10 +7192,10 @@
             "Person-Time:": [
                 ""
             ],
-            "Plain median of the observed durations, because no patient was censored.": [
+            "Plain median of the observed durations, because the reverse Kaplan-Meier estimate was not available. Read it as the median time to event-or-censoring, not as the length of follow-up.": [
                 ""
             ],
-            "Plain median of the observed durations, because the reverse Kaplan-Meier estimate was not available. Read it as the median time to event-or-censoring, not as the length of follow-up.": [
+            "Plain median of the observed times to event, because no patient was censored.": [
                 ""
             ],
             "Plain-language summary": [
@@ -7123,7 +7252,7 @@
             "Pooled estimate": [
                 ""
             ],
-            "Pooled from %d studies comprising %s participants (%s with the target condition, %s without). Intervals are %d%% confidence intervals; sensitivity and specificity are percentages, the likelihood ratios and the diagnostic odds ratio are ratios.": [
+            "Pooled from %d studies comprising %s participants (%s with the target condition, %s without). Intervals are %d%% confidence intervals.": [
                 ""
             ],
             "Pooled read proportions on the complete matched grid equal the mean of fixed-reader proportions because every selected reader contributes to every included case. Per-reader available-case summaries above may use different cases. Bootstrap intervals preserve case/patient dependence; individual reads are not independent sampling units.": [
@@ -7256,9 +7385,6 @@
                 ""
             ],
             "Predominant Training": [
-                ""
-            ],
-            "Preferred for meta-analyses with <em>homogeneous thresholds</em>": [
                 ""
             ],
             "Prespecified numeric cutoff": [
@@ -7552,6 +7678,9 @@
             "Ratio": [
                 ""
             ],
+            "Ratio Krippendorff's alpha requires non-negative values; negative category values were found, so ratio alpha is not defined.": [
+                ""
+            ],
             "Raw measurement unit": [
                 ""
             ],
@@ -7669,7 +7798,7 @@
             "RECIST categories (CR/PR/SD/PD)": [
                 ""
             ],
-            "RECIST PR or better; n=%d responders": [
+            "RECIST PR or better; %s; n=%d responders": [
                 ""
             ],
             "RECIST thresholds": [
@@ -8056,6 +8185,15 @@
             "Response Measurement": [
                 ""
             ],
+            "Response Measurement is still empty.": [
+                ""
+            ],
+            "Response measurement selected": [
+                ""
+            ],
+            "Response Measurement:": [
+                ""
+            ],
             "Response Metrics": [
                 ""
             ],
@@ -8080,19 +8218,10 @@
             "Response value (raw or percentage)": [
                 ""
             ],
-            "Response Value is still empty.": [
-                ""
-            ],
-            "Response Value:": [
-                ""
-            ],
             "Response values are read as RECIST categories (CR, PR, SD, PD, NE) or their spelled-out forms; any other value withholds the response rates.": [
                 ""
             ],
             "Response Variable (optional):": [
-                ""
-            ],
-            "Response variable selected": [
                 ""
             ],
             "Response variable: tumor measurements or percentage changes from baseline. - Raw measurements: actual tumor sizes (mm, cm, sum of diameters) - Percentage changes: pre-calculated changes (-30 = 30 percent shrinkage = good response) Tip: Use percentage format if changes already calculated, raw format for actual measurements.": [
@@ -8120,6 +8249,9 @@
                 ""
             ],
             "Reverse Kaplan-Meier when the censoring coding is known and its median can be estimated; otherwise the plain median of observed durations. The row label says which one was used.": [
+                ""
+            ],
+            "Reversed direction (check coding and test direction)": [
                 ""
             ],
             "Review the %d of %d cases whose CV exceeds your %s%% threshold.": [
@@ -8317,7 +8449,7 @@
             "Seed": [
                 ""
             ],
-            "Select 'Date Format':": [
+            "Select 'Date format in data':": [
                 ""
             ],
             "Select a reference measurement or a second distinct regional measurement to start the analysis.": [
@@ -8356,10 +8488,10 @@
             "Select Patient ID variable": [
                 ""
             ],
-            "Select Response Variable": [
+            "Select Response Measurement": [
                 ""
             ],
-            "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)": [
+            "Select the appropriate 'Time unit' (Days, Weeks, Months, or Years)": [
                 ""
             ],
             "Select two distinct observed modality labels.": [
@@ -8377,6 +8509,9 @@
             "Selected Event Level '{outcomeLevel}' is not a level of '{outcomeName}'. Levels available: {declared}.": [
                 ""
             ],
+            "Selected Event Level '{outcomeLevel}' is not numeric for '{outcomeName}'. Values found: {v1}.": [
+                ""
+            ],
             "Sensitivity": [
                 ""
             ],
@@ -8386,7 +8521,7 @@
             "Sensitivity (%)": [
                 ""
             ],
-            "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values calculated from pooled sensitivity (%s%%) and specificity (%s%%).": [
+            "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values are plug-in estimates from pooled sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or establishing local calibration.": [
                 ""
             ],
             "Sensitivity heterogeneity model failed": [
@@ -8776,6 +8911,9 @@
             "Standard Kappa": [
                 ""
             ],
+            "Standard kappa in this table is unweighted Cohen's (2 raters) or Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
+                ""
+            ],
             "Start": [
                 ""
             ],
@@ -9022,7 +9160,7 @@
             "Swimmer plots are timeline visualizations that display individual patient treatment courses, clinical events, and outcomes in a single comprehensive graph. Each horizontal 'swim lane' represents one patient's journey through treatment.": [
                 ""
             ],
-            "Switch Time Display to 'Relative (all start from 0)' to show them, or use 'Custom time'.": [
+            "Switch 'Time display mode' to 'Relative (all start from 0)' to show them, or use 'Custom time'.": [
                 ""
             ],
             "Switch to 'Percentage changes' input format if changes are pre-calculated, OR": [
@@ -9274,7 +9412,7 @@
             "The data as a data frame.": [
                 ""
             ],
-            "The data input type is Percentage changes, but the time = 0 values are not 0%: these look like raw tumor measurements. Set Data Input Type to Raw measurements so percent changes are computed from the baseline.": [
+            "The data input type is Percentage changes, but the time = 0 values are not 0%: these look like raw tumor measurements. Set Input type to Raw measurements so percent changes are computed from the baseline.": [
                 ""
             ],
             "The dataset contains no rows. Add data (or clear the active filter) and re-run.": [
@@ -9430,6 +9568,12 @@
             "The mean Spearman correlation between regional and reference measurements was %s (range %s to %s across regions), which meets the %s threshold set for this analysis.": [
                 ""
             ],
+            "The mean Spearman correlation between regional measurements was %s (range %s to %s across pairs), below the %s threshold set for this analysis.": [
+                ""
+            ],
+            "The mean Spearman correlation between regional measurements was %s (range %s to %s across pairs), which meets the %s threshold set for this analysis.": [
+                ""
+            ],
             "The mean Spearman correlation between regional measurements was %s, below the %s threshold set for this analysis.": [
                 ""
             ],
@@ -9440,6 +9584,9 @@
                 ""
             ],
             "The measurements look like an ordinal score or coarsely binned values, so per-case CV tests should be interpreted with caution; compare category distributions or agreement instead.": [
+                ""
+            ],
+            "The measurements look like an ordinal score or coarsely binned values, so the continuous percentage-margin rules (90% equivalence CI and Bonferroni materiality CI) were not applied. Assess agreement with weighted kappa or category agreement.": [
                 ""
             ],
             "The measurements look like an ordinal score or coarsely binned values, so the within-case CV is not graded; assess agreement with weighted kappa or category agreement.": [
@@ -9472,7 +9619,13 @@
             "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
                 ""
             ],
+            "The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity correction because most studies report no false negatives, so sensitivity is not translated into missed-patient counts and LR- is not graded.": [
+                ""
+            ],
             "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
+                ""
+            ],
+            "The pooled specificity (%s%%) and LR+ (%s) are largely set by the continuity correction because most studies report no false positives, so specificity is not translated into false-alarm counts and LR+ is not graded.": [
                 ""
             ],
             "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
@@ -9607,6 +9760,15 @@
             "The Spearman correlation between the regional and reference measurements was %s, which meets the %s threshold set for this analysis.": [
                 ""
             ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s), below the %s threshold set for this analysis.": [
+                ""
+            ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s), which meets the %s threshold set for this analysis.": [
+                ""
+            ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s); the point estimate meets the %s threshold set for this analysis, but the lower confidence limit does not.": [
+                ""
+            ],
             "The specificity heterogeneity model failed: %s": [
                 ""
             ],
@@ -9709,7 +9871,7 @@
             "This concerns average agreement: an individual case can still differ by as much as the limits of agreement.": [
                 ""
             ],
-            "This interval is wide, but the estimated between-study variance (tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller than the uncertainty in the pooled mean itself: most of the width comes from having only %d studies, not from the studies disagreeing. More studies would narrow it.": [
+            "This interval is wide mainly because the estimated between-study variance (tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
                 ""
             ],
             "This is a fully censored analysis cohort: every subject is treated as censored and the Kaplan-Meier point estimate is 100% throughout. This boundary estimate does not prove 100% population survival. The Kaplan-Meier median time-to-event is not reached, and the numbers at risk and the follow-up duration are still reportable.": [
@@ -9832,13 +9994,19 @@
             "time units": [
                 ""
             ],
+            "Time values are in %s. Categories are the final response categories (same as the Response Categories table). Person-time is follow-up to the last measured assessment. The DoR column is the Kaplan-Meier median duration of response within the category.": [
+                ""
+            ],
+            "Time values are in %s. DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
+                ""
+            ],
             "Time variable '%s' not found in the data. Please ensure the time variable is correctly specified.": [
                 ""
             ],
-            "Time Variable (if needed)": [
+            "Time Variable (if used)": [
                 ""
             ],
-            "Time Variable (if used)": [
+            "Time Variable (if used):": [
                 ""
             ],
             "Time variable (required for raw input and spider plot)": [
@@ -9901,7 +10069,7 @@
             "To perform meta-regression analysis, please select a covariate variable (e.g., study year, population type, method) that may explain heterogeneity between studies. The covariate should be a study-level characteristic that varies across included studies.": [
                 ""
             ],
-            "To start analysis select <b>Patient ID</b> and <b>Response Value</b>": [
+            "To start analysis select <b>Patient ID</b> and <b>Response Measurement</b>": [
                 ""
             ],
             "To use them elsewhere, right-click a table and choose Copy.": [
@@ -9949,7 +10117,10 @@
             "Total Person-Time": [
                 ""
             ],
-            "Total person-time: %.1f %s. Average follow-up per patient: %.1f %s.": [
+            "Total person-time was %.1f %s.": [
+                ""
+            ],
+            "Total person-time: %.1f %s. Mean person-time per patient: %.1f %s.": [
                 ""
             ],
             "Total Study Person-Time": [
@@ -10057,7 +10228,7 @@
             "Two Fisher's exact tests (ORR and DCR) are reported with unadjusted p-values; interpret them jointly rather than as independent evidence.": [
                 ""
             ],
-            "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation with the Knapp-Hartung adjustment (test statistics are t, not z).": [
+            "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation with the modified Knapp-Hartung adjustment (test statistics are t, not z; residual variance factor truncated at 1).": [
                 ""
             ],
             "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation.": [
@@ -10114,6 +10285,9 @@
             "Understanding Bivariate and Proportional-Hazards SROC Models": [
                 ""
             ],
+            "Uninformative (leaves post-test odds unchanged)": [
+                ""
+            ],
             "Unique identifier for each patient": [
                 ""
             ],
@@ -10168,7 +10342,7 @@
             "Usage:": [
                 ""
             ],
-            "Use 'Custom time' with 'Custom Reference Date' or a time offset instead.": [
+            "Use 'Custom time' with 'Custom reference date' or a time offset instead.": [
                 ""
             ],
             "Use a group variable to compare biomarker-defined cohorts": [
@@ -10198,7 +10372,7 @@
             "Use this when you have one tumor burden number per patient: either a percent change from baseline you have already calculated (one row per patient), or a single measurement recorded at each visit (one row per patient per visit). It draws waterfall and spider plots, assigns each patient a best response from their largest shrinkage from baseline (with a time variable, up to the first progression), and reports ORR and DCR with exact binomial confidence intervals, group comparison, time to response and duration of response. When a time variable is supplied, progression is measured against the patient's smallest recorded burden (nadir), not against baseline. Categories are named CR, PR, SD and PD and the thresholds are adapted from RECIST v1.1, but this is NOT a RECIST v1.1 implementation: because it never sees individual lesions it cannot sum target lesions, detect a new lesion, or judge non-target progression, and it cannot apply the 4-week confirmation rule (a confirmation column only adds markers to the plot; to count confirmed responses, supply confirmed categories through the category override). If your data list each lesion separately, sum the target lesions per patient and visit first.": [
                 ""
             ],
-            "Uses adjusted profile maximum likelihood and is suitable for smaller study sets": [
+            "Uses adjusted profile maximum likelihood (can be sensitive to convergence in small or sparse high-accuracy study sets)": [
                 ""
             ],
             "Valid": [
@@ -10558,6 +10732,9 @@
             "Within-Case Variance (Sampling)": [
                 ""
             ],
+            "Within-compartment spread of absolute deviations is zero (distinct constant spreads across compartments), so the F-test is undefined.": [
+                ""
+            ],
             "Within-Group Agreement %": [
                 ""
             ],
@@ -10637,6 +10814,9 @@
                 ""
             ],
             "Zero-cell correction method": [
+                ""
+            ],
+            "Zero-duration follow-up": [
                 ""
             ],
             "τ²": [

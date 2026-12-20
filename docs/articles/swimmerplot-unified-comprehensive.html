@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/swimmerplot-unified-comprehensive.Rmd" class="external-link"><code>vignettes/swimmerplot-unified-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>swimmerplot-unified-comprehensive.Rmd</code></div>
@@ -113,9 +113,9 @@ patients. Times are in months from the start of treatment.</p>
 <p>The <strong>Swimmer Plot Analysis</strong> workbook in jamovi’s
 <strong>Open → Data Library → OncoPath</strong> has two saved setups.
 The first uses four milestone columns and observed follow-up. The second
-assigns event type and event time and selects <strong>Yes =
-event</strong> for the supplied synthetic Yes/No status. Open either
-analysis in the results panel to inspect its choices.</p>
+assigns event type and event time and selects <strong>Yes/TRUE = event,
+No/FALSE = censored</strong> for the supplied synthetic Yes/No status.
+Open either analysis in the results panel to inspect its choices.</p>
 </div>
 <div class="section level2">
 <h2 id="a-basic-swimmer-plot">A Basic Swimmer Plot<a class="anchor" aria-label="anchor" href="#a-basic-swimmer-plot"></a>
@@ -288,19 +288,24 @@ event-time columns as dates, using <code>dateFormat</code> (for example
 durations are shown in.</li>
 <li>
 <code>timeDisplay</code> switches between time from each patient’s
-own start (<code>"relative"</code>) and calendar time
-(<code>"absolute"</code>).</li>
+own start (<code>"relative"</code>) and the original axis
+(<code>"absolute"</code>, either calendar dates or raw numeric
+times).</li>
 <li>
 <code>referenceLines</code> adds the median duration, protocol times
 (3/6/9/12/18/24/36 months) or a custom time
 (<code>customReferenceTime</code>, or a calendar date in
 <code>customReferenceDate</code> for an absolute date axis).</li>
 <li>
-<code>sortVariable</code> (smallest value at the top) and
-<code>sortOrder</code> order the lanes; <code>laneWidth</code>,
+<code>sortVariable</code> (smallest value at the top) overrides
+<code>sortOrder</code> when set; <code>laneWidth</code>,
 <code>markerSize</code>, <code>plotTheme</code>,
 <code>colorPalette</code> and <code>showLegend</code> control the
 look.</li>
+<li>When all patients have the terminal event (zero censored), reverse
+Kaplan-Meier follow-up is undefined and potential study follow-up is not
+identifiable from event times alone; the output labels the value as
+<strong>median observed time to event</strong>.</li>
 <li>
 <code>showGlossary</code>, <code>showCopyReady</code> and
 <code>showAbout</code> add a glossary, paste-ready sentences and a

@@ -25,16 +25,16 @@ The following table provides a detailed mapping of the module's features, from t
 | Feature | YAML argument (`.a.yaml`) | UI label | Results section (`.r.yaml`) | R function (`.b.R`) |
 | --- | --- | --- | --- | --- |
 | **Data** | | | | |
-| Patient ID | `patientID` | Patient ID variable | all | `.validateData`, `.processData` |
-| Response value | `responseVar` | Response value (raw or percentage) | all | `.validateData`, `.processData` |
-| Time variable | `timeVar` | Time variable (required for raw input and spider plot) | `spiderplot`, `responseDurationTable`, `personTimeTable` | `.processData`, `.calculateTimeToEventMetrics` |
-| Group variable | `groupVar` | Group variable | `groupComparisonTable`, `groupComparisonTest`, plots | `.processData`, `.generateGroupComparison` |
-| Input type | `inputType` | Data input type | all | `.validateData`, `.processData` |
-| Unit of raw measurements (5 mm rule) | `measurementUnit` | Unit of raw measurements | categories, TTR/DoR | `.processData`, `.categorizeRECIST` |
-| Response category override | `responseCategoryVar` | Response category override (optional) | categories, rates, TTR/DoR | `.processData`, `.applyCategoryOverride`, `.calculateTimeToEventMetrics` |
+| Patient ID | `patientID` | Patient ID | all | `.validateData`, `.processData` |
+| Response value | `responseVar` | Response Measurement | all | `.validateData`, `.processData` |
+| Time variable | `timeVar` | Time Variable (if used) | `spiderplot`, `responseDurationTable`, `personTimeTable` | `.processData`, `.calculateTimeToEventMetrics` |
+| Group variable | `groupVar` | Group Variable | `groupComparisonTable`, `groupComparisonTest`, plots | `.processData`, `.generateGroupComparison` |
+| Input type | `inputType` | Input type | all | `.validateData`, `.processData` |
+| Unit of raw measurements (5 mm rule) | `measurementUnit` | Raw measurement unit | categories, TTR/DoR | `.processData`, `.categorizeRECIST` |
+| Response category override | `responseCategoryVar` | Category Override (optional) | categories, rates, TTR/DoR | `.processData`, `.applyCategoryOverride`, `.calculateTimeToEventMetrics` |
 | Confirmation markers (display only) | `confirmationVar` | Confirmation status (optional) | `waterfallplot` | `.attachAnnotations` |
-| Ongoing arrows | `ongoingVar` | On-Treatment / ongoing (optional) | `waterfallplot` | `.attachAnnotations` |
-| Annotation tracks | `annotationVars` | Annotation tracks (below the bars) | `waterfallplot` | `.annotationTrack` |
+| Ongoing arrows | `ongoingVar` | Ongoing Status (optional) | `waterfallplot` | `.attachAnnotations` |
+| Annotation tracks | `annotationVars` | Annotation Tracks | `waterfallplot` | `.annotationTrack` |
 | **Plotting** | | | | |
 | Sort by | `sortBy` | Sort by | `waterfallplot` | `.waterfallplot` |
 | Sort direction (conventional: worst on the left) | `sortDirection` | Sort direction | `waterfallplot` | `.waterfallplot` |
@@ -52,17 +52,30 @@ The following table provides a detailed mapping of the module's features, from t
 | Spider plot color by | `spiderColorBy` | Spider plot color by | `spiderplot` | `.spiderplot` |
 | Spider plot color scheme | `spiderColorScheme` | Spider plot color scheme | `spiderplot` | `.spiderplot`, `.generateGroupColors` |
 | Time unit (labels only) | `timeUnitLabel` | Time unit | `spiderplot`, `clinicalMetrics`, `responseDurationTable` | `.spiderplot`, `.generateTablesAndResults` |
+| Baseline reference line | `showBaseline` | Baseline line (Y = 0) | `waterfallplot` | `.addBaseline` |
+| Category labels above bars | `showCategoryLabels` | Category labels | `waterfallplot` | `.waterfallplot` |
+| Spider labels | `showSpiderLabels` | Patient labels | `spiderplot` | `.spiderplot` |
+| Random seed | `seed` | Random seed | `waterfallplot` (bootstrap CI) | `.waterfallplot` |
 | **Clinical metrics** | | | | |
-| Response categories table | — | Response Categories | `summaryTable` | `.calculateMetrics` |
+| Response categories table | — | Response Categories (threshold-based, not full RECIST v1.1) | `summaryTable` | `.calculateMetrics` |
 | Clinical response metrics table | — | Clinical Response Metrics | `clinicalMetrics` | `.calculateMetrics`, `.calculatePersonTimeMetrics` |
 | Additional confidence-interval table | `showConfidenceIntervals` | ORR/DCR confidence-interval table | `enhancedClinicalMetrics` | `.generateEnhancedClinicalMetrics` |
 | Time to response and duration of response | `showResponseDuration` | Time-to-response & duration of response (KM) | `responseDurationTable` | `.calculateTimeToEventMetrics` |
 | Person-time table (raw input with a time variable) | — | Person-Time Analysis | `personTimeTable` | `.calculatePersonTimeMetrics` |
+| **Reporting & Guidance** | | | | |
+| Copy-ready report | `generateCopyReadyReport` | Copy-ready report | `copyReadyReport` | `.generateReportsAndContent` |
+| Clinical significance | `showClinicalSignificance` | Clinical significance assessment | `clinicalSignificance`, `clinicalGlossary` | `.generateClinicalSignificance` |
+| Guided mode | `enableGuidedMode` | Guided mode | `guidedAnalysis` | `.generateGuidedAnalysis` |
+| Clinical summary | `showClinicalSummary` | Clinical summary | `clinicalSummary` | `.generateClinicalSummary` |
+| About analysis | `showAboutAnalysis` | About this analysis | `aboutAnalysis` | `.generateAboutAnalysis` |
+| Analysis explanations | `showExplanations` | Analysis explanations | `clinicalSummary`, `aboutAnalysis` | `.generateClinicalSummary`, `.generateAboutAnalysis` |
 | **Data export** | | | | |
 | Add response category to data | `addResponseCategory` | Response category column | `addResponseCategory` | `.generateReportsAndContent` |
 
 When the override is interpreted as per-visit, a recognized category controls classification at
 its visit. A supplied PD takes precedence when multiple categories are recorded at the same time.
-Measured progression is considered at visits without a recognized category. The same progression
-cutoff limits the waterfall bar and the longitudinal summaries. The numeric cutoff stays keyed to
-the original patient ID values, including large numeric identifiers.
+Measured progression is considered at visits without a recognized category. Visits coded `NE`
+(with or without a partial measurement) are excluded from nadir tracking, waterfall bars, DoR
+censoring, and person-time. In percentage mode with a time variable, duplicate `time = 0` rows
+are rejected and positive `time = 0` values are capped at the 100% baseline nadir. The numeric
+cutoff stays keyed to the original patient ID values, including large numeric identifiers.

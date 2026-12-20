@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/diagnosticmeta-comprehensive.Rmd" class="external-link"><code>vignettes/diagnosticmeta-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>diagnosticmeta-comprehensive.Rmd</code></div>
@@ -573,18 +573,18 @@ its own correction.</li>
 <h3 id="what-comes-back">What Comes Back<a class="anchor" aria-label="anchor" href="#what-comes-back"></a>
 </h3>
 <pre><code>bivariateresults
-                 parameter estimate ci_lower ci_upper
-        Pooled Sensitivity    81.67    76.63    85.83
-        Pooled Specificity    89.19    85.73    91.90
- Positive Likelihood Ratio     7.56     5.60    10.21
- Negative Likelihood Ratio     0.21     0.16     0.27
-     Diagnostic Odds Ratio    36.77    22.59    59.85
+                 parameter estimate ci_lower ci_upper p_value
+        Pooled Sensitivity    81.67    76.63    85.83  &lt;0.001
+        Pooled Specificity    89.19    85.73    91.90  &lt;0.001
+ Positive Likelihood Ratio     7.56     5.60    10.21      NA
+ Negative Likelihood Ratio     0.21     0.16     0.27      NA
+     Diagnostic Odds Ratio    36.77    22.59    59.85      NA
 
-hsrocresults (proportional-hazards SROC)
-                              parameter estimate std_error z_value p_value
-  Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  &lt;0.001
-         Between-study variance (tau^2)   0.0027    0.0018
-                                    AUC   0.918     0.014
+hsrocresults (proportional-hazards SROC, random-effects APMLE)
+                                               parameter estimate std_error z_value p_value
+                   Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  &lt;0.001
+                          Between-study variance (tau^2)   0.0027    0.0018
+ Area under the SROC curve (AUC = 1/(1 + theta))          0.918     0.014
 
 heterogeneity
      measure q_statistic df  p_value i_squared tau_squared
@@ -615,13 +615,19 @@ column naming a study-level characteristic. With
 <code>imaging_modality</code> the model estimates two contrasts (MRI and
 ultrasound against CT) for each of sensitivity and specificity, on the
 logit scale:</p>
-<pre><code>              parameter estimate    SE p_value
-Sensitivity   Intercept     1.62  0.32  &lt;0.001
-              MRI          -0.04  0.41   0.93
-              Ultrasound   -0.32  0.45   0.48
-Specificity   Intercept     2.54  0.32  &lt;0.001
-              MRI          -0.40  0.40   0.33
-              Ultrasound   -0.84  0.42   0.059</code></pre>
+<pre><code>    measure                  parameter estimate std_error ci_lower ci_upper z_value p_value
+Sensitivity                  Intercept     1.62      0.32     0.94     2.29    5.06  &lt;0.001
+Sensitivity       imaging_modality MRI    -0.04      0.41    -0.91     0.83   -0.09    0.93
+Sensitivity imaging_modality Ultrasound   -0.32      0.45    -1.26     0.63   -0.71    0.48
+Specificity                  Intercept     2.54      0.32     1.86     3.21    7.91  &lt;0.001
+Specificity       imaging_modality MRI    -0.40      0.40    -1.25     0.44   -1.01    0.33
+Specificity imaging_modality Ultrasound   -0.84      0.42    -1.74     0.05   -1.99    0.059</code></pre>
+<p><em>(Note: random-effects meta-regression uses modified Knapp-Hartung
+<code>test = "adhoc"</code> inference, so <code>z_value</code> is titled
+<strong>Test Statistic</strong> (t) and residual variance factors below
+1 are truncated at 1. On <code>diagnosticmeta_test_categorical</code>,
+both residual factors exceed 1, so these estimates match unmodified
+Knapp-Hartung identically.)</em></p>
 <p>No contrast reaches p &lt; 0.05. Twenty studies for two parameters is
 the minimum the Cochrane DTA Handbook suggests (about ten studies per
 covariate parameter), so treat a meta-regression of this size as
@@ -696,49 +702,60 @@ Test Meta-Analysis for Pathology</strong>
 <p><strong>Variable Assignment</strong>:</p>
 <ul>
 <li>
-<strong>Study Identifier</strong>: Select study name/ID
+<strong>Study Identifier (required)</strong>: Select study name/ID
 variable</li>
 <li>
-<strong>True Positives</strong>: Select TP column</li>
+<strong>True Positives (disease+, test+)</strong>: Select TP
+column</li>
 <li>
-<strong>False Positives</strong>: Select FP column</li>
+<strong>False Positives (disease-, test+)</strong>: Select FP
+column</li>
 <li>
-<strong>False Negatives</strong>: Select FN column<br>
-</li>
+<strong>False Negatives (disease+, test-)</strong>: Select FN
+column</li>
 <li>
-<strong>True Negatives</strong>: Select TN column</li>
+<strong>True Negatives (disease-, test-)</strong>: Select TN
+column</li>
 <li>
-<strong>Covariate</strong> (optional): Variable for
+<strong>Meta-Regression Covariate (optional)</strong>: Variable for
 meta-regression</li>
 </ul>
 </li>
 <li>
 <p><strong>Analysis Options</strong>:</p>
 <ul>
-<li>✅ <strong>Bivariate Random-Effects Model</strong>
-(recommended)</li>
-<li>✅ <strong>Proportional-Hazards SROC Analysis</strong>: Holling
-summary ROC model</li>
-<li>✅ <strong>Heterogeneity Assessment</strong>: Study variation
-evaluation</li>
+<li>✅ <strong>Bivariate random-effects model</strong> (enabled by
+default)</li>
 <li>
-<strong>Meta-Regression</strong>: Enable for covariate
-investigation</li>
+<strong>Proportional-hazards SROC model (Holling)</strong>: Separate
+random-effects APMLE summary ROC model</li>
 <li>
-<strong>Publication Bias</strong>: Deeks’ test of funnel-plot
-asymmetry</li>
+<strong>Heterogeneity assessment (study variability)</strong>: Q
+statistic, I-squared, and tau-squared</li>
+<li>
+<strong>Meta-regression (covariate effects)</strong>: Enable for
+covariate investigation</li>
+<li>
+<strong>Publication bias assessment (Deeks’ test)</strong>: Deeks’
+test of funnel-plot asymmetry</li>
+<li>
+<strong>Individual study results</strong>: Per-study sensitivity,
+specificity, and Wilson intervals</li>
 </ul>
 </li>
 <li>
 <p><strong>Visualization Options</strong>:</p>
 <ul>
-<li>✅ <strong>Forest Plot</strong>: Study-specific
-sensitivity/specificity</li>
-<li>✅ <strong>Summary ROC Plot</strong>: Observed sensitivity and
+<li>
+<strong>Forest plot (sensitivity &amp; specificity)</strong>:
+Study-specific sensitivity/specificity</li>
+<li>
+<strong>Summary ROC plot</strong>: Observed sensitivity and
 false-positive rate pairs, with bivariate summary overlays when
 estimable</li>
-<li>✅ <strong>Funnel Plot</strong>: Deeks’ small-study-effects plot,
-enabled with the corresponding test</li>
+<li>
+<strong>Funnel plot (publication bias)</strong>: Deeks’
+small-study-effects plot, enabled with the corresponding test</li>
 </ul>
 </li>
 </ol>

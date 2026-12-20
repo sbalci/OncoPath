@@ -88,12 +88,13 @@ judgment.
   in threshold and case mix. Predictive values use pooled point
   estimates at an assumed prevalence, without uncertainty propagation.
 
-Version 1.1.8 corrects visit handling in waterfall and swimmer plots,
-pooled IHC comparisons with incomplete regions, and diagnostic
-meta-analysis interpretation. Pathology Interrater Reliability now fills
-case-dependent tables when jamovi starts the analysis without data rows
-and requires a separate reference column. Re-run affected analyses in
-saved workbooks. See the [release
+Version 1.2.0 completes a critical pre-release audit across all five
+analyses (fixing statistical, logical, plotting, and clinical-reporting
+edge cases), adds the top-level variable selector layout and ribbon
+icon, expands `diagnosticmeta` likelihood-ratio guidance, switches
+meta-regression to modified Knapp-Hartung (`test = "adhoc"`), and
+updates all vignettes and Turkish translations. Re-run affected analyses
+in saved workbooks. See the [release
 notes](https://www.serdarbalci.com/OncoPath/news/index.html) for
 details.
 
@@ -271,7 +272,7 @@ If you use OncoPath in your research or publications, please cite:
   title  = {OncoPath: Oncology and Pathology Analyses for jamovi},
   author = {Serdar Balci},
   year   = {2026},
-  note   = {R package and jamovi module version 1.1.8},
+  note   = {R package and jamovi module version 1.2.0},
   url    = {https://www.serdarbalci.com/OncoPath/}
 }
 ```

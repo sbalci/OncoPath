@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/06-function-waterfall.Rmd" class="external-link"><code>vignettes/06-function-waterfall.Rmd</code></a></small>
       <div class="d-none name"><code>06-function-waterfall.Rmd</code></div>
@@ -125,6 +125,7 @@ grew, and the analysis warns when no value is below zero.</p>
 <span>  sortBy      <span class="op">=</span> <span class="st">"response"</span>,</span>
 <span></span>
 <span>  groupVar                 <span class="op">=</span> <span class="st">"Treatment"</span>,  <span class="co"># ORR/DCR by arm, with Fisher's exact test</span></span>
+<span>  colorBy                  <span class="op">=</span> <span class="st">"group"</span>,      <span class="co"># jamovi auto-switches this when Group Variable is set</span></span>
 <span>  showThresholds           <span class="op">=</span> <span class="cn">TRUE</span>,   <span class="co"># the -30% and +20% threshold lines</span></span>
 <span>  showMedian               <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  labelOutliers            <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -133,13 +134,13 @@ grew, and the analysis warns when no value is below zero.</p>
 <span>  showConfidenceIntervals  <span class="op">=</span> <span class="cn">TRUE</span>    <span class="co"># CIs on ORR and DCR</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="section level3">
-<h3 id="response-categories-thresholds-adapted-from-recist-v1-1">Response Categories (thresholds adapted from RECIST v1.1)<a class="anchor" aria-label="anchor" href="#response-categories-thresholds-adapted-from-recist-v1-1"></a>
+<h3 id="response-categories-threshold-based-not-full-recist-v1-1">Response Categories (threshold-based, not full RECIST v1.1)<a class="anchor" aria-label="anchor" href="#response-categories-threshold-based-not-full-recist-v1-1"></a>
 </h3>
 <pre><code> category n percent
-       CR 1    0.05
-       PR 6    0.30
-       SD 9    0.45
-       PD 4    0.20</code></pre>
+       CR 1    5.0%
+       PR 6   30.0%
+       SD 9   45.0%
+       PD 4   20.0%</code></pre>
 </div>
 <div class="section level3">
 <h3 id="clinical-metrics-with-uncertainty">Clinical Metrics, With Uncertainty<a class="anchor" aria-label="anchor" href="#clinical-metrics-with-uncertainty"></a>
@@ -236,7 +237,8 @@ time to first response describes the responders with an identifiable
 response time. Duration starts at that first qualifying response and
 ends at progression. Otherwise it is censored at the last adequate
 assessment. A supplied time-varying PD can mark progression at a visit.
-An NE visit with no measurement contributes no follow-up time. One
+An NE visit (with or without a partial measurement) is excluded from
+nadir tracking, waterfall bars, DoR censoring, and person-time. One
 static best-response category supplies no event time by itself. Deaths
 without recorded progression contribute only through the last adequate
 assessment. Trial endpoints that count death as an event require death
@@ -333,8 +335,9 @@ so on)</td>
 <tr class="even">
 <td><code>timeUnitLabel</code></td>
 <td><code>"generic"</code></td>
-<td>The unit of the time variable, used in labels and in
-time-to-response results</td>
+<td>The unit of the time variable, used in plot/metric labels and in the
+<code>responseDurationTable</code> and <code>personTimeTable</code>
+details/notes</td>
 </tr>
 <tr class="odd">
 <td><code>showClinicalSignificance</code></td>

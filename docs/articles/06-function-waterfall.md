@@ -51,6 +51,7 @@ when no value is below zero.
 `  sortBy      ``=`` ``"response"``,`\
 \
 `  groupVar                 ``=`` ``"Treatment"``,  ``# ORR/DCR by arm, with Fisher's exact test`\
+`  colorBy                  ``=`` ``"group"``,      ``# jamovi auto-switches this when Group Variable is set`\
 `  showThresholds           ``=`` ``TRUE``,   ``# the -30% and +20% threshold lines`\
 `  showMedian               ``=`` ``TRUE``,`\
 `  labelOutliers            ``=`` ``TRUE``,`\
@@ -59,13 +60,13 @@ when no value is below zero.
 `  showConfidenceIntervals  ``=`` ``TRUE``    ``# CIs on ORR and DCR`\
 `)`
 
-### Response Categories (thresholds adapted from RECIST v1.1)
+### Response Categories (threshold-based, not full RECIST v1.1)
 
      category n percent
-           CR 1    0.05
-           PR 6    0.30
-           SD 9    0.45
-           PD 4    0.20
+           CR 1    5.0%
+           PR 6   30.0%
+           SD 9   45.0%
+           PD 4   20.0%
 
 ### Clinical Metrics, With Uncertainty
 
@@ -165,14 +166,15 @@ response describes the responders with an identifiable response time.
 Duration starts at that first qualifying response and ends at
 progression. Otherwise it is censored at the last adequate assessment. A
 supplied time-varying PD can mark progression at a visit. An NE visit
-with no measurement contributes no follow-up time. One static
-best-response category supplies no event time by itself. Deaths without
-recorded progression contribute only through the last adequate
-assessment. Trial endpoints that count death as an event require death
-dates and protocol-defined censoring rules. “Not reached” means the
-estimated Kaplan–Meier curve does not reach 50% over observed follow-up.
-Missing scans and treatment discontinuation can violate the assumption
-of independent censoring.
+(with or without a partial measurement) is excluded from nadir tracking,
+waterfall bars, DoR censoring, and person-time. One static best-response
+category supplies no event time by itself. Deaths without recorded
+progression contribute only through the last adequate assessment. Trial
+endpoints that count death as an event require death dates and
+protocol-defined censoring rules. “Not reached” means the estimated
+Kaplan–Meier curve does not reach 50% over observed follow-up. Missing
+scans and treatment discontinuation can violate the assumption of
+independent censoring.
 
 DCR uses each patient’s best category and imposes no minimum duration of
 stable disease; it is not disease control at a fixed landmark. The
@@ -194,7 +196,7 @@ Several of these were undocumented until now.
 | `annotationVars` | — | Extra tracks drawn below the bars (mutation status, prior lines, and so on) |
 | `showResponseDuration` | `FALSE` | Time-to-response and duration-of-response; needs `timeVar` |
 | `showSpiderLabels` | `FALSE` | Patient ID on each spider line |
-| `timeUnitLabel` | `"generic"` | The unit of the time variable, used in labels and in time-to-response results |
+| `timeUnitLabel` | `"generic"` | The unit of the time variable, used in plot/metric labels and in the `responseDurationTable` and `personTimeTable` details/notes |
 | `showClinicalSignificance` | `FALSE` | A panel stating the range of ORR and DCR compatible with the data and a sample-size note, plus a glossary of terms |
 | `showConfidenceIntervals` | `TRUE` | Additional ORR/DCR interval table. Clinical Response Metrics retain their intervals. |
 | `generateCopyReadyReport` | `FALSE` | A paste-ready results paragraph |

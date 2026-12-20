@@ -43,8 +43,9 @@ months from the start of treatment.
 The **Swimmer Plot Analysis** workbook in jamovi’s **Open → Data Library
 → OncoPath** has two saved setups. The first uses four milestone columns
 and observed follow-up. The second assigns event type and event time and
-selects **Yes = event** for the supplied synthetic Yes/No status. Open
-either analysis in the results panel to inspect its choices.
+selects **Yes/TRUE = event, No/FALSE = censored** for the supplied
+synthetic Yes/No status. Open either analysis in the results panel to
+inspect its choices.
 
 ## A Basic Swimmer Plot
 
@@ -187,13 +188,18 @@ for illustration only (1 = died, 0 = alive at the data cutoff):
   columns as dates, using `dateFormat` (for example `"ymd"`); `timeUnit`
   then sets the unit the durations are shown in.
 - `timeDisplay` switches between time from each patient’s own start
-  (`"relative"`) and calendar time (`"absolute"`).
+  (`"relative"`) and the original axis (`"absolute"`, either calendar
+  dates or raw numeric times).
 - `referenceLines` adds the median duration, protocol times
   (3/6/9/12/18/24/36 months) or a custom time (`customReferenceTime`, or
   a calendar date in `customReferenceDate` for an absolute date axis).
-- `sortVariable` (smallest value at the top) and `sortOrder` order the
-  lanes; `laneWidth`, `markerSize`, `plotTheme`, `colorPalette` and
+- `sortVariable` (smallest value at the top) overrides `sortOrder` when
+  set; `laneWidth`, `markerSize`, `plotTheme`, `colorPalette` and
   `showLegend` control the look.
+- When all patients have the terminal event (zero censored), reverse
+  Kaplan-Meier follow-up is undefined and potential study follow-up is
+  not identifiable from event times alone; the output labels the value
+  as **median observed time to event**.
 - `showGlossary`, `showCopyReady` and `showAbout` add a glossary,
   paste-ready sentences and a description of the method;
   `exportTimeline` and `exportSummary` add exportable tables.

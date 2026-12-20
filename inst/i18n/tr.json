@@ -94,6 +94,9 @@
             "{scale} Krippendorff's alpha needs numeric categories; these categories are labels, so ordinal distances were used.": [
                 ""
             ],
+            "{scale} Krippendorff's alpha requires numeric categories with an ordering; these rating variables are unordered text categories, so nominal alpha is reported.": [
+                "{scale} Krippendorff alfası sıralı sayısal kategoriler gerektirir; bu değerlendirme değişkenleri sırasız metin kategorileridir, bu nedenle nominal alfa raporlanmaktadır."
+            ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
                 ""
             ],
@@ -283,14 +286,14 @@
             "%d patient(s) have a negative raw measurement, which is not a possible tumor size: %s. A negative baseline inverts the sign of the percent change, so a growing tumor would be reported as a response. These patients are reported as \"Unknown\" rather than guessed at. Check the measurement column for data-entry errors.": [
                 "%d hastada olası bir tümör boyutu olmayan negatif bir ham ölçüm var: %s. Negatif bir başlangıç değeri yüzde değişimin işaretini tersine çevirir, böylece büyüyen bir tümör yanıt olarak raporlanabilir. Bu hastalar tahmin edilmek yerine \"Bilinmeyen\" olarak raporlanır. Veri girişi hataları için ölçüm sütununu kontrol edin."
             ],
-            "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage mode, time = 0 is the baseline (0%% by definition); non-zero values at time = 0 are excluded from post-baseline best response but still anchor the progression nadir, which can trigger premature progression.": [
-                ""
+            "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage mode, time = 0 is the baseline (0%% by definition); non-zero values at time = 0 are excluded from post-baseline best response. Negative values can lower the progression nadir and trigger premature progression; positive values are capped at the 100%% baseline nadir.": [
+                "%d hastada zaman = 0 anında sıfır olmayan yüzde değişimi var (%s). Yüzde modunda zaman = 0 başlangıçtır (tanım gereği %%0); zaman = 0 anındaki sıfır olmayan değerler başlangıç sonrası en iyi yanıttan hariç tutulur. Negatif değerler progresyon nadirini düşürüp erken progresyonu tetikleyebilir; pozitif değerler %%100 başlangıç nadirinde sınırlandırılır."
             ],
             "%d patient(s) have a supplied category of NE or Unknown and are reported as not evaluable: %s.": [
                 "%d hastanın verilen kategorisi NE veya Bilinmiyor; bu hastalar değerlendirilemez olarak raporlandı: %s."
             ],
-            "%d patient(s) have an event recorded on an earlier episode and a censored status on a later episode. The status at the latest episode is used for reverse Kaplan-Meier follow-up and status arrows; verify that follow-up coding is terminal.": [
-                ""
+            "%d patient(s) have conflicting event and censored statuses at the same or earlier episode end time. The status at the latest episode is used for reverse Kaplan-Meier follow-up and status arrows (with event taking precedence at ties); verify that follow-up coding is terminal.": [
+                "%d hastada aynı veya daha önceki bölüm bitiş zamanında çelişkili olay ve sansür durumları var. Ters Kaplan-Meier izlem süresi ve durum okları için en son bölümdeki durum kullanılır (eşitlik durumunda olay önceliklidir); izlem kodlamasının sonlanım durumu olduğunu doğrulayın."
             ],
             "%d patient(s) have conflicting non-missing group values, so the group comparison was not run. Group comparisons require one fixed group per patient. Select a patient-level grouping variable or remove the grouping selection; episode-specific groups cannot define independent patient groups. The rest of the analysis is unaffected.": [
                 "%d hastanın birbiriyle çelişen, eksik olmayan grup değerleri var, bu yüzden grup karşılaştırması yapılmadı. Grup karşılaştırmaları her hasta için tek ve sabit bir grup gerektirir. Hasta düzeyinde bir gruplama değişkeni seçin ya da gruplama seçimini kaldırın; döneme göre değişen gruplar bağımsız hasta grupları tanımlayamaz. Analizin geri kalanı etkilenmez."
@@ -376,11 +379,23 @@
             "%s A new study is predicted to fall between %s%% and %s%% for sensitivity and between %s%% and %s%% for specificity.": [
                 "%s Yeni bir çalışmanın duyarlılığı için %%%s ile %%%s, özgüllüğü için %%%s ile %%%s arasında bir değer öngörülür."
             ],
+            "%s Fixed-effects pooling was used; between-study heterogeneity was not modeled and no prediction interval is reported.": [
+                "%s Sabit etkiler birleştirmesi kullanıldı; çalışmalar arası heterojenite modellenmedi ve öngörü aralığı raporlanmamaktadır."
+            ],
             "%s is the reference measurement and was also selected as a regional measurement; it is analyzed as the reference only.": [
                 "%s referans ölçümüdür ve ayrıca bölgesel ölçüm olarak da seçilmiştir; yalnızca referans olarak analiz edilir."
             ],
             "%s meta-regression on %d studies with a covariate contributing %d model parameter(s) (%d residual degrees of freedom). The usual recommendation is at least 10 studies per covariate, so estimates may be unstable and confidence intervals unreliable. Report this as exploratory only.": [
                 "%s meta-regresyonu %d çalışma ve %d model parametresi ekleyen bir ortak değişkenle hesaplandı (%d artık serbestlik derecesi). Genel öneri ortak değişken başına en az 10 çalışmadır; tahminler kararsız, güven aralıkları güvenilmez olabilir. Yalnızca keşifsel olarak raporlayın."
+            ],
+            "%s Most studies reported no false negatives and no false positives, so pooled sensitivity, specificity, and likelihood ratios are largely determined by the continuity correction.": [
+                "%s Çalışmaların çoğunda yanlış negatif ve yanlış pozitif bildirilmediğinden birleştirilmiş duyarlılık, özgüllük ve olasılık oranları büyük ölçüde süreklilik düzeltmesi tarafından belirlenmektedir."
+            ],
+            "%s Most studies reported no false negatives, so pooled sensitivity and negative LR are largely determined by the continuity correction.": [
+                "%s Çalışmaların çoğunda yanlış negatif bildirilmediğinden birleştirilmiş duyarlılık ve negatif LR büyük ölçüde süreklilik düzeltmesi tarafından belirlenmektedir."
+            ],
+            "%s Most studies reported no false positives, so pooled specificity and positive LR are largely determined by the continuity correction.": [
+                "%s Çalışmaların çoğunda yanlış pozitif bildirilmediğinden birleştirilmiş özgüllük ve pozitif LR büyük ölçüde süreklilik düzeltmesi tarafından belirlenmektedir."
             ],
             "%s Positive LR %s%s and negative LR %s%s.": [
                 "%s Pozitif OO %s%s ve negatif OO %s%s."
@@ -1282,8 +1297,8 @@
             "<strong>Fixed Effects:</strong> Assumes every study shares the exact same sensitivity and specificity (τ² = 0). Under this assumption, the SROC curve and prediction region are undefined, and confidence intervals are narrower by construction.": [
                 "<strong>Sabit etkiler:</strong> Tüm çalışmaların aynı duyarlılık ve özgüllüğü paylaştığını varsayar (τ² = 0). Bu varsayımda SROC eğrisi ve öngörü bölgesi tanımsızdır; güven aralıkları yapısal olarak daha dardır."
             ],
-            "<strong>Fixed Effects:</strong> Use when between-study heterogeneity is minimal or you want to assume all studies estimate the same underlying effect size.": [
-                "<strong>Sabit etkiler:</strong> Çalışmalar arası heterojenlik çok düşükse veya tüm çalışmaların aynı temel etkiyi tahmin ettiği varsayılacaksa kullanın."
+            "<strong>Fixed Effects:</strong> Use only when a common sensitivity and specificity are substantively justified across all studies, not merely because observed heterogeneity appears small.": [
+                "<strong>Sabit Etkiler:</strong> Yalnızca tüm çalışmalar arasında ortak bir duyarlılık ve özgüllük esas olarak gerekçelendirilebildiğinde kullanın; gözlenen heterojenite küçük göründüğü için tek başına kullanmayın."
             ],
             "<strong>Forest Plot:</strong> Displays individual study results for sensitivity and specificity with confidence intervals. Each study is represented by a point (estimate) with horizontal lines (confidence intervals).": [
                 "<strong>Orman grafiği:</strong> Duyarlılık ve özgüllük için çalışma sonuçlarını güven aralıklarıyla gösterir. Nokta tahmini, yatay çizgiler güven aralıklarını temsil eder."
@@ -1330,8 +1345,8 @@
             "<strong>I[[SUP2]] 25-50%:</strong> Moderate heterogeneity - investigate potential sources": [
                 "<strong>I[[SUP2]] 25-50%:</strong> Orta heterojenlik; olası kaynakları araştırın"
             ],
-            "<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - pooling questionable": [
-                "<strong>I[[SUP2]] 50-75%:</strong> Belirgin heterojenlik; birleştirme tartışmalıdır"
+            "<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - investigate sources via SROC and meta-regression rather than relying on the pooled point estimate alone": [
+                "<strong>I[[SUP2]] %%50-75:</strong> Önemli heterojenite - yalnızca birleştirilmiş nokta tahmine güvenmek yerine SROC ve meta-regresyon ile kaynakları araştırın"
             ],
             "<strong>Important:</strong> Sensitivity and specificity are test characteristics, but clinicians need predictive values that depend on disease prevalence in their population. See the <em>Predictive Values by Prevalence</em> table below for estimated PPV and NPV across typical prevalence settings based on the pooled accuracy of this meta-analysis.": [
                 "<strong>Önemli:</strong> Duyarlılık ve özgüllük test özellikleridir; klinisyenler ise kendi topluluklarındaki hastalık prevalansına bağlı öngörü değerlerine ihtiyaç duyar. Bu meta-analizin birleştirilmiş doğruluğuna dayanarak tipik prevalanslarda tahmin edilen PPV ve NPV için aşağıdaki <em>Prevalansa göre öngörü değerleri</em> tablosuna bakın."
@@ -1377,6 +1392,9 @@
             ],
             "<strong>Negative Likelihood Ratio:</strong> %s - Interpretation unstable (sensitivity ≈ 100%%).": [
                 "<strong>Negatif Olabilirlik Oranı:</strong> %s - Yorum kararsız (duyarlılık ≈ %%100)."
+            ],
+            "<strong>Negative Likelihood Ratio:</strong> %s - Largely set by the continuity correction (most studies report no false negatives); not graded.": [
+                "<strong>Negatif Olasılık Oranı:</strong> %s - Büyük ölçüde süreklilik düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış negatif yoktur); derecelendirilmedi."
             ],
             "<strong>Negative Likelihood Ratio:</strong> Not estimable with the current data. LR- is (1 - sensitivity) / specificity, so it needs a pooled specificity above zero and finite pooled estimates; here the pooled specificity is 0 or an estimate did not converge. Read the pooled specificity and its confidence interval in the summary above to see which.": [
                 "<strong>Negatif Olabilirlik Oranı:</strong> Mevcut verilerle tahmin edilemiyor. NOO = (1 - duyarlılık) / özgüllük formülüyle hesaplandığından, sıfırdan büyük havuzlanmış özgüllük ve sonlu havuzlanmış tahminler gerektirir; burada havuzlanmış özgüllük 0'dır veya bir tahmin yakınsamamıştır. Hangisinin geçerli olduğunu görmek için yukarıdaki özette havuzlanmış özgüllüğü ve güven aralığını inceleyin."
@@ -1438,6 +1456,9 @@
             "<strong>Positive Likelihood Ratio:</strong> %s - A positive test is less likely in disease than healthy (below chance; check column assignment)": [
                 ""
             ],
+            "<strong>Positive Likelihood Ratio:</strong> %s - Largely set by the continuity correction (most studies report no false positives); not graded.": [
+                "<strong>Pozitif Olasılık Oranı:</strong> %s - Büyük ölçüde süreklilik düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış pozitif yoktur); derecelendirilmedi."
+            ],
             "<strong>Positive Likelihood Ratio:</strong> Not estimable with the current data (specificity ≈ 100% or model unstable).": [
                 "<strong>Pozitif Olabilirlik Oranı:</strong> Mevcut verilerle tahmin edilemiyor (özgüllük ≈ %100 veya model kararsız)."
             ],
@@ -1486,6 +1507,9 @@
             "<strong>Screening Applications:</strong> Prioritize sensitivity; the level needed depends on prevalence and on the cost of a missed case, not on a fixed band": [
                 "<strong>Tarama uygulamaları:</strong> Duyarlılığa öncelik verin; gereken düzey sabit bir banda değil, prevalansa ve kaçırılan bir olgunun maliyetine bağlıdır"
             ],
+            "<strong>Sensitivity:</strong> %s%% - Largely set by the continuity correction (most studies report no false negatives)": [
+                "<strong>Duyarlılık:</strong> %%%s - Büyük ölçüde süreklilik düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış negatif yoktur)"
+            ],
             "<strong>Sensitivity:</strong> %s%% - The test correctly identifies %.0f out of 1,000 patients with disease": [
                 "<strong>Duyarlılık:</strong> %%%s - Test, hastalığı olan her 1.000 hastadan %.0f tanesini doğru tanımlar"
             ],
@@ -1506,6 +1530,9 @@
             ],
             "<strong>Specificity:</strong> %s%% - Fewer than 1 in 1,000 healthy individuals test positive": [
                 "<strong>Özgüllük:</strong> %%%s - Her 1.000 sağlıklı bireyden 1'inden azı pozitif sonuç verir"
+            ],
+            "<strong>Specificity:</strong> %s%% - Largely set by the continuity correction (most studies report no false positives)": [
+                "<strong>Özgüllük:</strong> %%%s - Büyük ölçüde süreklilik düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış pozitif yoktur)"
             ],
             "<strong>Specificity:</strong> %s%% - The test correctly identifies %.0f out of 1,000 healthy individuals": [
                 "<strong>Özgüllük:</strong> %%%s - Test, her 1.000 sağlıklı bireyden %.0f tanesini doğru tanımlar"
@@ -1585,8 +1612,8 @@
             "<strong>Use this plot to:</strong> Compare the studies' operating points, see the trade-off between sensitivity and specificity across them, and assess consistency across study populations and settings. The curve summarizes studies with unknown and differing positivity thresholds and carries no threshold values, so it does not identify a cut-off for a laboratory to adopt.": [
                 "<strong>Bu grafiği şu amaçlarla kullanın:</strong> Çalışmaların çalışma noktalarını karşılaştırmak, aralarında duyarlılık ile özgüllük arasındaki dengeyi görmek ve çalışma toplulukları ile ortamlar arasındaki tutarlılığı değerlendirmek. Eğri, pozitiflik eşikleri bilinmeyen ve farklı olan çalışmaları özetler ve eşik değeri taşımaz; bu nedenle bir laboratuvarın benimseyeceği bir kesim noktasını belirlemez."
             ],
-            "<strong>Use this when:</strong> Studies use the same diagnostic threshold": [
-                "<strong>Şu durumda kullanın:</strong> Çalışmalar aynı tanısal eşiği kullanıyorsa"
+            "<strong>Use this when:</strong> Pooling diagnostic accuracy studies with either a common or varying diagnostic threshold (read the SROC curve and prediction region when thresholds vary)": [
+                "<strong>Ne zaman kullanılır:</strong> Ortak veya değişken tanısal eşiğe sahip tanı doğruluğu çalışmalarını birleştirirken (eşikler değiştiğinde SROC eğrisini ve öngörü bölgesini okuyun)"
             ],
             "<strong>Variable Performance:</strong> high heterogeneity indicates that accuracy differed across the included populations and protocols": [
                 "<strong>Değişken performans:</strong> Yüksek heterojenlik, dahil edilen topluluk ve protokollerde doğruluğun farklı olduğunu gösterir"
@@ -1744,6 +1771,9 @@
             "A blank slope means that no level check was possible: fewer than 5 cases or 5 distinct levels, or both measurements with fewer than 5 distinct values (an ordinal score has no meaningful slope), or the same difference in every case.": [
                 "Boş bir eğim, düzey kontrolünün mümkün olmadığı anlamına gelir: 5'ten az olgu veya 5'ten az farklı düzey, ya da her iki ölçümde de 5'ten az farklı değer (sıralı bir skorun anlamlı bir eğimi yoktur), ya da her olguda aynı fark."
             ],
+            "A blank slope p-value with a reported slope indicates a deterministic (exact linear) relation with zero residual variance, so no standard error or p-value is computed.": [
+                "Raporlanan bir eğimle birlikte boş eğim p-değeri, sıfır artık varyansa sahip deterministik (tam doğrusal) bir ilişkiyi gösterir; bu nedenle standart hata veya p-değeri hesaplanmaz."
+            ],
             "A clinical summary could not be generated because no kappa result is available for these data.": [
                 ""
             ],
@@ -1825,8 +1855,11 @@
             "A systematic difference is present, and averaging more regions removes neither an offset nor a difference that changes with the level. Address the systematic difference first.": [
                 "Sistematik bir fark mevcuttur ve daha fazla bölgenin ortalamasını almak ne bir sapmayı ne de düzeye göre değişen bir farkı ortadan kaldırır. Önce sistematik farkı giderin."
             ],
-            "A systematic difference was neither ruled out nor shown: although the fitted difference between region '%s' and its comparison stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
-                ""
+            "A systematic difference was neither ruled out nor shown: although the fitted difference between region '%s' and the reference stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde %s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) olup %%%s sınırında kesin değildir."
+            ],
+            "A systematic difference was neither ruled out nor shown: although the fitted difference between regions '%s' and '%s' stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde %s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) olup %%%s sınırında kesin değildir."
             ],
             "A systematic difference was neither ruled out nor shown: although the fitted difference between the mean of all regions and the reference stays within ±%s at both ends (%s at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin.": [
                 ""
@@ -1837,17 +1870,41 @@
             "A systematic difference was neither ruled out nor shown: its percentage CI cannot be computed because the comparison mean cannot be distinguished from zero (estimate %s%%).": [
                 "Sistematik bir fark ne dışlandı ne de gösterildi: karşılaştırma ortalaması sıfırdan ayırt edilemediği için yüzde GA hesaplanamaz (tahmin %%%s)."
             ],
+            "A systematic difference was neither ruled out nor shown: region '%s' differs by an estimated %s%% of the comparison mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi karşılaştırma ortalamasından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s arası) ve çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
+            ],
             "A systematic difference was neither ruled out nor shown: region '%s' differs by an estimated %s%% of the comparison mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
                 "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi karşılaştırma ortalamasına göre tahminen %%%s farklıdır (%%90 GA %%%s ila %%%s); %%%s marjı içinde uyum için %%90 GA'nın tamamının bu marjın içinde olması gerekir."
+            ],
+            "A systematic difference was neither ruled out nor shown: regions '%s' and '%s' differ by an estimated %s%% of their mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri kendi ortalamalarından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s arası) ve çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
             ],
             "A systematic difference was neither ruled out nor shown: regions '%s' and '%s' differ by an estimated %s%% of their mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
                 "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri iki bölgenin ortalamasına göre tahminen %%%s farklıdır (%%90 GA %%%s ila %%%s); %%%s marjı içinde uyum için %%90 GA'nın tamamının bu marjın içinde olması gerekir."
             ],
-            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and its comparison changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
-                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile karşılaştırması arasındaki fark düzeye göre değişiyor; tahmini fark %s, iki ölçümün ortalaması %s olduğunda (%%90 GA %s ile %s), ve %s, %s'de (%%90 GA %s ile %s); ±%s sınırı içinde uyum için her iki GA'nın da sınır içinde olması gerekir."
+            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and the reference changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile %s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta olması gerekir."
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between region '%s' and the reference follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde %s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between regions '%s' and '%s' changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile %s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta olması gerekir."
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between regions '%s' and '%s' follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde %s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
             ],
             "A systematic difference was neither ruled out nor shown: the difference between the mean of all regions and the reference changes with the level, an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside it.": [
                 "Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması ile referans arasındaki fark düzeye göre değişiyor; tahmini fark %s, iki ölçümün ortalaması %s olduğunda (%%90 GA %s ile %s), ve %s, %s'de (%%90 GA %s ile %s); ±%s sınırı içinde uyum için her iki GA'nın da sınır içinde olması gerekir."
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference between the mean of all regions and the reference follows an exact linear relation with the level (%s at %s and %s at %s, no residual variance; margin ±%s).": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması ile referans arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde %s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+            ],
+            "A systematic difference was neither ruled out nor shown: the difference is an exact constant proportion of the comparison value across cases (estimate %s%%), so the Fieller percentage CI is degenerate.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: fark tüm olgularda karşılaştırma değerinin tam sabit bir oranıdır (tahmin %%%s), bu nedenle Fieller yüzde GA yozlaşmıştır."
+            ],
+            "A systematic difference was neither ruled out nor shown: the mean of all regions differs by an estimated %s%% of the reference mean (%s%% CI %s%% to %s%%), which straddles the %s%% margin after multiplicity adjustment.": [
+                "Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması referans ortalamasından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s arası) ve çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
             ],
             "A systematic difference was neither ruled out nor shown: the mean of all regions differs by an estimated %s%% of the reference mean (90%% CI %s%% to %s%%); agreement within the %s%% margin needs the whole 90%% CI inside it.": [
                 "Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması referans ortalamasına göre tahminen %%%s farklıdır (%%90 GA %%%s ila %%%s); %%%s marjı içinde uyum için %%90 GA'nın tamamının bu marjın içinde olması gerekir."
@@ -2701,9 +2758,6 @@
             "Categories": [
                 "Kategoriler"
             ],
-            "Categories are the final response categories (same as the Response Categories table). Person-time is follow-up to the last measured assessment. The DoR column is the Kaplan-Meier median duration of response within the category.": [
-                "Kategoriler nihai yanıt kategorileridir (Yanıt Kategorileri tablosuyla aynı). Kişi-zaman, son ölçülen değerlendirmeye kadar olan takiptir. DoR sütunu, kategori içindeki Kaplan-Meier medyan yanıt süresidir."
-            ],
             "Categories are thresholds applied to one tumor burden value per patient and visit (CR -100%, PR at least -30%, PD at least +20%).": [
                 "Kategoriler, hasta ve vizit başına tek bir tümör yükü değerine uygulanan eşiklerdir (CR -%100, PR en az -%30, PD en az +%20)."
             ],
@@ -2785,14 +2839,17 @@
             "Centimeters (cm)": [
                 "Santimetre (cm)"
             ],
-            "Change 'Time Input Type' from 'Date/time' to 'Raw values'": [
-                "'Zaman Giriş Türü'nü 'Tarih/saat'ten 'Ham değerler'e değiştirin"
+            "Change 'Time input type' from 'Date/time' to 'Raw values (numeric)'": [
+                "'Zaman giriş türü'nü 'Tarih/saat' seçeneğinden 'Ham değerler (sayısal)' seçeneğine değiştirin"
             ],
-            "Change 'Time Input Type' from 'Raw values' to 'Date/time'": [
-                "'Zaman Giriş Türü'nü 'Ham değerler'den 'Tarih/saat'e değiştirin"
+            "Change 'Time input type' from 'Raw values (numeric)' to 'Date/time'": [
+                "'Zaman giriş türü'nü 'Ham değerler (sayısal)' seçeneğinden 'Tarih/saat' seçeneğine değiştirin"
             ],
             "Change in Tumor Size (%)": [
                 "Tümör Boyutundaki Değişim (%)"
+            ],
+            "Changes linearly with the level (exact relation, no residual): %s at %s, %s at %s; inconclusive at the ±%s margin": [
+                "Düzeyle doğrusal değişir (tam ilişki, artık yok): %s düzeyinde %s, %s düzeyinde %s; ±%s sınırında kesin değil"
             ],
             "Changes with the level (the mean of the two measurements): %s at %s (90%% CI %s to %s), %s at %s (90%% CI %s to %s); inconclusive at the ±%s margin": [
                 "Düzeye göre değişir (iki ölçümün ortalaması): %s, %s'de (%%90 GA %s ile %s), %s, %s'de (%%90 GA %s ile %s); ±%s sınırında kararsız"
@@ -2827,7 +2884,7 @@
             "Choose a reader workflow.": [
                 "Bir değerlendirici iş akışı seçin."
             ],
-            "Choose Input Type": [
+            "Choose Input type": [
                 "Giriş Türünü Seçin"
             ],
             "Choose the censoring coding": [
@@ -2839,10 +2896,10 @@
             "Choose your data format: - Percentage Changes: Pre-calculated changes from baseline (-30 = 30 percent shrinkage) - Raw Measurements: Actual tumor sizes (requires Time Variable for baseline calculation) Most oncology studies use percentage changes. Use raw measurements only if you have actual tumor measurements and want automatic percentage calculation.": [
                 "Veri biçiminizi seçin: - Yüzde değişimleri: başlangıca göre önceden hesaplanmış değişimler (-30 = yüzde 30 küçülme) - Ham ölçümler: gerçek tümör boyutları (başlangıç hesabı için zaman değişkeni gerekir) Çoğu onkoloji çalışması yüzde değişimlerini kullanır. Ham ölçümleri yalnızca gerçek tümör ölçümleriniz varsa ve otomatik yüzde hesabı istiyorsanız kullanın."
             ],
-            "Choose your preferred 'Time Display' mode": [
+            "Choose your preferred 'Time display mode'": [
                 "Tercih ettiğiniz 'Zaman Gösterimi' modunu seçin"
             ],
-            "Choose your preferred 'Time Display' mode (Relative or Absolute)": [
+            "Choose your preferred 'Time display mode' (Relative or Absolute)": [
                 "Tercih ettiğiniz 'Zaman Gösterimi' modunu seçin (Göreceli veya Mutlak)"
             ],
             "CI Lower": [
@@ -3100,6 +3157,9 @@
             "Comparative method": [
                 "Karşılaştırmalı yöntem"
             ],
+            "Comparator": [
+                "Karşılaştırıcı"
+            ],
             "Compare triangle position to individual studies for consistency": [
                 "Tutarlılık için üçgenin konumunu çalışmalarla karşılaştırın"
             ],
@@ -3189,6 +3249,9 @@
             ],
             "Comprehensive analysis": [
                 "Kapsamlı Analiz"
+            ],
+            "Concordance Level": [
+                "Uyum Düzeyi"
             ],
             "Conditional CI Lower": [
                 "Koşullu GA Alt Sınırı"
@@ -3324,6 +3387,9 @@
             ],
             "Continuous biomarker values (percentages, scores or quantitative units).": [
                 "Sürekli biyobelirteç değerleri (yüzdeler, skorlar veya nicel birimler)."
+            ],
+            "Continuous percentage-margin bias testing was not applied because the measurements are ordinal or coarsely binned.": [
+                "Ölçümler sıralı veya kaba gruplanmış olduğundan sürekli yüzde-sınır yanlılık testi uygulanmadı."
             ],
             "Contribution to Total Variance": [
                 "Toplam Varyansa Katkı"
@@ -3856,9 +3922,6 @@
             "DONE": [
                 "TAMAM"
             ],
-            "DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
-                "DoR, ilk yanıttan nadire göre progresyona kadar ölçülür (tam yanıt sonrası yeniden ortaya çıkış progresyon olarak sayılır); halen yanıtta olan hastalar son ölçülen değerlendirmelerinde sansürlenir. Ölüm girdisi olmadığından progresyonsuz ölümler olay olarak sayılmaz, sansürlenir; bu nedenle DoR, standart progresyon veya ölüm tanımına göre daha uzun olabilir. Kaplan-Meier medyanı bu sansürlemeyi hesaba katar ve tercih edilen özettir."
-            ],
             "Draw a horizontal reference line at 0% change to mark the baseline.": [
                 "Başlangıcı işaretlemek için %0 değişimde yatay bir referans çizgisi çizin."
             ],
@@ -3876,6 +3939,9 @@
             ],
             "Duplicate case x reader x modality records; resolve them before analysis.": [
                 "Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce bunları giderin."
+            ],
+            "Duplicate milestone variable ignored": [
+                "Yinelenen dönüm noktası değişkeni atlandı"
             ],
             "Duration": [
                 "Süre"
@@ -4054,6 +4120,9 @@
             "Error processing core variables: {message}": [
                 "Temel değişkenler işlenirken hata: {message}"
             ],
+            "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each patient must have exactly one baseline row. Keep a single time = 0 value per patient.": [
+                "Hata: %d hastada birden fazla başlangıç (zaman = 0) satırı var: %s. Her hasta için yalnızca tek bir başlangıç satırı bulunmalıdır. Her hasta için tek bir zaman = 0 değeri bırakın."
+            ],
             "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each patient must have exactly one baseline; duplicate baselines multiply that patient's visit rows in the join and produce conflicting percent changes. Keep a single time = 0 measurement per patient.": [
                 "Hata: %d hastada birden fazla başlangıç (zaman = 0) satırı var: %s. Her hastanın tam olarak bir başlangıç değeri olmalıdır; yinelenen başlangıçlar birleştirmede o hastanın vizit satırlarını çoğaltır ve çelişkili yüzde değişimleri üretir. Hasta başına tek bir zaman = 0 ölçümü tutun."
             ],
@@ -4162,8 +4231,8 @@
             "Every regional measurement equalled its comparison in every case.": [
                 "Her bölgesel ölçüm, her vakada karşılaştırıldığı değere eşitti."
             ],
-            "Every response value is 0 or above. Read as percent changes, no tumor shrank, so no patient can be a complete or partial response. If 100 means no change (tumor size as a percent of baseline), subtract 100 from every value. If these are raw tumor sizes, set Data input type to Raw measurements with a time variable whose baseline is 0. If they are genuine percent changes, the categories stand.": [
-                "Tüm yanıt değerleri 0 veya üzerinde. Yüzde değişim olarak okunduğunda hiçbir tümör küçülmemiştir; bu nedenle hiçbir hasta tam veya kısmi yanıt olamaz. 100 değişim olmadığı anlamına geliyorsa (tümör boyutu başlangıcın yüzdesi olarak), her değerden 100 çıkarın. Bunlar ham tümör boyutlarıysa, Veri giriş türünü Ham ölçümler olarak ayarlayın ve başlangıcı 0 olan bir zaman değişkeni seçin. Gerçek yüzde değişimlerse kategoriler geçerlidir."
+            "Every response value is 0 or above. Read as percent changes, no tumor shrank, so no patient can be a complete or partial response. If 100 means no change (tumor size as a percent of baseline), subtract 100 from every value. If these are raw tumor sizes, set Input type to Raw measurements with a time variable whose baseline is 0. If they are genuine percent changes, the categories stand.": [
+                "Her yanıt değeri 0 veya üzerindedir. Yüzde değişim olarak okunduğunda hiçbir tümör küçülmemiştir; bu nedenle hiçbir hasta tam veya kısmi yanıt olamaz. 100 değeri değişim olmadığı anlamına geliyorsa (başlangıç yüzdesi olarak tümör boyutu) her değerden 100 çıkarın. Bunlar ham tümör boyutlarıysa Giriş türünü Ham ölçümler olarak ayarlayın ve başlangıcı 0 olan bir zaman değişkeni seçin. Gerçek yüzde değişimlerse kategoriler geçerlidir."
             ],
             "Every response value lies between -1 and 1. Percent change must be entered as -35 for a 35% decrease; these look like proportions (for example from a spreadsheet percent format), which makes every patient stable disease. Multiply the values by 100.": [
                 "Tüm yanıt değerleri -1 ile 1 arasındadır. Yüzde değişim, %35 azalma için -35 olarak girilmelidir; bu değerler oran gibi görünmektedir (örneğin bir elektronik tablo yüzde formatından) ve bu durum her hastayı kararlı hastalık olarak sınıflandırır. Değerleri 100 ile çarpın."
@@ -4324,14 +4393,17 @@
             "Fill them in and the waterfall plot will appear.": [
                 "Seçimleri tamamladığınızda şelale grafiği görünecektir."
             ],
-            "Fill them in under Core Data Variables and the plot will appear.": [
-                "Bunları Temel Veri Değişkenleri bölümünde doldurduğunuzda grafik görünecektir."
+            "Fill them in at the top of the panel and the plot will appear.": [
+                "Bunları panelin üst kısmında doldurduğunuzda grafik görünecektir."
             ],
             "Findings may not generalise to other biomarkers or tissue types.": [
                 "Bulgular diğer biyobelirteçlere veya doku tiplerine genellenemeyebilir."
             ],
             "First positive": [
                 ""
+            ],
+            "First rater against the comparator": [
+                "Karşılaştırıcıya göre ilk değerlendirici"
             ],
             "First rater against the reference standard": [
                 ""
@@ -4425,6 +4497,15 @@
             ],
             "For date/time data, ensure correct format is selected": [
                 "Tarih/saat verileri için doğru formatın seçildiğinden emin olun"
+            ],
+            "For logit false-positive rate (tau-squared = %.3f), the interval is wide mainly because the estimated between-study variance is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
+                "Logit yanlış pozitif oranı (tau-kare = %.3f) için aralık esas olarak tahmini çalışmalar arası varyansın birleştirilmiş ortalamanın kendi belirsizliğinden küçük olması nedeniyle geniştir (yalnızca %d çalışma); daha fazla çalışma aralığı daraltacaktır."
+            ],
+            "For logit sensitivity (tau-squared = %.3f), the interval is wide mainly because the estimated between-study variance is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
+                "Logit duyarlılık (tau-kare = %.3f) için aralık esas olarak tahmini çalışmalar arası varyansın birleştirilmiş ortalamanın kendi belirsizliğinden küçük olması nedeniyle geniştir (yalnızca %d çalışma); daha fazla çalışma aralığı daraltacaktır."
+            ],
+            "For numeric cutoff workflows, the nondiagnostic code must be a single finite number (got '{level}').": [
+                "Sayısal eşik iş akışlarında tanısal olmayan kod tek bir sonlu sayı olmalıdır ('{level}' alındı)."
             ],
             "For patients with more than one different response recorded, best response was the best category recorded up to and including the first progression; those responses were not confirmed and no minimum duration was required for stable disease.": [
                 "Birden fazla farklı yanıtı kayıtlı olan hastalarda en iyi yanıt, ilk progresyon dahil o ana kadar kaydedilen en iyi kategoriydi; bu yanıtlar doğrulanmadı ve stabil hastalık için en kısa süre koşulu aranmadı."
@@ -4566,6 +4647,9 @@
             ],
             "Group comparison tests need at least two groups, each with at least one evaluable patient.": [
                 "Grup karşılaştırma testleri, her birinde en az bir değerlendirilebilir hasta bulunan en az iki grup gerektirir."
+            ],
+            "Group kappa values in this table use unweighted Cohen's (2 raters) or Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
+                "Bu tablodaki grup kappa değerleri, seçilen ağırlıklandırma, Conger veya Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen (2 değerlendirici) veya Fleiss (3+ değerlendirici) kappasını kullanır."
             ],
             "Group Variable": [
                 "Grup Değişkeni"
@@ -4714,8 +4798,8 @@
             "Highly consistent diagnostic style": [
                 ""
             ],
-            "Holling proportional-hazards SROC model fitted with adjusted profile maximum likelihood. The p-value for theta tests H0: theta = 1 (accuracy no better than chance); theta < 1 indicates discrimination and theta near 0 a near-perfect test (AUC = 1/(1 + theta)). No p-value is shown for the between-study variance: a Wald test of a variance against zero is invalid at the boundary of its parameter space.": [
-                "Düzeltilmiş profil maksimum olabilirlik ile uyarlanan Holling orantılı tehlikeler SROC modeli. Teta için p-değeri H0: teta = 1 (şanstann daha iyi olmayan doğruluk) hipotezini test eder; teta < 1 ayırt ediciliği ve 0'a yakın teta neredeyse mükemmel bir testi gösterir (EAA = 1/(1 + teta)). Çalışmalar arası varyans için p-değeri gösterilmemiştir: parametre uzayının sınırında bir varyansın sıfıra karşı Wald testi geçersizdir."
+            "Holling proportional-hazards SROC model fitted with adjusted profile maximum likelihood (always random-effects APMLE, independent of the Estimation method and Confidence level options). It reports global AUC = 1/(1 + theta) extrapolated over FPR 0 to 1, unlike the bivariate SROC curve which is restricted to the observed FPR range. The p-value for theta tests H0: theta = 1 (accuracy no better than chance); theta < 1 indicates discrimination and theta near 0 a near-perfect test. No p-value is shown for the between-study variance: a Wald test of a variance against zero is invalid at the boundary of its parameter space.": [
+                "Holling orantılı tehlikeler SROC modeli düzeltilmiş profil maksimum olabilirliği ile uyumlandı (Tahmin yöntemi ve Güven düzeyi seçeneklerinden bağımsız olarak her zaman rastgele etkiler APMLE). Gözlenen FPR aralığıyla sınırlı olan iki değişkenli SROC eğrisinin aksine FPR 0 ile 1 arasında dışsallaştırılmış küresel AUC = 1/(1 + theta) değerini raporlar. Theta için p-değeri H0: theta = 1 hipotezini test eder (şans düzeyinden iyi olmayan doğruluk); theta < 1 ayırt ediciliği ve 0'a yakın theta mükemmele yakın testi gösterir. Çalışmalar arası varyans için p-değeri gösterilmez: bir varyansın sıfıra karşı Wald testi parametre uzayının sınırında geçersizdir."
             ],
             "Horizontal bars representing individual patient treatment courses": [
                 "Bireysel hasta tedavi süreçlerini temsil eden yatay çubuklar"
@@ -4792,8 +4876,8 @@
             "If no other explanation fits, pooled estimates may be overoptimistic": [
                 "Başka açıklama bulunamazsa birleştirilmiş tahminler fazla iyimser olabilir"
             ],
-            "Ignores censoring; n=%d with duration data": [
-                "Sansürlemeyi yok sayar; n=%d süre verisi olan"
+            "Ignores censoring; %s; n=%d with duration data": [
+                "Sansürlemeyi yok sayar; %s; süre verisi olan n=%d"
             ],
             "Ignores systematic offset; compare with absolute agreement above": [
                 "Sistematik sapmayı yok sayar; yukarıdaki mutlak uyum ile karşılaştırın"
@@ -5101,11 +5185,20 @@
             "Kappa Statistics": [
                 ""
             ],
+            "Kappa vs Comparator": [
+                "Karşılaştırıcıya Göre Kappa"
+            ],
             "Kappa vs Gold Standard": [
                 ""
             ],
             "Kappa vs Reference": [
                 ""
+            ],
+            "Kappa vs reference in this table uses unweighted Cohen's kappa regardless of the weighting, Conger, or Krippendorff options selected for the primary table.": [
+                "Bu tablodaki referansa göre kappa, birincil tablo için seçilen ağırlıklandırma, Conger veya Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen kappasını kullanır."
+            ],
+            "Kappa vs reference uses unweighted Cohen's kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
+                "Referansa göre kappa, seçilen ağırlıklandırma, Conger veya Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen kappasını kullanır."
             ],
             "Keep 'RECIST thresholds' on to see the -30% and +20% lines on the plots": [
                 "Grafiklerde -%30 ve +%20 çizgilerini görmek için 'RECIST eşikleri'ni açık tutun"
@@ -5470,20 +5563,23 @@
             "Median not reached (only %d of %d responders progressed); %s": [
                 "Medyana ulaşılamadı (yalnızca %d / %d yanıt veren hastada progresyon gelişti); %s"
             ],
-            "median observed follow-up duration": [
-                "medyan gözlenen takip süresi"
+            "median observed duration (censoring coding not chosen; censoring not accounted for)": [
+                "ortanca gözlenen süre (sansür kodlaması seçilmedi; sansürleme hesaba katılmadı)"
             ],
-            "median observed follow-up duration (censoring coding not chosen)": [
-                "medyan gözlenen takip süresi (sansürleme kodlaması seçilmedi)"
+            "median observed duration (censoring not accounted for)": [
+                "ortanca gözlenen süre (sansürleme hesaba katılmadı)"
             ],
-            "median observed follow-up duration (censoring variable not readable with this coding)": [
-                "medyan gözlenen takip süresi (sansür değişkeni bu kodlamayla okunamıyor)"
+            "median observed duration (censoring variable not readable with this coding; censoring not accounted for)": [
+                "ortanca gözlenen süre (sansür değişkeni bu kodlamayla okunamadı; sansürleme hesaba katılmadı)"
             ],
             "Median observed time (reverse Kaplan-Meier not estimable)": [
                 ""
             ],
             "median observed time (the reverse Kaplan-Meier median follow-up could not be estimated, so this is not the length of follow-up)": [
                 "gözlenen medyan süre (ters Kaplan-Meier medyan izlem süresi tahmin edilemedi; bu nedenle bu değer izlem süresi değildir)"
+            ],
+            "median observed time to event (all patients had the event; reverse Kaplan-Meier follow-up is undefined)": [
+                "ortanca gözlenen olaya kadar geçen süre (tüm hastalarda olay görüldü; ters Kaplan-Meier izlemi tanımlı değil)"
             ],
             "Median per-case CV (%)": [
                 "Vaka başına medyan CV (%)"
@@ -5506,8 +5602,8 @@
             "Median: %.1f%%": [
                 "Medyan: %%%.1f"
             ],
-            "Median/Protocol reference lines measure a duration from each patient's own start, so they cannot be placed on an absolute axis where patients begin at different points.": [
-                "Medyan/protokol referans çizgileri her hastanın kendi başlangıcından itibaren süreyi ölçer; hastalar farklı zamanlarda başladığında mutlak eksene yerleştirilemez."
+            "Median/Protocol reference lines measure a duration from each patient's own start, so they cannot be placed on an absolute axis whose origin is not shared at zero.": [
+                "Ortanca/Protokol referans çizgileri her hastanın kendi başlangıcından itibaren bir süreyi ölçer; başlangıç noktası sıfırda ortak olmayan mutlak bir eksene yerleştirilemez."
             ],
             "Meets the conventional 0.80 reliability threshold": [
                 "Geleneksel 0.80 güvenilirlik eşiğini karşılıyor"
@@ -5713,6 +5809,9 @@
             "Milestone slot(s) %s share a name, so each is labeled with the variable it came from to keep them apart in the summary.": [
                 "%s dönüm noktası alan(lar)ı aynı adı paylaşır; özette ayırt etmek için her biri kaynak değişkenle etiketlenir."
             ],
+            "Milestone slot(s) %s use a variable already assigned to an earlier milestone slot and were skipped to avoid double-counting.": [
+                "%s numaralı dönüm noktası yuvası/yuvaları daha önceki bir yuvaya zaten atanmış bir değişkeni kullanıyor ve çift sayımı önlemek için atlandı."
+            ],
             "Milestone slots not shown": [
                 "Gösterilmeyen dönüm noktası alanları"
             ],
@@ -5742,6 +5841,12 @@
             ],
             "Minimal disagreement": [
                 ""
+            ],
+            "Minimal evidence against disease": [
+                "Hastalık aleyhine minimal kanıt"
+            ],
+            "Minimal evidence for disease": [
+                "Hastalık lehine minimal kanıt"
             ],
             "Minimum 3 studies with 2[[TIMES]]2 diagnostic data": [
                 "2[[TIMES]]2 tanısal verili en az 3 çalışma"
@@ -5805,6 +5910,9 @@
             ],
             "Model Choice: Random vs Fixed Effects": [
                 "Model seçimi: rastgele ve sabit etkiler"
+            ],
+            "Models threshold variation across studies through the correlation between sensitivity and specificity (equivalent to Rutter-Gatsonis HSROC; Harbord et al. 2007)": [
+                "Duyarlılık ve özgüllük arasındaki korelasyon aracılığıyla çalışmalar arası eşik değişimini modeller (Rutter-Gatsonis HSROC ile eşdeğerdir; Harbord ve ark. 2007)"
             ],
             "Moderate": [
                 "Orta"
@@ -6124,6 +6232,12 @@
             "No patient had a CR, PR, SD or PD response, so objective response and disease control rates were not calculated.": [
                 "Hiçbir hastada CR, PR, SD veya PD yanıtı yoktu; bu yüzden objektif yanıt ve hastalık kontrol oranları hesaplanmadı."
             ],
+            "No patient had a recorded censoring/event status at the latest episode, so reverse Kaplan-Meier follow-up could not be estimated.": [
+                "En son bölümde hiçbir hastada kayıtlı sansür/olay durumu olmadığından ters Kaplan-Meier izlemi tahmin edilemedi."
+            ],
+            "No patient had a recorded censoring/event status at the latest episode.": [
+                "En son bölümde hiçbir hastada kayıtlı sansür/olay durumu yoktu."
+            ],
             "No patient has a CR, PR, SD or PD response, so there is no assessed response to base Objective Response Rate and Disease Control Rate on, and both are omitted rather than reported as 0%.": [
                 "Hiçbir hastada CR, PR, SD veya PD yanıtı yok; bu yüzden Objektif Yanıt Oranı ve Hastalık Kontrol Oranı için dayanak olacak değerlendirilmiş bir yanıt yok ve ikisi de %0 olarak bildirilmek yerine çıkarıldı."
             ],
@@ -6133,11 +6247,11 @@
             "No patient reached a response (PR or better, <= -30%) after baseline, so time to response and duration of response are not estimable.": [
                 "Başlangıçtan sonra hiçbir hasta yanıta ulaşmadı (PR veya daha iyisi, <= -%30), bu nedenle yanıta kadar geçen süre ve yanıt süresi tahmin edilemez."
             ],
-            "No patient was censored, so the reversed curve has no events and never reaches 50%. Every patient was observed to the terminal outcome, so the observed times are the complete follow-up.": [
-                "Hiçbir hasta sansürlenmediğinden ters eğride olay yoktur ve eğri %50'ye ulaşmaz. Her hasta sonlanıma kadar gözlendiği için gözlenen süreler tam izlemi oluşturur."
+            "No patient was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Because every patient reached the terminal outcome, potential study follow-up is not identifiable from event times alone; the value shown is the median observed time to event.": [
+                "Hiçbir hasta sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve %%50'ye ulaşmaz. Her hasta sonlanım noktasına ulaştığı için olası çalışma izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen değer ortanca gözlenen olaya kadar geçen süredir."
             ],
-            "No patient with a recorded censoring status was censored, so the reversed curve has no events and never reaches 50%. The observed median shown covers every patient, including those with no recorded status.": [
-                "Kayıtlı sansür durumu olan hastaların hiçbiri sansürlenmedi; bu yüzden ters eğride olay yok ve eğri hiçbir zaman %50'ye inmiyor. Gösterilen gözlenen medyan, kayıtlı durumu olmayanlar dahil tüm hastaları kapsar."
+            "No patient with a recorded censoring status was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Potential study follow-up is not identifiable from event times alone; the observed median shown covers every patient, including those with no recorded status.": [
+                "Kayıtlı sansür durumu olan hiçbir hasta sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve %%50'ye ulaşmaz. Olası çalışma izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen gözlenen ortanca, kayıtlı durumu olmayanlar dahil tüm hastaları kapsar."
             ],
             "No patients with valid response data found.": [
                 "Geçerli yanıt verisine sahip hasta bulunamadı."
@@ -6202,8 +6316,8 @@
             "No statistically significant difference in response rates was detected; this does not establish that the rates are equal, as the test may lack power": [
                 "Yanıt oranlarında istatistiksel olarak anlamlı bir fark tespit edilmedi; test yeterli güçten yoksun olabileceğinden bu durum oranların eşit olduğunu kanıtlamaz"
             ],
-            "no subject was censored, so the reversed curve has no events and never reaches 50%. Every subject was observed to the terminal outcome, so the observed times ARE the complete follow-up": [
-                ""
+            "no subject was censored, so the reversed Kaplan-Meier curve has no events and never reaches 50%. Because every subject reached the terminal outcome, potential study follow-up is not identifiable from event times alone; the value shown is the median observed time to event": [
+                "hiçbir denek sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve %%50'ye ulaşmaz. Her denek sonlanım noktasına ulaştığı için olası çalışma izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen değer ortanca gözlenen olaya kadar geçen süredir"
             ],
             "No summary point or SROC curve: the bivariate model could not be fitted. Only the individual studies are shown.": [
                 "Özet nokta veya SROC eğrisi yok: iki değişkenli model uydurulamadı. Yalnızca bireysel çalışmalar gösterilmektedir."
@@ -6340,6 +6454,9 @@
             "Not estimable - see note": [
                 "Tahmin edilemiyor - nota bakınız"
             ],
+            "Not estimable (< 2 overlapping cases)": [
+                "Tahmin edilemiyor (< 2 örtüşen olgu)"
+            ],
             "not estimable (a zero cell)": [
                 "tahmin edilemez (sıfır hücre)"
             ],
@@ -6375,6 +6492,9 @@
             ],
             "Not graded:": [
                 "Derecelendirilmedi:"
+            ],
+            "Not graded: continuous percentage-margin bias testing was not applied because the measurements are ordinal or coarsely binned. Use weighted kappa or category agreement instead.": [
+                "Derecelendirilmedi: ölçümler sıralı veya kaba gruplanmış olduğundan sürekli yüzde-sınır yanlılık testi uygulanmadı. Bunun yerine ağırlıklı kappa veya kategori uyumunu kullanın."
             ],
             "Not graded: ordinal or binned values": [
                 "Derecelendirilmedi: sıralı ya da kaba aralıklı değerler"
@@ -6414,6 +6534,12 @@
             ],
             "Note": [
                 "Not"
+            ],
+            "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
+                "Not: logit yanlış pozitif oranı için tau-kare (%.3f), birleştirilmiş ortalamanın varyansını aşmaktadır."
+            ],
+            "Note: for logit sensitivity, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
+                "Not: logit duyarlılık için tau-kare (%.3f), birleştirilmiş ortalamanın varyansını aşmaktadır."
             ],
             "Note: Stratified sampling was reported. This analysis applies NO design-based adjustment: all estimates treat the measurements as a simple sample, so stratification effects (if any) remain in the results.": [
                 "Not: Tabakalı örnekleme bildirildi. Bu analiz tasarıma dayalı HİÇBİR ayarlama uygulamaz: tüm tahminler ölçümleri basit bir örneklem olarak ele alır, bu nedenle tabakalama etkileri (varsa) sonuçlarda kalır."
@@ -6829,6 +6955,9 @@
             "Pairwise available-case analysis used every case rated by both members of a pair. Pair-specific sample sizes: {counts}.": [
                 "İkili kullanılabilir olgu analizi, çiftin her iki üyesinin de puanladığı tüm olguları kullandı. Çifte özgü örneklem büyüklükleri: {counts}."
             ],
+            "pairwise coefficient for this rater pair only; see table for all pairs.": [
+                "yalnızca bu değerlendirici çifti için ikili katsayı; tüm çiftler için tabloya bakın."
+            ],
             "Pairwise Cohen's Kappa (2 raters)": [
                 ""
             ],
@@ -6916,8 +7045,8 @@
             "Patient Timeline Visualization": [
                 "Hasta Zaman Çizelgesi Görselleştirmesi"
             ],
-            "Patient timelines were analyzed using swimmer plots to visualize treatment courses and clinical outcomes. The study included %s with a %s of %s; observed durations ranged from %.1f to %.1f %s. Total person-time was %.1f %s.": [
-                "Hasta zaman çizelgeleri tedavi süreçlerini ve klinik sonuçları görselleştirmek için yüzücü grafikleriyle analiz edildi. Çalışma %s içeriyordu; %s değeri %s idi. Gözlenen süreler %.1f ile %.1f %s arasında değişti. Toplam kişi-zaman %.1f %s idi."
+            "Patient timelines were analyzed using swimmer plots to visualize treatment courses and clinical outcomes. The study included %s with a %s of %s; observed durations ranged from %.1f to %.1f %s.": [
+                "Hasta zaman çizelgeleri tedavi süreçlerini ve klinik sonuçları görselleştirmek için swimmer grafikleri kullanılarak analiz edildi. Çalışmaya %s dahil edildi; %s %s idi; gözlenen süreler %.1f ile %.1f %s arasında değişti."
             ],
             "Patient/Cluster ID (optional)": [
                 "Hasta/Küme Kimliği (isteğe bağlı)"
@@ -6928,8 +7057,8 @@
             "Patients": [
                 "Hastalar"
             ],
-            "Patients are ordered by the Sort Variable '%s'. The Sort Order setting is not applied while a Sort Variable is selected; clear it to sort by duration, patient ID or response.": [
-                "Hastalar '%s' sıralama değişkenine göre sıralanır. Sıralama değişkeni seçiliyken sıralama düzeni ayarı uygulanmaz; süre, hasta kimliği veya yanıta göre sıralamak için değişkeni temizleyin."
+            "Patients are ordered by 'Sort by Variable (optional)' ('%s'). The 'Sort order' setting is not applied while a sort variable is selected; clear it to sort by duration, patient ID or response.": [
+                "Hastalar 'Sıralama Değişkeni (isteğe bağlı)' ('%s') ile sıralanmıştır. Bir sıralama değişkeni seçiliyken 'Sıralama düzeni' ayarı uygulanmaz; süreye, hasta kimliğine veya yanıta göre sıralamak için bu değişkeni temizleyin."
             ],
             "Patients excluded": [
                 "Hariç tutulan hastalar"
@@ -7063,11 +7192,11 @@
             "Person-Time:": [
                 "Kişi-Zamanı:"
             ],
-            "Plain median of the observed durations, because no patient was censored.": [
-                "Gözlenen sürelerin düz medyanı, çünkü hiçbir hasta sansürlenmedi."
-            ],
             "Plain median of the observed durations, because the reverse Kaplan-Meier estimate was not available. Read it as the median time to event-or-censoring, not as the length of follow-up.": [
                 "Ters Kaplan-Meier tahmini elde edilemediğinden gözlenen sürelerin basit medyanıdır. İzlem uzunluğu olarak değil, olaya veya sansürlenmeye kadar medyan süre olarak okuyun."
+            ],
+            "Plain median of the observed times to event, because no patient was censored.": [
+                "Hiçbir hasta sansürlenmediği için gözlenen olaya kadar geçen sürelerin düz ortancası."
             ],
             "Plain-language summary": [
                 "Sade dilde özet"
@@ -7123,8 +7252,8 @@
             "Pooled estimate": [
                 "Havuzlanmış tahmin"
             ],
-            "Pooled from %d studies comprising %s participants (%s with the target condition, %s without). Intervals are %d%% confidence intervals; sensitivity and specificity are percentages, the likelihood ratios and the diagnostic odds ratio are ratios.": [
-                "%d çalışmadaki %s katılımcıdan birleştirildi (%s hedef durumlu, %s hedef durumsuz). Aralıklar %%%d güven aralıklarıdır; duyarlılık ve özgüllük yüzde, olabilirlik oranları ve tanısal odds oranı ise oran olarak verilir."
+            "Pooled from %d studies comprising %s participants (%s with the target condition, %s without). Intervals are %d%% confidence intervals.": [
+                "%d çalışmadan toplam %s katılımcı (%s hedef durumlu, %s hedef durumsuz) birleştirildi. Aralıklar %%%d güven aralıklarıdır."
             ],
             "Pooled read proportions on the complete matched grid equal the mean of fixed-reader proportions because every selected reader contributes to every included case. Per-reader available-case summaries above may use different cases. Bootstrap intervals preserve case/patient dependence; individual reads are not independent sampling units.": [
                 ""
@@ -7257,9 +7386,6 @@
             ],
             "Predominant Training": [
                 ""
-            ],
-            "Preferred for meta-analyses with <em>homogeneous thresholds</em>": [
-                "<em>Homojen eşikli</em> meta-analizlerde tercih edilir"
             ],
             "Prespecified numeric cutoff": [
                 ""
@@ -7552,6 +7678,9 @@
             "Ratio": [
                 "Oran (Ratio)"
             ],
+            "Ratio Krippendorff's alpha requires non-negative values; negative category values were found, so ratio alpha is not defined.": [
+                "Oransal Krippendorff alfası negatif olmayan değerler gerektirir; negatif kategori değerleri bulunduğundan oransal alfa tanımlı değildir."
+            ],
             "Raw measurement unit": [
                 ""
             ],
@@ -7669,8 +7798,8 @@
             "RECIST categories (CR/PR/SD/PD)": [
                 "RECIST Kategorileri (CR/PR/SD/PD)"
             ],
-            "RECIST PR or better; n=%d responders": [
-                "RECIST PR veya daha iyisi; n=%d yanıt veren"
+            "RECIST PR or better; %s; n=%d responders": [
+                "RECIST PR veya daha iyisi; %s; n=%d yanıt veren"
             ],
             "RECIST thresholds": [
                 "RECIST eşikleri"
@@ -8056,6 +8185,15 @@
             "Response Measurement": [
                 "Yanıt Ölçümü"
             ],
+            "Response Measurement is still empty.": [
+                "Yanıt Ölçümü henüz boş."
+            ],
+            "Response measurement selected": [
+                "Yanıt ölçümü seçildi"
+            ],
+            "Response Measurement:": [
+                "Yanıt Ölçümü:"
+            ],
             "Response Metrics": [
                 "Yanıt Metrikleri"
             ],
@@ -8080,20 +8218,11 @@
             "Response value (raw or percentage)": [
                 "Yanıt değeri (ham veya yüzde)"
             ],
-            "Response Value is still empty.": [
-                "Yanıt değeri henüz seçilmedi."
-            ],
-            "Response Value:": [
-                "Yanıt Değeri:"
-            ],
             "Response values are read as RECIST categories (CR, PR, SD, PD, NE) or their spelled-out forms; any other value withholds the response rates.": [
                 "Yanıt değerleri RECIST kategorileri (CR, PR, SD, PD, NE) ya da bunların açık yazılışları olarak okunur; başka herhangi bir değer yanıt oranlarının verilmemesine yol açar."
             ],
             "Response Variable (optional):": [
                 "Yanıt Değişkeni (isteğe bağlı):"
-            ],
-            "Response variable selected": [
-                "Yanıt değişkeni seçildi"
             ],
             "Response variable: tumor measurements or percentage changes from baseline. - Raw measurements: actual tumor sizes (mm, cm, sum of diameters) - Percentage changes: pre-calculated changes (-30 = 30 percent shrinkage = good response) Tip: Use percentage format if changes already calculated, raw format for actual measurements.": [
                 "Yanıt değişkeni: tümör ölçümleri veya başlangıca göre yüzde değişimleri. - Ham ölçümler: gerçek tümör boyutları (mm, cm, çap toplamı) - Yüzde değişimleri: önceden hesaplanmış değişimler (-30 = yüzde 30 küçülme = iyi yanıt) İpucu: değişimler hesaplanmışsa yüzde biçimini, gerçek ölçümler için ham biçimi kullanın."
@@ -8121,6 +8250,9 @@
             ],
             "Reverse Kaplan-Meier when the censoring coding is known and its median can be estimated; otherwise the plain median of observed durations. The row label says which one was used.": [
                 "Sansürleme kodlaması biliniyorsa ve medyanı tahmin edilebiliyorsa ters Kaplan-Meier; aksi halde gözlenen sürelerin düz medyanı. Satır etiketi hangisinin kullanıldığını söyler."
+            ],
+            "Reversed direction (check coding and test direction)": [
+                "Ters yön (kodlamayı ve test yönünü kontrol edin)"
             ],
             "Review the %d of %d cases whose CV exceeds your %s%% threshold.": [
                 "CV değeri %%%3$s eşiğinizi aşan %1$d / %2$d vakayı gözden geçiriniz."
@@ -8317,8 +8449,8 @@
             "Seed": [
                 "Rastgele Sayı Tohumu"
             ],
-            "Select 'Date Format':": [
-                "'Tarih Formatı'nı seçin:"
+            "Select 'Date format in data':": [
+                "'Verideki tarih formatı'nı seçin:"
             ],
             "Select a reference measurement or a second distinct regional measurement to start the analysis.": [
                 "Analizi başlatmak için bir referans ölçümü veya ikinci bir farklı bölgesel ölçüm seçin."
@@ -8356,10 +8488,10 @@
             "Select Patient ID variable": [
                 "Hasta Kimliği değişkenini seçin"
             ],
-            "Select Response Variable": [
-                "Yanıt Değişkenini Seçin"
+            "Select Response Measurement": [
+                "Yanıt Ölçümünü Seçin"
             ],
-            "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)": [
+            "Select the appropriate 'Time unit' (Days, Weeks, Months, or Years)": [
                 "Uygun 'Zaman Birimi'ni seçin (Gün, Hafta, Ay veya Yıl)"
             ],
             "Select two distinct observed modality labels.": [
@@ -8377,6 +8509,9 @@
             "Selected Event Level '{outcomeLevel}' is not a level of '{outcomeName}'. Levels available: {declared}.": [
                 ""
             ],
+            "Selected Event Level '{outcomeLevel}' is not numeric for '{outcomeName}'. Values found: {v1}.": [
+                "Seçilen Olay Düzeyi '{outcomeLevel}', '{outcomeName}' için sayısal değil. Bulunan değerler: {v1}."
+            ],
             "Sensitivity": [
                 "Duyarlılık"
             ],
@@ -8386,8 +8521,8 @@
             "Sensitivity (%)": [
                 "Duyarlılık (%)"
             ],
-            "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values calculated from pooled sensitivity (%s%%) and specificity (%s%%).": [
-                "Duyarlılık ve özgüllük test özellikleridir; öngörü değerleri hastalık prevalansına bağlıdır. Değerler birleştirilmiş duyarlılık (%s%%) ve özgüllükten (%s%%) hesaplanır."
+            "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values are plug-in estimates from pooled sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or establishing local calibration.": [
+                "Duyarlılık ve özgüllük test özellikleridir; öngörü değerleri hastalık prevalansına bağlıdır. Değerler, belirsizlik yayılmadan veya yerel kalibrasyon kurulmadan birleştirilmiş duyarlılık (%%%s) ve özgüllükten (%%%s) elde edilen yerine koyma (plug-in) tahminleridir."
             ],
             "Sensitivity heterogeneity model failed": [
                 ""
@@ -8776,6 +8911,9 @@
             "Standard Kappa": [
                 ""
             ],
+            "Standard kappa in this table is unweighted Cohen's (2 raters) or Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or Krippendorff options selected.": [
+                "Bu tablodaki standart kappa, seçilen ağırlıklandırma, Conger veya Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen (2 değerlendirici) veya Fleiss (3+ değerlendirici) kappasıdır."
+            ],
             "Start": [
                 "Başlangıç"
             ],
@@ -9022,8 +9160,8 @@
             "Swimmer plots are timeline visualizations that display individual patient treatment courses, clinical events, and outcomes in a single comprehensive graph. Each horizontal 'swim lane' represents one patient's journey through treatment.": [
                 "Yüzücü grafikleri, bireysel hasta tedavi süreçlerini, klinik olayları ve sonuçları tek bir kapsamlı grafikte gösteren zaman çizelgesi görselleştirmeleridir. Her yatay 'yüzme kulvarı', bir hastanın tedavi yolculuğunu temsil eder."
             ],
-            "Switch Time Display to 'Relative (all start from 0)' to show them, or use 'Custom time'.": [
-                "Bunları göstermek için zaman gösterimini 'Göreli (tümü 0'dan başlar)' olarak seçin veya 'Özel zaman' kullanın."
+            "Switch 'Time display mode' to 'Relative (all start from 0)' to show them, or use 'Custom time'.": [
+                "Bunları göstermek için 'Zaman gösterim modu'nu 'Göreceli (tümü 0'dan başlar)' olarak değiştirin veya 'Özel zaman' kullanın."
             ],
             "Switch to 'Percentage changes' input format if changes are pre-calculated, OR": [
                 "Değişimler önceden hesaplanmışsa 'Yüzde değişimleri' giriş formatına geçin VEYA"
@@ -9274,8 +9412,8 @@
             "The data as a data frame.": [
                 "Veri çerçevesi olarak veri."
             ],
-            "The data input type is Percentage changes, but the time = 0 values are not 0%: these look like raw tumor measurements. Set Data Input Type to Raw measurements so percent changes are computed from the baseline.": [
-                "Veri giriş türü Yüzde değişimleri olarak ayarlanmış, ancak zaman = 0 değerleri sıfır (%0) değil: bunlar ham tümör ölçümleri gibi görünmektedir. Yüzde değişimlerinin başlangıçtan hesaplanması için Veri Giriş Türünü Ham ölçümler olarak ayarlayın."
+            "The data input type is Percentage changes, but the time = 0 values are not 0%: these look like raw tumor measurements. Set Input type to Raw measurements so percent changes are computed from the baseline.": [
+                "Veri giriş türü Yüzde değişimler olarak seçili ancak zaman = 0 değerleri %%0 değil: bunlar ham tümör ölçümlerine benziyor. Yüzde değişimlerin başlangıçtan hesaplanması için Giriş türünü Ham ölçümler olarak ayarlayın."
             ],
             "The dataset contains no rows. Add data (or clear the active filter) and re-run.": [
                 "Veri seti satır içermiyor. Veri ekleyin (veya etkin filtreyi temizleyin) ve yeniden çalıştırın."
@@ -9430,6 +9568,12 @@
             "The mean Spearman correlation between regional and reference measurements was %s (range %s to %s across regions), which meets the %s threshold set for this analysis.": [
                 "Bölgesel ve referans ölçümler arasındaki ortalama Spearman korelasyonu %s idi (bölgeler arasında aralık %s ile %s); bu değer, bu analiz için belirlenen %s eşiğini karşılamaktadır."
             ],
+            "The mean Spearman correlation between regional measurements was %s (range %s to %s across pairs), below the %s threshold set for this analysis.": [
+                "Bölgesel ölçümler arasındaki ortalama Spearman korelasyonu %s (çiftler arasında %s ile %s arası) olup bu analiz için belirlenen %s eşiğinin altındadır."
+            ],
+            "The mean Spearman correlation between regional measurements was %s (range %s to %s across pairs), which meets the %s threshold set for this analysis.": [
+                "Bölgesel ölçümler arasındaki ortalama Spearman korelasyonu %s (çiftler arasında %s ile %s arası) olup bu analiz için belirlenen %s eşiğini karşılamaktadır."
+            ],
             "The mean Spearman correlation between regional measurements was %s, below the %s threshold set for this analysis.": [
                 "Bölgesel ölçümler arasındaki ortalama Spearman korelasyonu %s idi; bu değer, bu analiz için belirlenen %s eşiğinin altındadır."
             ],
@@ -9441,6 +9585,9 @@
             ],
             "The measurements look like an ordinal score or coarsely binned values, so per-case CV tests should be interpreted with caution; compare category distributions or agreement instead.": [
                 ""
+            ],
+            "The measurements look like an ordinal score or coarsely binned values, so the continuous percentage-margin rules (90% equivalence CI and Bonferroni materiality CI) were not applied. Assess agreement with weighted kappa or category agreement.": [
+                "Ölçümler sıralı bir skor veya kaba gruplanmış değerlere benziyor; bu nedenle sürekli yüzde-sınır kuralları (%%90 eşdeğerlik GA ve Bonferroni anlamlılık GA) uygulanmadı. Uyumu ağırlıklı kappa veya kategori uyumu ile değerlendirin."
             ],
             "The measurements look like an ordinal score or coarsely binned values, so the within-case CV is not graded; assess agreement with weighted kappa or category agreement.": [
                 ""
@@ -9472,8 +9619,14 @@
             "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
                 "Karşılaştırma ortalaması sıfırdan ayırt edilemediğinde veya eşleştirilmiş oranda artık değişkenlik bulunmadığında yüzde fark için güven aralığı hesaplanamaz. Böyle bir fark hakkında kesin sonuca varılamaz."
             ],
+            "The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity correction because most studies report no false negatives, so sensitivity is not translated into missed-patient counts and LR- is not graded.": [
+                "Çalışmaların çoğunda yanlış negatif bildirilmediğinden birleştirilmiş duyarlılık (%%%s) ve LR- (%s) büyük ölçüde süreklilik düzeltmesi tarafından belirlenmektedir; bu nedenle duyarlılık kaçırılan hasta sayılarına çevrilmedi ve LR- derecelendirilmedi."
+            ],
             "The pooled sensitivity (%s%%) is set largely by the continuity correction, because most studies report no false negatives, so it is not translated into a count of missed patients.": [
                 "Havuzlanmış duyarlılık (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle kaçırılan hasta sayısına çevrilmez."
+            ],
+            "The pooled specificity (%s%%) and LR+ (%s) are largely set by the continuity correction because most studies report no false positives, so specificity is not translated into false-alarm counts and LR+ is not graded.": [
+                "Çalışmaların çoğunda yanlış pozitif bildirilmediğinden birleştirilmiş özgüllük (%%%s) ve LR+ (%s) büyük ölçüde süreklilik düzeltmesi tarafından belirlenmektedir; bu nedenle özgüllük yanlış alarm sayılarına çevrilmedi ve LR+ derecelendirilmedi."
             ],
             "The pooled specificity (%s%%) is set largely by the continuity correction, because most studies report no false positives, so it is not translated into a count of false alarms.": [
                 "Havuzlanmış özgüllük (%%%s) büyük ölçüde süreklilik düzeltmesiyle belirlenir, çünkü çalışmaların çoğu yanlış pozitif bildirmiyor; bu nedenle yanlış alarm sayısına çevrilmez."
@@ -9607,6 +9760,15 @@
             "The Spearman correlation between the regional and reference measurements was %s, which meets the %s threshold set for this analysis.": [
                 "Bölgesel ve referans ölçümler arasındaki Spearman korelasyonu %s idi; bu değer, bu analiz için belirlenen %s eşiğini karşılamaktadır."
             ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s), below the %s threshold set for this analysis.": [
+                "İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s arası) olup bu analiz için belirlenen %s eşiğinin altındadır."
+            ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s), which meets the %s threshold set for this analysis.": [
+                "İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s arası) olup bu analiz için belirlenen %s eşiğini karşılamaktadır."
+            ],
+            "The Spearman correlation between the two regional measurements was %s (95%% CI %s to %s); the point estimate meets the %s threshold set for this analysis, but the lower confidence limit does not.": [
+                "İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s arası); nokta tahmini bu analiz için belirlenen %s eşiğini karşılıyor ancak alt güven sınırı karşılamıyor."
+            ],
             "The specificity heterogeneity model failed: %s": [
                 "Özgüllük heterojenlik modeli başarısız: %s"
             ],
@@ -9709,8 +9871,8 @@
             "This concerns average agreement: an individual case can still differ by as much as the limits of agreement.": [
                 "Bu ortalama uyumla ilgilidir: tek bir olgu yine de uyum sınırları kadar farklı olabilir."
             ],
-            "This interval is wide, but the estimated between-study variance (tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller than the uncertainty in the pooled mean itself: most of the width comes from having only %d studies, not from the studies disagreeing. More studies would narrow it.": [
-                "Bu aralık geniştir; ancak tahmin edilen çalışmalar arası varyans (logit duyarlılık için tau-kare = %.3f, logit yanlış pozitif oranı için %.3f), birleştirilmiş ortalamanın belirsizliğinden küçüktür: genişliğin çoğu çalışmaların uyuşmamasından değil yalnızca %d çalışma olmasından kaynaklanır. Daha çok çalışma aralığı daraltır."
+            "This interval is wide mainly because the estimated between-study variance (tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller than the uncertainty in the pooled mean itself (only %d studies); more studies would narrow it.": [
+                "Bu aralık esas olarak tahmini çalışmalar arası varyansın (logit duyarlılık için tau-kare = %.3f, logit yanlış pozitif oranı için %.3f) birleştirilmiş ortalamanın kendi belirsizliğinden küçük olması nedeniyle geniştir (yalnızca %d çalışma); daha fazla çalışma aralığı daraltacaktır."
             ],
             "This is a fully censored analysis cohort: every subject is treated as censored and the Kaplan-Meier point estimate is 100% throughout. This boundary estimate does not prove 100% population survival. The Kaplan-Meier median time-to-event is not reached, and the numbers at risk and the follow-up duration are still reportable.": [
                 ""
@@ -9832,14 +9994,20 @@
             "time units": [
                 "zaman birimleri"
             ],
+            "Time values are in %s. Categories are the final response categories (same as the Response Categories table). Person-time is follow-up to the last measured assessment. The DoR column is the Kaplan-Meier median duration of response within the category.": [
+                "Zaman değerleri %s birimindedir. Kategoriler son yanıt kategorileridir (Yanıt Kategorileri tablosuyla aynı). Kişi-zamanı son ölçülen değerlendirmeye kadar olan izlem süresidir. DoR sütunu kategori içindeki Kaplan-Meier ortanca yanıt süresidir."
+            ],
+            "Time values are in %s. DoR is measured from first response to progression over the nadir (reappearance after a complete response counts as progression); responders still in response are censored at their last measured assessment. There is no death input, so deaths without progression are censored rather than counted as events, and DoR can be longer than under the standard progression-or-death definition. The Kaplan-Meier median accounts for this censoring and is the preferred summary.": [
+                "Zaman değerleri %s birimindedir. DoR ilk yanıttan nadire göre progresyona kadar ölçülür (tam yanıt sonrası yeniden ortaya çıkma progresyon sayılır); yanıtta kalanlar son ölçülen değerlendirmede sansürlenir. Ayrı bir ölüm girdisi olmadığından progresyon olmadan ölümler olay olarak sayılmak yerine sansürlenir ve DoR standart progresyon-veya-ölüm tanımından daha uzun olabilir. Kaplan-Meier ortancası bu sansürlemeyi dikkate alır ve tercih edilen özettir."
+            ],
             "Time variable '%s' not found in the data. Please ensure the time variable is correctly specified.": [
                 "'%s' zaman değişkeni veride bulunamadı. Lütfen zaman değişkeninin doğru belirtildiğinden emin olun."
             ],
-            "Time Variable (if needed)": [
-                "Zaman Değişkeni (gerekirse)"
-            ],
             "Time Variable (if used)": [
                 "Zaman Değişkeni (kullanılıyorsa)"
+            ],
+            "Time Variable (if used):": [
+                "Zaman Değişkeni (kullanılıyorsa):"
             ],
             "Time variable (required for raw input and spider plot)": [
                 "Zaman değişkeni (ham giriş ve örümcek grafiği için gerekli)"
@@ -9901,8 +10069,8 @@
             "To perform meta-regression analysis, please select a covariate variable (e.g., study year, population type, method) that may explain heterogeneity between studies. The covariate should be a study-level characteristic that varies across included studies.": [
                 "Meta-regresyon analizi gerçekleştirmek için lütfen çalışmalar arasındaki heterojenliği açıklayabilecek bir ortak değişken (örneğin çalışma yılı, popülasyon türü, yöntem) seçin. Ortak değişken, dahil edilen çalışmalar arasında değişen çalışma düzeyinde bir özellik olmalıdır."
             ],
-            "To start analysis select <b>Patient ID</b> and <b>Response Value</b>": [
-                "Analizi başlatmak için <b>Hasta Kimliği</b> ve <b>Yanıt Değeri</b> seçin"
+            "To start analysis select <b>Patient ID</b> and <b>Response Measurement</b>": [
+                "Analizi başlatmak için <b>Hasta Kimliği</b> ve <b>Yanıt Ölçümü</b> seçin"
             ],
             "To use them elsewhere, right-click a table and choose Copy.": [
                 "Başka bir yerde kullanmak için bir tabloya sağ tıklayıp Kopyala'yı seçin."
@@ -9949,8 +10117,11 @@
             "Total Person-Time": [
                 "Toplam Kişi-Zamanı"
             ],
-            "Total person-time: %.1f %s. Average follow-up per patient: %.1f %s.": [
-                "Toplam kişi-zamanı: %.1f %s. Hasta başına ortalama takip süresi: %.1f %s."
+            "Total person-time was %.1f %s.": [
+                "Toplam kişi-zamanı %.1f %s idi."
+            ],
+            "Total person-time: %.1f %s. Mean person-time per patient: %.1f %s.": [
+                "Toplam kişi-zamanı: %.1f %s. Hasta başına ortalama kişi-zamanı: %.1f %s."
             ],
             "Total Study Person-Time": [
                 "Toplam Çalışma Kişi-Zamanı"
@@ -10057,8 +10228,8 @@
             "Two Fisher's exact tests (ORR and DCR) are reported with unadjusted p-values; interpret them jointly rather than as independent evidence.": [
                 "İki Fisher kesin testi (ORR ve DCR) düzeltilmemiş p-değerleriyle raporlanmaktadır; bunları bağımsız kanıtlar olarak değil birlikte yorumlayın."
             ],
-            "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation with the Knapp-Hartung adjustment (test statistics are t, not z).": [
-                "Ortak bir iki değişkenli meta-regresyon yerine, Knapp-Hartung düzeltmesiyle %s tahmini kullanılarak iki ayrı TEK DEĞİŞKENLİ meta-regresyon modeli (logit duyarlılık ve logit özgüllük) uyarlanmıştır (test istatistikleri z değil t'dir)."
+            "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation with the modified Knapp-Hartung adjustment (test statistics are t, not z; residual variance factor truncated at 1).": [
+                "Birleşik iki değişkenli meta-regresyon yerine %s tahmini ve değiştirilmiş Knapp-Hartung düzeltmesiyle (test istatistikleri z değil t'dir; artık varyans faktörü 1'de sınırlandırılır) iki ayrı TEK DEĞİŞKENLİ meta-regresyon modeli uyumlandı (logit duyarlılık ve logit özgüllük)."
             ],
             "Two separate UNIVARIATE meta-regression models were fitted (logit sensitivity and logit specificity), not a joint bivariate meta-regression, using %s estimation.": [
                 "Ortak bir iki değişkenli meta-regresyon yerine, %s tahmini kullanılarak iki ayrı TEK DEĞİŞKENLİ meta-regresyon modeli (logit duyarlılık ve logit özgüllük) uyarlanmıştır."
@@ -10114,6 +10285,9 @@
             "Understanding Bivariate and Proportional-Hazards SROC Models": [
                 "İki değişkenli ve orantılı tehlikeler SROC modellerini anlama"
             ],
+            "Uninformative (leaves post-test odds unchanged)": [
+                "Bilgilendirici değil (test sonrası olasılık oranını değiştirmez)"
+            ],
             "Unique identifier for each patient": [
                 "Her hasta için benzersiz tanımlayıcı"
             ],
@@ -10168,7 +10342,7 @@
             "Usage:": [
                 "Kullanım:"
             ],
-            "Use 'Custom time' with 'Custom Reference Date' or a time offset instead.": [
+            "Use 'Custom time' with 'Custom reference date' or a time offset instead.": [
                 "Bunun yerine 'Özel Referans Tarihi' veya bir zaman kayması ile 'Özel zaman' kullanın."
             ],
             "Use a group variable to compare biomarker-defined cohorts": [
@@ -10198,8 +10372,8 @@
             "Use this when you have one tumor burden number per patient: either a percent change from baseline you have already calculated (one row per patient), or a single measurement recorded at each visit (one row per patient per visit). It draws waterfall and spider plots, assigns each patient a best response from their largest shrinkage from baseline (with a time variable, up to the first progression), and reports ORR and DCR with exact binomial confidence intervals, group comparison, time to response and duration of response. When a time variable is supplied, progression is measured against the patient's smallest recorded burden (nadir), not against baseline. Categories are named CR, PR, SD and PD and the thresholds are adapted from RECIST v1.1, but this is NOT a RECIST v1.1 implementation: because it never sees individual lesions it cannot sum target lesions, detect a new lesion, or judge non-target progression, and it cannot apply the 4-week confirmation rule (a confirmation column only adds markers to the plot; to count confirmed responses, supply confirmed categories through the category override). If your data list each lesion separately, sum the target lesions per patient and visit first.": [
                 ""
             ],
-            "Uses adjusted profile maximum likelihood and is suitable for smaller study sets": [
-                "Düzeltilmiş profil en çok olabilirlik kullanır; küçük çalışma kümeleri için uygundur"
+            "Uses adjusted profile maximum likelihood (can be sensitive to convergence in small or sparse high-accuracy study sets)": [
+                "Düzeltilmiş profil maksimum olabilirliği kullanır (küçük veya seyrek yüksek doğruluklu çalışma kümelerinde yakınsamaya duyarlı olabilir)"
             ],
             "Valid": [
                 ""
@@ -10558,6 +10732,9 @@
             "Within-Case Variance (Sampling)": [
                 "Vaka İçi Varyans (Örnekleme)"
             ],
+            "Within-compartment spread of absolute deviations is zero (distinct constant spreads across compartments), so the F-test is undefined.": [
+                "Kompartmanlar içinde mutlak sapmaların yayılımı sıfırdır (kompartmanlar arasında farklı sabit yayılımlar), bu nedenle F-testi tanımlı değildir."
+            ],
             "Within-Group Agreement %": [
                 ""
             ],
@@ -10638,6 +10815,9 @@
             ],
             "Zero-cell correction method": [
                 "Sıfır hücre düzeltme yöntemi"
+            ],
+            "Zero-duration follow-up": [
+                "Sıfır süreli izlem"
             ],
             "τ²": [
                 "τ²"

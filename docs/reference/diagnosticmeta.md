@@ -106,8 +106,8 @@ diagnosticmeta(
   'Method of Moments' is the multivariate extension of DerSimonian-Laird
   (via mvmeta), so choosing it gives a DerSimonian-Laird-type estimator
   in the bivariate model as well; REML is preferred for diagnostic
-  accuracy data because the moment estimators are non-iterative and
-  truncate negative variance components to zero.
+  accuracy data because 'mm' is non-iterative (while 'vc' is iterative)
+  and both truncate negative variance components to zero.
 
 - zero_cell_correction:
 

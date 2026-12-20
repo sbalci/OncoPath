@@ -110,7 +110,12 @@ test_that("ihcheterogeneity: an exact linear region gives no zero-width proporti
   }
   set.seed(3)
   ws <- runif(30, 5, 95)
-  expect_null(levelFit((0.9 * ws + 3) - ws, ws))
+  # Exact linear relation is flagged as exact_linear with NA SE (no zero-width CI)
+  # so deterministic slope bias cannot silently pass as "ruled out".
+  fit_exact <- levelFit((0.9 * ws + 3) - ws, ws)
+  expect_true(isTRUE(fit_exact$exact_linear))
+  expect_true(is.na(fit_exact$se))
+  expect_equal(fit_exact$slope, -0.1, tolerance = 1e-10)
   expect_false(is.null(levelFit(rnorm(30) + 0.1 * ws, ws)))
 })
 

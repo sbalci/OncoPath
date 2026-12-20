@@ -34,18 +34,19 @@ comparison uses its own paired observations.
 
 ### In jamovi
 
-Open the IHC heterogeneity example from the OncoPath Data Library.
+Open the **IHC Heterogeneity** example from the OncoPath Data Library.
 Select a saved analysis to see its settings, or choose **OncoPath → IHC
 Analysis → IHC Heterogeneity Analysis** to start a new one.
 
 1.  For a reference-based analysis, place the overall score in **Overall
-    / whole slide / hotspot** and choose the corresponding region
-    columns. For an inter-regional analysis, leave the reference empty
-    and select at least two regions.
+    / Whole Slide / Hotspot (optional)** and choose the corresponding
+    region columns. For an inter-regional analysis, leave the reference
+    empty and select at least two regions.
 2.  In **Analysis Configuration**, choose the focus. **Comprehensive
-    analysis** includes variability plots, variance components and
-    sample-size planning. Toggle those individually under **Additional
-    Analyses** when the selected focus leaves them optional.
+    analysis** automatically enables variability plots, variance
+    components and sample-size planning (those checkboxes are disabled
+    while **Comprehensive** is selected). Toggle those individually
+    under **Additional Analyses** when using another focus.
 3.  Set the study’s margin and thresholds under **Clinical Thresholds**.
     Under **Output Options**, choose **Clinical interpretation** to view
     the threshold-based assessment and enable **Clinical
@@ -158,6 +159,13 @@ how low-expression cases affect it.
                  Biopsy3 vs reference +3.6% (90% CI -6.6% to 13.7%): inconclusive at the 5% margin
      Mean of all regions vs reference  +1.5% (90% CI -2.7% to 5.8%): inconclusive at the 5% margin
 
+*(Note: for conciseness, the excerpt above omits the LoA
+confidence-interval columns, Hedges’ g, and the proportional-bias
+`slope` / `slope_p` columns. On this dataset, `Biopsy3` has a positive
+slope that is safely rejected by the Krouwer three-slope unequal-error
+guard. Deterministic exact linear relations or stuck-constant regions
+are flagged with a blank p-value and never silently ruled out.)*
+
 `clinical_impact` shows the result against `bias_margin`, here 5% of the
 reference mean. A difference is ruled out when its 90% Fieller interval
 lies inside the margin (two one-sided tests). A material difference
@@ -189,14 +197,16 @@ mean and spread across the measurement range. [Bland and Altman
                      Method Variance     0.00        0.0  Small share of total variance
                       Total Variance   298.84      100.0 Sum of all variance components
 
-**34.2% of the total variance is within-case** in this fitted model.
-This component includes regional differences and residual measurement
-variation; it cannot be attributed entirely to where the tumor was
-sampled. A threshold applied to a single core can be affected by either.
-Report the variance model and its assumptions alongside this descriptive
-percentage. The share labels are descriptive. Every share depends on how
-much the cases differ from one another, so judge how much the
-measurements disagree from the within-case CV.
+**34.2% of the total variance is within-case** in this fitted model
+(`Method Variance = 0.00` reflects truncation of a small negative ANOVA
+estimate to zero, which also explains why `ICC(2,1)` slightly exceeds
+`ICC(3,1)`). This component includes regional differences and residual
+measurement variation; it cannot be attributed entirely to where the
+tumor was sampled. A threshold applied to a single core can be affected
+by either. Report the variance model and its assumptions alongside this
+descriptive percentage. The share labels are descriptive. Every share
+depends on how much the cases differ from one another, so judge how much
+the measurements disagree from the within-case CV.
 
 ### Sample Size for ICC Precision
 
@@ -245,10 +255,10 @@ the denominator.
 
 ## Spatial Compartments
 
-Use `spatial_id` (the **Spatial region ID** box) to group different
-patients by sampling compartment. Turn on both checkboxes under
-**Spatial Compartments** to see descriptive comparisons and exploratory
-tests.
+Use `spatial_id` (the **Spatial Region ID (optional)** box) to group
+different patients by sampling compartment. Turn on both checkboxes
+under **Spatial Compartments** to see descriptive comparisons and
+exploratory tests.
 
 \
 `res_spatial`` ``<-`` `[`ihcheterogeneity`](https://www.serdarbalci.com/OncoPath/reference/ihcheterogeneity.md)`(`\

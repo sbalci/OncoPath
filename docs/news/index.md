@@ -1,5 +1,163 @@
 # Changelog
 
+## OncoPath 1.2.0 (2026-12-20)
+
+### Interface and reliability improvements
+
+- **Top-level variable selection.** All five analyses place their
+  variable selector first in the options panel with consistent Title
+  Case section headings and variable boxes.
+- **Diagnostic Test Meta-Analysis.** Bivariate model failures now report
+  solely through the error notice panel rather than duplicating the
+  failure message as a table footnote.
+- **Pathology Interrater Reliability.** Refined reader-workflow error
+  handling and corrected the accented spelling of Cramér’s V in table
+  notes.
+- **Ribbon icon.** Declared the `OncoPath` ribbon icon in
+  `jamovi/0000.yaml` and removed the duplicate icon file.
+- **Pathology Interrater Reliability, reader workflows.** Messages,
+  settings labels and interval statuses are translated (Turkish added).
+  A nondiagnostic label that matches no level of the reader columns now
+  stops the analysis and lists the levels; before, a typo left the
+  nondiagnostic level in the ordinal scale without a message. Reader and
+  reference labels stay typed text because they apply to several reader
+  columns or to an optional reference; a label that matches nothing is
+  rejected with the available levels listed.
+- **Pathology Interrater Reliability, heatmap.** The colour list offers
+  “jamovi (follow global)”, which draws the gradient in the palette
+  chosen in jamovi’s settings. Viridis stays the default.
+- **Swimmer Plot.** The instruction panel is hidden once the plot is
+  drawn and returns when a variable is missing or the data fail
+  validation.
+
+### Pre-release critical review fixes (re-run affected saved analyses)
+
+- **Pathology Interrater Reliability (`pathagreement`).**
+  - Fixed a crash in the combined dendrogram/heatmap when clustering 5
+    to 9 cases.
+  - Fixed a `categoryTable` crash when the reference standard had
+    exactly one non-missing case in a category not used by the raters.
+  - `ordinal_cutoff` with `useMetadataRows = TRUE` now strips
+    metadata-only factor levels while preserving the declared clinical
+    category order.
+  - `numeric_cutoff` with nondiagnostic tracking now rejects
+    non-numeric/non-finite nondiagnostic codes instead of silently
+    ignoring them.
+  - Eliminated blank `NA` ghost rows on partial-only data
+    (`n_cases == 0`) and clearly labeled sparse rater pairs with fewer
+    than 2 overlapping cases.
+  - Added `multiraterMethod`, `krippMethod`, `wght`, and `exct` to
+    `stabilityTable` `clearWith` and `referenceType` to
+    `referenceComparison` `clearWith`.
+  - Nominal case clustering now uses Ward-exact proportion-disagreement
+    distances instead of Euclidean distances on arbitrary integer codes,
+    and the `pheatmap` colorbar uses discrete category breaks and
+    labels.
+  - Comparator mode (`referenceType = "consensus"` / `"method"`) now
+    consistently labels `Kappa vs Comparator`, `Concordance Level`,
+    `Mean PPA and NPA`, and confusion-matrix axes.
+  - Krippendorff’s alpha now validates non-negative values for ratio
+    scales, reports the exact requested scale when downgrading unordered
+    text factors, and suppresses redundant notice re-rendering inside
+    bootstrap/jackknife loops.
+  - Added unweighted-kappa clarification notes on secondary tables,
+    pairwise caveat in `clinicalSummary`, UI enable guards for
+    long-format/binary controls, `continuous` suggestion on `rating`,
+    [`suppressWarnings()`](https://rdrr.io/r/base/warning.html) around
+    [`vcd::Kappa()`](https://rdrr.io/pkg/vcd/man/Kappa.html), `-1e-12`
+    tolerance on negative ICC labeling, and legible Group 2 / heatmap
+    legend placement.
+- **Treatment Response (`waterfall`).**
+  - Excluded `NE`/`Unknown` visits carrying partial numeric measurements
+    from nadir tracking, best-bar selection, DoR censoring, and
+    person-time across all datasets.
+  - Resolved duplicate-timestamp numeric progression ties consistently
+    in favor of PD.
+  - Capped the percentage-mode progression nadir at baseline (100%),
+    updated the non-zero `time = 0` warning text, and rejected duplicate
+    `time = 0` rows in percentage mode.
+  - Blanked naive DoR when no responder has post-response follow-up
+    (instead of printing `0.0`).
+  - Displayed `timeUnitLabel` in `responseDurationTable` and
+    `personTimeTable`, included pre-excluded patients in the waterfall
+    plot caption, switched `survfit` CI lookup to version-safe matching,
+    added `responseCategoryVar` to `guidedAnalysis`/`todo`/`todo2`
+    `clearWith`, scaled ongoing-arrow lengths to the y-range, moved
+    combined-plot captions below annotation tracks, and aligned UI label
+    wording with `waterfall.u.yaml`.
+- **Swimmer Plot (`swimmerplot`).**
+  - Added explicit `na.value` to `viridis`, `monochrome`, `contrast`,
+    and `jamovi` palettes so missing-response lanes stay visible (never
+    invisible or bright red).
+  - Updated zero-censoring and observed-duration wording in tables and
+    copy-ready text so all-event cohorts report “median observed time to
+    event” rather than claiming potential study follow-up is
+    identifiable.
+  - Fixed Fisher’s exact test non-finite odds-ratio upper bounds to
+    print `Inf` instead of `NR`.
+  - Scoped duplicate milestone checks to active slots
+    (`<= maxMilestones`) and skipped duplicate variables to prevent
+    double-counting.
+  - Fixed `interpretation` person-time text to report mean person-time
+    per patient (consistent with gapped intervals), fixed the
+    `censor_status` tibble warning and `missing_endpoint` method,
+    filtered non-finite milestone values, checked
+    `length(unique(num)) == 1` for single-value censoring columns,
+    flagged same-end-time event/censoring conflicts (`>=`), sorted
+    `personTimeTable` in clinical order, gated person-time in
+    `copyReadyReport` on `personTimeAnalysis`, supported `POSIXlt` in
+    `is_date_scale`, stripped blank strings before date-type detection,
+    expanded the `Event Markers` section by default, improved
+    `ggswim_dark` contrast, harmonized `exportSummary` rounding, and
+    aligned UI label wording.
+- **IHC Heterogeneity Analysis (`ihcheterogeneity`).**
+  - Fixed exact-linear and stuck-constant proportional bias detection so
+    deterministic slope errors cannot silently pass as “ruled out” or
+    “Agreement thresholds met”; exact-linear rows report the slope with
+    a blank p-value and explanatory note.
+  - Fixed ordinal/binned narrative contradictions in Clinical
+    Interpretation, Report Sentences, and `samplingbiastable`.
+  - Distinguished exact-proportional Fieller `NA` intervals from
+    near-zero comparison means and suppressed misleading “more cases”
+    advice when no interval exists.
+  - Matched Bonferroni materiality CIs in `.inconclusiveSentence()` when
+    90% CIs lie outside the margin, and calibrated `cv_floor` on
+    rare-positivity (\>=95% zero) cohorts using positive values’
+    quantile.
+  - Guarded Brown-Forsythe against zero within-compartment variance
+    (`F ~ 1e32` explosion), removed double HTML escaping in
+    `samplesizetable` notes, fixed inter-regional consistency (quoted
+    slash-name skipped pairs, `k = 2` CIs and `k >= 3` ranges in
+    reports, `point_below` pairs, comparator names, and unestimable row
+    display), switched spatial compartment means to case-weighted means,
+    added missing `clearWith` entries, and added Bland & Altman (1995)
+    to the methodology panel references.
+- **Diagnostic Test Meta-Analysis (`diagnosticmeta`).**
+  - Switched meta-regression from unmodified Knapp-Hartung
+    (`test = "knha"`) to modified Knapp-Hartung (`test = "adhoc"`),
+    preventing anticonservative SE shrinkage below fixed-effect SEs when
+    residual heterogeneity $`Q_E < k - p`$ (values on the bundled
+    `diagnosticmeta_test_categorical` example are unchanged because
+    $`s^2 > 1`$).
+  - Scoped the prediction-interval low-variance note strictly to the
+    wide margin(s) with `tau^2` smaller than pooled-mean variance.
+  - Fixed detached LR CI notes for reversed/neutral likelihood ratios,
+    aligned zero-margin continuity-correction caveats across Pooled Test
+    Performance, Clinical Decision Metrics, clipboard text (plus
+    fixed-effects disclosure), and `< 90%` pooled accuracy.
+  - Clarified Holling PHM random-effects APMLE independence and global
+    FPR `[0, 1]` AUC extrapolation (removed unused `confidence_level`
+    from `hsrocresults` `clearWith`), resolved three contradictory
+    static HTML statements, added an always-on plug-in no-uncertainty
+    note to `predictiveValues`, attached `zero_cell_warning` only after
+    bivariate fit succeeds, expanded `likelihoodRatioGuide` from 6 to 12
+    bands (adding minimal, uninformative, and reversed entries),
+    corrected the `vc` estimator description, and deduplicated a
+    repeated sentence in the bivariate `scope` note.
+- **Documentation and translations.** Updated `README.Rmd`/`README.md`,
+  `CITATION.cff`, all five comprehensive vignettes, feature reference
+  documents, and Turkish translations (`tr.po`/`tr.json`).
+
 ## OncoPath 1.1.8 (2026-12-01)
 
 ### Analysis corrections
@@ -238,7 +396,7 @@ results.**
 - **Identical-DOR, convergence, and state-clearing guards.** Deeks’ test
   and funnel plot handle identical diagnostic odds ratios across studies
   without crashing;
-  [`metafor::rma()`](https://rdrr.io/pkg/metafor/man/rma.uni.html)
+  [`metafor::rma()`](https://wviechtb.github.io/metafor/reference/rma.uni.html)
   retries with damped Fisher scoring and falls back to closed-form
   Cochran’s Q/df/p with a warning notice if convergence fails; clearing
   computed results preserves the `prevalence` column; `asSource()`
@@ -1151,7 +1309,7 @@ Each analysis ships with a release-review test file that pins the
 defects above against independent references
 ([`mada::reitsma`](https://rdrr.io/pkg/mada/man/reitsma.html),
 [`mada::phm`](https://rdrr.io/pkg/mada/man/phm.html),
-[`metafor::rma`](https://rdrr.io/pkg/metafor/man/rma.uni.html),
+[`metafor::rma`](https://wviechtb.github.io/metafor/reference/rma.uni.html),
 [`psych::ICC`](https://rdrr.io/pkg/psych/man/ICC.html),
 [`irr::icc`](https://rdrr.io/pkg/irr/man/icc.html),
 [`stats::kruskal.test`](https://rdrr.io/r/stats/kruskal.test.html),
@@ -1216,9 +1374,9 @@ No statistical changes. Two runtime dependencies were added to
 
 - **`ggrepel` and `patchwork` were used at runtime but not
   declared.**`R/waterfall.b.R` calls
-  [`patchwork::wrap_plots`](https://rdrr.io/pkg/patchwork/man/wrap_plots.html)
+  [`patchwork::wrap_plots`](https://patchwork.data-imaginist.com/reference/wrap_plots.html)
   when assembling multi-panel figures and
-  [`ggrepel::geom_text_repel`](https://rdrr.io/pkg/ggrepel/man/geom_text_repel.html)
+  [`ggrepel::geom_text_repel`](https://ggrepel.slowkow.com/reference/geom_text_repel.html)
   when labelling outliers, but neither package appeared in
   `DESCRIPTION`. jamovi installs a module’s `Imports` the first time it
   is used and cannot fetch a missing package on demand, so a user
@@ -1367,7 +1525,7 @@ should be re-run.
   copy-ready report sentences shared the same defect and the same fix.
 - **The copy-ready “Main Results” paragraph rendered as nothing whenever
   a response category had no
-  patients.**[`dplyr::count()`](https://rdrr.io/pkg/dplyr/man/count.html)
+  patients.**[`dplyr::count()`](https://dplyr.tidyverse.org/reference/count.html)
   drops unobserved factor levels, so subsetting for an absent category
   returned `integer(0)` – not `NULL`, so the `%||% 0` fallback never
   fired – and [`sprintf()`](https://rdrr.io/r/base/sprintf.html) with a
@@ -1413,7 +1571,7 @@ should be re-run.
 - **Every event-marker glyph was the empty string, so event markers were
   invisible.** The symbols that once populated the glyph table were
   deleted rather than escaped during a non-ASCII sweep, and
-  [`ggswim::scale_marker_discrete()`](https://rdrr.io/pkg/ggswim/man/scale_marker_discrete.html)
+  [`ggswim::scale_marker_discrete()`](https://chop-cgtinformatics.github.io/ggswim/reference/scale_marker_discrete.html)
   therefore drew nothing for every labelled event. Restored as
   print-safe geometric symbols ( ) that survive PDF and Word export.
   Glyph pattern matching was tightened at the same time so that short
@@ -1433,7 +1591,7 @@ should be re-run.
   constructors also reject fractional amounts while
   `customReferenceTime` is an unconstrained number, so 12.5 crashed too.
   Now built with
-  [`lubridate::duration()`](https://rdrr.io/pkg/lubridate/man/duration.html).
+  [`lubridate::duration()`](https://lubridate.tidyverse.org/reference/duration.html).
 - **The copy-ready manuscript text asserted an objective response rate
   of 0.0% where the metrics table declined to make the claim.** ORR and
   DCR are defined only for RECIST-coded responses; with codings such as
@@ -1702,7 +1860,7 @@ upgrade of the module’s minimum jamovi app and tooling requirements.
 
 - **Diagnostic Test Meta-Analysis** (`diagnosticmeta`):
   - Wrapped error messages with
-    [`htmltools::htmlEscape()`](https://rdrr.io/pkg/htmltools/man/htmlEscape.html)
+    [`htmltools::htmlEscape()`](https://rstudio.github.io/htmltools/reference/htmlEscape.html)
     in all five `tryCatch` handlers that write table notes: bivariate,
     HSROC, heterogeneity, meta-regression, and publication-bias analyses
   - Escaped the user-supplied meta-regression covariate label

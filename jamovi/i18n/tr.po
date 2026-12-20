@@ -149,6 +149,16 @@ msgid ""
 "labels, so ordinal distances were used."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"{scale} Krippendorff's alpha requires numeric categories with an ordering; "
+"these rating variables are unordered text categories, so nominal alpha is "
+"reported."
+msgstr ""
+"{scale} Krippendorff alfası sıralı sayısal kategoriler gerektirir; bu "
+"değerlendirme değişkenleri sırasız metin kategorileridir, bu nedenle nominal "
+"alfa raporlanmaktadır."
+
 #: R/utils-followup.R
 msgid "{txt} ({v1}% CI {ciLower} to {ciUpper})"
 msgstr ""
@@ -711,9 +721,15 @@ msgstr ""
 msgid ""
 "%d patient(s) have a non-zero percent change at time = 0 (%s). In percentage "
 "mode, time = 0 is the baseline (0%% by definition); non-zero values at time "
-"= 0 are excluded from post-baseline best response but still anchor the "
-"progression nadir, which can trigger premature progression."
+"= 0 are excluded from post-baseline best response. Negative values can lower "
+"the progression nadir and trigger premature progression; positive values are "
+"capped at the 100%% baseline nadir."
 msgstr ""
+"%d hastada zaman = 0 anında sıfır olmayan yüzde değişimi var (%s). Yüzde "
+"modunda zaman = 0 başlangıçtır (tanım gereği %%0); zaman = 0 anındaki sıfır "
+"olmayan değerler başlangıç sonrası en iyi yanıttan hariç tutulur. Negatif "
+"değerler progresyon nadirini düşürüp erken progresyonu tetikleyebilir; "
+"pozitif değerler %%100 başlangıç nadirinde sınırlandırılır."
 
 #: R/waterfall.b.R
 msgid ""
@@ -725,11 +741,15 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"%d patient(s) have an event recorded on an earlier episode and a censored "
-"status on a later episode. The status at the latest episode is used for "
-"reverse Kaplan-Meier follow-up and status arrows; verify that follow-up "
-"coding is terminal."
+"%d patient(s) have conflicting event and censored statuses at the same or "
+"earlier episode end time. The status at the latest episode is used for "
+"reverse Kaplan-Meier follow-up and status arrows (with event taking "
+"precedence at ties); verify that follow-up coding is terminal."
 msgstr ""
+"%d hastada aynı veya daha önceki bölüm bitiş zamanında çelişkili olay ve "
+"sansür durumları var. Ters Kaplan-Meier izlem süresi ve durum okları için en "
+"son bölümdeki durum kullanılır (eşitlik durumunda olay önceliklidir); izlem "
+"kodlamasının sonlanım durumu olduğunu doğrulayın."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -1005,6 +1025,14 @@ msgstr ""
 "%s Yeni bir çalışmanın duyarlılığı için %%%s ile %%%s, özgüllüğü için %%%s "
 "ile %%%s arasında bir değer öngörülür."
 
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Fixed-effects pooling was used; between-study heterogeneity was not "
+"modeled and no prediction interval is reported."
+msgstr ""
+"%s Sabit etkiler birleştirmesi kullanıldı; çalışmalar arası heterojenite "
+"modellenmedi ve öngörü aralığı raporlanmamaktadır."
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "%s is the reference measurement and was also selected as a regional "
@@ -1024,6 +1052,34 @@ msgstr ""
 "değişkenle hesaplandı (%d artık serbestlik derecesi). Genel öneri ortak "
 "değişken başına en az 10 çalışmadır; tahminler kararsız, güven aralıkları "
 "güvenilmez olabilir. Yalnızca keşifsel olarak raporlayın."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false negatives and no false positives, so "
+"pooled sensitivity, specificity, and likelihood ratios are largely "
+"determined by the continuity correction."
+msgstr ""
+"%s Çalışmaların çoğunda yanlış negatif ve yanlış pozitif bildirilmediğinden "
+"birleştirilmiş duyarlılık, özgüllük ve olasılık oranları büyük ölçüde "
+"süreklilik düzeltmesi tarafından belirlenmektedir."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false negatives, so pooled sensitivity and "
+"negative LR are largely determined by the continuity correction."
+msgstr ""
+"%s Çalışmaların çoğunda yanlış negatif bildirilmediğinden birleştirilmiş "
+"duyarlılık ve negatif LR büyük ölçüde süreklilik düzeltmesi tarafından "
+"belirlenmektedir."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s Most studies reported no false positives, so pooled specificity and "
+"positive LR are largely determined by the continuity correction."
+msgstr ""
+"%s Çalışmaların çoğunda yanlış pozitif bildirilmediğinden birleştirilmiş "
+"özgüllük ve pozitif LR büyük ölçüde süreklilik düzeltmesi tarafından "
+"belirlenmektedir."
 
 #: R/diagnosticmeta.b.R
 msgid "%s Positive LR %s%s and negative LR %s%s."
@@ -2802,13 +2858,13 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<strong>Fixed Effects:</strong> Use when between-study heterogeneity is "
-"minimal or you want to assume all studies estimate the same underlying "
-"effect size."
+"<strong>Fixed Effects:</strong> Use only when a common sensitivity and "
+"specificity are substantively justified across all studies, not merely "
+"because observed heterogeneity appears small."
 msgstr ""
-"<strong>Sabit etkiler:</strong> Çalışmalar arası heterojenlik çok düşükse "
-"veya tüm çalışmaların aynı temel etkiyi tahmin ettiği varsayılacaksa "
-"kullanın."
+"<strong>Sabit Etkiler:</strong> Yalnızca tüm çalışmalar arasında ortak bir "
+"duyarlılık ve özgüllük esas olarak gerekçelendirilebildiğinde kullanın; "
+"gözlenen heterojenite küçük göründüğü için tek başına kullanmayın."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -2928,11 +2984,13 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - pooling "
-"questionable"
+"<strong>I[[SUP2]] 50-75%:</strong> Substantial heterogeneity - investigate "
+"sources via SROC and meta-regression rather than relying on the pooled point "
+"estimate alone"
 msgstr ""
-"<strong>I[[SUP2]] 50-75%:</strong> Belirgin heterojenlik; birleştirme "
-"tartışmalıdır"
+"<strong>I[[SUP2]] %%50-75:</strong> Önemli heterojenite - yalnızca "
+"birleştirilmiş nokta tahmine güvenmek yerine SROC ve meta-regresyon ile "
+"kaynakları araştırın"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -3037,6 +3095,15 @@ msgid ""
 msgstr ""
 "<strong>Negatif Olabilirlik Oranı:</strong> %s - Yorum kararsız (duyarlılık "
 "≈ %%100)."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>Negative Likelihood Ratio:</strong> %s - Largely set by the "
+"continuity correction (most studies report no false negatives); not graded."
+msgstr ""
+"<strong>Negatif Olasılık Oranı:</strong> %s - Büyük ölçüde süreklilik "
+"düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış negatif "
+"yoktur); derecelendirilmedi."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -3207,6 +3274,15 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"<strong>Positive Likelihood Ratio:</strong> %s - Largely set by the "
+"continuity correction (most studies report no false positives); not graded."
+msgstr ""
+"<strong>Pozitif Olasılık Oranı:</strong> %s - Büyük ölçüde süreklilik "
+"düzeltmesi tarafından belirlenmiştir (çalışmaların çoğunda yanlış pozitif "
+"yoktur); derecelendirilmedi."
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "<strong>Positive Likelihood Ratio:</strong> Not estimable with the current "
 "data (specificity ≈ 100% or model unstable)."
 msgstr ""
@@ -3336,6 +3412,14 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"<strong>Sensitivity:</strong> %s%% - Largely set by the continuity "
+"correction (most studies report no false negatives)"
+msgstr ""
+"<strong>Duyarlılık:</strong> %%%s - Büyük ölçüde süreklilik düzeltmesi "
+"tarafından belirlenmiştir (çalışmaların çoğunda yanlış negatif yoktur)"
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "<strong>Sensitivity:</strong> %s%% - The test correctly identifies %.0f out "
 "of 1,000 patients with disease"
 msgstr ""
@@ -3381,6 +3465,14 @@ msgid ""
 msgstr ""
 "<strong>Özgüllük:</strong> %%%s - Her 1.000 sağlıklı bireyden 1'inden azı "
 "pozitif sonuç verir"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>Specificity:</strong> %s%% - Largely set by the continuity "
+"correction (most studies report no false positives)"
+msgstr ""
+"<strong>Özgüllük:</strong> %%%s - Büyük ölçüde süreklilik düzeltmesi "
+"tarafından belirlenmiştir (çalışmaların çoğunda yanlış pozitif yoktur)"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -3561,10 +3653,14 @@ msgstr ""
 "benimseyeceği bir kesim noktasını belirlemez."
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>Use this when:</strong> Studies use the same diagnostic threshold"
+msgid ""
+"<strong>Use this when:</strong> Pooling diagnostic accuracy studies with "
+"either a common or varying diagnostic threshold (read the SROC curve and "
+"prediction region when thresholds vary)"
 msgstr ""
-"<strong>Şu durumda kullanın:</strong> Çalışmalar aynı tanısal eşiği "
-"kullanıyorsa"
+"<strong>Ne zaman kullanılır:</strong> Ortak veya değişken tanısal eşiğe "
+"sahip tanı doğruluğu çalışmalarını birleştirirken (eşikler değiştiğinde SROC "
+"eğrisini ve öngörü bölgesini okuyun)"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -3906,6 +4002,16 @@ msgstr ""
 "değer (sıralı bir skorun anlamlı bir eğimi yoktur), ya da her olguda aynı "
 "fark."
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A blank slope p-value with a reported slope indicates a deterministic (exact "
+"linear) relation with zero residual variance, so no standard error or "
+"p-value is computed."
+msgstr ""
+"Raporlanan bir eğimle birlikte boş eğim p-değeri, sıfır artık varyansa sahip "
+"deterministik (tam doğrusal) bir ilişkiyi gösterir; bu nedenle standart hata "
+"veya p-değeri hesaplanmaz."
+
 #: R/pathagreement.b.R
 msgid ""
 "A clinical summary could not be generated because no kappa result is "
@@ -4126,10 +4232,26 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: although the fitted "
-"difference between region '%s' and its comparison stays within ±%s at both "
+"difference between region '%s' and the reference stays within ±%s at both "
 "ends (%s at %s and %s at %s), the overall percentage difference is %s%% "
 "(%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin."
 msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
+"arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde "
+"%s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) "
+"olup %%%s sınırında kesin değildir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: although the fitted "
+"difference between regions '%s' and '%s' stays within ±%s at both ends (%s "
+"at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% "
+"to %s%%), which is inconclusive at the %s%% margin."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
+"arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde "
+"%s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) "
+"olup %%%s sınırında kesin değildir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4158,12 +4280,32 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: region '%s' differs "
+"by an estimated %s%% of the comparison mean (%s%% CI %s%% to %s%%), which "
+"straddles the %s%% margin after multiplicity adjustment."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi karşılaştırma "
+"ortalamasından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s arası) ve "
+"çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: region '%s' differs "
 "by an estimated %s%% of the comparison mean (90%% CI %s%% to %s%%); "
 "agreement within the %s%% margin needs the whole 90%% CI inside it."
 msgstr ""
 "Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi karşılaştırma "
 "ortalamasına göre tahminen %%%s farklıdır (%%90 GA %%%s ila %%%s); %%%s "
 "marjı içinde uyum için %%90 GA'nın tamamının bu marjın içinde olması gerekir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: regions '%s' and "
+"'%s' differ by an estimated %s%% of their mean (%s%% CI %s%% to %s%%), which "
+"straddles the %s%% margin after multiplicity adjustment."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
+"kendi ortalamalarından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s arası) "
+"ve çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4179,16 +4321,49 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference was neither ruled out nor shown: the difference "
-"between region '%s' and its comparison changes with the level, an estimated "
+"between region '%s' and the reference changes with the level, an estimated "
 "%s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at "
 "%s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside "
 "it."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile "
-"karşılaştırması arasındaki fark düzeye göre değişiyor; tahmini fark %s, iki "
-"ölçümün ortalaması %s olduğunda (%%90 GA %s ile %s), ve %s, %s'de (%%90 GA "
-"%s ile %s); ±%s sınırı içinde uyum için her iki GA'nın da sınır içinde "
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
+"arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s "
+"iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile "
+"%s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta "
 "olması gerekir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between region '%s' and the reference follows an exact linear relation with "
+"the level (%s at %s and %s at %s, no residual variance; margin ±%s)."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
+"arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde "
+"%s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between regions '%s' and '%s' changes with the level, an estimated %s where "
+"the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% "
+"CI %s to %s); agreement within the ±%s margin needs both CIs inside it."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
+"arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s "
+"iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile "
+"%s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta "
+"olması gerekir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between regions '%s' and '%s' follows an exact linear relation with the "
+"level (%s at %s and %s at %s, no residual variance; margin ±%s)."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
+"arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde "
+"%s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4203,6 +4378,37 @@ msgstr ""
 "ölçümün ortalaması %s olduğunda (%%90 GA %s ile %s), ve %s, %s'de (%%90 GA "
 "%s ile %s); ±%s sınırı içinde uyum için her iki GA'nın da sınır içinde "
 "olması gerekir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference "
+"between the mean of all regions and the reference follows an exact linear "
+"relation with the level (%s at %s and %s at %s, no residual variance; margin "
+"±%s)."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması "
+"ile referans arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir "
+"(%s düzeyinde %s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the difference is "
+"an exact constant proportion of the comparison value across cases (estimate "
+"%s%%), so the Fieller percentage CI is degenerate."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: fark tüm olgularda "
+"karşılaştırma değerinin tam sabit bir oranıdır (tahmin %%%s), bu nedenle "
+"Fieller yüzde GA yozlaşmıştır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A systematic difference was neither ruled out nor shown: the mean of all "
+"regions differs by an estimated %s%% of the reference mean (%s%% CI %s%% to "
+"%s%%), which straddles the %s%% margin after multiplicity adjustment."
+msgstr ""
+"Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması "
+"referans ortalamasından tahminen %%%s farklıdır (%%%s GA %%%s ile %%%s "
+"arası) ve çoklu karşılaştırma düzeltmesinden sonra %%%s sınırını kesmektedir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4295,6 +4501,7 @@ msgstr ""
 msgid "Accuracy case population"
 msgstr ""
 
+#: R/pathagreement.b.R
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Accuracy Level"
 msgstr ""
@@ -5032,6 +5239,7 @@ msgstr ""
 msgid "Avg Within-Group Agreement %"
 msgstr ""
 
+#: R/pathagreement.b.R
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Ba"
 msgstr ""
@@ -5628,17 +5836,6 @@ msgstr "Kategoriler"
 
 #: R/waterfall.b.R
 msgid ""
-"Categories are the final response categories (same as the Response "
-"Categories table). Person-time is follow-up to the last measured assessment. "
-"The DoR column is the Kaplan-Meier median duration of response within the "
-"category."
-msgstr ""
-"Kategoriler nihai yanıt kategorileridir (Yanıt Kategorileri tablosuyla "
-"aynı). Kişi-zaman, son ölçülen değerlendirmeye kadar olan takiptir. DoR "
-"sütunu, kategori içindeki Kaplan-Meier medyan yanıt süresidir."
-
-#: R/waterfall.b.R
-msgid ""
 "Categories are thresholds applied to one tumor burden value per patient and "
 "visit (CR -100%, PR at least -30%, PD at least +20%)."
 msgstr ""
@@ -5780,16 +5977,28 @@ msgid "Centimeters (cm)"
 msgstr "Santimetre (cm)"
 
 #: R/swimmerplot-html.R
-msgid "Change 'Time Input Type' from 'Date/time' to 'Raw values'"
-msgstr "'Zaman Giriş Türü'nü 'Tarih/saat'ten 'Ham değerler'e değiştirin"
+msgid "Change 'Time input type' from 'Date/time' to 'Raw values (numeric)'"
+msgstr ""
+"'Zaman giriş türü'nü 'Tarih/saat' seçeneğinden 'Ham değerler (sayısal)' "
+"seçeneğine değiştirin"
 
 #: R/swimmerplot-html.R
-msgid "Change 'Time Input Type' from 'Raw values' to 'Date/time'"
-msgstr "'Zaman Giriş Türü'nü 'Ham değerler'den 'Tarih/saat'e değiştirin"
+msgid "Change 'Time input type' from 'Raw values (numeric)' to 'Date/time'"
+msgstr ""
+"'Zaman giriş türü'nü 'Ham değerler (sayısal)' seçeneğinden 'Tarih/saat' "
+"seçeneğine değiştirin"
 
 #: R/waterfall.b.R
 msgid "Change in Tumor Size (%)"
 msgstr "Tümör Boyutundaki Değişim (%)"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Changes linearly with the level (exact relation, no residual): %s at %s, %s "
+"at %s; inconclusive at the ±%s margin"
+msgstr ""
+"Düzeyle doğrusal değişir (tam ilişki, artık yok): %s düzeyinde %s, %s "
+"düzeyinde %s; ±%s sınırında kesin değil"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -5852,7 +6061,7 @@ msgid "Choose a reader workflow."
 msgstr "Bir değerlendirici iş akışı seçin."
 
 #: R/waterfall.b.R
-msgid "Choose Input Type"
+msgid "Choose Input type"
 msgstr "Giriş Türünü Seçin"
 
 #: R/swimmerplot.b.R
@@ -5878,11 +6087,11 @@ msgstr ""
 "ölçümleriniz varsa ve otomatik yüzde hesabı istiyorsanız kullanın."
 
 #: R/swimmerplot-html.R
-msgid "Choose your preferred 'Time Display' mode"
+msgid "Choose your preferred 'Time display mode'"
 msgstr "Tercih ettiğiniz 'Zaman Gösterimi' modunu seçin"
 
 #: R/swimmerplot-html.R
-msgid "Choose your preferred 'Time Display' mode (Relative or Absolute)"
+msgid "Choose your preferred 'Time display mode' (Relative or Absolute)"
 msgstr "Tercih ettiğiniz 'Zaman Gösterimi' modunu seçin (Göreceli veya Mutlak)"
 
 #: diagnosticmeta/results/bivariateresults.columns.title
@@ -6317,6 +6526,10 @@ msgstr "Yaygın heterojenlik kaynakları:"
 msgid "Comparative method"
 msgstr "Karşılaştırmalı yöntem"
 
+#: R/pathagreement.b.R
+msgid "Comparator"
+msgstr "Karşılaştırıcı"
+
 #: R/diagnosticmeta.b.R
 msgid "Compare triangle position to individual studies for consistency"
 msgstr "Tutarlılık için üçgenin konumunu çalışmalarla karşılaştırın"
@@ -6465,6 +6678,10 @@ msgstr "Ölçüm seçimini tamamlayın"
 #: ihcheterogeneity/options/analysis_type/comprehensive.title
 msgid "Comprehensive analysis"
 msgstr "Kapsamlı Analiz"
+
+#: R/pathagreement.b.R
+msgid "Concordance Level"
+msgstr "Uyum Düzeyi"
 
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Conditional CI Lower"
@@ -6685,6 +6902,14 @@ msgstr "Sabit referans ölçümü"
 #: R/ihcheterogeneity.b.R
 msgid "Continuous biomarker values (percentages, scores or quantitative units)."
 msgstr "Sürekli biyobelirteç değerleri (yüzdeler, skorlar veya nicel birimler)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Continuous percentage-margin bias testing was not applied because the "
+"measurements are ordinal or coarsely binned."
+msgstr ""
+"Ölçümler sıralı veya kaba gruplanmış olduğundan sürekli yüzde-sınır yanlılık "
+"testi uygulanmadı."
 
 #: ihcheterogeneity/results/variancetable.columns.title
 msgid "Contribution to Total Variance"
@@ -7601,23 +7826,6 @@ msgstr "Doku bölgeleri arasında IHC biyobelirteç değerlerinin dağılımı"
 msgid "DONE"
 msgstr "TAMAM"
 
-#: R/waterfall.b.R
-msgid ""
-"DoR is measured from first response to progression over the nadir "
-"(reappearance after a complete response counts as progression); responders "
-"still in response are censored at their last measured assessment. There is "
-"no death input, so deaths without progression are censored rather than "
-"counted as events, and DoR can be longer than under the standard "
-"progression-or-death definition. The Kaplan-Meier median accounts for this "
-"censoring and is the preferred summary."
-msgstr ""
-"DoR, ilk yanıttan nadire göre progresyona kadar ölçülür (tam yanıt sonrası "
-"yeniden ortaya çıkış progresyon olarak sayılır); halen yanıtta olan hastalar "
-"son ölçülen değerlendirmelerinde sansürlenir. Ölüm girdisi olmadığından "
-"progresyonsuz ölümler olay olarak sayılmaz, sansürlenir; bu nedenle DoR, "
-"standart progresyon veya ölüm tanımına göre daha uzun olabilir. Kaplan-Meier "
-"medyanı bu sansürlemeyi hesaba katar ve tercih edilen özettir."
-
 #: waterfall/options/showBaseline.description.jamovi
 msgid "Draw a horizontal reference line at 0% change to mark the baseline."
 msgstr "Başlangıcı işaretlemek için %0 değişimde yatay bir referans çizgisi çizin."
@@ -7667,6 +7875,10 @@ msgid "Duplicate case x reader x modality records; resolve them before analysis.
 msgstr ""
 "Yinelenen olgu x değerlendirici x modalite kayıtları var; analizden önce "
 "bunları giderin."
+
+#: R/swimmerplot.b.R
+msgid "Duplicate milestone variable ignored"
+msgstr "Yinelenen dönüm noktası değişkeni atlandı"
 
 #: swimmerplot/results/timelineData.columns.title
 msgid "Duration"
@@ -8009,6 +8221,16 @@ msgstr "Temel değişkenler işlenirken hata: {message}"
 #: R/waterfall.b.R
 msgid ""
 "Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each "
+"patient must have exactly one baseline row. Keep a single time = 0 value per "
+"patient."
+msgstr ""
+"Hata: %d hastada birden fazla başlangıç (zaman = 0) satırı var: %s. Her "
+"hasta için yalnızca tek bir başlangıç satırı bulunmalıdır. Her hasta için "
+"tek bir zaman = 0 değeri bırakın."
+
+#: R/waterfall.b.R
+msgid ""
+"Error: %d patient(s) have more than one baseline (time = 0) row: %s. Each "
 "patient must have exactly one baseline; duplicate baselines multiply that "
 "patient's visit rows in the join and produce conflicting percent changes. "
 "Keep a single time = 0 measurement per patient."
@@ -8206,14 +8428,14 @@ msgid ""
 "Every response value is 0 or above. Read as percent changes, no tumor "
 "shrank, so no patient can be a complete or partial response. If 100 means no "
 "change (tumor size as a percent of baseline), subtract 100 from every value. "
-"If these are raw tumor sizes, set Data input type to Raw measurements with a "
-"time variable whose baseline is 0. If they are genuine percent changes, the "
+"If these are raw tumor sizes, set Input type to Raw measurements with a time "
+"variable whose baseline is 0. If they are genuine percent changes, the "
 "categories stand."
 msgstr ""
-"Tüm yanıt değerleri 0 veya üzerinde. Yüzde değişim olarak okunduğunda hiçbir "
+"Her yanıt değeri 0 veya üzerindedir. Yüzde değişim olarak okunduğunda hiçbir "
 "tümör küçülmemiştir; bu nedenle hiçbir hasta tam veya kısmi yanıt olamaz. "
-"100 değişim olmadığı anlamına geliyorsa (tümör boyutu başlangıcın yüzdesi "
-"olarak), her değerden 100 çıkarın. Bunlar ham tümör boyutlarıysa, Veri giriş "
+"100 değeri değişim olmadığı anlamına geliyorsa (başlangıç yüzdesi olarak "
+"tümör boyutu) her değerden 100 çıkarın. Bunlar ham tümör boyutlarıysa Giriş "
 "türünü Ham ölçümler olarak ayarlayın ve başlangıcı 0 olan bir zaman "
 "değişkeni seçin. Gerçek yüzde değişimlerse kategoriler geçerlidir."
 
@@ -8473,10 +8695,8 @@ msgid "Fill them in and the waterfall plot will appear."
 msgstr "Seçimleri tamamladığınızda şelale grafiği görünecektir."
 
 #: R/swimmerplot.b.R
-msgid "Fill them in under Core Data Variables and the plot will appear."
-msgstr ""
-"Bunları Temel Veri Değişkenleri bölümünde doldurduğunuzda grafik "
-"görünecektir."
+msgid "Fill them in at the top of the panel and the plot will appear."
+msgstr "Bunları panelin üst kısmında doldurduğunuzda grafik görünecektir."
 
 #: R/ihcheterogeneity.b.R
 msgid "Findings may not generalise to other biomarkers or tissue types."
@@ -8485,6 +8705,10 @@ msgstr "Bulgular diğer biyobelirteçlere veya doku tiplerine genellenemeyebilir
 #: pathagreement/results/cutoffAgreementTable.columns.title
 msgid "First positive"
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid "First rater against the comparator"
+msgstr "Karşılaştırıcıya göre ilk değerlendirici"
 
 #: R/pathagreement.b.R
 msgid "First rater against the reference standard"
@@ -8662,6 +8886,37 @@ msgstr ""
 #: R/swimmerplot.b.R
 msgid "For date/time data, ensure correct format is selected"
 msgstr "Tarih/saat verileri için doğru formatın seçildiğinden emin olun"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"For logit false-positive rate (tau-squared = %.3f), the interval is wide "
+"mainly because the estimated between-study variance is smaller than the "
+"uncertainty in the pooled mean itself (only %d studies); more studies would "
+"narrow it."
+msgstr ""
+"Logit yanlış pozitif oranı (tau-kare = %.3f) için aralık esas olarak tahmini "
+"çalışmalar arası varyansın birleştirilmiş ortalamanın kendi belirsizliğinden "
+"küçük olması nedeniyle geniştir (yalnızca %d çalışma); daha fazla çalışma "
+"aralığı daraltacaktır."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"For logit sensitivity (tau-squared = %.3f), the interval is wide mainly "
+"because the estimated between-study variance is smaller than the uncertainty "
+"in the pooled mean itself (only %d studies); more studies would narrow it."
+msgstr ""
+"Logit duyarlılık (tau-kare = %.3f) için aralık esas olarak tahmini "
+"çalışmalar arası varyansın birleştirilmiş ortalamanın kendi belirsizliğinden "
+"küçük olması nedeniyle geniştir (yalnızca %d çalışma); daha fazla çalışma "
+"aralığı daraltacaktır."
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"For numeric cutoff workflows, the nondiagnostic code must be a single finite "
+"number (got '{level}')."
+msgstr ""
+"Sayısal eşik iş akışlarında tanısal olmayan kod tek bir sonlu sayı olmalıdır "
+"('{level}' alındı)."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -8882,6 +9137,16 @@ msgid ""
 msgstr ""
 "Grup karşılaştırma testleri, her birinde en az bir değerlendirilebilir hasta "
 "bulunan en az iki grup gerektirir."
+
+#: R/pathagreement.b.R
+msgid ""
+"Group kappa values in this table use unweighted Cohen's (2 raters) or "
+"Fleiss' (3+ raters) kappa regardless of the weighting, Conger, or "
+"Krippendorff options selected."
+msgstr ""
+"Bu tablodaki grup kappa değerleri, seçilen ağırlıklandırma, Conger veya "
+"Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen (2 "
+"değerlendirici) veya Fleiss (3+ değerlendirici) kappasını kullanır."
 
 #: waterfall/ui[0][3].label
 msgid "Group Variable"
@@ -9111,18 +9376,24 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "Holling proportional-hazards SROC model fitted with adjusted profile maximum "
-"likelihood. The p-value for theta tests H0: theta = 1 (accuracy no better "
-"than chance); theta < 1 indicates discrimination and theta near 0 a "
-"near-perfect test (AUC = 1/(1 + theta)). No p-value is shown for the "
-"between-study variance: a Wald test of a variance against zero is invalid at "
-"the boundary of its parameter space."
+"likelihood (always random-effects APMLE, independent of the Estimation "
+"method and Confidence level options). It reports global AUC = 1/(1 + theta) "
+"extrapolated over FPR 0 to 1, unlike the bivariate SROC curve which is "
+"restricted to the observed FPR range. The p-value for theta tests H0: theta "
+"= 1 (accuracy no better than chance); theta < 1 indicates discrimination and "
+"theta near 0 a near-perfect test. No p-value is shown for the between-study "
+"variance: a Wald test of a variance against zero is invalid at the boundary "
+"of its parameter space."
 msgstr ""
-"Düzeltilmiş profil maksimum olabilirlik ile uyarlanan Holling orantılı "
-"tehlikeler SROC modeli. Teta için p-değeri H0: teta = 1 (şanstann daha iyi "
-"olmayan doğruluk) hipotezini test eder; teta < 1 ayırt ediciliği ve 0'a "
-"yakın teta neredeyse mükemmel bir testi gösterir (EAA = 1/(1 + teta)). "
-"Çalışmalar arası varyans için p-değeri gösterilmemiştir: parametre uzayının "
-"sınırında bir varyansın sıfıra karşı Wald testi geçersizdir."
+"Holling orantılı tehlikeler SROC modeli düzeltilmiş profil maksimum "
+"olabilirliği ile uyumlandı (Tahmin yöntemi ve Güven düzeyi seçeneklerinden "
+"bağımsız olarak her zaman rastgele etkiler APMLE). Gözlenen FPR aralığıyla "
+"sınırlı olan iki değişkenli SROC eğrisinin aksine FPR 0 ile 1 arasında "
+"dışsallaştırılmış küresel AUC = 1/(1 + theta) değerini raporlar. Theta için "
+"p-değeri H0: theta = 1 hipotezini test eder (şans düzeyinden iyi olmayan "
+"doğruluk); theta < 1 ayırt ediciliği ve 0'a yakın theta mükemmele yakın "
+"testi gösterir. Çalışmalar arası varyans için p-değeri gösterilmez: bir "
+"varyansın sıfıra karşı Wald testi parametre uzayının sınırında geçersizdir."
 
 #: R/swimmerplot-html.R
 msgid "Horizontal bars representing individual patient treatment courses"
@@ -9257,8 +9528,8 @@ msgid "If no other explanation fits, pooled estimates may be overoptimistic"
 msgstr "Başka açıklama bulunamazsa birleştirilmiş tahminler fazla iyimser olabilir"
 
 #: R/waterfall.b.R
-msgid "Ignores censoring; n=%d with duration data"
-msgstr "Sansürlemeyi yok sayar; n=%d süre verisi olan"
+msgid "Ignores censoring; %s; n=%d with duration data"
+msgstr "Sansürlemeyi yok sayar; %s; süre verisi olan n=%d"
 
 #: R/ihcheterogeneity.b.R
 msgid "Ignores systematic offset; compare with absolute agreement above"
@@ -9846,6 +10117,11 @@ msgstr ""
 msgid "Kappa Statistics"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Kappa vs Comparator"
+msgstr "Karşılaştırıcıya Göre Kappa"
+
+#: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
 msgid "Kappa vs Gold Standard"
 msgstr ""
@@ -9853,6 +10129,24 @@ msgstr ""
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Kappa vs Reference"
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Kappa vs reference in this table uses unweighted Cohen's kappa regardless of "
+"the weighting, Conger, or Krippendorff options selected for the primary "
+"table."
+msgstr ""
+"Bu tablodaki referansa göre kappa, birincil tablo için seçilen "
+"ağırlıklandırma, Conger veya Krippendorff seçeneklerinden bağımsız olarak "
+"ağırlıksız Cohen kappasını kullanır."
+
+#: R/pathagreement.b.R
+msgid ""
+"Kappa vs reference uses unweighted Cohen's kappa regardless of the "
+"weighting, Conger, or Krippendorff options selected."
+msgstr ""
+"Referansa göre kappa, seçilen ağırlıklandırma, Conger veya Krippendorff "
+"seçeneklerinden bağımsız olarak ağırlıksız Cohen kappasını kullanır."
 
 #: R/waterfall.b.R
 msgid "Keep 'RECIST thresholds' on to see the -30% and +20% lines on the plots"
@@ -10275,6 +10569,7 @@ msgid "Mean of all regions vs reference"
 msgstr "Tüm bölgelerin ortalaması ve referans"
 
 #: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
 msgid "Mean PPA and NPA"
 msgstr "PPA ve NPA ortalaması"
 
@@ -10431,18 +10726,24 @@ msgstr ""
 "gelişti); %s"
 
 #: R/swimmerplot.b.R
-msgid "median observed follow-up duration"
-msgstr "medyan gözlenen takip süresi"
+msgid ""
+"median observed duration (censoring coding not chosen; censoring not "
+"accounted for)"
+msgstr ""
+"ortanca gözlenen süre (sansür kodlaması seçilmedi; sansürleme hesaba "
+"katılmadı)"
 
 #: R/swimmerplot.b.R
-msgid "median observed follow-up duration (censoring coding not chosen)"
-msgstr "medyan gözlenen takip süresi (sansürleme kodlaması seçilmedi)"
+msgid "median observed duration (censoring not accounted for)"
+msgstr "ortanca gözlenen süre (sansürleme hesaba katılmadı)"
 
 #: R/swimmerplot.b.R
 msgid ""
-"median observed follow-up duration (censoring variable not readable with "
-"this coding)"
-msgstr "medyan gözlenen takip süresi (sansür değişkeni bu kodlamayla okunamıyor)"
+"median observed duration (censoring variable not readable with this coding; "
+"censoring not accounted for)"
+msgstr ""
+"ortanca gözlenen süre (sansür değişkeni bu kodlamayla okunamadı; sansürleme "
+"hesaba katılmadı)"
 
 #: R/utils-followup.R
 msgid "Median observed time (reverse Kaplan-Meier not estimable)"
@@ -10455,6 +10756,14 @@ msgid ""
 msgstr ""
 "gözlenen medyan süre (ters Kaplan-Meier medyan izlem süresi tahmin "
 "edilemedi; bu nedenle bu değer izlem süresi değildir)"
+
+#: R/swimmerplot.b.R
+msgid ""
+"median observed time to event (all patients had the event; reverse "
+"Kaplan-Meier follow-up is undefined)"
+msgstr ""
+"ortanca gözlenen olaya kadar geçen süre (tüm hastalarda olay görüldü; ters "
+"Kaplan-Meier izlemi tanımlı değil)"
 
 #: R/ihcheterogeneity.b.R
 msgid "Median per-case CV (%)"
@@ -10488,12 +10797,12 @@ msgstr "Medyan: %%%.1f"
 #: R/swimmerplot.b.R
 msgid ""
 "Median/Protocol reference lines measure a duration from each patient's own "
-"start, so they cannot be placed on an absolute axis where patients begin at "
-"different points."
+"start, so they cannot be placed on an absolute axis whose origin is not "
+"shared at zero."
 msgstr ""
-"Medyan/protokol referans çizgileri her hastanın kendi başlangıcından "
-"itibaren süreyi ölçer; hastalar farklı zamanlarda başladığında mutlak eksene "
-"yerleştirilemez."
+"Ortanca/Protokol referans çizgileri her hastanın kendi başlangıcından "
+"itibaren bir süreyi ölçer; başlangıç noktası sıfırda ortak olmayan mutlak "
+"bir eksene yerleştirilemez."
 
 #: R/pathagreement.b.R
 msgid "Meets the conventional 0.80 reliability threshold"
@@ -10843,6 +11152,14 @@ msgstr ""
 "biri kaynak değişkenle etiketlenir."
 
 #: R/swimmerplot.b.R
+msgid ""
+"Milestone slot(s) %s use a variable already assigned to an earlier milestone "
+"slot and were skipped to avoid double-counting."
+msgstr ""
+"%s numaralı dönüm noktası yuvası/yuvaları daha önceki bir yuvaya zaten "
+"atanmış bir değişkeni kullanıyor ve çift sayımı önlemek için atlandı."
+
+#: R/swimmerplot.b.R
 msgid "Milestone slots not shown"
 msgstr "Gösterilmeyen dönüm noktası alanları"
 
@@ -10882,6 +11199,14 @@ msgstr "Minimal"
 #: R/pathagreement.b.R
 msgid "Minimal disagreement"
 msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Minimal evidence against disease"
+msgstr "Hastalık aleyhine minimal kanıt"
+
+#: R/diagnosticmeta.b.R
+msgid "Minimal evidence for disease"
+msgstr "Hastalık lehine minimal kanıt"
 
 #: R/diagnosticmeta.b.R
 msgid "Minimum 3 studies with 2[[TIMES]]2 diagnostic data"
@@ -10967,6 +11292,16 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid "Model Choice: Random vs Fixed Effects"
 msgstr "Model seçimi: rastgele ve sabit etkiler"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Models threshold variation across studies through the correlation between "
+"sensitivity and specificity (equivalent to Rutter-Gatsonis HSROC; Harbord et "
+"al. 2007)"
+msgstr ""
+"Duyarlılık ve özgüllük arasındaki korelasyon aracılığıyla çalışmalar arası "
+"eşik değişimini modeller (Rutter-Gatsonis HSROC ile eşdeğerdir; Harbord ve "
+"ark. 2007)"
 
 #: R/ihcheterogeneity.b.R
 #: R/pathagreement.b.R
@@ -11557,6 +11892,18 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
+"No patient had a recorded censoring/event status at the latest episode, so "
+"reverse Kaplan-Meier follow-up could not be estimated."
+msgstr ""
+"En son bölümde hiçbir hastada kayıtlı sansür/olay durumu olmadığından ters "
+"Kaplan-Meier izlemi tahmin edilemedi."
+
+#: R/swimmerplot.b.R
+msgid "No patient had a recorded censoring/event status at the latest episode."
+msgstr "En son bölümde hiçbir hastada kayıtlı sansür/olay durumu yoktu."
+
+#: R/swimmerplot.b.R
+msgid ""
 "No patient has a CR, PR, SD or PD response, so there is no assessed response "
 "to base Objective Response Rate and Disease Control Rate on, and both are "
 "omitted rather than reported as 0%."
@@ -11583,23 +11930,27 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"No patient was censored, so the reversed curve has no events and never "
-"reaches 50%. Every patient was observed to the terminal outcome, so the "
-"observed times are the complete follow-up."
+"No patient was censored, so the reversed Kaplan-Meier curve has no events "
+"and never reaches 50%. Because every patient reached the terminal outcome, "
+"potential study follow-up is not identifiable from event times alone; the "
+"value shown is the median observed time to event."
 msgstr ""
-"Hiçbir hasta sansürlenmediğinden ters eğride olay yoktur ve eğri %50'ye "
-"ulaşmaz. Her hasta sonlanıma kadar gözlendiği için gözlenen süreler tam "
-"izlemi oluşturur."
+"Hiçbir hasta sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve "
+"%%50'ye ulaşmaz. Her hasta sonlanım noktasına ulaştığı için olası çalışma "
+"izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen değer "
+"ortanca gözlenen olaya kadar geçen süredir."
 
 #: R/swimmerplot.b.R
 msgid ""
 "No patient with a recorded censoring status was censored, so the reversed "
-"curve has no events and never reaches 50%. The observed median shown covers "
-"every patient, including those with no recorded status."
+"Kaplan-Meier curve has no events and never reaches 50%. Potential study "
+"follow-up is not identifiable from event times alone; the observed median "
+"shown covers every patient, including those with no recorded status."
 msgstr ""
-"Kayıtlı sansür durumu olan hastaların hiçbiri sansürlenmedi; bu yüzden ters "
-"eğride olay yok ve eğri hiçbir zaman %50'ye inmiyor. Gösterilen gözlenen "
-"medyan, kayıtlı durumu olmayanlar dahil tüm hastaları kapsar."
+"Kayıtlı sansür durumu olan hiçbir hasta sansürlenmediğinden ters "
+"Kaplan-Meier eğrisinde olay yoktur ve %%50'ye ulaşmaz. Olası çalışma izlem "
+"süresi tek başına olay zamanlarından belirlenemez; gösterilen gözlenen "
+"ortanca, kayıtlı durumu olmayanlar dahil tüm hastaları kapsar."
 
 #: R/waterfall.b.R
 msgid "No patients with valid response data found."
@@ -11762,10 +12113,15 @@ msgstr ""
 
 #: R/utils-followup.R
 msgid ""
-"no subject was censored, so the reversed curve has no events and never "
-"reaches 50%. Every subject was observed to the terminal outcome, so the "
-"observed times ARE the complete follow-up"
+"no subject was censored, so the reversed Kaplan-Meier curve has no events "
+"and never reaches 50%. Because every subject reached the terminal outcome, "
+"potential study follow-up is not identifiable from event times alone; the "
+"value shown is the median observed time to event"
 msgstr ""
+"hiçbir denek sansürlenmediğinden ters Kaplan-Meier eğrisinde olay yoktur ve "
+"%%50'ye ulaşmaz. Her denek sonlanım noktasına ulaştığı için olası çalışma "
+"izlem süresi tek başına olay zamanlarından belirlenemez; gösterilen değer "
+"ortanca gözlenen olaya kadar geçen süredir"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -12034,6 +12390,7 @@ msgid ""
 msgstr "Doğrulama gerektiren RECIST v1.1 'En İyi Genel Yanıt' ile eşdeğer değildir."
 
 #: R/ihcheterogeneity.b.R
+#: R/pathagreement.b.R
 #: R/waterfall.b.R
 msgid "Not estimable"
 msgstr "Kestirilemiyor"
@@ -12047,6 +12404,10 @@ msgstr "tahmin edilemiyor"
 #: R/ihcheterogeneity.b.R
 msgid "Not estimable - see note"
 msgstr "Tahmin edilemiyor - nota bakınız"
+
+#: R/pathagreement.b.R
+msgid "Not estimable (< 2 overlapping cases)"
+msgstr "Tahmin edilemiyor (< 2 örtüşen olgu)"
 
 #: R/swimmerplot.b.R
 msgid "not estimable (a zero cell)"
@@ -12107,6 +12468,16 @@ msgid "Not graded:"
 msgstr "Derecelendirilmedi:"
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"Not graded: continuous percentage-margin bias testing was not applied "
+"because the measurements are ordinal or coarsely binned. Use weighted kappa "
+"or category agreement instead."
+msgstr ""
+"Derecelendirilmedi: ölçümler sıralı veya kaba gruplanmış olduğundan sürekli "
+"yüzde-sınır yanlılık testi uygulanmadı. Bunun yerine ağırlıklı kappa veya "
+"kategori uyumunu kullanın."
+
+#: R/ihcheterogeneity.b.R
 msgid "Not graded: ordinal or binned values"
 msgstr "Derecelendirilmedi: sıralı ya da kaba aralıklı değerler"
 
@@ -12162,6 +12533,22 @@ msgstr "Belirtilmedi (5 mm kuralı uygulanmaz)"
 #: R/utils-notices.R
 msgid "Note"
 msgstr "Not"
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance "
+"of the pooled mean."
+msgstr ""
+"Not: logit yanlış pozitif oranı için tau-kare (%.3f), birleştirilmiş "
+"ortalamanın varyansını aşmaktadır."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Note: for logit sensitivity, tau-squared (%.3f) exceeds the variance of the "
+"pooled mean."
+msgstr ""
+"Not: logit duyarlılık için tau-kare (%.3f), birleştirilmiş ortalamanın "
+"varyansını aşmaktadır."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -13032,6 +13419,12 @@ msgstr ""
 "İkili kullanılabilir olgu analizi, çiftin her iki üyesinin de puanladığı tüm "
 "olguları kullandı. Çifte özgü örneklem büyüklükleri: {counts}."
 
+#: R/pathagreement.b.R
+msgid "pairwise coefficient for this rater pair only; see table for all pairs."
+msgstr ""
+"yalnızca bu değerlendirici çifti için ikili katsayı; tüm çiftler için "
+"tabloya bakın."
+
 #: pathagreement/options/multiraterMethod/cohen.title
 msgid "Pairwise Cohen's Kappa (2 raters)"
 msgstr ""
@@ -13169,13 +13562,12 @@ msgstr "Hasta Zaman Çizelgesi Görselleştirmesi"
 msgid ""
 "Patient timelines were analyzed using swimmer plots to visualize treatment "
 "courses and clinical outcomes. The study included %s with a %s of %s; "
-"observed durations ranged from %.1f to %.1f %s. Total person-time was %.1f "
-"%s."
+"observed durations ranged from %.1f to %.1f %s."
 msgstr ""
 "Hasta zaman çizelgeleri tedavi süreçlerini ve klinik sonuçları "
-"görselleştirmek için yüzücü grafikleriyle analiz edildi. Çalışma %s "
-"içeriyordu; %s değeri %s idi. Gözlenen süreler %.1f ile %.1f %s arasında "
-"değişti. Toplam kişi-zaman %.1f %s idi."
+"görselleştirmek için swimmer grafikleri kullanılarak analiz edildi. "
+"Çalışmaya %s dahil edildi; %s %s idi; gözlenen süreler %.1f ile %.1f %s "
+"arasında değişti."
 
 #: pathagreement/ui[0][5].label
 msgid "Patient/Cluster ID (optional)"
@@ -13195,13 +13587,13 @@ msgstr "Hastalar"
 
 #: R/swimmerplot.b.R
 msgid ""
-"Patients are ordered by the Sort Variable '%s'. The Sort Order setting is "
-"not applied while a Sort Variable is selected; clear it to sort by duration, "
-"patient ID or response."
+"Patients are ordered by 'Sort by Variable (optional)' ('%s'). The 'Sort "
+"order' setting is not applied while a sort variable is selected; clear it to "
+"sort by duration, patient ID or response."
 msgstr ""
-"Hastalar '%s' sıralama değişkenine göre sıralanır. Sıralama değişkeni "
-"seçiliyken sıralama düzeni ayarı uygulanmaz; süre, hasta kimliği veya yanıta "
-"göre sıralamak için değişkeni temizleyin."
+"Hastalar 'Sıralama Değişkeni (isteğe bağlı)' ('%s') ile sıralanmıştır. Bir "
+"sıralama değişkeni seçiliyken 'Sıralama düzeni' ayarı uygulanmaz; süreye, "
+"hasta kimliğine veya yanıta göre sıralamak için bu değişkeni temizleyin."
 
 #: R/waterfall.b.R
 msgid "Patients excluded"
@@ -13484,10 +13876,6 @@ msgid "Person-Time:"
 msgstr "Kişi-Zamanı:"
 
 #: R/swimmerplot.b.R
-msgid "Plain median of the observed durations, because no patient was censored."
-msgstr "Gözlenen sürelerin düz medyanı, çünkü hiçbir hasta sansürlenmedi."
-
-#: R/swimmerplot.b.R
 msgid ""
 "Plain median of the observed durations, because the reverse Kaplan-Meier "
 "estimate was not available. Read it as the median time to "
@@ -13496,6 +13884,12 @@ msgstr ""
 "Ters Kaplan-Meier tahmini elde edilemediğinden gözlenen sürelerin basit "
 "medyanıdır. İzlem uzunluğu olarak değil, olaya veya sansürlenmeye kadar "
 "medyan süre olarak okuyun."
+
+#: R/swimmerplot.b.R
+msgid "Plain median of the observed times to event, because no patient was censored."
+msgstr ""
+"Hiçbir hasta sansürlenmediği için gözlenen olaya kadar geçen sürelerin düz "
+"ortancası."
 
 #: ihcheterogeneity/options/showSummary.title
 #: ihcheterogeneity/ui[5]/showSummary.label
@@ -13594,13 +13988,10 @@ msgstr "Havuzlanmış tahmin"
 #: R/diagnosticmeta.b.R
 msgid ""
 "Pooled from %d studies comprising %s participants (%s with the target "
-"condition, %s without). Intervals are %d%% confidence intervals; sensitivity "
-"and specificity are percentages, the likelihood ratios and the diagnostic "
-"odds ratio are ratios."
+"condition, %s without). Intervals are %d%% confidence intervals."
 msgstr ""
-"%d çalışmadaki %s katılımcıdan birleştirildi (%s hedef durumlu, %s hedef "
-"durumsuz). Aralıklar %%%d güven aralıklarıdır; duyarlılık ve özgüllük yüzde, "
-"olabilirlik oranları ve tanısal odds oranı ise oran olarak verilir."
+"%d çalışmadan toplam %s katılımcı (%s hedef durumlu, %s hedef durumsuz) "
+"birleştirildi. Aralıklar %%%d güven aralıklarıdır."
 
 #: R/pathagreement.b.R
 msgid ""
@@ -13847,10 +14238,6 @@ msgstr ""
 #: pathagreement/results/styleSummaryTable.columns.title
 msgid "Predominant Training"
 msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "Preferred for meta-analyses with <em>homogeneous thresholds</em>"
-msgstr "<em>Homojen eşikli</em> meta-analizlerde tercih edilir"
 
 #: pathagreement/options/clinicalCutoff.title
 msgid "Prespecified numeric cutoff"
@@ -14343,6 +14730,14 @@ msgstr ""
 msgid "Ratio"
 msgstr "Oran (Ratio)"
 
+#: R/pathagreement.b.R
+msgid ""
+"Ratio Krippendorff's alpha requires non-negative values; negative category "
+"values were found, so ratio alpha is not defined."
+msgstr ""
+"Oransal Krippendorff alfası negatif olmayan değerler gerektirir; negatif "
+"kategori değerleri bulunduğundan oransal alfa tanımlı değildir."
+
 #: waterfall/ui[1][0]/measurementUnit.label
 msgid "Raw measurement unit"
 msgstr ""
@@ -14526,8 +14921,8 @@ msgid "RECIST categories (CR/PR/SD/PD)"
 msgstr "RECIST Kategorileri (CR/PR/SD/PD)"
 
 #: R/waterfall.b.R
-msgid "RECIST PR or better; n=%d responders"
-msgstr "RECIST PR veya daha iyisi; n=%d yanıt veren"
+msgid "RECIST PR or better; %s; n=%d responders"
+msgstr "RECIST PR veya daha iyisi; %s; n=%d yanıt veren"
 
 #: waterfall/options/showThresholds.title
 msgid "RECIST thresholds"
@@ -15190,6 +15585,18 @@ msgid "Response Measurement"
 msgstr "Yanıt Ölçümü"
 
 #: R/waterfall.b.R
+msgid "Response Measurement is still empty."
+msgstr "Yanıt Ölçümü henüz boş."
+
+#: R/waterfall.b.R
+msgid "Response measurement selected"
+msgstr "Yanıt ölçümü seçildi"
+
+#: R/waterfall.b.R
+msgid "Response Measurement:"
+msgstr "Yanıt Ölçümü:"
+
+#: R/waterfall.b.R
 msgid "Response Metrics"
 msgstr "Yanıt Metrikleri"
 
@@ -15228,14 +15635,6 @@ msgstr "Yanıt türü"
 msgid "Response value (raw or percentage)"
 msgstr "Yanıt değeri (ham veya yüzde)"
 
-#: R/waterfall.b.R
-msgid "Response Value is still empty."
-msgstr "Yanıt değeri henüz seçilmedi."
-
-#: R/waterfall.b.R
-msgid "Response Value:"
-msgstr "Yanıt Değeri:"
-
 #: R/swimmerplot-html.R
 msgid ""
 "Response values are read as RECIST categories (CR, PR, SD, PD, NE) or their "
@@ -15248,10 +15647,6 @@ msgstr ""
 #: R/swimmerplot-html.R
 msgid "Response Variable (optional):"
 msgstr "Yanıt Değişkeni (isteğe bağlı):"
-
-#: R/waterfall.b.R
-msgid "Response variable selected"
-msgstr "Yanıt değişkeni seçildi"
 
 #: waterfall/options/responseVar.description.jamovi
 msgid ""
@@ -15320,6 +15715,10 @@ msgstr ""
 "Sansürleme kodlaması biliniyorsa ve medyanı tahmin edilebiliyorsa ters "
 "Kaplan-Meier; aksi halde gözlenen sürelerin düz medyanı. Satır etiketi "
 "hangisinin kullanıldığını söyler."
+
+#: R/diagnosticmeta.b.R
+msgid "Reversed direction (check coding and test direction)"
+msgstr "Ters yön (kodlamayı ve test yönünü kontrol edin)"
 
 #: R/ihcheterogeneity.b.R
 msgid "Review the %d of %d cases whose CV exceeds your %s%% threshold."
@@ -15690,8 +16089,8 @@ msgid "Seed"
 msgstr "Rastgele Sayı Tohumu"
 
 #: R/swimmerplot-html.R
-msgid "Select 'Date Format':"
-msgstr "'Tarih Formatı'nı seçin:"
+msgid "Select 'Date format in data':"
+msgstr "'Verideki tarih formatı'nı seçin:"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -15756,11 +16155,11 @@ msgid "Select Patient ID variable"
 msgstr "Hasta Kimliği değişkenini seçin"
 
 #: R/waterfall.b.R
-msgid "Select Response Variable"
-msgstr "Yanıt Değişkenini Seçin"
+msgid "Select Response Measurement"
+msgstr "Yanıt Ölçümünü Seçin"
 
 #: R/swimmerplot-html.R
-msgid "Select the appropriate 'Time Unit' (Days, Weeks, Months, or Years)"
+msgid "Select the appropriate 'Time unit' (Days, Weeks, Months, or Years)"
 msgstr "Uygun 'Zaman Birimi'ni seçin (Gün, Hafta, Ay veya Yıl)"
 
 #: R/pathagreement-reader-long.R
@@ -15789,6 +16188,14 @@ msgid ""
 "Levels available: {declared}."
 msgstr ""
 
+#: R/utils-eventindicator.R
+msgid ""
+"Selected Event Level '{outcomeLevel}' is not numeric for '{outcomeName}'. "
+"Values found: {v1}."
+msgstr ""
+"Seçilen Olay Düzeyi '{outcomeLevel}', '{outcomeName}' için sayısal değil. "
+"Bulunan değerler: {v1}."
+
 #: R/diagnosticmeta.b.R
 #: R/pathagreement.b.R
 #: pathagreement/results/categoryTable.columns.title
@@ -15807,12 +16214,14 @@ msgstr "Duyarlılık (%)"
 #: R/diagnosticmeta.b.R
 msgid ""
 "Sensitivity and specificity are test characteristics; predictive values "
-"depend on disease prevalence. Values calculated from pooled sensitivity "
-"(%s%%) and specificity (%s%%)."
+"depend on disease prevalence. Values are plug-in estimates from pooled "
+"sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or "
+"establishing local calibration."
 msgstr ""
 "Duyarlılık ve özgüllük test özellikleridir; öngörü değerleri hastalık "
-"prevalansına bağlıdır. Değerler birleştirilmiş duyarlılık (%s%%) ve "
-"özgüllükten (%s%%) hesaplanır."
+"prevalansına bağlıdır. Değerler, belirsizlik yayılmadan veya yerel "
+"kalibrasyon kurulmadan birleştirilmiş duyarlılık (%%%s) ve özgüllükten "
+"(%%%s) elde edilen yerine koyma (plug-in) tahminleridir."
 
 #: R/diagnosticmeta.b.R
 msgid "Sensitivity heterogeneity model failed"
@@ -16512,6 +16921,16 @@ msgstr "Standart Hata"
 msgid "Standard Kappa"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Standard kappa in this table is unweighted Cohen's (2 raters) or Fleiss' (3+ "
+"raters) kappa regardless of the weighting, Conger, or Krippendorff options "
+"selected."
+msgstr ""
+"Bu tablodaki standart kappa, seçilen ağırlıklandırma, Conger veya "
+"Krippendorff seçeneklerinden bağımsız olarak ağırlıksız Cohen (2 "
+"değerlendirici) veya Fleiss (3+ değerlendirici) kappasıdır."
+
 #: swimmerplot/results/timelineData.columns.title
 msgid "Start"
 msgstr "Başlangıç"
@@ -16915,11 +17334,11 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"Switch Time Display to 'Relative (all start from 0)' to show them, or use "
-"'Custom time'."
+"Switch 'Time display mode' to 'Relative (all start from 0)' to show them, or "
+"use 'Custom time'."
 msgstr ""
-"Bunları göstermek için zaman gösterimini 'Göreli (tümü 0'dan başlar)' olarak "
-"seçin veya 'Özel zaman' kullanın."
+"Bunları göstermek için 'Zaman gösterim modu'nu 'Göreceli (tümü 0'dan "
+"başlar)' olarak değiştirin veya 'Özel zaman' kullanın."
 
 #: R/waterfall.b.R
 msgid "Switch to 'Percentage changes' input format if changes are pre-calculated, OR"
@@ -17550,13 +17969,12 @@ msgstr "Veri çerçevesi olarak veri."
 #: R/waterfall.b.R
 msgid ""
 "The data input type is Percentage changes, but the time = 0 values are not "
-"0%: these look like raw tumor measurements. Set Data Input Type to Raw "
+"0%: these look like raw tumor measurements. Set Input type to Raw "
 "measurements so percent changes are computed from the baseline."
 msgstr ""
-"Veri giriş türü Yüzde değişimleri olarak ayarlanmış, ancak zaman = 0 "
-"değerleri sıfır (%0) değil: bunlar ham tümör ölçümleri gibi görünmektedir. "
-"Yüzde değişimlerinin başlangıçtan hesaplanması için Veri Giriş Türünü Ham "
-"ölçümler olarak ayarlayın."
+"Veri giriş türü Yüzde değişimler olarak seçili ancak zaman = 0 değerleri %%0 "
+"değil: bunlar ham tümör ölçümlerine benziyor. Yüzde değişimlerin "
+"başlangıçtan hesaplanması için Giriş türünü Ham ölçümler olarak ayarlayın."
 
 #: R/diagnosticmeta.b.R
 #: R/ihcheterogeneity.b.R
@@ -18044,6 +18462,24 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The mean Spearman correlation between regional measurements was %s (range %s "
+"to %s across pairs), below the %s threshold set for this analysis."
+msgstr ""
+"Bölgesel ölçümler arasındaki ortalama Spearman korelasyonu %s (çiftler "
+"arasında %s ile %s arası) olup bu analiz için belirlenen %s eşiğinin "
+"altındadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The mean Spearman correlation between regional measurements was %s (range %s "
+"to %s across pairs), which meets the %s threshold set for this analysis."
+msgstr ""
+"Bölgesel ölçümler arasındaki ortalama Spearman korelasyonu %s (çiftler "
+"arasında %s ile %s arası) olup bu analiz için belirlenen %s eşiğini "
+"karşılamaktadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The mean Spearman correlation between regional measurements was %s, below "
 "the %s threshold set for this analysis."
 msgstr ""
@@ -18078,6 +18514,17 @@ msgid ""
 "per-case CV tests should be interpreted with caution; compare category "
 "distributions or agreement instead."
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The measurements look like an ordinal score or coarsely binned values, so "
+"the continuous percentage-margin rules (90% equivalence CI and Bonferroni "
+"materiality CI) were not applied. Assess agreement with weighted kappa or "
+"category agreement."
+msgstr ""
+"Ölçümler sıralı bir skor veya kaba gruplanmış değerlere benziyor; bu nedenle "
+"sürekli yüzde-sınır kuralları (%%90 eşdeğerlik GA ve Bonferroni anlamlılık "
+"GA) uygulanmadı. Uyumu ağırlıklı kappa veya kategori uyumu ile değerlendirin."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -18142,6 +18589,17 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity "
+"correction because most studies report no false negatives, so sensitivity is "
+"not translated into missed-patient counts and LR- is not graded."
+msgstr ""
+"Çalışmaların çoğunda yanlış negatif bildirilmediğinden birleştirilmiş "
+"duyarlılık (%%%s) ve LR- (%s) büyük ölçüde süreklilik düzeltmesi tarafından "
+"belirlenmektedir; bu nedenle duyarlılık kaçırılan hasta sayılarına "
+"çevrilmedi ve LR- derecelendirilmedi."
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The pooled sensitivity (%s%%) is set largely by the continuity correction, "
 "because most studies report no false negatives, so it is not translated into "
 "a count of missed patients."
@@ -18149,6 +18607,17 @@ msgstr ""
 "Havuzlanmış duyarlılık (%%%s) büyük ölçüde süreklilik düzeltmesiyle "
 "belirlenir, çünkü çalışmaların çoğu yanlış negatif bildirmiyor; bu nedenle "
 "kaçırılan hasta sayısına çevrilmez."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The pooled specificity (%s%%) and LR+ (%s) are largely set by the continuity "
+"correction because most studies report no false positives, so specificity is "
+"not translated into false-alarm counts and LR+ is not graded."
+msgstr ""
+"Çalışmaların çoğunda yanlış pozitif bildirilmediğinden birleştirilmiş "
+"özgüllük (%%%s) ve LR+ (%s) büyük ölçüde süreklilik düzeltmesi tarafından "
+"belirlenmektedir; bu nedenle özgüllük yanlış alarm sayılarına çevrilmedi ve "
+"LR+ derecelendirilmedi."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -18532,6 +19001,32 @@ msgstr ""
 "Bölgesel ve referans ölçümler arasındaki Spearman korelasyonu %s idi; bu "
 "değer, bu analiz için belirlenen %s eşiğini karşılamaktadır."
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s), below the %s threshold set for this analysis."
+msgstr ""
+"İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s "
+"arası) olup bu analiz için belirlenen %s eşiğinin altındadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s), which meets the %s threshold set for this analysis."
+msgstr ""
+"İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s "
+"arası) olup bu analiz için belirlenen %s eşiğini karşılamaktadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The Spearman correlation between the two regional measurements was %s (95%% "
+"CI %s to %s); the point estimate meets the %s threshold set for this "
+"analysis, but the lower confidence limit does not."
+msgstr ""
+"İki bölgesel ölçüm arasındaki Spearman korelasyonu %s (%%95 GA %s ile %s "
+"arası); nokta tahmini bu analiz için belirlenen %s eşiğini karşılıyor ancak "
+"alt güven sınırı karşılamıyor."
+
 #: R/diagnosticmeta.b.R
 msgid "The specificity heterogeneity model failed: %s"
 msgstr "Özgüllük heterojenlik modeli başarısız: %s"
@@ -18826,17 +19321,15 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"This interval is wide, but the estimated between-study variance (tau-squared "
-"= %.3f for logit sensitivity, %.3f for logit false-positive rate) is smaller "
-"than the uncertainty in the pooled mean itself: most of the width comes from "
-"having only %d studies, not from the studies disagreeing. More studies would "
-"narrow it."
+"This interval is wide mainly because the estimated between-study variance "
+"(tau-squared = %.3f for logit sensitivity, %.3f for logit false-positive "
+"rate) is smaller than the uncertainty in the pooled mean itself (only %d "
+"studies); more studies would narrow it."
 msgstr ""
-"Bu aralık geniştir; ancak tahmin edilen çalışmalar arası varyans (logit "
-"duyarlılık için tau-kare = %.3f, logit yanlış pozitif oranı için %.3f), "
-"birleştirilmiş ortalamanın belirsizliğinden küçüktür: genişliğin çoğu "
-"çalışmaların uyuşmamasından değil yalnızca %d çalışma olmasından "
-"kaynaklanır. Daha çok çalışma aralığı daraltır."
+"Bu aralık esas olarak tahmini çalışmalar arası varyansın (logit duyarlılık "
+"için tau-kare = %.3f, logit yanlış pozitif oranı için %.3f) birleştirilmiş "
+"ortalamanın kendi belirsizliğinden küçük olması nedeniyle geniştir (yalnızca "
+"%d çalışma); daha fazla çalışma aralığı daraltacaktır."
 
 #: R/utils-eventindicator.R
 msgid ""
@@ -19118,6 +19611,36 @@ msgstr "zaman birimleri"
 
 #: R/waterfall.b.R
 msgid ""
+"Time values are in %s. Categories are the final response categories (same as "
+"the Response Categories table). Person-time is follow-up to the last "
+"measured assessment. The DoR column is the Kaplan-Meier median duration of "
+"response within the category."
+msgstr ""
+"Zaman değerleri %s birimindedir. Kategoriler son yanıt kategorileridir "
+"(Yanıt Kategorileri tablosuyla aynı). Kişi-zamanı son ölçülen "
+"değerlendirmeye kadar olan izlem süresidir. DoR sütunu kategori içindeki "
+"Kaplan-Meier ortanca yanıt süresidir."
+
+#: R/waterfall.b.R
+msgid ""
+"Time values are in %s. DoR is measured from first response to progression "
+"over the nadir (reappearance after a complete response counts as "
+"progression); responders still in response are censored at their last "
+"measured assessment. There is no death input, so deaths without progression "
+"are censored rather than counted as events, and DoR can be longer than under "
+"the standard progression-or-death definition. The Kaplan-Meier median "
+"accounts for this censoring and is the preferred summary."
+msgstr ""
+"Zaman değerleri %s birimindedir. DoR ilk yanıttan nadire göre progresyona "
+"kadar ölçülür (tam yanıt sonrası yeniden ortaya çıkma progresyon sayılır); "
+"yanıtta kalanlar son ölçülen değerlendirmede sansürlenir. Ayrı bir ölüm "
+"girdisi olmadığından progresyon olmadan ölümler olay olarak sayılmak yerine "
+"sansürlenir ve DoR standart progresyon-veya-ölüm tanımından daha uzun "
+"olabilir. Kaplan-Meier ortancası bu sansürlemeyi dikkate alır ve tercih "
+"edilen özettir."
+
+#: R/waterfall.b.R
+msgid ""
 "Time variable '%s' not found in the data. Please ensure the time variable is "
 "correctly specified."
 msgstr ""
@@ -19125,12 +19648,13 @@ msgstr ""
 "belirtildiğinden emin olun."
 
 #: R/waterfall.b.R
-msgid "Time Variable (if needed)"
-msgstr "Zaman Değişkeni (gerekirse)"
-
 #: waterfall/ui[0][2].label
 msgid "Time Variable (if used)"
 msgstr "Zaman Değişkeni (kullanılıyorsa)"
+
+#: R/waterfall.b.R
+msgid "Time Variable (if used):"
+msgstr "Zaman Değişkeni (kullanılıyorsa):"
 
 #: waterfall/options/timeVar.title
 msgid "Time variable (required for raw input and spider plot)"
@@ -19230,8 +19754,8 @@ msgstr ""
 "arasında değişen çalışma düzeyinde bir özellik olmalıdır."
 
 #: R/waterfall.b.R
-msgid "To start analysis select <b>Patient ID</b> and <b>Response Value</b>"
-msgstr "Analizi başlatmak için <b>Hasta Kimliği</b> ve <b>Yanıt Değeri</b> seçin"
+msgid "To start analysis select <b>Patient ID</b> and <b>Response Measurement</b>"
+msgstr "Analizi başlatmak için <b>Hasta Kimliği</b> ve <b>Yanıt Ölçümü</b> seçin"
 
 #: R/swimmerplot.b.R
 msgid "To use them elsewhere, right-click a table and choose Copy."
@@ -19301,8 +19825,12 @@ msgid "Total Person-Time"
 msgstr "Toplam Kişi-Zamanı"
 
 #: R/swimmerplot.b.R
-msgid "Total person-time: %.1f %s. Average follow-up per patient: %.1f %s."
-msgstr "Toplam kişi-zamanı: %.1f %s. Hasta başına ortalama takip süresi: %.1f %s."
+msgid "Total person-time was %.1f %s."
+msgstr "Toplam kişi-zamanı %.1f %s idi."
+
+#: R/swimmerplot.b.R
+msgid "Total person-time: %.1f %s. Mean person-time per patient: %.1f %s."
+msgstr "Toplam kişi-zamanı: %.1f %s. Hasta başına ortalama kişi-zamanı: %.1f %s."
 
 #: R/swimmerplot.b.R
 msgid "Total Study Person-Time"
@@ -19465,13 +19993,13 @@ msgstr ""
 msgid ""
 "Two separate UNIVARIATE meta-regression models were fitted (logit "
 "sensitivity and logit specificity), not a joint bivariate meta-regression, "
-"using %s estimation with the Knapp-Hartung adjustment (test statistics are "
-"t, not z)."
+"using %s estimation with the modified Knapp-Hartung adjustment (test "
+"statistics are t, not z; residual variance factor truncated at 1)."
 msgstr ""
-"Ortak bir iki değişkenli meta-regresyon yerine, Knapp-Hartung düzeltmesiyle "
-"%s tahmini kullanılarak iki ayrı TEK DEĞİŞKENLİ meta-regresyon modeli (logit "
-"duyarlılık ve logit özgüllük) uyarlanmıştır (test istatistikleri z değil "
-"t'dir)."
+"Birleşik iki değişkenli meta-regresyon yerine %s tahmini ve değiştirilmiş "
+"Knapp-Hartung düzeltmesiyle (test istatistikleri z değil t'dir; artık "
+"varyans faktörü 1'de sınırlandırılır) iki ayrı TEK DEĞİŞKENLİ meta-regresyon "
+"modeli uyumlandı (logit duyarlılık ve logit özgüllük)."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -19571,6 +20099,10 @@ msgstr ""
 msgid "Understanding Bivariate and Proportional-Hazards SROC Models"
 msgstr "İki değişkenli ve orantılı tehlikeler SROC modellerini anlama"
 
+#: R/diagnosticmeta.b.R
+msgid "Uninformative (leaves post-test odds unchanged)"
+msgstr "Bilgilendirici değil (test sonrası olasılık oranını değiştirmez)"
+
 #: R/swimmerplot-html.R
 #: R/waterfall.b.R
 msgid "Unique identifier for each patient"
@@ -19657,7 +20189,7 @@ msgid "Usage:"
 msgstr "Kullanım:"
 
 #: R/swimmerplot.b.R
-msgid "Use 'Custom time' with 'Custom Reference Date' or a time offset instead."
+msgid "Use 'Custom time' with 'Custom reference date' or a time offset instead."
 msgstr ""
 "Bunun yerine 'Özel Referans Tarihi' veya bir zaman kayması ile 'Özel zaman' "
 "kullanın."
@@ -19732,11 +20264,11 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"Uses adjusted profile maximum likelihood and is suitable for smaller study "
-"sets"
+"Uses adjusted profile maximum likelihood (can be sensitive to convergence in "
+"small or sparse high-accuracy study sets)"
 msgstr ""
-"Düzeltilmiş profil en çok olabilirlik kullanır; küçük çalışma kümeleri için "
-"uygundur"
+"Düzeltilmiş profil maksimum olabilirliği kullanır (küçük veya seyrek yüksek "
+"doğruluklu çalışma kümelerinde yakınsamaya duyarlı olabilir)"
 
 #: pathagreement/results/readerAccuracyTable.columns.title
 #: pathagreement/results/cutoffAgreementTable.columns.title
@@ -20441,6 +20973,14 @@ msgstr "Olgu içi CV = %%%s (derecelendirilmedi: sıralı ya da kaba aralıklı 
 msgid "Within-Case Variance (Sampling)"
 msgstr "Vaka İçi Varyans (Örnekleme)"
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Within-compartment spread of absolute deviations is zero (distinct constant "
+"spreads across compartments), so the F-test is undefined."
+msgstr ""
+"Kompartmanlar içinde mutlak sapmaların yayılımı sıfırdır (kompartmanlar "
+"arasında farklı sabit yayılımlar), bu nedenle F-testi tanımlı değildir."
+
 #: pathagreement/results/diagnosticStyleTable.columns.title
 #: pathagreement/results/styleGroupSummary.columns.title
 msgid "Within-Group Agreement %"
@@ -20591,6 +21131,10 @@ msgstr ""
 #: diagnosticmeta/options/zero_cell_correction.title
 msgid "Zero-cell correction method"
 msgstr "Sıfır hücre düzeltme yöntemi"
+
+#: R/swimmerplot.b.R
+msgid "Zero-duration follow-up"
+msgstr "Sıfır süreli izlem"
 
 #: diagnosticmeta/results/heterogeneity.columns.title
 msgid "τ²"

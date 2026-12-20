@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-01</h4>
+            <h4 data-toc-skip class="date">2026-12-20</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/pathagreement-comprehensive.Rmd" class="external-link"><code>vignettes/pathagreement-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>pathagreement-comprehensive.Rmd</code></div>
@@ -148,7 +148,7 @@ synthetic endometrial pathology cases classified by 12 pathologists
 <span>  performClustering <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  nStyleGroups      <span class="op">=</span> <span class="fl">3</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>With these data (<code>OncoPath</code> 1.1.7):</p>
+<p>With these data (<code>OncoPath</code> 1.2.0):</p>
 <ul>
 <li>
 <strong>Complete unanimous agreement</strong> across all 12
@@ -177,8 +177,11 @@ agreement <code>Po = 0.710</code>).</li>
 </li>
 <li>
 <strong>Ordinal coefficients</strong> give partial credit for
-adjacent-grade disagreements while preserving the full declared category
-order (including any unused intermediate level):
+adjacent-grade disagreements. Gwet’s AC2 and weighted Cohen’s kappa
+preserve the full declared category order (including any unused
+intermediate level); Krippendorff’s ordinal alpha weights ranks by
+observed marginal counts, so an unused intermediate level has no effect
+on it:
 <ul>
 <li>
 <strong>Krippendorff’s alpha (ordinal)</strong>:
@@ -396,12 +399,36 @@ resample cases or patient clusters. They do not generalize to untested
 readers, and percentile cluster bootstrap intervals are exploratory
 (undercoverage can occur with few clusters or rare categories).</li>
 <li>
-<strong>Krippendorff’s alpha measurement level</strong>: For factor
-variables, <code>interval</code> and <code>ratio</code> settings are
-downgraded to <code>ordinal</code> with a warning because factor codes
-have no metric spacing. Krippendorff’s alpha uses cases with at least
-two observed ratings (allowing partial ratings), whereas Fleiss’ and
-Conger’s kappa use complete cases rated by all raters.</li>
+<strong>Krippendorff’s alpha measurement level</strong>: For
+unordered text factor variables, <code>ordinal</code>,
+<code>interval</code>, and <code>ratio</code> settings downgrade to
+<code>nominal</code> with a warning because text labels have no declared
+order or metric spacing; ordered non-numeric factors downgrade
+<code>interval</code>/<code>ratio</code> to <code>ordinal</code>;
+factors whose labels parse as numeric values retain
+<code>interval</code>/<code>ratio</code> (ratio requires non-negative
+values). Krippendorff’s alpha uses cases with at least two observed
+ratings (allowing partial ratings), whereas Fleiss’ and Conger’s kappa
+use complete cases rated by all raters.</li>
+<li>
+<strong>Intraclass correlation coefficient (ICC)</strong>: Set
+<code>icc = TRUE</code> on shared ordinal or numeric scales to report
+ICC(2,1) alongside agreement coefficients (Koo &amp; Li, 2016).</li>
+<li>
+<strong>Heatmap palette &amp; nondiagnostic validation
+(1.2.0)</strong>: <code>heatmapTheme = "jamovi"</code> (<strong>jamovi
+(follow global)</strong>) follows the palette chosen in jamovi’s
+settings (default remains viridis). In reader workflows with
+nondiagnostic tracking, mistyped factor labels are rejected with the
+available levels listed, and <code>numeric_cutoff</code> requires a
+single finite numeric nondiagnostic code.</li>
+<li>
+<strong>Comparator-mode labeling</strong>: When
+<code>referenceType</code> is <code>"consensus"</code> or
+<code>"method"</code>, all comparison tables and confusion-matrix labels
+use comparator terminology (<code>Kappa vs Comparator</code>,
+<code>Concordance Level</code>, <code>PPA</code>/<code>NPA</code>,
+<code>Mean PPA and NPA</code>).</li>
 <li>
 <strong>Landis-Koch bands are conventions</strong>: Labels such as
 “Moderate” or “Substantial” are generic benchmarks, not clinical

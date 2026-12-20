@@ -1,4 +1,4 @@
-# OncoPath 1.2.0 (2026-12-05)
+# OncoPath 1.2.0 (2026-12-20)
 
 ## Interface and reliability improvements
 
@@ -20,6 +20,98 @@
   which draws the gradient in the palette chosen in jamovi's settings. Viridis stays the default.
 - **Swimmer Plot.** The instruction panel is hidden once the plot is drawn and returns when a
   variable is missing or the data fail validation.
+
+## Pre-release critical review fixes (re-run affected saved analyses)
+
+- **Pathology Interrater Reliability (`pathagreement`).**
+  - Fixed a crash in the combined dendrogram/heatmap when clustering 5 to 9 cases.
+  - Fixed a `categoryTable` crash when the reference standard had exactly one non-missing case
+    in a category not used by the raters.
+  - `ordinal_cutoff` with `useMetadataRows = TRUE` now strips metadata-only factor levels while
+    preserving the declared clinical category order.
+  - `numeric_cutoff` with nondiagnostic tracking now rejects non-numeric/non-finite
+    nondiagnostic codes instead of silently ignoring them.
+  - Eliminated blank `NA` ghost rows on partial-only data (`n_cases == 0`) and clearly labeled
+    sparse rater pairs with fewer than 2 overlapping cases.
+  - Added `multiraterMethod`, `krippMethod`, `wght`, and `exct` to `stabilityTable` `clearWith`
+    and `referenceType` to `referenceComparison` `clearWith`.
+  - Nominal case clustering now uses Ward-exact proportion-disagreement distances instead of
+    Euclidean distances on arbitrary integer codes, and the `pheatmap` colorbar uses discrete
+    category breaks and labels.
+  - Comparator mode (`referenceType = "consensus"` / `"method"`) now consistently labels
+    `Kappa vs Comparator`, `Concordance Level`, `Mean PPA and NPA`, and confusion-matrix axes.
+  - Krippendorff's alpha now validates non-negative values for ratio scales, reports the exact
+    requested scale when downgrading unordered text factors, and suppresses redundant notice
+    re-rendering inside bootstrap/jackknife loops.
+  - Added unweighted-kappa clarification notes on secondary tables, pairwise caveat in
+    `clinicalSummary`, UI enable guards for long-format/binary controls, `continuous` suggestion
+    on `rating`, `suppressWarnings()` around `vcd::Kappa()`, `-1e-12` tolerance on negative ICC
+    labeling, and legible Group 2 / heatmap legend placement.
+- **Treatment Response (`waterfall`).**
+  - Excluded `NE`/`Unknown` visits carrying partial numeric measurements from nadir tracking,
+    best-bar selection, DoR censoring, and person-time across all datasets.
+  - Resolved duplicate-timestamp numeric progression ties consistently in favor of PD.
+  - Capped the percentage-mode progression nadir at baseline (100%), updated the non-zero
+    `time = 0` warning text, and rejected duplicate `time = 0` rows in percentage mode.
+  - Blanked naive DoR when no responder has post-response follow-up (instead of printing `0.0`).
+  - Displayed `timeUnitLabel` in `responseDurationTable` and `personTimeTable`, included
+    pre-excluded patients in the waterfall plot caption, switched `survfit` CI lookup to
+    version-safe matching, added `responseCategoryVar` to `guidedAnalysis`/`todo`/`todo2`
+    `clearWith`, scaled ongoing-arrow lengths to the y-range, moved combined-plot captions below
+    annotation tracks, and aligned UI label wording with `waterfall.u.yaml`.
+- **Swimmer Plot (`swimmerplot`).**
+  - Added explicit `na.value` to `viridis`, `monochrome`, `contrast`, and `jamovi` palettes so
+    missing-response lanes stay visible (never invisible or bright red).
+  - Updated zero-censoring and observed-duration wording in tables and copy-ready text so
+    all-event cohorts report "median observed time to event" rather than claiming potential
+    study follow-up is identifiable.
+  - Fixed Fisher's exact test non-finite odds-ratio upper bounds to print `Inf` instead of `NR`.
+  - Scoped duplicate milestone checks to active slots (`<= maxMilestones`) and skipped duplicate
+    variables to prevent double-counting.
+  - Fixed `interpretation` person-time text to report mean person-time per patient (consistent
+    with gapped intervals), fixed the `censor_status` tibble warning and `missing_endpoint`
+    method, filtered non-finite milestone values, checked `length(unique(num)) == 1` for
+    single-value censoring columns, flagged same-end-time event/censoring conflicts (`>=`),
+    sorted `personTimeTable` in clinical order, gated person-time in `copyReadyReport` on
+    `personTimeAnalysis`, supported `POSIXlt` in `is_date_scale`, stripped blank strings before
+    date-type detection, expanded the `Event Markers` section by default, improved `ggswim_dark`
+    contrast, harmonized `exportSummary` rounding, and aligned UI label wording.
+- **IHC Heterogeneity Analysis (`ihcheterogeneity`).**
+  - Fixed exact-linear and stuck-constant proportional bias detection so deterministic slope
+    errors cannot silently pass as "ruled out" or "Agreement thresholds met"; exact-linear rows
+    report the slope with a blank p-value and explanatory note.
+  - Fixed ordinal/binned narrative contradictions in Clinical Interpretation, Report Sentences,
+    and `samplingbiastable`.
+  - Distinguished exact-proportional Fieller `NA` intervals from near-zero comparison means and
+    suppressed misleading "more cases" advice when no interval exists.
+  - Matched Bonferroni materiality CIs in `.inconclusiveSentence()` when 90% CIs lie outside
+    the margin, and calibrated `cv_floor` on rare-positivity (>=95% zero) cohorts using positive
+    values' quantile.
+  - Guarded Brown-Forsythe against zero within-compartment variance (`F ~ 1e32` explosion),
+    removed double HTML escaping in `samplesizetable` notes, fixed inter-regional consistency
+    (quoted slash-name skipped pairs, `k = 2` CIs and `k >= 3` ranges in reports, `point_below`
+    pairs, comparator names, and unestimable row display), switched spatial compartment means
+    to case-weighted means, added missing `clearWith` entries, and added Bland & Altman (1995)
+    to the methodology panel references.
+- **Diagnostic Test Meta-Analysis (`diagnosticmeta`).**
+  - Switched meta-regression from unmodified Knapp-Hartung (`test = "knha"`) to modified
+    Knapp-Hartung (`test = "adhoc"`), preventing anticonservative SE shrinkage below
+    fixed-effect SEs when residual heterogeneity $Q_E < k - p$ (values on the bundled
+    `diagnosticmeta_test_categorical` example are unchanged because $s^2 > 1$).
+  - Scoped the prediction-interval low-variance note strictly to the wide margin(s) with
+    `tau^2` smaller than pooled-mean variance.
+  - Fixed detached LR CI notes for reversed/neutral likelihood ratios, aligned zero-margin
+    continuity-correction caveats across Pooled Test Performance, Clinical Decision Metrics,
+    clipboard text (plus fixed-effects disclosure), and `< 90%` pooled accuracy.
+  - Clarified Holling PHM random-effects APMLE independence and global FPR `[0, 1]` AUC
+    extrapolation (removed unused `confidence_level` from `hsrocresults` `clearWith`), resolved
+    three contradictory static HTML statements, added an always-on plug-in no-uncertainty note
+    to `predictiveValues`, attached `zero_cell_warning` only after bivariate fit succeeds,
+    expanded `likelihoodRatioGuide` from 6 to 12 bands (adding minimal, uninformative, and
+    reversed entries), corrected the `vc` estimator description, and deduplicated a repeated
+    sentence in the bivariate `scope` note.
+- **Documentation and translations.** Updated `README.Rmd`/`README.md`, `CITATION.cff`, all five
+  comprehensive vignettes, feature reference documents, and Turkish translations (`tr.po`/`tr.json`).
 
 # OncoPath 1.1.8 (2026-12-01)
 

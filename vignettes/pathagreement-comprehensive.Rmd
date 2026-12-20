@@ -85,7 +85,7 @@ res_multi <- pathagreement(
 )
 ```
 
-With these data (`OncoPath` 1.1.7):
+With these data (`OncoPath` 1.2.0):
 
 - **Complete unanimous agreement** across all 12 pathologists occurs on `13.8%` (11/80) of cases,
   yet **majority consensus** (>50% agreement) is reached on `79/80` (`98.8%`) of cases (`11`
@@ -95,8 +95,10 @@ With these data (`OncoPath` 1.1.7):
   - **Fleiss' kappa**: `0.549` (SE `0.032`, 95% CI `0.485` to `0.614`, Moderate).
   - **Gwet's AC1**: `0.573` (95% CI `0.514` to `0.632`, Moderate).
   - **PABAK**: `0.565` (pairwise observed agreement `Po = 0.710`).
-- **Ordinal coefficients** give partial credit for adjacent-grade disagreements while preserving
-  the full declared category order (including any unused intermediate level):
+- **Ordinal coefficients** give partial credit for adjacent-grade disagreements. Gwet's AC2 and
+  weighted Cohen's kappa preserve the full declared category order (including any unused
+  intermediate level); Krippendorff's ordinal alpha weights ranks by observed marginal counts, so
+  an unused intermediate level has no effect on it:
   - **Krippendorff's alpha (ordinal)**: `0.682`.
   - **Gwet's AC2 (ordinal weights)**: `0.704` (95% CI `0.652` to `0.755`, Substantial).
 - **Diagnostic style clustering** (`performClustering = TRUE`, Ward linkage, 3 groups) separates
@@ -266,10 +268,23 @@ and threshold-crossing transitions.
   fixed and resample cases or patient clusters. They do not generalize to untested readers, and
   percentile cluster bootstrap intervals are exploratory (undercoverage can occur with few clusters
   or rare categories).
-- **Krippendorff's alpha measurement level**: For factor variables, `interval` and `ratio`
-  settings are downgraded to `ordinal` with a warning because factor codes have no metric spacing.
-  Krippendorff's alpha uses cases with at least two observed ratings (allowing partial ratings),
-  whereas Fleiss' and Conger's kappa use complete cases rated by all raters.
+- **Krippendorff's alpha measurement level**: For unordered text factor variables, `ordinal`,
+  `interval`, and `ratio` settings downgrade to `nominal` with a warning because text labels have
+  no declared order or metric spacing; ordered non-numeric factors downgrade `interval`/`ratio`
+  to `ordinal`; factors whose labels parse as numeric values retain `interval`/`ratio` (ratio
+  requires non-negative values). Krippendorff's alpha uses cases with at least two observed ratings
+  (allowing partial ratings), whereas Fleiss' and Conger's kappa use complete cases rated by all
+  raters.
+- **Intraclass correlation coefficient (ICC)**: Set `icc = TRUE` on shared ordinal or numeric
+  scales to report ICC(2,1) alongside agreement coefficients (Koo & Li, 2016).
+- **Heatmap palette & nondiagnostic validation (1.2.0)**: `heatmapTheme = "jamovi"`
+  (**jamovi (follow global)**) follows the palette chosen in jamovi's settings (default remains
+  viridis). In reader workflows with nondiagnostic tracking, mistyped factor labels are rejected
+  with the available levels listed, and `numeric_cutoff` requires a single finite numeric
+  nondiagnostic code.
+- **Comparator-mode labeling**: When `referenceType` is `"consensus"` or `"method"`, all
+  comparison tables and confusion-matrix labels use comparator terminology (`Kappa vs Comparator`,
+  `Concordance Level`, `PPA`/`NPA`, `Mean PPA and NPA`).
 - **Landis-Koch bands are conventions**: Labels such as "Moderate" or "Substantial" are generic
   benchmarks, not clinical acceptance criteria. Define the acceptable error or discordance rate
   for the clinical decision before inspecting the results.

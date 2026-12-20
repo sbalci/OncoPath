@@ -250,18 +250,18 @@ Match these arguments to the study design:
 
 ```
 bivariateresults
-                 parameter estimate ci_lower ci_upper
-        Pooled Sensitivity    81.67    76.63    85.83
-        Pooled Specificity    89.19    85.73    91.90
- Positive Likelihood Ratio     7.56     5.60    10.21
- Negative Likelihood Ratio     0.21     0.16     0.27
-     Diagnostic Odds Ratio    36.77    22.59    59.85
+                 parameter estimate ci_lower ci_upper p_value
+        Pooled Sensitivity    81.67    76.63    85.83  <0.001
+        Pooled Specificity    89.19    85.73    91.90  <0.001
+ Positive Likelihood Ratio     7.56     5.60    10.21      NA
+ Negative Likelihood Ratio     0.21     0.16     0.27      NA
+     Diagnostic Odds Ratio    36.77    22.59    59.85      NA
 
-hsrocresults (proportional-hazards SROC)
-                              parameter estimate std_error z_value p_value
-  Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  <0.001
-         Between-study variance (tau^2)   0.0027    0.0018
-                                    AUC   0.918     0.014
+hsrocresults (proportional-hazards SROC, random-effects APMLE)
+                                               parameter estimate std_error z_value p_value
+                   Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  <0.001
+                          Between-study variance (tau^2)   0.0027    0.0018
+ Area under the SROC curve (AUC = 1/(1 + theta))          0.918     0.014
 
 heterogeneity
      measure q_statistic df  p_value i_squared tau_squared
@@ -291,14 +291,19 @@ evidence of absent publication bias.
 sensitivity and specificity, on the logit scale:
 
 ```
-              parameter estimate    SE p_value
-Sensitivity   Intercept     1.62  0.32  <0.001
-              MRI          -0.04  0.41   0.93
-              Ultrasound   -0.32  0.45   0.48
-Specificity   Intercept     2.54  0.32  <0.001
-              MRI          -0.40  0.40   0.33
-              Ultrasound   -0.84  0.42   0.059
+    measure                  parameter estimate std_error ci_lower ci_upper z_value p_value
+Sensitivity                  Intercept     1.62      0.32     0.94     2.29    5.06  <0.001
+Sensitivity       imaging_modality MRI    -0.04      0.41    -0.91     0.83   -0.09    0.93
+Sensitivity imaging_modality Ultrasound   -0.32      0.45    -1.26     0.63   -0.71    0.48
+Specificity                  Intercept     2.54      0.32     1.86     3.21    7.91  <0.001
+Specificity       imaging_modality MRI    -0.40      0.40    -1.25     0.44   -1.01    0.33
+Specificity imaging_modality Ultrasound   -0.84      0.42    -1.74     0.05   -1.99    0.059
 ```
+
+*(Note: random-effects meta-regression uses modified Knapp-Hartung `test = "adhoc"` inference, so
+`z_value` is titled **Test Statistic** (t) and residual variance factors below 1 are truncated at 1.
+On `diagnosticmeta_test_categorical`, both residual factors exceed 1, so these estimates match
+unmodified Knapp-Hartung identically.)*
 
 No contrast reaches p < 0.05. Twenty studies for two parameters is the minimum the Cochrane DTA
 Handbook suggests (about ten studies per covariate parameter), so treat a meta-regression of this
@@ -335,24 +340,25 @@ default with **+0.5 to the zero cells only**.
    - Navigate to **Analyses → OncoPath → Meta-Analysis → Diagnostic Test Meta-Analysis for Pathology**
 
 3. **Variable Assignment**:
-   - **Study Identifier**: Select study name/ID variable
-   - **True Positives**: Select TP column
-   - **False Positives**: Select FP column
-   - **False Negatives**: Select FN column  
-   - **True Negatives**: Select TN column
-   - **Covariate** (optional): Variable for meta-regression
+   - **Study Identifier (required)**: Select study name/ID variable
+   - **True Positives (disease+, test+)**: Select TP column
+   - **False Positives (disease-, test+)**: Select FP column
+   - **False Negatives (disease+, test-)**: Select FN column
+   - **True Negatives (disease-, test-)**: Select TN column
+   - **Meta-Regression Covariate (optional)**: Variable for meta-regression
 
 4. **Analysis Options**:
-   - ✅ **Bivariate Random-Effects Model** (recommended)
-   - ✅ **Proportional-Hazards SROC Analysis**: Holling summary ROC model
-   - ✅ **Heterogeneity Assessment**: Study variation evaluation
-   - **Meta-Regression**: Enable for covariate investigation
-   - **Publication Bias**: Deeks' test of funnel-plot asymmetry
+   - ✅ **Bivariate random-effects model** (enabled by default)
+   - **Proportional-hazards SROC model (Holling)**: Separate random-effects APMLE summary ROC model
+   - **Heterogeneity assessment (study variability)**: Q statistic, I-squared, and tau-squared
+   - **Meta-regression (covariate effects)**: Enable for covariate investigation
+   - **Publication bias assessment (Deeks' test)**: Deeks' test of funnel-plot asymmetry
+   - **Individual study results**: Per-study sensitivity, specificity, and Wilson intervals
 
 5. **Visualization Options**:
-   - ✅ **Forest Plot**: Study-specific sensitivity/specificity
-   - ✅ **Summary ROC Plot**: Observed sensitivity and false-positive rate pairs, with bivariate summary overlays when estimable
-   - ✅ **Funnel Plot**: Deeks' small-study-effects plot, enabled with the corresponding test
+   - **Forest plot (sensitivity & specificity)**: Study-specific sensitivity/specificity
+   - **Summary ROC plot**: Observed sensitivity and false-positive rate pairs, with bivariate summary overlays when estimable
+   - **Funnel plot (publication bias)**: Deeks' small-study-effects plot, enabled with the corresponding test
 
 ## Interpreting Results
 

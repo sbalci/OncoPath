@@ -17,7 +17,7 @@ values at assumed prevalences; and forest, SROC and funnel plots."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -160,9 +160,9 @@ so 'Method of Moments' gives DerSimonian-Laird and 'Variance components'
 gives the Hedges estimator in those two tables. 'Method of Moments' is the
 multivariate extension of DerSimonian-Laird (via mvmeta), so choosing it
 gives a DerSimonian-Laird-type estimator in the bivariate model as well;
-REML is preferred for diagnostic accuracy data because the moment
-estimators are non-iterative and truncate negative variance components to
-zero.</p></dd>
+REML is preferred for diagnostic accuracy data because 'mm' is
+non-iterative (while 'vc' is iterative) and both truncate negative variance
+components to zero.</p></dd>
 
 
 <dt id="arg-zero-cell-correction">zero_cell_correction<a class="anchor" aria-label="anchor" href="#arg-zero-cell-correction"></a></dt>
