@@ -13,8 +13,13 @@ The fixes below correct labels, explanations and verdicts that could mislead.
     weighted kappa, ordinal Krippendorff's alpha, Gwet's AC2 and ICC all fell back to their nominal
     forms, and the message wrongly blamed unordered text categories. On the bundled IHC data the
     kappa moves from 0.377 (unweighted) to 0.604 (quadratic-weighted), the value vcd gives. Raters
-    whose category orders truly conflict still fall back, with a message naming the conflict.
-    The ordinal clinical-cutoff reader workflow uses the same shared scale.
+    whose category orders truly conflict still fall back, with a message naming the conflict and
+    saying that ICC is not calculated. Integer-coded grades (IHC 0/1/2/3 as an Ordinal column) are
+    ordered by their values, so a rater who used only 0 and 3 is merged too. When every rating
+    column is ordered, the declared orders also govern Krippendorff's alpha: a rater whose numeric
+    levels were reordered against the others now gives nominal alpha, as the message says (ordinal
+    alpha was computed from the numeric codes beside a message saying nominal). The ordinal
+    clinical-cutoff reader workflow uses the same shared scale.
   - Weighted kappa is labelled by the weights actually applied ("Weighted Kappa (linear weights)",
     "... (quadratic weights)") in tables, plots, the heatmap legend, the stability table and the
     copy-ready text, with a note on the weights; it used to be called "Cohen's Kappa" everywhere.
@@ -22,8 +27,17 @@ The fixes below correct labels, explanations and verdicts that could mislead.
     every rater"), and the overview notes when the primary method used more cases than the Cases
     column.
   - Heatmap: fixed colour limits and a grey diagonal, so the self-agreement cells no longer anchor
-    the colour scale. Partial-only data show an empty Complete Agreement cell with a footnote
+    the colour scale; a rater pair with no shared case is labelled "n/a". Partial-only data show an empty Complete Agreement cell with a footnote
     instead of `NaN`.
+  - When weighted kappa falls back to unweighted kappa, the reason is a table footnote that fits the
+    data (unordered ratings, or ordered scales that cannot be combined). It used to be appended to
+    the interpretation cell, always citing an inconsistent ordered scale, and the copy-ready
+    sentence repeated it mid-sentence ("was moderate. note: ...").
+  - The copy-ready report of one rater pair among three or more raters names the pair from the
+    analysis itself. It used to read the pair out of the translated method label, so in Turkish
+    it described all raters while quoting one pair's estimate.
+  - The diagnostic-style heatmaps label each row with its case (the Case ID, or "Case <row>"); the
+    axis used to show the row's position after clustering, so "Case 7" was not case 7.
 - **IHC Heterogeneity Analysis (`ihcheterogeneity`).**
   - With two or more regions, the report names every region (or pair) whose lower 95% correlation
     limit is below the threshold although the point estimate meets it. This caveat, listed in
@@ -32,8 +46,20 @@ The fixes below correct labels, explanations and verdicts that could mislead.
     low end, the high end or both ends of the observed range (after the three-slope guard) is now
     described as such, and the verdict reads "Agreement not confirmed, the difference changes with
     the level" instead of "Agreement thresholds met, not confirmed". A slope alone is still never
-    graded material. In simulation the new verdict fired for 1 to 1.5% of regions with no true bias.
-  - The narrative lists every comparison that was not ruled out, not only the largest.
+    graded material. It replaces only the "thresholds met" verdicts; a moderate or inadequate grade
+    stays as it is and the difference is reported in a warning. An end counts as beyond the margin
+    only if it stays beyond, with the slope still shown, whichever single case is left out: on
+    skewed Ki-67 data with 10 to 20 cases and no true level-dependence, one or two high-value cases
+    made it fire in 3 to 5.5% of simulated datasets, now 1 to 1.5% (up to 4% when one measurement
+    is far noisier than the other). A strong level effect (slope 0.75) is still found in 83% of
+    datasets with 15 cases and in all with 30.
+  - The narrative lists every comparison that was not ruled out, not only the largest, and
+    describes in full every one that lies beyond the margin at an end of the range.
+  - Numbers printed next to a threshold, band edge or margin get the decimals needed to stay on
+    the correct side (a lower limit of 0.8996 used to print as 0.900 "below the 0.9 threshold"):
+    percentage confidence limits beside the margin (an upper limit of 5.04% printed as 5.0% beside
+    "inconclusive at the 5% margin"), correlations and their limits beside the threshold, the ICC
+    beside its band edges, and the threshold itself in the summary (0.825 printed as 0.82).
   - The plain-language summary shows the ICC, correlations and CVs with the precision of the
     tables, so a value rounded to a band edge (ICC 0.897 shown as 0.90) no longer looks
     contradictory.
@@ -41,8 +67,9 @@ The fixes below correct labels, explanations and verdicts that could mislead.
     applied.
 - **Swimmer Plot (`swimmerplot`).**
   - A patient whose only row is excluded (for example an ongoing line with a blank end time) is now
-    named in the notice and in the copy-ready text as left out of every count and denominator. The
-    notice used to say the patient's rates came from "remaining rows" that did not exist.
+    named in the notice and in the copy-ready text as left out of every count and denominator
+    ("start and end times missing or invalid", which includes an end before the start). The notice
+    used to say the patient's rates came from "remaining rows" that did not exist.
   - The copy-ready text always says that response categories were taken as recorded and that
     confirmation was not assessed; the follow-up interval uses the same precision as its estimate;
     milestone time ranges keep two decimals.
@@ -51,20 +78,39 @@ The fixes below correct labels, explanations and verdicts that could mislead.
     patient would be categorized from one lesion's extreme value) and is a strong warning when
     more than half of the patients repeat a visit time. The "Several rows per patient" notice says
     the same for lesion rows without a time variable.
-  - Sort by Patient ID draws the IDs under the bars, in natural order (PT2 before PT10).
+  - Sort by Patient ID draws the IDs under the bars, in natural order (PT2 before PT10); numeric
+    IDs are ordered by value.
+  - The naive median duration of response is blank, with the reason, when the only responder has
+    no assessment after the response; it showed 0, as if the response had ended at once (the
+    earlier fix below applied only from two responders up).
   - Help texts keep to "thresholds adapted from RECIST v1.1": no RECIST heading over the
     thresholds, an accurate description of when RECIST requires confirmation, and "exploratory
     description of treatment activity" instead of "drug efficacy evaluation".
 - **Diagnostic Test Meta-Analysis (`diagnosticmeta`).**
-  - A pooled result below chance (sensitivity plus specificity below 1) raises a warning and a table
-    note asking to check the TP/FP/FN/TN column assignment; a strong warning when the whole DOR
-    interval is below 1.
-  - Meta-regression names any covariate level with fewer than 3 studies, whose coefficient rests on
-    those studies alone.
-- **Turkish translations.** The new and reworded messages are translated. Ten older Turkish
+  - A pooled DOR below 1 raises a notice and a table note asking to check the TP/FP/FN/TN column
+    assignment: a strong warning that the test performs worse than chance when the whole DOR
+    interval is below 1, otherwise a warning that the test was not shown to discriminate.
+  - Meta-regression names any covariate level with fewer than 3 studies. When that level is the
+    reference, the note says every coefficient is compared with it; for an ordered covariate, that
+    every polynomial-contrast coefficient uses it.
+- **Turkish translations.** The pathagreement copy-ready report is translated whole: headings,
+  sentences, the agreement bands and method names spliced into them (it used to read "...was
+  orta" inside English text), and its statistics ("%95 GA"). Its confidence intervals read
+  "0.150 to 0.660" instead of "0.150-0.660", which was ambiguous with a negative lower limit.
+  Krippendorff's alpha method labels are translated, and "Alfasu" is corrected to "Alfası".
+  The messages about Krippendorff's alpha on a scale the categories cannot support name the scale
+  as a translated word ("Krippendorff's alpha for interval data ..."); it was the English option
+  value, so a Turkish message read "Interval Krippendorff alfası".
+  The new and reworded messages are translated. Ten older Turkish
   messages (nine in IHC Heterogeneity, one each in Treatment Response and Swimmer Plot) placed
   their numbers in the wrong positions, for example a fitted difference where its level belongs;
   they now use positional markers and were checked by formatting them with test values.
+  The Turkish catalog is now complete: the 942 strings that still showed in English (most of them
+  in Pathology Interrater Reliability, plus option labels, help panels and dataset descriptions across the
+  module) are translated, with "reader" rendered as "değerlendirici" and "pooled" as
+  "birleştirilmiş" as elsewhere in the module.
+  The Pathology Interrater Reliability metadata-rows guide named a checkbox, "Use metadata rows",
+  that the panel does not have; it now names the real one, "Metadata rows in the dataset".
 - **Documentation.** Option descriptions, vignettes and the waterfall guide were checked against the
   code and corrected (ICC requirements in pathagreement, the ICC(2,1) vs ICC(3,1) explanation in
   ihcheterogeneity, per-visit percentage input in waterfall, Deeks' test described as a test of

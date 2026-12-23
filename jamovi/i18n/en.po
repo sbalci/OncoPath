@@ -84,6 +84,10 @@ msgid "{dataNote} Bootstrap interval withheld ({valid}/{total} finite resamples)
 msgstr ""
 
 #: R/pathagreement.b.R
+msgid "{first} and {second}"
+msgstr ""
+
+#: R/pathagreement.b.R
 msgid ""
 "{groups} style groups were requested for {raters} raters; {used} were used, "
 "the most possible without every rater forming its own group."
@@ -138,33 +142,12 @@ msgstr ""
 msgid ""
 "{rater2} uses a different category order from {rater1}: {rater1} places "
 "{level1} before {level2}, but {rater2} places {level2} before {level1}. "
-"Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore "
-"use nominal scoring."
+"Weighted kappa, ordinal Krippendorff's alpha and Gwet's AC2 therefore use "
+"nominal scoring, and ICC is not calculated."
 msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "{response} Rate ({n}/{N})"
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"{scale} Krippendorff's alpha needs numeric categories; these categories are "
-"labels, so ordinal distances were used."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"{scale} Krippendorff's alpha requires numeric categories with an ordering; "
-"these rating variables are unordered text categories, so nominal alpha is "
-"reported."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"{scale} Krippendorff's alpha requires numeric categories; these rating "
-"variables are ordered text categories, and ordinal alpha in their place "
-"needs one shared ordered scale, which the raters' category orders could not "
-"form (see the message on category order). Nominal alpha is reported."
 msgstr ""
 
 #: R/utils-followup.R
@@ -811,9 +794,23 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Their "
-"coefficients rest on these few studies only and should not be interpreted on "
-"their own."
+"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. %s is "
+"the reference level: every coefficient compares another level with it, so "
+"none should be interpreted on its own."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Every "
+"polynomial-contrast coefficient of an ordered covariate uses all of its "
+"levels, so all of them rest partly on these few studies."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. The "
+"coefficients of these levels rest on these few studies only and should not "
+"be interpreted on their own."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -3403,6 +3400,7 @@ msgstr ""
 msgid "95%% CI (Median): (%.1f%%, %.1f%%)"
 msgstr ""
 
+#: R/pathagreement.b.R
 #: R/waterfall.b.R
 msgid "95%% CI %s to %s"
 msgstr ""
@@ -3474,8 +3472,8 @@ msgstr ""
 msgid ""
 "A difference between regions changed with the level and lay beyond the "
 "margin at one or both ends of the observed range, so agreement across the "
-"range was not supported, whatever the correlation and CV; a slope alone was "
-"not graded as material."
+"range was not supported although the correlation and CV thresholds were met; "
+"a slope alone was not graded as material."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3501,8 +3499,8 @@ msgstr ""
 msgid ""
 "A difference from the reference changed with the level and lay beyond the "
 "margin at one or both ends of the observed range, so agreement across the "
-"range was not supported, whatever the correlation and CV; a slope alone was "
-"not graded as material."
+"range was not supported although the correlation and CV thresholds were met; "
+"a slope alone was not graded as material."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3530,14 +3528,14 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"A further %d patients with no usable start and end times were excluded from "
-"all counts and rates."
+"A further %d patients whose start and end times were missing or invalid were "
+"excluded from all counts and rates."
 msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"A further patient with no usable start and end times was excluded from all "
-"counts and rates."
+"A further patient whose start and end times were missing or invalid was "
+"excluded from all counts and rates."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -3994,9 +3992,9 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"Agreement between {pair} was {interpretation} ({symbol} = {estimate}{ci}{p}) "
-"across {cases} cases. This is one of several rater pairs ({raters} raters in "
-"total); report the pairwise results rather than this pair alone."
+"Agreement between {pair} was {interpretation} ({stats}) across {cases} "
+"cases. This is one of several rater pairs ({raters} raters in total); report "
+"the pairwise results rather than this pair alone."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -4533,11 +4531,11 @@ msgid ""
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Average correlation of %.3f, below your %.2f threshold."
+msgid "Average correlation of %s, below your %s threshold."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Average correlation of %.3f, which meets your %.2f threshold."
+msgid "Average correlation of %s, which meets your %s threshold."
 msgstr ""
 
 #: pathagreement/options/clusteringMethod/average.title
@@ -5241,6 +5239,13 @@ msgstr ""
 
 #: R/utils-eventindicator.R
 msgid "Censored"
+msgstr ""
+
+#: R/utils-eventindicator.R
+msgid ""
+"Censored includes %d record(s) whose event was reset by the event hierarchy "
+"or the administrative cut-off; their outcome levels are listed in the other "
+"rows."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -7588,7 +7593,7 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Excellent (ICC = %.3f): almost all of the variation in scores comes from "
+"Excellent (ICC = %s): almost all of the variation in scores comes from "
 "differences between cases, not from which measurement was used."
 msgstr ""
 
@@ -7602,7 +7607,7 @@ msgid "Excellent reliability"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Excellent reliability band (ICC = %.3f)."
+msgid "Excellent reliability band (ICC = %s)."
 msgstr ""
 
 #: pathagreement/options/tie_breaking/exclude.title
@@ -8103,7 +8108,7 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Good (ICC = %.3f): most of the variation in scores comes from differences "
+"Good (ICC = %s): most of the variation in scores comes from differences "
 "between cases rather than from which measurement was used."
 msgstr ""
 
@@ -8113,7 +8118,7 @@ msgid "Good reliability"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Good reliability band (ICC = %.3f)."
+msgid "Good reliability band (ICC = %s)."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -8882,7 +8887,7 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid ""
 "Inter-rater agreement among {raters} raters evaluating {cases} cases was "
-"{interpretation} ({symbol} = {estimate}{ci}{p})."
+"{interpretation} ({stats})."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -8902,7 +8907,7 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid ""
 "Inter-rater reliability among {raters} raters evaluating {cases} cases was "
-"{symbol} = {estimate}{ci} ({interpretation})."
+"{stats} ({interpretation})."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -8950,6 +8955,10 @@ msgstr ""
 
 #: pathagreement/options/krippMethod/interval.title
 msgid "Interval"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "interval"
 msgstr ""
 
 #: pathagreement/ui[8][1]/bootstrapCIType.label
@@ -9199,6 +9208,22 @@ msgid "Krippendorff's Alpha (any number)"
 msgstr ""
 
 #: R/pathagreement.b.R
+msgid "Krippendorff's Alpha (Interval)"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Krippendorff's Alpha (Nominal)"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Krippendorff's Alpha (Ordinal)"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Krippendorff's Alpha (Ratio)"
+msgstr ""
+
+#: R/pathagreement.b.R
 msgid ""
 "Krippendorff's alpha could not be calculated for these data, and fewer than "
 "2 jointly complete cases are available for fallback kappa."
@@ -9216,6 +9241,28 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Krippendorff's alpha could not be calculated: {reason}"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Krippendorff's alpha for {scale} data needs numeric categories; these "
+"categories are labels, so ordinal distances were used."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Krippendorff's alpha for {scale} data requires numeric categories with an "
+"ordering; these rating variables are unordered text categories, so nominal "
+"alpha is reported."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Krippendorff's alpha for {scale} data requires numeric categories; these "
+"rating variables are ordered text categories, and ordinal alpha in their "
+"place needs one shared ordered scale, which the raters' category orders "
+"could not form (see the message on category order). Nominal alpha is "
+"reported."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -9861,8 +9908,8 @@ msgstr ""
 msgid ""
 "Metadata Rows Method Guide:\n"
 "\n"
-"If you checked \"Use metadata rows\" above, your dataset should include "
-"special rows:\n"
+"If you checked \"Metadata rows in the dataset\" above, your dataset should "
+"include special rows:\n"
 "\n"
 "1. Add rows at the bottom of your data\n"
 "2. Set case_id to: META_experience, META_specialty,\n"
@@ -10258,7 +10305,7 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Moderate (ICC = %.3f): a substantial part of the variation in scores comes "
+"Moderate (ICC = %s): a substantial part of the variation in scores comes "
 "from which measurement was used."
 msgstr ""
 
@@ -10296,7 +10343,7 @@ msgid "Moderate reliability"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Moderate reliability band (ICC = %.3f)."
+msgid "Moderate reliability band (ICC = %s)."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -10847,8 +10894,8 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid ""
 "No rater used both {level1} and {level2}, so their order on a shared ordered "
-"scale is not defined. Weighted kappa, ordinal Krippendorff's alpha, ICC and "
-"Gwet's AC2 therefore use nominal scoring."
+"scale is not defined. Weighted kappa, ordinal Krippendorff's alpha and "
+"Gwet's AC2 therefore use nominal scoring, and ICC is not calculated."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -11018,6 +11065,10 @@ msgstr ""
 
 #: pathagreement/options/krippMethod/nominal.title
 msgid "Nominal"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "nominal"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -11327,12 +11378,6 @@ msgid ""
 "Note: Stratified sampling was reported. This analysis applies NO "
 "design-based adjustment: all estimates treat the measurements as a simple "
 "sample, so stratification effects (if any) remain in the results."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"Note: The ordered category scale was not consistent across raters, so "
-"unweighted kappa was used."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -11699,6 +11744,10 @@ msgstr ""
 
 #: pathagreement/options/krippMethod/ordinal.title
 msgid "Ordinal"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "ordinal"
 msgstr ""
 
 #: pathagreement/options/ordinalCutoff.title
@@ -12699,7 +12748,7 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Poor (ICC = %.3f): much of the variation in scores comes from which "
+"Poor (ICC = %s): much of the variation in scores comes from which "
 "measurement was used rather than from differences between cases."
 msgstr ""
 
@@ -12721,7 +12770,7 @@ msgid "Poor reliability (negative ICC)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Poor reliability band (ICC = %.3f)."
+msgid "Poor reliability band (ICC = %s)."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -13317,6 +13366,10 @@ msgstr ""
 
 #: pathagreement/options/krippMethod/ratio.title
 msgid "Ratio"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "ratio"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -15856,6 +15909,10 @@ msgid "Test"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+msgid "Test not shown to discriminate"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
 msgid "Test performs below chance"
 msgstr ""
 
@@ -16761,6 +16818,15 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"The pooled diagnostic odds ratio is below 1 but its confidence interval "
+"includes 1: the test was not shown to discriminate between diseased and "
+"non-diseased cases. If an informative test was expected, check the "
+"TP/FP/FN/TN column assignment and that a positive result means disease "
+"present."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity "
 "correction because most studies report no false negatives, so sensitivity is "
 "not translated into missed-patient counts and LR- is not graded."
@@ -16854,8 +16920,14 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid ""
 "The raters' ordered category scales cannot be combined into one order. "
-"Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore "
-"use nominal scoring."
+"Weighted kappa, ordinal Krippendorff's alpha and Gwet's AC2 therefore use "
+"nominal scoring, and ICC is not calculated."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"The raters' ordered category scales could not be combined into one shared "
+"scale, so unweighted kappa was used."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -17197,14 +17269,14 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The weakest pair of regions, '%s', correlated %.3f, shown to be below your "
-"%.2f threshold; the average was %.3f."
+"The weakest pair of regions, '%s', correlated %s, shown to be below your %s "
+"threshold; the average was %s."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The weakest region, '%s', correlated %.3f with the reference, shown to be "
-"below your %.2f threshold; the average was %.3f."
+"The weakest region, '%s', correlated %s with the reference, shown to be "
+"below your %s threshold; the average was %s."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -18524,6 +18596,12 @@ msgid ""
 "Weighted kappa needs one shared ordered scale, and the raters' category "
 "orders could not be combined into one (see the message on category order). "
 "Analysis reverted to unweighted kappa."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Weighted kappa needs ordered ratings, and not every rating variable is "
+"ordered, so unweighted kappa was used."
 msgstr ""
 
 #: R/pathagreement.b.R

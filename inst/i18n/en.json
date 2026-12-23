@@ -58,6 +58,9 @@
             "{dataNote} Bootstrap interval withheld ({valid}/{total} finite resamples).": [
                 ""
             ],
+            "{first} and {second}": [
+                ""
+            ],
             "{groups} style groups were requested for {raters} raters; {used} were used, the most possible without every rater forming its own group.": [
                 ""
             ],
@@ -88,19 +91,10 @@
             "{n} of {N} patients have no recorded response and are not shown here, so these rows sum to {shown} of the {total} {unit} of total person-time reported in the summary.": [
                 ""
             ],
-            "{rater2} uses a different category order from {rater1}: {rater1} places {level1} before {level2}, but {rater2} places {level2} before {level1}. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
+            "{rater2} uses a different category order from {rater1}: {rater1} places {level1} before {level2}, but {rater2} places {level2} before {level1}. Weighted kappa, ordinal Krippendorff's alpha and Gwet's AC2 therefore use nominal scoring, and ICC is not calculated.": [
                 ""
             ],
             "{response} Rate ({n}/{N})": [
-                ""
-            ],
-            "{scale} Krippendorff's alpha needs numeric categories; these categories are labels, so ordinal distances were used.": [
-                ""
-            ],
-            "{scale} Krippendorff's alpha requires numeric categories with an ordering; these rating variables are unordered text categories, so nominal alpha is reported.": [
-                ""
-            ],
-            "{scale} Krippendorff's alpha requires numeric categories; these rating variables are ordered text categories, and ordinal alpha in their place needs one shared ordered scale, which the raters' category orders could not form (see the message on category order). Nominal alpha is reported.": [
                 ""
             ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
@@ -397,7 +391,13 @@
             "%s meta-regression on %d studies with a covariate contributing %d model parameter(s) (%d residual degrees of freedom). The usual recommendation is at least 10 studies per covariate, so estimates may be unstable and confidence intervals unreliable. Report this as exploratory only.": [
                 ""
             ],
-            "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Their coefficients rest on these few studies only and should not be interpreted on their own.": [
+            "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. %s is the reference level: every coefficient compares another level with it, so none should be interpreted on its own.": [
+                ""
+            ],
+            "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Every polynomial-contrast coefficient of an ordered covariate uses all of its levels, so all of them rest partly on these few studies.": [
+                ""
+            ],
+            "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. The coefficients of these levels rest on these few studies only and should not be interpreted on their own.": [
                 ""
             ],
             "%s Most studies reported no false negatives and no false positives, so pooled sensitivity, specificity, and likelihood ratios are largely determined by the continuity correction.": [
@@ -1816,7 +1816,7 @@
             "A difference between measurements changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported. It is not graded as material, because unequal measurement error can exaggerate a slope.": [
                 ""
             ],
-            "A difference between regions changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported, whatever the correlation and CV; a slope alone was not graded as material.": [
+            "A difference between regions changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported although the correlation and CV thresholds were met; a slope alone was not graded as material.": [
                 ""
             ],
             "A difference between regions changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
@@ -1825,7 +1825,7 @@
             "A difference between two measurements that changes with the level of the marker - for example a biopsy that reads higher than the whole section in low cases and lower in high cases. A measurement's own error tilts a slope fitted against it, so this analysis requires the slopes against each of the two measurements compared (a region and the reference, or two regions) and against their mean to agree in direction, and shows the slope against the mean. An average difference can hide it, and a fixed correction cannot remove it.": [
                 ""
             ],
-            "A difference from the reference changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported, whatever the correlation and CV; a slope alone was not graded as material.": [
+            "A difference from the reference changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported although the correlation and CV thresholds were met; a slope alone was not graded as material.": [
                 ""
             ],
             "A difference from the reference changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
@@ -1837,10 +1837,10 @@
             "A Fisher's exact test was not run where every patient fell into the same class (e.g. no responders in any group), so there is no contrast to test.": [
                 ""
             ],
-            "A further %d patients with no usable start and end times were excluded from all counts and rates.": [
+            "A further %d patients whose start and end times were missing or invalid were excluded from all counts and rates.": [
                 ""
             ],
-            "A further patient with no usable start and end times was excluded from all counts and rates.": [
+            "A further patient whose start and end times were missing or invalid was excluded from all counts and rates.": [
                 ""
             ],
             "A margin of %s%% of the comparison mean is ±%s in the measurement's own units, smaller than the smallest non-zero difference recorded between paired measurements (%s). Ruling out a difference that small needs many cases and may be finer than matters clinically; check that the systematic difference margin suits this marker and its level.": [
@@ -2074,7 +2074,7 @@
             "Agreement Analysis Summary": [
                 ""
             ],
-            "Agreement between {pair} was {interpretation} ({symbol} = {estimate}{ci}{p}) across {cases} cases. This is one of several rater pairs ({raters} raters in total); report the pairwise results rather than this pair alone.": [
+            "Agreement between {pair} was {interpretation} ({stats}) across {cases} cases. This is one of several rater pairs ({raters} raters in total); report the pairwise results rather than this pair alone.": [
                 ""
             ],
             "Agreement could not be assessed - review data quality and sample size requirements.": [
@@ -2419,10 +2419,10 @@
             "Available-case comparison uses that reader and the reference. Shared-case comparison requires every selected reading and the reference. Ordinary binary estimates exclude nondiagnostic, missing and unmapped calls. PPA/NPA in comparator mode condition on the reference classification; they do not establish disease status.": [
                 ""
             ],
-            "Average correlation of %.3f, below your %.2f threshold.": [
+            "Average correlation of %s, below your %s threshold.": [
                 ""
             ],
-            "Average correlation of %.3f, which meets your %.2f threshold.": [
+            "Average correlation of %s, which meets your %s threshold.": [
                 ""
             ],
             "Average linkage (mean distance)": [
@@ -2873,6 +2873,9 @@
                 ""
             ],
             "Censored": [
+                ""
+            ],
+            "Censored includes %d record(s) whose event was reset by the event hierarchy or the administrative cut-off; their outcome levels are listed in the other rows.": [
                 ""
             ],
             "Censoring coding": [
@@ -4342,7 +4345,7 @@
             "Examples:": [
                 ""
             ],
-            "Excellent (ICC = %.3f): almost all of the variation in scores comes from differences between cases, not from which measurement was used.": [
+            "Excellent (ICC = %s): almost all of the variation in scores comes from differences between cases, not from which measurement was used.": [
                 ""
             ],
             "Excellent consistency with consensus": [
@@ -4351,7 +4354,7 @@
             "Excellent reliability": [
                 ""
             ],
-            "Excellent reliability band (ICC = %.3f).": [
+            "Excellent reliability band (ICC = %s).": [
                 ""
             ],
             "Exclude ties from analysis": [
@@ -4675,13 +4678,13 @@
             "Go to the 'Time & Date Settings' section (click to expand)": [
                 ""
             ],
-            "Good (ICC = %.3f): most of the variation in scores comes from differences between cases rather than from which measurement was used.": [
+            "Good (ICC = %s): most of the variation in scores comes from differences between cases rather than from which measurement was used.": [
                 ""
             ],
             "Good reliability": [
                 ""
             ],
-            "Good reliability band (ICC = %.3f).": [
+            "Good reliability band (ICC = %s).": [
                 ""
             ],
             "Good sensitivity (80-89%): about 11-20 of every 100 diseased cases missed": [
@@ -5158,7 +5161,7 @@
             "Inter- and intra-observer variation is not separated from regional variation.": [
                 ""
             ],
-            "Inter-rater agreement among {raters} raters evaluating {cases} cases was {interpretation} ({symbol} = {estimate}{ci}{p}).": [
+            "Inter-rater agreement among {raters} raters evaluating {cases} cases was {interpretation} ({stats}).": [
                 ""
             ],
             "Inter-rater agreement analysis of <strong>{raters} raters</strong> evaluating <strong>{cases} cases</strong> using <strong>{categories} categories</strong>.": [
@@ -5167,7 +5170,7 @@
             "Inter-rater agreement could not be reliably calculated for the {raters} raters evaluating {cases} cases. Data quality or sample size may be insufficient.": [
                 ""
             ],
-            "Inter-rater reliability among {raters} raters evaluating {cases} cases was {symbol} = {estimate}{ci} ({interpretation}).": [
+            "Inter-rater reliability among {raters} raters evaluating {cases} cases was {stats} ({interpretation}).": [
                 ""
             ],
             "Inter-Regional Measurements": [
@@ -5195,6 +5198,9 @@
                 ""
             ],
             "Interval": [
+                ""
+            ],
+            "interval": [
                 ""
             ],
             "Interval method": [
@@ -5338,6 +5344,18 @@
             "Krippendorff's Alpha (any number)": [
                 ""
             ],
+            "Krippendorff's Alpha (Interval)": [
+                ""
+            ],
+            "Krippendorff's Alpha (Nominal)": [
+                ""
+            ],
+            "Krippendorff's Alpha (Ordinal)": [
+                ""
+            ],
+            "Krippendorff's Alpha (Ratio)": [
+                ""
+            ],
             "Krippendorff's alpha could not be calculated for these data, and fewer than 2 jointly complete cases are available for fallback kappa.": [
                 ""
             ],
@@ -5348,6 +5366,15 @@
                 ""
             ],
             "Krippendorff's alpha could not be calculated: {reason}": [
+                ""
+            ],
+            "Krippendorff's alpha for {scale} data needs numeric categories; these categories are labels, so ordinal distances were used.": [
+                ""
+            ],
+            "Krippendorff's alpha for {scale} data requires numeric categories with an ordering; these rating variables are unordered text categories, so nominal alpha is reported.": [
+                ""
+            ],
+            "Krippendorff's alpha for {scale} data requires numeric categories; these rating variables are ordered text categories, and ordinal alpha in their place needs one shared ordered scale, which the raters' category orders could not form (see the message on category order). Nominal alpha is reported.": [
                 ""
             ],
             "Krippendorff's alpha has no closed-form standard error. For a confidence interval, enable Krippendorff's alpha with bootstrap confidence intervals.": [
@@ -5776,7 +5803,7 @@
             "Metadata rows in the dataset (see guide below)": [
                 ""
             ],
-            "Metadata Rows Method Guide:\n\nIf you checked \"Use metadata rows\" above, your dataset should include special rows:\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
+            "Metadata Rows Method Guide:\n\nIf you checked \"Metadata rows in the dataset\" above, your dataset should include special rows:\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
                 ""
             ],
             "Metadata rows removed": [
@@ -6031,7 +6058,7 @@
             "Moderate (CV = %s%%, graded against your %s%% threshold) - measurements of the same case varied moderately.": [
                 ""
             ],
-            "Moderate (ICC = %.3f): a substantial part of the variation in scores comes from which measurement was used.": [
+            "Moderate (ICC = %s): a substantial part of the variation in scores comes from which measurement was used.": [
                 ""
             ],
             "Moderate agreement": [
@@ -6058,7 +6085,7 @@
             "Moderate reliability": [
                 ""
             ],
-            "Moderate reliability band (ICC = %.3f).": [
+            "Moderate reliability band (ICC = %s).": [
                 ""
             ],
             "Moderate sample size: Results provide reasonable evidence for preliminary conclusions.": [
@@ -6379,7 +6406,7 @@
             "No rater characteristics found. Add META_ rows (for example META_experience) to the dataset, select the case ID variable, and enable metadata rows.": [
                 ""
             ],
-            "No rater used both {level1} and {level2}, so their order on a shared ordered scale is not defined. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
+            "No rater used both {level1} and {level2}, so their order on a shared ordered scale is not defined. Weighted kappa, ordinal Krippendorff's alpha and Gwet's AC2 therefore use nominal scoring, and ICC is not calculated.": [
                 ""
             ],
             "no recorded response": [
@@ -6467,6 +6494,9 @@
                 ""
             ],
             "Nominal": [
+                ""
+            ],
+            "nominal": [
                 ""
             ],
             "Non-CR/Non-PD is the RECIST 1.1 response for patients with non-target disease only; this analysis does not score it, so recode it, for example to SD if your protocol counts it toward disease control.": [
@@ -6662,9 +6692,6 @@
                 ""
             ],
             "Note: Stratified sampling was reported. This analysis applies NO design-based adjustment: all estimates treat the measurements as a simple sample, so stratification effects (if any) remain in the results.": [
-                ""
-            ],
-            "Note: The ordered category scale was not consistent across raters, so unweighted kappa was used.": [
                 ""
             ],
             "Note: The required agreement depends on the consequences of disagreement; the Landis and Koch bands are descriptive conventions.": [
@@ -6863,6 +6890,9 @@
                 ""
             ],
             "Ordinal": [
+                ""
+            ],
+            "ordinal": [
                 ""
             ],
             "Ordinal boundary category": [
@@ -7432,7 +7462,7 @@
             "Poor": [
                 ""
             ],
-            "Poor (ICC = %.3f): much of the variation in scores comes from which measurement was used rather than from differences between cases.": [
+            "Poor (ICC = %s): much of the variation in scores comes from which measurement was used rather than from differences between cases.": [
                 ""
             ],
             "Poor agreement": [
@@ -7447,7 +7477,7 @@
             "Poor reliability (negative ICC)": [
                 ""
             ],
-            "Poor reliability band (ICC = %.3f).": [
+            "Poor reliability band (ICC = %s).": [
                 ""
             ],
             "Poorly separated group": [
@@ -7829,6 +7859,9 @@
                 ""
             ],
             "Ratio": [
+                ""
+            ],
+            "ratio": [
                 ""
             ],
             "Ratio Krippendorff's alpha requires non-negative values; negative category values were found, so ratio alpha is not defined.": [
@@ -9415,6 +9448,9 @@
             "Test": [
                 ""
             ],
+            "Test not shown to discriminate": [
+                ""
+            ],
             "Test performs below chance": [
                 ""
             ],
@@ -9829,6 +9865,9 @@
             "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
                 ""
             ],
+            "The pooled diagnostic odds ratio is below 1 but its confidence interval includes 1: the test was not shown to discriminate between diseased and non-diseased cases. If an informative test was expected, check the TP/FP/FN/TN column assignment and that a positive result means disease present.": [
+                ""
+            ],
             "The pooled sensitivity (%s%%) and LR- (%s) are largely set by the continuity correction because most studies report no false negatives, so sensitivity is not translated into missed-patient counts and LR- is not graded.": [
                 ""
             ],
@@ -9868,7 +9907,10 @@
             "The quality thresholds (correlation %s, CV %s%%) are set in the analysis options; results describe the cases analyzed and are not an external validation.": [
                 ""
             ],
-            "The raters' ordered category scales cannot be combined into one order. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
+            "The raters' ordered category scales cannot be combined into one order. Weighted kappa, ordinal Krippendorff's alpha and Gwet's AC2 therefore use nominal scoring, and ICC is not calculated.": [
+                ""
+            ],
+            "The raters' ordered category scales could not be combined into one shared scale, so unweighted kappa was used.": [
                 ""
             ],
             "The RECIST v1.1 requirement of an absolute increase of at least 5 mm is not applied, so with small tumor sums or after deep responses progression is called more often than RECIST v1.1 would; unseen new or non-target lesions push the other way.": [
@@ -10033,10 +10075,10 @@
             "The unit your time variable is recorded in. It labels the spider plot axis and the time to response and duration of response rows; your values are not rescaled.": [
                 ""
             ],
-            "The weakest pair of regions, '%s', correlated %.3f, shown to be below your %.2f threshold; the average was %.3f.": [
+            "The weakest pair of regions, '%s', correlated %s, shown to be below your %s threshold; the average was %s.": [
                 ""
             ],
-            "The weakest region, '%s', correlated %.3f with the reference, shown to be below your %.2f threshold; the average was %.3f.": [
+            "The weakest region, '%s', correlated %s with the reference, shown to be below your %s threshold; the average was %s.": [
                 ""
             ],
             "The widest 95%% limits of agreement are %s to %s (region '%s'): an individual case can differ from the reference by about this much.": [
@@ -10829,6 +10871,9 @@
                 ""
             ],
             "Weighted kappa needs one shared ordered scale, and the raters' category orders could not be combined into one (see the message on category order). Analysis reverted to unweighted kappa.": [
+                ""
+            ],
+            "Weighted kappa needs ordered ratings, and not every rating variable is ordered, so unweighted kappa was used.": [
                 ""
             ],
             "Weighted kappa requires ordered factors with the same category levels in the same order. Analysis reverted to unweighted kappa.": [
