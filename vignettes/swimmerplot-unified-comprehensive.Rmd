@@ -193,8 +193,9 @@ res_cens$advancedMetrics$asDF[1, c("metric_name", "metric_value", "confidence_in
 - `sortVariable` (smallest value at the top) overrides `sortOrder` when set; `laneWidth`,
   `markerSize`, `plotTheme`, `colorPalette` and `showLegend` control the look.
 - When all patients have the terminal event (zero censored), reverse Kaplan-Meier follow-up is
-  undefined and potential study follow-up is not identifiable from event times alone; the output
-  labels the value as **median observed time to event**.
+  undefined and potential study follow-up is not identifiable from event times alone. The metric
+  is labeled "Median Follow-up Time (observed durations; reverse Kaplan-Meier not estimable)", and
+  the accompanying note and the copy-ready text call it the **median observed time to event**.
 - `showGlossary`, `showCopyReady` and `showAbout` add a glossary, paste-ready sentences and a
   description of the method; `exportTimeline` and `exportSummary` add exportable tables.
 

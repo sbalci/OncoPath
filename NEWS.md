@@ -1,4 +1,74 @@
-# OncoPath 1.2.0 (2026-12-20)
+# OncoPath 1.2.0 (2026-12-23)
+
+## Pre-submission review, 2026-12-23 (re-run affected saved analyses)
+
+An independent review checked every displayed statistic of the five analyses against other
+software (mada, metafor, irr, irrCAC, vcd, psych, lme4, survival, binom.test) on the bundled and
+hand-built data, under many option and data-coding combinations. No displayed number was wrong.
+The fixes below correct labels, explanations and verdicts that could mislead.
+
+- **Pathology Interrater Reliability (`pathagreement`).**
+  - Ordered rater columns whose categories differ only because a rater never used one (for example
+    one pathologist never called "Absent") are now placed on one shared ordinal scale. Before, the
+    weighted kappa, ordinal Krippendorff's alpha, Gwet's AC2 and ICC all fell back to their nominal
+    forms, and the message wrongly blamed unordered text categories. On the bundled IHC data the
+    kappa moves from 0.377 (unweighted) to 0.604 (quadratic-weighted), the value vcd gives. Raters
+    whose category orders truly conflict still fall back, with a message naming the conflict.
+    The ordinal clinical-cutoff reader workflow uses the same shared scale.
+  - Weighted kappa is labelled by the weights actually applied ("Weighted Kappa (linear weights)",
+    "... (quadratic weights)") in tables, plots, the heatmap legend, the stability table and the
+    copy-ready text, with a note on the weights; it used to be called "Cohen's Kappa" everywhere.
+  - The summary sentences state which cases a percentage is based on ("of the 34 cases rated by
+    every rater"), and the overview notes when the primary method used more cases than the Cases
+    column.
+  - Heatmap: fixed colour limits and a grey diagonal, so the self-agreement cells no longer anchor
+    the colour scale. Partial-only data show an empty Complete Agreement cell with a footnote
+    instead of `NaN`.
+- **IHC Heterogeneity Analysis (`ihcheterogeneity`).**
+  - With two or more regions, the report names every region (or pair) whose lower 95% correlation
+    limit is below the threshold although the point estimate meets it. This caveat, listed in
+    1.1.8, never appeared because it read an interval that only exists for one region.
+  - A difference that changes with the level and whose 90% interval lies beyond the margin at the
+    low end, the high end or both ends of the observed range (after the three-slope guard) is now
+    described as such, and the verdict reads "Agreement not confirmed, the difference changes with
+    the level" instead of "Agreement thresholds met, not confirmed". A slope alone is still never
+    graded material. In simulation the new verdict fired for 1 to 1.5% of regions with no true bias.
+  - The narrative lists every comparison that was not ruled out, not only the largest.
+  - The plain-language summary shows the ICC, correlations and CVs with the precision of the
+    tables, so a value rounded to a band edge (ICC 0.897 shown as 0.90) no longer looks
+    contradictory.
+  - For ordinal or binned scores, the Methods text no longer describes margin rules that were not
+    applied.
+- **Swimmer Plot (`swimmerplot`).**
+  - A patient whose only row is excluded (for example an ongoing line with a blank end time) is now
+    named in the notice and in the copy-ready text as left out of every count and denominator. The
+    notice used to say the patient's rates came from "remaining rows" that did not exist.
+  - The copy-ready text always says that response categories were taken as recorded and that
+    confirmation was not assessed; the follow-up interval uses the same precision as its estimate;
+    milestone time ranges keep two decimals.
+- **Treatment Response (`waterfall`).**
+  - The "Repeated visit times" notice now names one-row-per-lesion data as the likely cause (each
+    patient would be categorized from one lesion's extreme value) and is a strong warning when
+    more than half of the patients repeat a visit time. The "Several rows per patient" notice says
+    the same for lesion rows without a time variable.
+  - Sort by Patient ID draws the IDs under the bars, in natural order (PT2 before PT10).
+  - Help texts keep to "thresholds adapted from RECIST v1.1": no RECIST heading over the
+    thresholds, an accurate description of when RECIST requires confirmation, and "exploratory
+    description of treatment activity" instead of "drug efficacy evaluation".
+- **Diagnostic Test Meta-Analysis (`diagnosticmeta`).**
+  - A pooled result below chance (sensitivity plus specificity below 1) raises a warning and a table
+    note asking to check the TP/FP/FN/TN column assignment; a strong warning when the whole DOR
+    interval is below 1.
+  - Meta-regression names any covariate level with fewer than 3 studies, whose coefficient rests on
+    those studies alone.
+- **Turkish translations.** The new and reworded messages are translated. Ten older Turkish
+  messages (nine in IHC Heterogeneity, one each in Treatment Response and Swimmer Plot) placed
+  their numbers in the wrong positions, for example a fitted difference where its level belongs;
+  they now use positional markers and were checked by formatting them with test values.
+- **Documentation.** Option descriptions, vignettes and the waterfall guide were checked against the
+  code and corrected (ICC requirements in pathagreement, the ICC(2,1) vs ICC(3,1) explanation in
+  ihcheterogeneity, per-visit percentage input in waterfall, Deeks' test described as a test of
+  funnel asymmetry, UI labels and menu paths). Every R example in the README and vignettes was run.
 
 ## Interface and reliability improvements
 

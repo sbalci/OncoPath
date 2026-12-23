@@ -27,7 +27,7 @@ patient counts too, because a patient can have a response category without a mea
 `waterfall` takes either **percentage change already calculated**, or **raw measurements over
 time** from which it calculates the change itself and can additionally draw a spider plot.
 
-In jamovi, open **File > Open > Data Library > OncoPath** and load **Waterfall Plot** for the
+In jamovi, open **☰ → Open → Data Library → OncoPath** and load **Waterfall Plot** for the
 percentage example or **Waterfall and Spider Plot** for the repeated-measurement example. Select
 the saved analysis in the results pane to inspect and change its options. To start from scratch,
 choose **OncoPath > Patient Follow-Up Plots > Treatment Response: Patient-Level Burden**.
@@ -126,7 +126,10 @@ value, and time variable. Select **Raw measurements**, **Millimeters (mm)** for 
 unit, and **Months** for the time label. Turn on **Spider plot** and
 **Time-to-response & duration of response (KM)**. Each patient needs one time-zero baseline row
 with a positive measurement and one row per follow-up visit. If your source lists several target
-lesions per visit, prepare a consistent patient-level sum before importing it.
+lesions per visit, prepare a consistent patient-level sum before importing it. Repeated visit
+times within a patient usually mean one-row-per-lesion data: the analysis raises a "Repeated
+visit times" notice that names this likely cause, as a strong warning when more than half of the
+patients have repeated times.
 
 ```{r longitudinal}
 data(waterfall_raw_longitudinal, package = "OncoPath")
@@ -181,10 +184,9 @@ is not disease control at a fixed landmark. The adapted thresholds are described
 
 ## Options Worth Knowing About
 
-Several of these were undocumented until now.
-
 | Option | Default | What it does |
 |---|---|---|
+| `sortBy` | `"response"` | `"response"` orders the bars by best change; `"id"` orders them by patient ID and prints the IDs on the x axis in natural order (PT2 before PT10) |
 | `sortDirection` | `"conventional"` | `"conventional"` puts the worst response (largest growth) on the left and the best (deepest shrinkage) on the right, as in most published figures. `"reverse"` flips it. (Not `"decreasing"` — that value is rejected.) |
 | `showBaseline` | `TRUE` | The Y = 0 reference line |
 | `showCategoryLabels` | `FALSE` | Response category above each bar |

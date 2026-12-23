@@ -88,6 +88,9 @@
             "{n} of {N} patients have no recorded response and are not shown here, so these rows sum to {shown} of the {total} {unit} of total person-time reported in the summary.": [
                 ""
             ],
+            "{rater2} uses a different category order from {rater1}: {rater1} places {level1} before {level2}, but {rater2} places {level2} before {level1}. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
+                ""
+            ],
             "{response} Rate ({n}/{N})": [
                 ""
             ],
@@ -95,6 +98,9 @@
                 ""
             ],
             "{scale} Krippendorff's alpha requires numeric categories with an ordering; these rating variables are unordered text categories, so nominal alpha is reported.": [
+                ""
+            ],
+            "{scale} Krippendorff's alpha requires numeric categories; these rating variables are ordered text categories, and ordinal alpha in their place needs one shared ordered scale, which the raters' category orders could not form (see the message on category order). Nominal alpha is reported.": [
                 ""
             ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
@@ -163,10 +169,10 @@
             "%d cases without a Spatial Region ID are left out of the compartment analysis.": [
                 ""
             ],
-            "%d excluded rows had a censoring/event value that is not used: %s. Follow-up, the reverse Kaplan-Meier estimate and the status arrows for these patients come from their remaining rows only.": [
+            "%d excluded rows had a censoring/event value that is not used: %s. Follow-up, the reverse Kaplan-Meier estimate and the status arrows for patients with other usable rows come from those rows only.": [
                 ""
             ],
-            "%d excluded rows had a recorded response that is not used: %s. Best response, ORR and DCR for these patients come from their remaining rows only. An ongoing line with a blank end time is a common cause: enter the data cutoff as its end to keep it.": [
+            "%d excluded rows had a recorded response that is not used: %s. Best response, ORR and DCR for patients with other usable rows come from those rows only. An ongoing line with a blank end time is a common cause: enter the data cutoff as its end to keep it.": [
                 ""
             ],
             "%d excluded rows had an event marker that is not drawn or counted: %s.": [
@@ -298,7 +304,7 @@
             "%d patient(s) have conflicting non-missing group values, so the group comparison was not run. Group comparisons require one fixed group per patient. Select a patient-level grouping variable or remove the grouping selection; episode-specific groups cannot define independent patient groups. The rest of the analysis is unaffected.": [
                 ""
             ],
-            "%d patient(s) have more than one assessment at the same time point: %s. Rows at one time point are read as one visit, largest value first, so the result does not depend on the row order and a repeated row cannot by itself count as progression. Check for duplicated rows.": [
+            "%d patient(s) have more than one assessment at the same time point: %s. Rows at one time point are read as one visit, largest value first, so the result does not depend on the row order and a repeated row cannot by itself count as progression.": [
                 ""
             ],
             "%d patient(s) have more than one confirmation value across their rows: %s. The first recorded value is used for the marker.": [
@@ -332,6 +338,9 @@
                 ""
             ],
             "%d patients": [
+                ""
+            ],
+            "%d patients have no usable row and are left out of every count and denominator (ORR, DCR, follow-up and person-time): %s.": [
                 ""
             ],
             "%d responder(s) by category override have no measured response time and are not included here.": [
@@ -386,6 +395,9 @@
                 ""
             ],
             "%s meta-regression on %d studies with a covariate contributing %d model parameter(s) (%d residual degrees of freedom). The usual recommendation is at least 10 studies per covariate, so estimates may be unstable and confidence intervals unreliable. Report this as exploratory only.": [
+                ""
+            ],
+            "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Their coefficients rest on these few studies only and should not be interpreted on their own.": [
                 ""
             ],
             "%s Most studies reported no false negatives and no false positives, so pooled sensitivity, specificity, and likelihood ratios are largely determined by the continuity correction.": [
@@ -1252,7 +1264,10 @@
             "<strong>Clinical significance:</strong>": [
                 ""
             ],
-            "<strong>Complete agreement (all raters identical):</strong> {pct}%": [
+            "<strong>Complete agreement (all raters identical):</strong> {pct}% of the {n} cases rated by every rater": [
+                ""
+            ],
+            "<strong>Complete agreement (all raters identical):</strong> {pct}% of the 1 case rated by every rater": [
                 ""
             ],
             "<strong>Confidence region (dashed):</strong> how precisely the POOLED point is estimated. It shrinks as more studies are added.": [
@@ -1720,6 +1735,9 @@
             "1 patient": [
                 ""
             ],
+            "1 patient has no usable row and is left out of every count and denominator (ORR, DCR, follow-up and person-time): %s.": [
+                ""
+            ],
             "1/2: 1 = event, 2 = censored": [
                 ""
             ],
@@ -1795,10 +1813,34 @@
             "A CV depends on the level, so compartments with different mean levels can differ in CV with the same absolute scatter.": [
                 ""
             ],
+            "A difference between measurements changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported. It is not graded as material, because unequal measurement error can exaggerate a slope.": [
+                ""
+            ],
+            "A difference between regions changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported, whatever the correlation and CV; a slope alone was not graded as material.": [
+                ""
+            ],
+            "A difference between regions changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
+                ""
+            ],
             "A difference between two measurements that changes with the level of the marker - for example a biopsy that reads higher than the whole section in low cases and lower in high cases. A measurement's own error tilts a slope fitted against it, so this analysis requires the slopes against each of the two measurements compared (a region and the reference, or two regions) and against their mean to agree in direction, and shows the slope against the mean. An average difference can hide it, and a fixed correction cannot remove it.": [
                 ""
             ],
+            "A difference from the reference changed with the level and lay beyond the margin at one or both ends of the observed range, so agreement across the range was not supported, whatever the correlation and CV; a slope alone was not graded as material.": [
+                ""
+            ],
+            "A difference from the reference changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
+                ""
+            ],
+            "A difference that changes with the level (the slopes against both measurements and against their mean agree in direction) lies beyond your margin at one or both ends of the observed range. It is not graded as material, because unequal measurement error can exaggerate a slope, but agreement across the range is not supported, so the thresholds cannot be reported as met.": [
+                ""
+            ],
             "A Fisher's exact test was not run where every patient fell into the same class (e.g. no responders in any group), so there is no contrast to test.": [
+                ""
+            ],
+            "A further %d patients with no usable start and end times were excluded from all counts and rates.": [
+                ""
+            ],
+            "A further patient with no usable start and end times was excluded from all counts and rates.": [
                 ""
             ],
             "A margin of %s%% of the comparison mean is ±%s in the measurement's own units, smaller than the smallest non-zero difference recorded between paired measurements (%s). Ruling out a difference that small needs many cases and may be finer than matters clinically; check that the systematic difference margin suits this marker and its level.": [
@@ -2074,6 +2116,9 @@
             "Agreement Level:": [
                 ""
             ],
+            "Agreement not confirmed, the difference changes with the level:": [
+                ""
+            ],
             "Agreement on Categorical and Ordinal Data": [
                 ""
             ],
@@ -2149,9 +2194,6 @@
             "All jointly complete cases fall into a single category (100% observed and 100% chance agreement), so kappa is undefined (0/0).": [
                 ""
             ],
-            "All ordinal readers must use the same declared level order.": [
-                ""
-            ],
             "All paired cases": [
                 ""
             ],
@@ -2170,7 +2212,10 @@
             "All raters agreed on every case, so there are no discordant cases to list.": [
                 ""
             ],
-            "All raters gave the same rating in {pct}% of cases.": [
+            "All raters gave the same rating in {pct}% of the {n} cases rated by every rater.": [
+                ""
+            ],
+            "All raters gave the same rating in {pct}% of the 1 case rated by every rater.": [
                 ""
             ],
             "All required variables are selected": [
@@ -2374,10 +2419,10 @@
             "Available-case comparison uses that reader and the reference. Shared-case comparison requires every selected reading and the reference. Ordinary binary estimates exclude nondiagnostic, missing and unmapped calls. PPA/NPA in comparator mode condition on the reference classification; they do not establish disease status.": [
                 ""
             ],
-            "Average correlation of %.2f, below your %.2f threshold.": [
+            "Average correlation of %.3f, below your %.2f threshold.": [
                 ""
             ],
-            "Average correlation of %.2f, which meets your %.2f threshold.": [
+            "Average correlation of %.3f, which meets your %.2f threshold.": [
                 ""
             ],
             "Average linkage (mean distance)": [
@@ -2495,6 +2540,15 @@
                 ""
             ],
             "Between-study variance components: tau-squared (logit sensitivity) = %.4g, tau-squared (logit false-positive rate) = %.4g.": [
+                ""
+            ],
+            "Beyond the ±%s margin at both ends of the observed range; agreement across the range is not supported (a slope alone is not graded material).": [
+                ""
+            ],
+            "Beyond the ±%s margin at the high end of the observed range; agreement across the range is not supported (a slope alone is not graded material).": [
+                ""
+            ],
+            "Beyond the ±%s margin at the low end of the observed range; agreement across the range is not supported (a slope alone is not graded material).": [
                 ""
             ],
             "Bias Correction:": [
@@ -2629,6 +2683,9 @@
             "Calibrate region(s) %s against the reference before substituting them.": [
                 ""
             ],
+            "Calibrate the affected measurement across the range of the marker before using it in place of the reference; see the Sampling Bias Analysis table.": [
+                ""
+            ],
             "Calibrate the affected measurement against the reference before using it in its place.": [
                 ""
             ],
@@ -2717,6 +2774,15 @@
                 "Cases"
             ],
             "Cases {start}-{end}": [
+                ""
+            ],
+            "Cases counts the {complete} cases rated by every rater; Krippendorff's alpha used {used} cases with at least two ratings.": [
+                ""
+            ],
+            "Cases counts the 1 case rated by every rater; Krippendorff's alpha used {used} cases with at least two ratings.": [
+                ""
+            ],
+            "Cases counts the cases rated by every rater; each pairwise Cohen's kappa row uses every case rated by both raters of its pair (pair sizes are listed under Kappa Statistics).": [
                 ""
             ],
             "Cases Distinguishing Diagnostic Styles": [
@@ -2851,7 +2917,13 @@
             "Changes linearly with the level (exact relation, no residual): %s at %s, %s at %s; inconclusive at the ±%s margin": [
                 ""
             ],
+            "Changes linearly with the level (exact relation, no residual): %s at %s, %s at %s.": [
+                ""
+            ],
             "Changes with the level (the mean of the two measurements): %s at %s (90%% CI %s to %s), %s at %s (90%% CI %s to %s); inconclusive at the ±%s margin": [
+                ""
+            ],
+            "Changes with the level (the mean of the two measurements): %s at %s (90%% CI %s to %s), %s at %s (90%% CI %s to %s).": [
                 ""
             ],
             "Changes with the level (the mean of the two measurements): %s at %s, %s at %s": [
@@ -3517,7 +3589,7 @@
             "CV (coefficient of variation):": [
                 ""
             ],
-            "CV = %.1f%%, not graded because the measurements look like an ordinal score or coarsely binned values.": [
+            "CV = %s%%, not graded because the measurements look like an ordinal score or coarsely binned values.": [
                 ""
             ],
             "CV bands follow your CV threshold (low up to half of it, moderate up to it, high above it). For a test of whether heterogeneity differs between compartments, use the Kruskal-Wallis test on per-case CV (Compartment comparison tests).": [
@@ -3805,6 +3877,9 @@
             "Difference": [
                 ""
             ],
+            "Difference changes with the level": [
+                ""
+            ],
             "Differences Between Regions:": [
                 ""
             ],
@@ -3932,9 +4007,6 @@
                 ""
             ],
             "Draws one lane per patient from start and end times (numbers or dates), colored by best response, with optional censoring status, up to five milestones, event markers and a grouping variable (ggswim). Reports ORR and DCR with exact confidence intervals, median follow-up (reverse Kaplan-Meier when a censoring status is given) and person-time by best response. Response categories are read as supplied, not derived.": [
-                ""
-            ],
-            "Drug efficacy evaluation": [
                 ""
             ],
             "Duplicate case x reader x modality records; resolve them before analysis.": [
@@ -4270,7 +4342,7 @@
             "Examples:": [
                 ""
             ],
-            "Excellent (ICC = %.2f): almost all of the variation in scores comes from differences between cases, not from which measurement was used.": [
+            "Excellent (ICC = %.3f): almost all of the variation in scores comes from differences between cases, not from which measurement was used.": [
                 ""
             ],
             "Excellent consistency with consensus": [
@@ -4279,7 +4351,7 @@
             "Excellent reliability": [
                 ""
             ],
-            "Excellent reliability band (ICC = %.2f).": [
+            "Excellent reliability band (ICC = %.3f).": [
                 ""
             ],
             "Exclude ties from analysis": [
@@ -4313,6 +4385,9 @@
                 "Expert consensus comparator"
             ],
             "Explanatory guide for understanding diagnostic style groups and cluster results": [
+                ""
+            ],
+            "Exploratory description of treatment activity": [
                 ""
             ],
             "Exploratory kappa-balanced score": [
@@ -4600,13 +4675,13 @@
             "Go to the 'Time & Date Settings' section (click to expand)": [
                 ""
             ],
-            "Good (ICC = %.2f): most of the variation in scores comes from differences between cases rather than from which measurement was used.": [
+            "Good (ICC = %.3f): most of the variation in scores comes from differences between cases rather than from which measurement was used.": [
                 ""
             ],
             "Good reliability": [
                 ""
             ],
-            "Good reliability band (ICC = %.2f).": [
+            "Good reliability band (ICC = %.3f).": [
                 ""
             ],
             "Good sensitivity (80-89%): about 11-20 of every 100 diseased cases missed": [
@@ -4753,7 +4828,7 @@
             "High (>%s%%)": [
                 ""
             ],
-            "High (CV = %.1f%%, graded against your %s%% threshold) - measurements of the same case varied substantially.": [
+            "High (CV = %s%%, graded against your %s%% threshold) - measurements of the same case varied substantially.": [
                 ""
             ],
             "High contrast": [
@@ -4876,6 +4951,12 @@
             "If no other explanation fits, pooled estimates may be overoptimistic": [
                 ""
             ],
+            "If the data hold one row per lesion, each patient is categorized from a single lesion's extreme value and the categories are not valid: sum the target-lesion diameters per visit first (or enter one percent change per patient and visit). Otherwise check for duplicated rows.": [
+                ""
+            ],
+            "If the rows are lesions, the smallest lesion change is not the patient's response: sum the target-lesion diameters per visit first.": [
+                ""
+            ],
             "Ignores censoring; %s; n=%d with duration data": [
                 ""
             ],
@@ -4939,6 +5020,9 @@
             "In these data the 95%% CI of ICC(2,1) has width %s.": [
                 ""
             ],
+            "In this dataset a regional measurement differs from the reference by an amount that changes with the level, so it should be calibrated across the range of the marker before being used in its place.": [
+                ""
+            ],
             "In this dataset region '%s' differs systematically from the other regions, which agree with one another, so the regions should not be used interchangeably until the difference is resolved.": [
                 ""
             ],
@@ -4961,6 +5045,9 @@
                 ""
             ],
             "In this dataset the regional measurements met the quality criteria only under relaxed correlation and variability thresholds, so sampling broader tissue or multiple regions should be considered.": [
+                ""
+            ],
+            "In this dataset the regions differ by an amount that changes with the level, so they should not be used interchangeably until the difference is resolved across the range of the marker.": [
                 ""
             ],
             "In this dataset, measurement variability exceeded the CV threshold set for this analysis.": [
@@ -5155,6 +5242,18 @@
             "It affects the pair(s) %s.": [
                 ""
             ],
+            "It is not graded as a material systematic difference, because unequal measurement error can exaggerate a slope, and no single correction removes it.": [
+                ""
+            ],
+            "It lies beyond the ±%s margin at both ends of the observed range, so agreement across the range is not supported. A slope alone is not graded as material, because unequal measurement error can exaggerate it.": [
+                ""
+            ],
+            "It lies beyond the ±%s margin at the high end of the observed range, so agreement across the range is not supported. A slope alone is not graded as material, because unequal measurement error can exaggerate it.": [
+                ""
+            ],
+            "It lies beyond the ±%s margin at the low end of the observed range, so agreement across the range is not supported. A slope alone is not graded as material, because unequal measurement error can exaggerate it.": [
+                ""
+            ],
             "Its 95%% CI extends down to %s, below the threshold.": [
                 ""
             ],
@@ -5308,6 +5407,15 @@
             "Line graph showing individual patient response trajectories over time": [
                 ""
             ],
+            "Linear (equal-spacing) weighted kappa: a disagreement of d categories on the k-category ordered scale receives credit 1 - d/(k - 1). Unused declared categories count towards k.": [
+                ""
+            ],
+            "Linear-weighted kappa": [
+                ""
+            ],
+            "Linear-Weighted Kappa by Rater Pair": [
+                ""
+            ],
             "Linear/equal weighting": [
                 ""
             ],
@@ -5338,7 +5446,7 @@
             "Low (≤%s%%)": [
                 ""
             ],
-            "Low (CV = %.1f%%, graded against your %s%% threshold) - measurements of the same case were consistent.": [
+            "Low (CV = %s%%, graded against your %s%% threshold) - measurements of the same case were consistent.": [
                 ""
             ],
             "Low disagreement": [
@@ -5920,10 +6028,10 @@
             "Moderate (%s-%s%%)": [
                 ""
             ],
-            "Moderate (CV = %.1f%%, graded against your %s%% threshold) - measurements of the same case varied moderately.": [
+            "Moderate (CV = %s%%, graded against your %s%% threshold) - measurements of the same case varied moderately.": [
                 ""
             ],
-            "Moderate (ICC = %.2f): a substantial part of the variation in scores comes from which measurement was used.": [
+            "Moderate (ICC = %.3f): a substantial part of the variation in scores comes from which measurement was used.": [
                 ""
             ],
             "Moderate agreement": [
@@ -5950,7 +6058,7 @@
             "Moderate reliability": [
                 ""
             ],
-            "Moderate reliability band (ICC = %.2f).": [
+            "Moderate reliability band (ICC = %.3f).": [
                 ""
             ],
             "Moderate sample size: Results provide reasonable evidence for preliminary conclusions.": [
@@ -6130,6 +6238,9 @@
             "No case rows remain after removing metadata.": [
                 ""
             ],
+            "No case was rated by every rater, so Cases counts the cases with at least two ratings.": [
+                ""
+            ],
             "No CI available for comparison": [
                 ""
             ],
@@ -6266,6 +6377,9 @@
                 ""
             ],
             "No rater characteristics found. Add META_ rows (for example META_experience) to the dataset, select the case ID variable, and enable metadata rows.": [
+                ""
+            ],
+            "No rater used both {level1} and {level2}, so their order on a shared ordered scale is not defined. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
                 ""
             ],
             "no recorded response": [
@@ -6436,13 +6550,16 @@
             "Not defined: a single-member group has no pair of raters to compare.": [
                 ""
             ],
+            "Not defined: no case was rated by every rater.": [
+                ""
+            ],
             "Not defined: this rater is the only member of the style group.": [
                 ""
             ],
             "Not enough paired observations to test for systematic differences.": [
                 ""
             ],
-            "Not equivalent to RECIST v1.1 'Best Overall Response', which requires confirmation.": [
+            "Not equivalent to RECIST v1.1 'Best Overall Response', which combines target, non-target and new-lesion assessments and, in non-randomized trials with response as the primary endpoint, requires confirmation.": [
                 ""
             ],
             "Not estimable": [
@@ -6485,6 +6602,9 @@
                 ""
             ],
             "Not evaluable by supplied category": [
+                ""
+            ],
+            "Not every rater used every ordered category, so all raters were analyzed on one shared ordered scale ({scale}). Categories a rater never used: {missing}.": [
                 ""
             ],
             "Not every response value was one of CR, PR, SD, PD or NE, so objective response and disease control rates were not calculated.": [
@@ -6724,7 +6844,7 @@
             "Optional grouping variable for coloring bars by patient groups (e.g., treatment arms, disease subtypes). Bars are colored by group when Color by is set to Patient groups (jamovi sets it when a group is chosen; from R, set colorBy = \"group\").": [
                 ""
             ],
-            "Optional per-patient RECIST category (CR/PR/SD/PD, or NE for not evaluable). It overrides the computed category, and counts a patient with no measured value (e.g. PD before the first scan). Affects coloring and metrics. Per-visit values are reduced to the best one up to the first PD.": [
+            "Optional per-patient RECIST category (CR/PR/SD/PD, or NE for not evaluable). It overrides the computed category, and counts a patient with no measured value (e.g. PD before the first scan). Affects coloring and metrics. If the values vary within any patient, the column is read per visit: the best category up to and including the first progression is used.": [
                 ""
             ],
             "Optional variable indicating confirmation status (e.g., Confirmed vs Unconfirmed). A distinct marker is drawn at each bar tip per level; ORR and DCR are not changed (use the category override for that).": [
@@ -6751,10 +6871,25 @@
             "Ordinal clinical cutoff": [
                 ""
             ],
+            "Ordinal cutoff mode needs at least two ordered categories.": [
+                ""
+            ],
+            "Ordinal cutoff mode needs one shared category order, and the readers' category orders cannot be combined into one.": [
+                ""
+            ],
+            "Ordinal cutoff mode needs one shared category order, but {rater1} places {level1} before {level2} while {rater2} places {level2} before {level1}.": [
+                ""
+            ],
+            "Ordinal cutoff mode needs one shared category order, but no reader used both {level1} and {level2}, so their order is not defined. Declare the full level order in every reader column.": [
+                ""
+            ],
             "Ordinal cutoff mode requires ordered factors with a common declared level order.": [
                 ""
             ],
             "Ordinal Krippendorff's alpha needs an order: the rating variables are unordered text categories, so nominal alpha is reported. Set the variables' measure type to Ordinal in jamovi, with the levels in clinical order, to obtain ordinal alpha.": [
+                ""
+            ],
+            "Ordinal Krippendorff's alpha needs one shared ordered scale, and the raters' category orders could not be combined into one (see the message on category order), so nominal alpha is reported.": [
                 ""
             ],
             "Ordinal order": [
@@ -6830,6 +6965,9 @@
                 ""
             ],
             "overall survival": [
+                ""
+            ],
+            "Overall: agreement was not confirmed, because a difference between measurements changes with the level and lies beyond your margin at one or both ends of the observed range.": [
                 ""
             ],
             "Overall: no verdict, because the measurements look like an ordinal score or coarsely binned values and the thresholds of this analysis assume a finely measured continuous scale.": [
@@ -6914,6 +7052,9 @@
                 ""
             ],
             "Paired fixed-reader modality comparison": [
+                ""
+            ],
+            "Paired mean differences with their 95% CIs and Bland-Altman 95% limits of agreement. The percentage-margin rules (ruled out, material) were not applied, because the measurements look like an ordinal score or coarsely binned values.": [
                 ""
             ],
             "Paired Modality Differences (Percentage Points)": [
@@ -7273,6 +7414,9 @@
             "Pooled sensitivity of %s%% corresponds to about %.0f positive results per 100 people with disease.": [
                 ""
             ],
+            "Pooled sensitivity plus specificity is below 1 (diagnostic odds ratio below 1): the test performs worse than chance as coded. Check the TP/FP/FN/TN column assignment and that a positive result means disease present.": [
+                ""
+            ],
             "Pooled Specificity": [
                 ""
             ],
@@ -7288,7 +7432,7 @@
             "Poor": [
                 ""
             ],
-            "Poor (ICC = %.2f): much of the variation in scores comes from which measurement was used rather than from differences between cases.": [
+            "Poor (ICC = %.3f): much of the variation in scores comes from which measurement was used rather than from differences between cases.": [
                 ""
             ],
             "Poor agreement": [
@@ -7303,7 +7447,7 @@
             "Poor reliability (negative ICC)": [
                 ""
             ],
-            "Poor reliability band (ICC = %.2f).": [
+            "Poor reliability band (ICC = %.3f).": [
                 ""
             ],
             "Poorly separated group": [
@@ -7552,6 +7696,15 @@
             "Q Statistic": [
                 ""
             ],
+            "Quadratic (Fleiss-Cohen) weighted kappa: a disagreement of d categories on the k-category ordered scale receives credit 1 - (d/(k - 1))^2. Unused declared categories count towards k.": [
+                ""
+            ],
+            "Quadratic-weighted kappa": [
+                ""
+            ],
+            "Quadratic-Weighted Kappa by Rater Pair": [
+                ""
+            ],
             "Quadratic/squared weighting": [
                 ""
             ],
@@ -7564,7 +7717,7 @@
             "Quality thresholds were set at correlation ≥%s and CV ≤%s%%.": [
                 ""
             ],
-            "Quantifies how well regional IHC measurements (biopsies, cores, fields) represent a case. With a reference measurement (whole section, hotspot or overall score) it reports the Spearman correlation of each region with the reference, the absolute-agreement ICC(2,1), the per-case coefficient of variation, and, for each region, the mean difference from the reference with its 95 percent CI and Bland-Altman limits of agreement. Without a reference it compares the regions with one another. Each difference is judged against a margin set by the user (bias_margin, default 5 percent of the comparison mean): ruled out when its 90 percent CI lies inside the margin (two one-sided tests), shown to be material when a Bonferroni-adjusted CI lies entirely beyond it, and inconclusive otherwise. Optional variance components, sample-size planning for ICC precision (Bonett 2002) and comparisons between spatial compartments.": [
+            "Quantifies how well regional IHC measurements (biopsies, cores, fields) represent a case. With a reference measurement (whole section, hotspot or overall score) it reports the Spearman correlation of each region with the reference, the absolute-agreement ICC(2,1), the per-case coefficient of variation, and, for each region, the mean difference from the reference with its 95 percent CI and Bland-Altman limits of agreement. Without a reference it compares the regions with one another. Each difference is judged against a margin set by the user (bias_margin, default 5 percent of the comparison mean): ruled out when its 90 percent CI lies inside the margin (two one-sided tests), shown to be material when a Bonferroni-adjusted CI lies entirely beyond it, and inconclusive otherwise. Optional variance components, sample-size planning for the precision of the consistency ICC(3,1) (expected exact F-interval width, starting from Bonett 2002) and comparisons between spatial compartments.": [
                 ""
             ],
             "Quick Assessment Tips": [
@@ -7802,12 +7955,6 @@
                 ""
             ],
             "RECIST thresholds": [
-                ""
-            ],
-            "RECIST v1.1 Categories:": [
-                ""
-            ],
-            "RECIST v1.1 thresholds:": [
                 ""
             ],
             "Recommendation": [
@@ -8128,6 +8275,9 @@
             "Requires one measurement per patient (for single timepoint data)": [
                 ""
             ],
+            "Resolve the difference across the range of the marker before using the regions interchangeably; see the Sampling Bias Analysis table.": [
+                ""
+            ],
             "Response": [
                 ""
             ],
@@ -8144,6 +8294,12 @@
                 ""
             ],
             "Response Categories (threshold-based, not full RECIST v1.1)": [
+                ""
+            ],
+            "Response categories (thresholds adapted from RECIST v1.1):": [
+                ""
+            ],
+            "Response categories were taken as recorded in the data; confirmation of complete or partial response was not assessed by this analysis.": [
                 ""
             ],
             "Response Categories:": [
@@ -9214,6 +9370,9 @@
             "Systematic differences from the reference measurement were assessed with a paired t-test (mean difference with 95%% CI) and Bland-Altman 95%% limits of agreement. With a margin of %s%% of the reference mean, a difference was ruled out when its 90%% CI lay within the margin (two one-sided tests) and considered material when its 95%% CI lay entirely beyond it; the CIs of the percentage difference are Fieller intervals, which allow for the uncertainty in the reference mean.": [
                 ""
             ],
+            "Systematic differences were described with paired mean differences (95% CI) and Bland-Altman 95% limits of agreement; the percentage-margin rules were not applied, because the measurements looked like an ordinal score or coarsely binned values.": [
+                ""
+            ],
             "Systematic differences were not assessed because the reference had the same value in every case.": [
                 ""
             ],
@@ -9254,6 +9413,9 @@
                 ""
             ],
             "Test": [
+                ""
+            ],
+            "Test performs below chance": [
                 ""
             ],
             "Test Statistic": [
@@ -9373,6 +9535,12 @@
             "The confidence interval uses Fisher z with the Spearman variance of Bonett & Wright (2000). The interval is approximate and is omitted at perfect rank correlation.": [
                 ""
             ],
+            "The correlation and CV thresholds (correlation ≥ %s, CV ≤ %s%%) are met, but a difference between regions changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
+                ""
+            ],
+            "The correlation and CV thresholds (correlation ≥ %s, CV ≤ %s%%) are met, but a difference from the reference changes with the level and lies beyond the %s%% margin at one or both ends of the observed range, so agreement across the range is not supported.": [
+                ""
+            ],
             "The correlation and CV thresholds you set are met, every region's correlation reaches the correlation threshold as a point estimate, and the average difference of every comparison was shown to lie within your margin (90% CI inside it); a difference that changes with the level must also lie within it at both ends of the range. If the thresholds are met on average but a region falls short or a difference was not ruled out, the verdict is 'met, not confirmed'. Either way this is average agreement: individual cases can differ by as much as the limits of agreement.": [
                 ""
             ],
@@ -9419,6 +9587,39 @@
                 ""
             ],
             "The diagnostic odds ratio divides the positive likelihood ratio by the negative likelihood ratio. A value of 1 means equal odds of a positive result in people with and without disease. Values above 1 favor the expected test direction. Different sensitivity and specificity pairs can yield the same DOR, so read the two accuracy measures alongside it.": [
+                ""
+            ],
+            "The difference between region '%s' and the reference changes with the level: an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s).": [
+                ""
+            ],
+            "The difference between region '%s' and the reference follows an exact linear relation with the level: %s where the mean of the two measurements is %s and %s at %s (no residual variance).": [
+                ""
+            ],
+            "The difference between regions '%s' and '%s' changes with the level: an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s).": [
+                ""
+            ],
+            "The difference between regions '%s' and '%s' follows an exact linear relation with the level: %s where the mean of the two measurements is %s and %s at %s (no residual variance).": [
+                ""
+            ],
+            "The difference between the mean of all regions and the reference changes with the level: an estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% CI %s to %s).": [
+                ""
+            ],
+            "The difference between the mean of all regions and the reference follows an exact linear relation with the level: %s where the mean of the two measurements is %s and %s at %s (no residual variance).": [
+                ""
+            ],
+            "The difference between the mean of all regions and the reference was not ruled out either.": [
+                ""
+            ],
+            "The difference of region %s from the reference was not ruled out either.": [
+                ""
+            ],
+            "The difference within the region pair %s was not ruled out either.": [
+                ""
+            ],
+            "The differences of regions %s from the reference were not ruled out either.": [
+                ""
+            ],
+            "The differences within the region pairs %s were not ruled out either.": [
                 ""
             ],
             "The disease-control row is absent because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
@@ -9541,7 +9742,16 @@
             "The list is capped across pairs; all discordant cases contribute to the aggregate counts. Row identifies the original dataset row. A disagreement is not an error without a reference.": [
                 ""
             ],
-            "The lower 95%% confidence limit of the mean correlation (%s) is below that threshold.": [
+            "The lower 95%% confidence limit of the correlation of region %s with the reference is below the %s threshold, although the point estimate meets it.": [
+                ""
+            ],
+            "The lower 95%% confidence limit of the correlation of the region pair %s is below the %s threshold, although the point estimate meets it.": [
+                ""
+            ],
+            "The lower 95%% confidence limits of the correlations of regions %s with the reference are below the %s threshold, although the point estimates meet it.": [
+                ""
+            ],
+            "The lower 95%% confidence limits of the correlations of the region pairs %s are below the %s threshold, although the point estimates meet it.": [
                 ""
             ],
             "The mada package is not available, so the proportional-hazards SROC model could not be fitted.": [
@@ -9656,6 +9866,9 @@
                 ""
             ],
             "The quality thresholds (correlation %s, CV %s%%) are set in the analysis options; results describe the cases analyzed and are not an external validation.": [
+                ""
+            ],
+            "The raters' ordered category scales cannot be combined into one order. Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore use nominal scoring.": [
                 ""
             ],
             "The RECIST v1.1 requirement of an absolute increase of at least 5 mm is not applied, so with small tumor sums or after deep responses progression is called more often than RECIST v1.1 would; unseen new or non-target lesions push the other way.": [
@@ -9820,10 +10033,10 @@
             "The unit your time variable is recorded in. It labels the spider plot axis and the time to response and duration of response rows; your values are not rescaled.": [
                 ""
             ],
-            "The weakest pair of regions, '%s', correlated %.2f, shown to be below your %.2f threshold; the average was %.2f.": [
+            "The weakest pair of regions, '%s', correlated %.3f, shown to be below your %.2f threshold; the average was %.3f.": [
                 ""
             ],
-            "The weakest region, '%s', correlated %.2f with the reference, shown to be below your %.2f threshold; the average was %.2f.": [
+            "The weakest region, '%s', correlated %.3f with the reference, shown to be below your %.2f threshold; the average was %.3f.": [
                 ""
             ],
             "The widest 95%% limits of agreement are %s to %s (region '%s'): an individual case can differ from the reference by about this much.": [
@@ -9911,6 +10124,9 @@
                 ""
             ],
             "This visualization requires a time variable (to draw response trajectories) and the 'Spider plot' option to be enabled.": [
+                ""
+            ],
+            "Thresholds adapted from RECIST v1.1 (not a lesion-level assessment):": [
                 ""
             ],
             "Tick 'Bivariate random-effects model' for the bivariate SROC curve instead, or, if the studies are very heterogeneous, consider restricting the study set.": [
@@ -10369,7 +10585,7 @@
             "Use this plot to identify studies for sensitivity analysis": [
                 ""
             ],
-            "Use this when you have one tumor burden number per patient: either a percent change from baseline you have already calculated (one row per patient), or a single measurement recorded at each visit (one row per patient per visit). It draws waterfall and spider plots, assigns each patient a best response from their largest shrinkage from baseline (with a time variable, up to the first progression), and reports ORR and DCR with exact binomial confidence intervals, group comparison, time to response and duration of response. When a time variable is supplied, progression is measured against the patient's smallest recorded burden (nadir), not against baseline. Categories are named CR, PR, SD and PD and the thresholds are adapted from RECIST v1.1, but this is NOT a RECIST v1.1 implementation: because it never sees individual lesions it cannot sum target lesions, detect a new lesion, or judge non-target progression, and it cannot apply the 4-week confirmation rule (a confirmation column only adds markers to the plot; to count confirmed responses, supply confirmed categories through the category override). If your data list each lesion separately, sum the target lesions per patient and visit first.": [
+            "Use this when you have one tumor burden number per patient or per visit: either a percent change from baseline you have already calculated (one row per patient, or one row per visit with a time variable), or a raw measurement recorded at each visit (one row per patient per visit, with a time variable). It draws waterfall and spider plots, assigns each patient a best response from their largest shrinkage from baseline (with a time variable, up to the first progression), and reports ORR and DCR with exact binomial confidence intervals, group comparison, time to response and duration of response. When a time variable is supplied, progression is measured against the patient's smallest recorded burden (nadir), not against baseline. Categories are named CR, PR, SD and PD and the thresholds are adapted from RECIST v1.1, but this is NOT a RECIST v1.1 implementation: because it never sees individual lesions it cannot sum target lesions, detect a new lesion, or judge non-target progression, and it cannot apply the 4-week confirmation rule (a confirmation column only adds markers to the plot; to count confirmed responses, supply confirmed categories through the category override). If your data list each lesion separately, sum the target lesions per patient and visit first.": [
                 ""
             ],
             "Uses adjusted profile maximum likelihood (can be sensitive to convergence in small or sparse high-accuracy study sets)": [
@@ -10591,13 +10807,28 @@
             "Weighted kappa": [
                 ""
             ],
+            "Weighted Kappa (linear weights)": [
+                ""
+            ],
+            "Weighted Kappa (linear weights): {first} vs {second}": [
+                ""
+            ],
             "Weighted Kappa (Ordinal Variables only)": [
+                ""
+            ],
+            "Weighted Kappa (quadratic weights)": [
+                ""
+            ],
+            "Weighted Kappa (quadratic weights): {first} vs {second}": [
                 ""
             ],
             "Weighted Kappa Guide": [
                 ""
             ],
             "Weighted kappa guide": [
+                ""
+            ],
+            "Weighted kappa needs one shared ordered scale, and the raters' category orders could not be combined into one (see the message on category order). Analysis reverted to unweighted kappa.": [
                 ""
             ],
             "Weighted kappa requires ordered factors with the same category levels in the same order. Analysis reverted to unweighted kappa.": [

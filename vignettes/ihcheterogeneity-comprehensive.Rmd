@@ -128,7 +128,9 @@ Each region is graded on its own. Biopsy3 (0.662) is below the 0.7 threshold as 
 but its 95% CI reaches 0.818, so it is not *shown* to be below it. A region shown to be below the
 threshold (its whole interval below it) sets the correlation the verdict grades. A region below it
 as a point estimate only does not, but it stops the verdict from reading "agreement thresholds
-met": at best the verdict is "met, not confirmed".
+met": at best the verdict is "met, not confirmed". The report also names every region whose lower 95% limit falls
+below the threshold although its point estimate meets it; here that is Biopsy2 (0.757, lower limit
+0.554).
 
 Both ICCs are reported deliberately. **ICC(3,1)** measures consistency after allowing for
 systematic differences in measurement means; it is not a rank correlation. **ICC(2,1)** measures
@@ -170,6 +172,13 @@ slope that is safely rejected by the Krouwer three-slope unequal-error guard. De
 linear relations or stuck-constant regions are flagged with a blank p-value and never silently
 ruled out.)*
 
+A difference that changes with the level is never graded material from the slope alone, because
+unequal measurement error can exaggerate a slope. But when the three-slope guard passes and the
+fitted difference lies beyond the margin at the low end, the high end or both ends of the observed
+range (its 90% interval entirely outside), the row says so, and the verdict reads **Agreement not
+confirmed, the difference changes with the level** rather than "met". Such a region can move
+cases across a clinical cut-off even when its average difference is small.
+
 `clinical_impact` shows the result against `bias_margin`, here 5% of the reference mean.
 A difference is ruled out when its 90% Fieller interval lies inside the margin (two one-sided
 tests). A material difference requires a two-sided Bonferroni-adjusted interval entirely beyond
@@ -197,9 +206,10 @@ mean and spread across the measurement range. [Bland and Altman (1999)](https://
                   Total Variance   298.84      100.0 Sum of all variance components
 ```
 
-**34.2% of the total variance is within-case** in this fitted model (`Method Variance = 0.00`
-reflects truncation of a small negative ANOVA estimate to zero, which also explains why
-`ICC(2,1)` slightly exceeds `ICC(3,1)`). This component includes
+**34.2% of the total variance is within-case** in this fitted model. (`Method Variance = 0.00`
+is a small negative ANOVA estimate, truncated to zero for display. The negative estimate means the
+between-method mean square is smaller than the residual mean square. That same fact makes
+`ICC(2,1)` slightly exceed `ICC(3,1)`, because both ICCs use the untruncated mean squares.) This component includes
 regional differences and residual measurement variation; it cannot be attributed entirely to
 where the tumor was sampled. A threshold applied to a single core can be affected by either.
 Report the variance model and its assumptions alongside this descriptive percentage. The share
@@ -235,7 +245,7 @@ Systematic offsets, shared regional errors and errors in the reference can persi
 
 ## Inter-Regional Analysis
 
-Clear **Overall / whole slide / hotspot** in jamovi, or omit `wholesection` in R. The analysis
+Clear **Overall / Whole Slide / Hotspot (optional)** in jamovi, or omit `wholesection` in R. The analysis
 then compares the three pairs, reporting each mean difference in the displayed direction
 `first-named region − second-named region`. Relative differences use the absolute value of
 the mean of the two readings across paired cases as the denominator.

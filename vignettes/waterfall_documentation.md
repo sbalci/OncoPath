@@ -32,11 +32,11 @@ The following table provides a detailed mapping of the module's features, from t
 | Input type | `inputType` | Input type | all | `.validateData`, `.processData` |
 | Unit of raw measurements (5 mm rule) | `measurementUnit` | Raw measurement unit | categories, TTR/DoR | `.processData`, `.categorizeRECIST` |
 | Response category override | `responseCategoryVar` | Category Override (optional) | categories, rates, TTR/DoR | `.processData`, `.applyCategoryOverride`, `.calculateTimeToEventMetrics` |
-| Confirmation markers (display only) | `confirmationVar` | Confirmation status (optional) | `waterfallplot` | `.attachAnnotations` |
+| Confirmation markers (display only) | `confirmationVar` | Confirmation Status (optional) | `waterfallplot` | `.attachAnnotations` |
 | Ongoing arrows | `ongoingVar` | Ongoing Status (optional) | `waterfallplot` | `.attachAnnotations` |
 | Annotation tracks | `annotationVars` | Annotation Tracks | `waterfallplot` | `.annotationTrack` |
 | **Plotting** | | | | |
-| Sort by | `sortBy` | Sort by | `waterfallplot` | `.waterfallplot` |
+| Sort by (best response, or patient ID shown on the x axis in natural order: PT2 before PT10) | `sortBy` | Sort by | `waterfallplot` | `.waterfallplot` |
 | Sort direction (conventional: worst on the left) | `sortDirection` | Sort direction | `waterfallplot` | `.waterfallplot` |
 | RECIST threshold lines | `showThresholds` | RECIST thresholds | `waterfallplot`, `spiderplot` | `.waterfallplot`, `.spiderplot` |
 | Large-change labels | `labelOutliers` | Large-change labels | `waterfallplot` | `.waterfallplot` |
@@ -52,9 +52,9 @@ The following table provides a detailed mapping of the module's features, from t
 | Spider plot color by | `spiderColorBy` | Spider plot color by | `spiderplot` | `.spiderplot` |
 | Spider plot color scheme | `spiderColorScheme` | Spider plot color scheme | `spiderplot` | `.spiderplot`, `.generateGroupColors` |
 | Time unit (labels only) | `timeUnitLabel` | Time unit | `spiderplot`, `clinicalMetrics`, `responseDurationTable` | `.spiderplot`, `.generateTablesAndResults` |
-| Baseline reference line | `showBaseline` | Baseline line (Y = 0) | `waterfallplot` | `.addBaseline` |
-| Category labels above bars | `showCategoryLabels` | Category labels | `waterfallplot` | `.waterfallplot` |
-| Spider labels | `showSpiderLabels` | Patient labels | `spiderplot` | `.spiderplot` |
+| Baseline reference line | `showBaseline` | Baseline (y = 0) line | `waterfallplot` | `.addBaseline` |
+| Category labels above bars | `showCategoryLabels` | Response category above each bar | `waterfallplot` | `.waterfallplot` |
+| Spider labels | `showSpiderLabels` | Patient ID labels on spider lines | `spiderplot` | `.spiderplot` |
 | Random seed | `seed` | Random seed | `waterfallplot` (bootstrap CI) | `.waterfallplot` |
 | **Clinical metrics** | | | | |
 | Response categories table | — | Response Categories (threshold-based, not full RECIST v1.1) | `summaryTable` | `.calculateMetrics` |
@@ -64,8 +64,8 @@ The following table provides a detailed mapping of the module's features, from t
 | Person-time table (raw input with a time variable) | — | Person-Time Analysis | `personTimeTable` | `.calculatePersonTimeMetrics` |
 | **Reporting & Guidance** | | | | |
 | Copy-ready report | `generateCopyReadyReport` | Copy-ready report | `copyReadyReport` | `.generateReportsAndContent` |
-| Clinical significance | `showClinicalSignificance` | Clinical significance assessment | `clinicalSignificance`, `clinicalGlossary` | `.generateClinicalSignificance` |
-| Guided mode | `enableGuidedMode` | Guided mode | `guidedAnalysis` | `.generateGuidedAnalysis` |
+| Clinical significance | `showClinicalSignificance` | Clinical significance context and glossary | `clinicalSignificance`, `clinicalGlossary` | `.generateClinicalSignificance` |
+| Guided mode | `enableGuidedMode` | Guided analysis mode | `guidedAnalysis` | `.generateGuidedAnalysis` |
 | Clinical summary | `showClinicalSummary` | Clinical summary | `clinicalSummary` | `.generateClinicalSummary` |
 | About analysis | `showAboutAnalysis` | About this analysis | `aboutAnalysis` | `.generateAboutAnalysis` |
 | Analysis explanations | `showExplanations` | Analysis explanations | `clinicalSummary`, `aboutAnalysis` | `.generateClinicalSummary`, `.generateAboutAnalysis` |
@@ -79,3 +79,7 @@ Measured progression is considered at visits without a recognized category. Visi
 censoring, and person-time. In percentage mode with a time variable, duplicate `time = 0` rows
 are rejected and positive `time = 0` values are capped at the 100% baseline nadir. The numeric
 cutoff stays keyed to the original patient ID values, including large numeric identifiers.
+
+Repeated visit times within a patient raise a "Repeated visit times" notice that names
+one-row-per-lesion data as the likely cause; it is a strong warning when more than half of the
+patients have repeated times. Sum the target lesions per patient and visit before the analysis.

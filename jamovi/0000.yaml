@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Serdar Balci
 maintainer: Serdar Balci <serdarbalci@serdarbalci.com>
-date: '2026-12-05'
+date: '2026-12-23'
 type: R
 description: >-
   Oncology and pathology analyses from the ClinicoPath project: swimmer plots of
@@ -44,14 +44,15 @@ analyses:
     menuTitle: 'Treatment Response: Patient-Level Burden'
     menuSubtitle: 'Waterfall and SpiderPlot: One burden value per patient or visit'
     description: >
-      Use this when you have one tumor burden number per patient: either a
-      percent change from baseline you have already calculated (one row per
-      patient), or a single measurement recorded at each visit (one row per
-      patient per visit). It draws waterfall and spider plots, assigns each
-      patient a best response from their largest shrinkage from baseline (with a
-      time variable, up to the first progression), and reports ORR and DCR with
-      exact binomial confidence intervals, group comparison, time to response
-      and duration of response. When a time variable is supplied, progression is
+      Use this when you have one tumor burden number per patient or per visit:
+      either a percent change from baseline you have already calculated (one row
+      per patient, or one row per visit with a time variable), or a raw
+      measurement recorded at each visit (one row per patient per visit, with a
+      time variable). It draws waterfall and spider plots, assigns each patient
+      a best response from their largest shrinkage from baseline (with a time
+      variable, up to the first progression), and reports ORR and DCR with exact
+      binomial confidence intervals, group comparison, time to response and
+      duration of response. When a time variable is supplied, progression is
       measured against the patient's smallest recorded burden (nadir), not
       against baseline. Categories are named CR, PR, SD and PD and the
       thresholds are adapted from RECIST v1.1, but this is NOT a RECIST v1.1
@@ -95,8 +96,9 @@ analyses:
       the comparison mean): ruled out when its 90 percent CI lies inside the
       margin (two one-sided tests), shown to be material when a
       Bonferroni-adjusted CI lies entirely beyond it, and inconclusive
-      otherwise. Optional variance components, sample-size planning for ICC
-      precision (Bonett 2002) and comparisons between spatial compartments.
+      otherwise. Optional variance components, sample-size planning for the
+      precision of the consistency ICC(3,1) (expected exact F-interval width,
+      starting from Bonett 2002) and comparisons between spatial compartments.
   - title: Pathology Interrater Reliability
     name: pathagreement
     ns: OncoPath

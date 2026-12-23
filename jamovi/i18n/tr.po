@@ -139,6 +139,19 @@ msgstr ""
 "satırların toplamı, özetteki toplam {total} {unit} kişi-zamanın {shown} "
 "kadarını kapsar."
 
+#: R/pathagreement.b.R
+msgid ""
+"{rater2} uses a different category order from {rater1}: {rater1} places "
+"{level1} before {level2}, but {rater2} places {level2} before {level1}. "
+"Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore "
+"use nominal scoring."
+msgstr ""
+"{rater2} değerlendiricisinin kategori sırası {rater1} "
+"değerlendiricisininkinden farklıdır: {rater1} {level1} düzeyini {level2} "
+"düzeyinden önce sıralarken {rater2} {level2} düzeyini {level1} düzeyinden "
+"önce sıralıyor. Bu nedenle ağırlıklı kappa, sıralı Krippendorff alfası, ICC "
+"ve Gwet AC2 nominal puanlama kullanır."
+
 #: R/swimmerplot.b.R
 msgid "{response} Rate ({n}/{N})"
 msgstr "{response} oranı ({n}/{N})"
@@ -158,6 +171,19 @@ msgstr ""
 "{scale} Krippendorff alfası sıralı sayısal kategoriler gerektirir; bu "
 "değerlendirme değişkenleri sırasız metin kategorileridir, bu nedenle nominal "
 "alfa raporlanmaktadır."
+
+#: R/pathagreement.b.R
+msgid ""
+"{scale} Krippendorff's alpha requires numeric categories; these rating "
+"variables are ordered text categories, and ordinal alpha in their place "
+"needs one shared ordered scale, which the raters' category orders could not "
+"form (see the message on category order). Nominal alpha is reported."
+msgstr ""
+"{scale} Krippendorff alfası sayısal kategoriler gerektirir; bu değerlendirme "
+"değişkenleri sıralı metin kategorileridir ve bunların yerine sıralı alfa "
+"için tek bir ortak sıralı ölçek gerekir, ancak değerlendiricilerin kategori "
+"sıraları böyle bir ölçek oluşturamadı (kategori sırasıyla ilgili mesaja "
+"bakınız). Nominal alfa raporlanmaktadır."
 
 #: R/utils-followup.R
 msgid "{txt} ({v1}% CI {ciLower} to {ciUpper})"
@@ -205,9 +231,9 @@ msgid ""
 "they were not used for best response, progression or duration of response: "
 "%s. Fill in the visit time to include them."
 msgstr ""
-"%d hastaya ait %d değerlendirmenin yanıt değeri var ama zamanı yok; bu "
-"yüzden en iyi yanıt, progresyon ve yanıt süresi için kullanılmadı: %s. Dahil "
-"etmek için vizit zamanını doldurun."
+"%2$d hastaya ait %1$d değerlendirmenin yanıt değeri var ama zamanı yok; bu "
+"yüzden en iyi yanıt, progresyon ve yanıt süresi için kullanılmadı: %3$s. "
+"Dahil etmek için vizit zamanını doldurun."
 
 #: R/swimmerplot.b.R
 msgid "%d belong to patients not in the analysis."
@@ -270,24 +296,25 @@ msgstr ""
 #: R/swimmerplot.b.R
 msgid ""
 "%d excluded rows had a censoring/event value that is not used: %s. "
-"Follow-up, the reverse Kaplan-Meier estimate and the status arrows for these "
-"patients come from their remaining rows only."
+"Follow-up, the reverse Kaplan-Meier estimate and the status arrows for "
+"patients with other usable rows come from those rows only."
 msgstr ""
-"Hariç tutulan %d satırda kullanılmayan bir sansür/olay değeri vardı: %s. Bu "
-"hastaların takip süresi, ters Kaplan-Meier kestirimi ve durum okları "
-"yalnızca kalan satırlarından elde edilir."
+"Hariç tutulan %d satırda kullanılmayan bir sansür/olay değeri vardı: %s. "
+"Başka kullanılabilir satırı olan hastaların takip süresi, ters Kaplan-Meier "
+"kestirimi ve durum okları yalnızca bu satırlardan elde edilir."
 
 #: R/swimmerplot.b.R
 msgid ""
 "%d excluded rows had a recorded response that is not used: %s. Best "
-"response, ORR and DCR for these patients come from their remaining rows "
-"only. An ongoing line with a blank end time is a common cause: enter the "
-"data cutoff as its end to keep it."
+"response, ORR and DCR for patients with other usable rows come from those "
+"rows only. An ongoing line with a blank end time is a common cause: enter "
+"the data cutoff as its end to keep it."
 msgstr ""
-"Hariç tutulan %d satırda kullanılmayan kayıtlı bir yanıt vardı: %s. Bu "
-"hastaların en iyi yanıtı, ORR ve DCR yalnızca kalan satırlarından elde "
-"edilir. Bitiş zamanı boş bırakılmış, devam eden bir tedavi basamağı sık bir "
-"nedendir: korumak için bitişi olarak veri kesim tarihini girin."
+"Hariç tutulan %d satırda kullanılmayan kayıtlı bir yanıt vardı: %s. Başka "
+"kullanılabilir satırı olan hastaların en iyi yanıtı, ORR ve DCR yalnızca bu "
+"satırlardan elde edilir. Bitiş zamanı boş bırakılmış, devam eden bir tedavi "
+"basamağı sık bir nedendir: korumak için bitişi olarak veri kesim tarihini "
+"girin."
 
 #: R/swimmerplot.b.R
 msgid "%d excluded rows had an event marker that is not drawn or counted: %s."
@@ -770,12 +797,12 @@ msgid ""
 "%d patient(s) have more than one assessment at the same time point: %s. Rows "
 "at one time point are read as one visit, largest value first, so the result "
 "does not depend on the row order and a repeated row cannot by itself count "
-"as progression. Check for duplicated rows."
+"as progression."
 msgstr ""
 "%d hastanın aynı zaman noktasında birden fazla değerlendirmesi var: %s. Bir "
 "zaman noktasındaki satırlar en büyük değer önce olmak üzere tek bir vizit "
 "olarak okunur; böylece sonuç satır sırasına bağlı olmaz ve yinelenen bir "
-"satır tek başına progresyon sayılamaz. Yinelenen satırları kontrol edin."
+"satır tek başına progresyon sayılamaz."
 
 #: R/waterfall.b.R
 msgid ""
@@ -874,6 +901,14 @@ msgstr "Tümör büyümesi >%%200 olan %d hasta (veri doğruluğunu onaylayın).
 #: R/swimmerplot.b.R
 msgid "%d patients"
 msgstr "%d hasta"
+
+#: R/swimmerplot.b.R
+msgid ""
+"%d patients have no usable row and are left out of every count and "
+"denominator (ORR, DCR, follow-up and person-time): %s."
+msgstr ""
+"%d hastanın kullanılabilir satırı yoktur; bu hastalar tüm sayımların ve "
+"paydaların (ORR, DCR, takip süresi ve kişi-zaman) dışında bırakılmıştır: %s."
 
 #: R/waterfall.b.R
 msgid ""
@@ -1052,6 +1087,16 @@ msgstr ""
 "değişkenle hesaplandı (%d artık serbestlik derecesi). Genel öneri ortak "
 "değişken başına en az 10 çalışmadır; tahminler kararsız, güven aralıkları "
 "güvenilmez olabilir. Yalnızca keşifsel olarak raporlayın."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Their "
+"coefficients rest on these few studies only and should not be interpreted on "
+"their own."
+msgstr ""
+"%s meta-regresyonu: 3'ten az çalışma içeren ortak değişken düzey(ler)i - %s. "
+"Bu düzeylerin katsayıları yalnızca bu az sayıdaki çalışmaya dayanır ve tek "
+"başlarına yorumlanmamalıdır."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -2750,8 +2795,20 @@ msgid "<strong>Clinical significance:</strong>"
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "<strong>Complete agreement (all raters identical):</strong> {pct}%"
+msgid ""
+"<strong>Complete agreement (all raters identical):</strong> {pct}% of the "
+"{n} cases rated by every rater"
 msgstr ""
+"<strong>Tam uyum (tüm değerlendiriciler aynı):</strong> tüm "
+"değerlendiricilerin değerlendirdiği {n} olguda %{pct}"
+
+#: R/pathagreement.b.R
+msgid ""
+"<strong>Complete agreement (all raters identical):</strong> {pct}% of the 1 "
+"case rated by every rater"
+msgstr ""
+"<strong>Tam uyum (tüm değerlendiriciler aynı):</strong> tüm "
+"değerlendiricilerin değerlendirdiği 1 olguda %{pct}"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -3910,6 +3967,14 @@ msgstr "1 / karekök(etkin örneklem büyüklüğü)"
 msgid "1 patient"
 msgstr "1 hasta"
 
+#: R/swimmerplot.b.R
+msgid ""
+"1 patient has no usable row and is left out of every count and denominator "
+"(ORR, DCR, follow-up and person-time): %s."
+msgstr ""
+"1 hastanın kullanılabilir satırı yoktur; bu hasta tüm sayımların ve "
+"paydaların (ORR, DCR, takip süresi ve kişi-zaman) dışında bırakılmıştır: %s."
+
 #: swimmerplot/options/censorCoding/one_event.title
 msgid "1/2: 1 = event, 2 = censored"
 msgstr "1/2: 1 = olay, 2 = sansürlü"
@@ -4064,6 +4129,40 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"A difference between measurements changes with the level and lies beyond the "
+"%s%% margin at one or both ends of the observed range, so agreement across "
+"the range is not supported. It is not graded as material, because unequal "
+"measurement error can exaggerate a slope."
+msgstr ""
+"Ölçümler arasındaki bir fark düzeye göre değişmekte ve gözlenen aralığın bir "
+"veya her iki ucunda %%%s marjının ötesinde kalmaktadır; bu nedenle aralık "
+"boyunca uyum desteklenmemektedir. Eşit olmayan ölçüm hatası bir eğimi "
+"abartabileceğinden fark önemli olarak derecelendirilmemiştir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A difference between regions changed with the level and lay beyond the "
+"margin at one or both ends of the observed range, so agreement across the "
+"range was not supported, whatever the correlation and CV; a slope alone was "
+"not graded as material."
+msgstr ""
+"Bölgeler arasındaki bir fark düzeye göre değişti ve gözlenen aralığın bir "
+"veya her iki ucunda marjın ötesinde kaldı; bu nedenle korelasyon ve CV ne "
+"olursa olsun aralık boyunca uyum desteklenmedi; tek başına bir eğim önemli "
+"olarak derecelendirilmedi."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A difference between regions changes with the level and lies beyond the %s%% "
+"margin at one or both ends of the observed range, so agreement across the "
+"range is not supported."
+msgstr ""
+"Bölgeler arasındaki bir fark düzeye göre değişmekte ve gözlenen aralığın bir "
+"veya her iki ucunda %%%s marjının ötesinde kalmaktadır; bu nedenle aralık "
+"boyunca uyum desteklenmemektedir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "A difference between two measurements that changes with the level of the "
 "marker - for example a biopsy that reads higher than the whole section in "
 "low cases and lower in high cases. A measurement's own error tilts a slope "
@@ -4081,6 +4180,43 @@ msgstr ""
 "ortalamaya karşı eğimi gösterir. Ortalama fark bunu gizleyebilir ve sabit "
 "bir düzeltme onu ortadan kaldıramaz."
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A difference from the reference changed with the level and lay beyond the "
+"margin at one or both ends of the observed range, so agreement across the "
+"range was not supported, whatever the correlation and CV; a slope alone was "
+"not graded as material."
+msgstr ""
+"Referanstan bir fark düzeye göre değişti ve gözlenen aralığın bir veya her "
+"iki ucunda marjın ötesinde kaldı; bu nedenle korelasyon ve CV ne olursa "
+"olsun aralık boyunca uyum desteklenmedi; tek başına bir eğim önemli olarak "
+"derecelendirilmedi."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A difference from the reference changes with the level and lies beyond the "
+"%s%% margin at one or both ends of the observed range, so agreement across "
+"the range is not supported."
+msgstr ""
+"Referanstan bir fark düzeye göre değişmekte ve gözlenen aralığın bir veya "
+"her iki ucunda %%%s marjının ötesinde kalmaktadır; bu nedenle aralık boyunca "
+"uyum desteklenmemektedir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"A difference that changes with the level (the slopes against both "
+"measurements and against their mean agree in direction) lies beyond your "
+"margin at one or both ends of the observed range. It is not graded as "
+"material, because unequal measurement error can exaggerate a slope, but "
+"agreement across the range is not supported, so the thresholds cannot be "
+"reported as met."
+msgstr ""
+"Düzeye göre değişen bir fark (her iki ölçüme ve ortalamalarına karşı eğimler "
+"aynı yönde) gözlenen aralığın bir veya her iki ucunda marjınızın ötesinde "
+"kalmaktadır. Eşit olmayan ölçüm hatası bir eğimi abartabileceğinden önemli "
+"olarak derecelendirilmemiştir; ancak aralık boyunca uyum desteklenmediğinden "
+"eşiklerin karşılandığı bildirilemez."
+
 #: R/waterfall.b.R
 msgid ""
 "A Fisher's exact test was not run where every patient fell into the same "
@@ -4089,6 +4225,22 @@ msgstr ""
 "Her hastanın aynı sınıfa düştüğü durumlarda (örn. hiçbir grupta yanıt veren "
 "olmaması) bir Fisher kesin testi çalıştırılmadı, bu nedenle test edilecek "
 "bir karşıtlık yoktur."
+
+#: R/swimmerplot.b.R
+msgid ""
+"A further %d patients with no usable start and end times were excluded from "
+"all counts and rates."
+msgstr ""
+"Kullanılabilir başlangıç ve bitiş zamanı olmayan %d hasta daha tüm "
+"sayımlardan ve oranlardan dışlandı."
+
+#: R/swimmerplot.b.R
+msgid ""
+"A further patient with no usable start and end times was excluded from all "
+"counts and rates."
+msgstr ""
+"Kullanılabilir başlangıç ve bitiş zamanı olmayan bir hasta daha tüm "
+"sayımlardan ve oranlardan dışlandı."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4236,10 +4388,10 @@ msgid ""
 "ends (%s at %s and %s at %s), the overall percentage difference is %s%% "
 "(%s%% CI %s%% to %s%%), which is inconclusive at the %s%% margin."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
-"arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde "
-"%s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) "
-"olup %%%s sınırında kesin değildir."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' bölgesi ile "
+"referans arasındaki uyumlanan fark her iki uçta da ±%2$s içinde kalsa da "
+"(%4$s düzeyinde %3$s ve %6$s düzeyinde %5$s), genel yüzde fark %%%7$s "
+"(%%%8$s GA %%%9$s ile %%%10$s arası) olup %%%11$s sınırında kesin değildir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4248,10 +4400,10 @@ msgid ""
 "at %s and %s at %s), the overall percentage difference is %s%% (%s%% CI %s%% "
 "to %s%%), which is inconclusive at the %s%% margin."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
-"arasındaki uyumlanan fark her iki uçta da ±%s içinde kalsa da (%s düzeyinde "
-"%s ve %s düzeyinde %s), genel yüzde fark %%%s (%%%s GA %%%s ile %%%s arası) "
-"olup %%%s sınırında kesin değildir."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' ve '%2$s' bölgeleri "
+"arasındaki uyumlanan fark her iki uçta da ±%3$s içinde kalsa da (%5$s "
+"düzeyinde %4$s ve %7$s düzeyinde %6$s), genel yüzde fark %%%8$s (%%%9$s GA "
+"%%%10$s ile %%%11$s arası) olup %%%12$s sınırında kesin değildir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4326,11 +4478,11 @@ msgid ""
 "%s (90%% CI %s to %s); agreement within the ±%s margin needs both CIs inside "
 "it."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
-"arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s "
-"iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile "
-"%s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta "
-"olması gerekir."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' bölgesi ile "
+"referans arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün "
+"ortalaması %3$s iken tahmini %2$s (%%90 GA %4$s ile %5$s arası) ve %7$s "
+"düzeyinde %6$s (%%90 GA %8$s ile %9$s arası) olup ±%10$s sınırı içinde uyum "
+"için her iki GA'nın da bu aralıkta olması gerekir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4338,9 +4490,9 @@ msgid ""
 "between region '%s' and the reference follows an exact linear relation with "
 "the level (%s at %s and %s at %s, no residual variance; margin ±%s)."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' bölgesi ile referans "
-"arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde "
-"%s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' bölgesi ile "
+"referans arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%3$s "
+"düzeyinde %2$s ve %5$s düzeyinde %4$s, artık varyans yok; sınır ±%6$s)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4349,11 +4501,11 @@ msgid ""
 "the mean of the two measurements is %s (90%% CI %s to %s) and %s at %s (90%% "
 "CI %s to %s); agreement within the ±%s margin needs both CIs inside it."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
-"arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması %s "
-"iken tahmini %s (%%90 GA %s ile %s arası) ve %s düzeyinde %s (%%90 GA %s ile "
-"%s arası) olup ±%s sınırı içinde uyum için her iki GA'nın da bu aralıkta "
-"olması gerekir."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' ve '%2$s' bölgeleri "
+"arasındaki fark düzeye bağlı olarak değişmektedir; iki ölçümün ortalaması "
+"%4$s iken tahmini %3$s (%%90 GA %5$s ile %6$s arası) ve %8$s düzeyinde %7$s "
+"(%%90 GA %9$s ile %10$s arası) olup ±%11$s sınırı içinde uyum için her iki "
+"GA'nın da bu aralıkta olması gerekir."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4361,9 +4513,9 @@ msgid ""
 "between regions '%s' and '%s' follows an exact linear relation with the "
 "level (%s at %s and %s at %s, no residual variance; margin ±%s)."
 msgstr ""
-"Sistematik bir fark ne dışlandı ne de gösterildi: '%s' ve '%s' bölgeleri "
-"arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%s düzeyinde "
-"%s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+"Sistematik bir fark ne dışlandı ne de gösterildi: '%1$s' ve '%2$s' bölgeleri "
+"arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir (%4$s düzeyinde "
+"%3$s ve %6$s düzeyinde %5$s, artık varyans yok; sınır ±%7$s)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4388,7 +4540,7 @@ msgid ""
 msgstr ""
 "Sistematik bir fark ne dışlandı ne de gösterildi: tüm bölgelerin ortalaması "
 "ile referans arasındaki fark düzeyle tam doğrusal bir ilişki izlemektedir "
-"(%s düzeyinde %s ve %s düzeyinde %s, artık varyans yok; sınır ±%s)."
+"(%2$s düzeyinde %1$s ve %4$s düzeyinde %3$s, artık varyans yok; sınır ±%5$s)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -4724,6 +4876,10 @@ msgstr ""
 msgid "Agreement Level:"
 msgstr "Uyum Düzeyi:"
 
+#: R/ihcheterogeneity.b.R
+msgid "Agreement not confirmed, the difference changes with the level:"
+msgstr "Uyum doğrulanmadı, fark düzeye göre değişiyor:"
+
 #: package/analyses/pathagreement.menuSubtitle
 #: pathagreement/options.menuSubtitle
 msgid "Agreement on Categorical and Ordinal Data"
@@ -4858,10 +5014,6 @@ msgid ""
 "100% chance agreement), so kappa is undefined (0/0)."
 msgstr ""
 
-#: R/pathagreement-reader-data.R
-msgid "All ordinal readers must use the same declared level order."
-msgstr "Tüm sıralı değerlendiriciler aynı tanımlı düzey sırasını kullanmalıdır."
-
 #: R/pathagreement-reader-report.R
 msgid "All paired cases"
 msgstr "Tüm eşleştirilmiş olgular"
@@ -4892,8 +5044,18 @@ msgid "All raters agreed on every case, so there are no discordant cases to list
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "All raters gave the same rating in {pct}% of cases."
+msgid ""
+"All raters gave the same rating in {pct}% of the {n} cases rated by every "
+"rater."
 msgstr ""
+"Tüm değerlendiricilerin değerlendirdiği {n} olgunun %{pct} kadarında tüm "
+"değerlendiriciler aynı puanı verdi."
+
+#: R/pathagreement.b.R
+msgid "All raters gave the same rating in {pct}% of the 1 case rated by every rater."
+msgstr ""
+"Tüm değerlendiricilerin değerlendirdiği 1 olgunun %{pct} kadarında tüm "
+"değerlendiriciler aynı puanı verdi."
 
 #: R/swimmerplot.b.R
 msgid "All required variables are selected"
@@ -5220,12 +5382,12 @@ msgid ""
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Average correlation of %.2f, below your %.2f threshold."
-msgstr "Ortalama korelasyon %.2f; %.2f eşiğinizin altında."
+msgid "Average correlation of %.3f, below your %.2f threshold."
+msgstr "Ortalama korelasyon %.3f; %.2f eşiğinizin altında."
 
 #: R/ihcheterogeneity.b.R
-msgid "Average correlation of %.2f, which meets your %.2f threshold."
-msgstr "Ortalama korelasyon %.2f; %.2f eşiğinizi karşılıyor."
+msgid "Average correlation of %.3f, which meets your %.2f threshold."
+msgstr "Ortalama korelasyon %.3f; %.2f eşiğinizi karşılıyor."
 
 #: pathagreement/options/clusteringMethod/average.title
 msgid "Average linkage (mean distance)"
@@ -5427,6 +5589,30 @@ msgid ""
 msgstr ""
 "Çalışmalar arası varyans bileşenleri: tau-kare (logit duyarlılık) = %.4g, "
 "tau-kare (logit yanlış pozitif oranı) = %.4g."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Beyond the ±%s margin at both ends of the observed range; agreement across "
+"the range is not supported (a slope alone is not graded material)."
+msgstr ""
+"Gözlenen aralığın her iki ucunda ±%s marjının ötesinde; aralık boyunca uyum "
+"desteklenmiyor (tek başına bir eğim önemli olarak derecelendirilmez)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Beyond the ±%s margin at the high end of the observed range; agreement "
+"across the range is not supported (a slope alone is not graded material)."
+msgstr ""
+"Gözlenen aralığın yüksek ucunda ±%s marjının ötesinde; aralık boyunca uyum "
+"desteklenmiyor (tek başına bir eğim önemli olarak derecelendirilmez)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Beyond the ±%s margin at the low end of the observed range; agreement across "
+"the range is not supported (a slope alone is not graded material)."
+msgstr ""
+"Gözlenen aralığın düşük ucunda ±%s marjının ötesinde; aralık boyunca uyum "
+"desteklenmiyor (tek başına bir eğim önemli olarak derecelendirilmez)."
 
 #: R/ihcheterogeneity.b.R
 msgid "Bias Correction:"
@@ -5633,6 +5819,14 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"Calibrate the affected measurement across the range of the marker before "
+"using it in place of the reference; see the Sampling Bias Analysis table."
+msgstr ""
+"Etkilenen ölçümü referansın yerine kullanmadan önce belirtecin tüm aralığı "
+"boyunca kalibre edin; Örnekleme Yanlılığı Analizi tablosuna bakınız."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "Calibrate the affected measurement against the reference before using it in "
 "its place."
 msgstr ""
@@ -5770,6 +5964,34 @@ msgstr "Olgu"
 #: R/pathagreement.b.R
 msgid "Cases {start}-{end}"
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Cases counts the {complete} cases rated by every rater; Krippendorff's alpha "
+"used {used} cases with at least two ratings."
+msgstr ""
+"Olgu sütunu, tüm değerlendiricilerin değerlendirdiği {complete} olguyu "
+"sayar; Krippendorff alfası en az iki değerlendirmesi olan {used} olguyu "
+"kullandı."
+
+#: R/pathagreement.b.R
+msgid ""
+"Cases counts the 1 case rated by every rater; Krippendorff's alpha used "
+"{used} cases with at least two ratings."
+msgstr ""
+"Olgu sütunu, tüm değerlendiricilerin değerlendirdiği 1 olguyu sayar; "
+"Krippendorff alfası en az iki değerlendirmesi olan {used} olguyu kullandı."
+
+#: R/pathagreement.b.R
+msgid ""
+"Cases counts the cases rated by every rater; each pairwise Cohen's kappa row "
+"uses every case rated by both raters of its pair (pair sizes are listed "
+"under Kappa Statistics)."
+msgstr ""
+"Olgu sütunu, tüm değerlendiricilerin değerlendirdiği olguları sayar; ikili "
+"Cohen kappa satırlarının her biri, çiftteki iki değerlendiricinin de "
+"değerlendirdiği tüm olguları kullanır (çift büyüklükleri Kappa "
+"İstatistikleri altında listelenmiştir)."
 
 #: pathagreement/results/discordantCasesTable.title
 msgid "Cases Distinguishing Diagnostic Styles"
@@ -5997,8 +6219,16 @@ msgid ""
 "Changes linearly with the level (exact relation, no residual): %s at %s, %s "
 "at %s; inconclusive at the ±%s margin"
 msgstr ""
-"Düzeyle doğrusal değişir (tam ilişki, artık yok): %s düzeyinde %s, %s "
-"düzeyinde %s; ±%s sınırında kesin değil"
+"Düzeyle doğrusal değişir (tam ilişki, artık yok): %2$s düzeyinde %1$s, %4$s "
+"düzeyinde %3$s; ±%5$s sınırında kesin değil"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Changes linearly with the level (exact relation, no residual): %s at %s, %s "
+"at %s."
+msgstr ""
+"Düzeye göre doğrusal olarak değişir (tam ilişki, artık yok): %s (düzey %s), "
+"%s (düzey %s)."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -6007,6 +6237,14 @@ msgid ""
 msgstr ""
 "Düzeye göre değişir (iki ölçümün ortalaması): %s, %s'de (%%90 GA %s ile %s), "
 "%s, %s'de (%%90 GA %s ile %s); ±%s sınırında kararsız"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Changes with the level (the mean of the two measurements): %s at %s (90%% CI "
+"%s to %s), %s at %s (90%% CI %s to %s)."
+msgstr ""
+"Düzeye göre değişir (iki ölçümün ortalaması): %s (düzey %s; %%90 GA %s ile "
+"%s), %s (düzey %s; %%90 GA %s ile %s)."
 
 #: R/ihcheterogeneity.b.R
 msgid "Changes with the level (the mean of the two measurements): %s at %s, %s at %s"
@@ -7125,10 +7363,10 @@ msgstr "CV (varyasyon katsayısı):"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"CV = %.1f%%, not graded because the measurements look like an ordinal score "
-"or coarsely binned values."
+"CV = %s%%, not graded because the measurements look like an ordinal score or "
+"coarsely binned values."
 msgstr ""
-"CV = %%%.1f; ölçümler sıralı bir skora ya da kaba aralıklarla kaydedilmiş "
+"CV = %%%s; ölçümler sıralı bir skora ya da kaba aralıklarla kaydedilmiş "
 "değerlere benzediği için derecelendirilmedi."
 
 #: R/ihcheterogeneity.b.R
@@ -7641,6 +7879,10 @@ msgid "Difference"
 msgstr "Fark"
 
 #: R/ihcheterogeneity.b.R
+msgid "Difference changes with the level"
+msgstr "Fark düzeye göre değişiyor"
+
+#: R/ihcheterogeneity.b.R
 msgid "Differences Between Regions:"
 msgstr "Bölgeler Arası Farklar:"
 
@@ -7865,10 +8107,6 @@ msgstr ""
 "takip süresi (sansür durumu verildiğinde ters Kaplan-Meier) ve en iyi yanıta "
 "göre kişi-zaman raporlanır. Yanıt kategorileri türetilmez, verildiği gibi "
 "okunur."
-
-#: R/waterfall.b.R
-msgid "Drug efficacy evaluation"
-msgstr "İlaç etkinlik değerlendirmesi"
 
 #: R/pathagreement-reader-long.R
 msgid "Duplicate case x reader x modality records; resolve them before analysis."
@@ -8507,10 +8745,10 @@ msgstr "Örnekler:"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Excellent (ICC = %.2f): almost all of the variation in scores comes from "
+"Excellent (ICC = %.3f): almost all of the variation in scores comes from "
 "differences between cases, not from which measurement was used."
 msgstr ""
-"Mükemmel (ICC = %.2f): skorlardaki değişkenliğin neredeyse tamamı hangi "
+"Mükemmel (ICC = %.3f): skorlardaki değişkenliğin neredeyse tamamı hangi "
 "ölçümün kullanıldığından değil, vakalar arasındaki farklardan kaynaklanır."
 
 #: R/pathagreement.b.R
@@ -8523,8 +8761,8 @@ msgid "Excellent reliability"
 msgstr "Mükemmel güvenilirlik"
 
 #: R/ihcheterogeneity.b.R
-msgid "Excellent reliability band (ICC = %.2f)."
-msgstr "Mükemmel güvenilirlik kategorisi (ICC = %.2f)."
+msgid "Excellent reliability band (ICC = %.3f)."
+msgstr "Mükemmel güvenilirlik kategorisi (ICC = %.3f)."
 
 #: pathagreement/options/tie_breaking/exclude.title
 msgid "Exclude ties from analysis"
@@ -8582,6 +8820,10 @@ msgid ""
 "Explanatory guide for understanding diagnostic style groups and cluster "
 "results"
 msgstr ""
+
+#: R/waterfall.b.R
+msgid "Exploratory description of treatment activity"
+msgstr "Tedavi aktivitesinin keşif amaçlı betimlenmesi"
 
 #: pathagreement/options/showKappaBalanced.title
 msgid "Exploratory kappa-balanced score"
@@ -9064,10 +9306,10 @@ msgstr "'Zaman ve Tarih Ayarları' bölümüne gidin (genişletmek için tıklay
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Good (ICC = %.2f): most of the variation in scores comes from differences "
+"Good (ICC = %.3f): most of the variation in scores comes from differences "
 "between cases rather than from which measurement was used."
 msgstr ""
-"İyi (ICC = %.2f): skorlardaki değişkenliğin çoğu hangi ölçümün "
+"İyi (ICC = %.3f): skorlardaki değişkenliğin çoğu hangi ölçümün "
 "kullanıldığından çok vakalar arasındaki farklardan kaynaklanır."
 
 #: R/ihcheterogeneity.b.R
@@ -9076,8 +9318,8 @@ msgid "Good reliability"
 msgstr "İyi güvenilirlik"
 
 #: R/ihcheterogeneity.b.R
-msgid "Good reliability band (ICC = %.2f)."
-msgstr "İyi güvenilirlik kategorisi (ICC = %.2f)."
+msgid "Good reliability band (ICC = %.3f)."
+msgstr "İyi güvenilirlik kategorisi (ICC = %.3f)."
 
 #: R/diagnosticmeta.b.R
 msgid "Good sensitivity (80-89%): about 11-20 of every 100 diseased cases missed"
@@ -9294,10 +9536,10 @@ msgstr "Yüksek (>%%%s)"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"High (CV = %.1f%%, graded against your %s%% threshold) - measurements of the "
+"High (CV = %s%%, graded against your %s%% threshold) - measurements of the "
 "same case varied substantially."
 msgstr ""
-"Yüksek (CV = %%%.1f, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
+"Yüksek (CV = %%%s, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
 "ölçümleri belirgin şekilde farklılık gösterdi."
 
 #: diagnosticmeta/options/color_palette/high_contrast.title
@@ -9528,6 +9770,26 @@ msgid "If no other explanation fits, pooled estimates may be overoptimistic"
 msgstr "Başka açıklama bulunamazsa birleştirilmiş tahminler fazla iyimser olabilir"
 
 #: R/waterfall.b.R
+msgid ""
+"If the data hold one row per lesion, each patient is categorized from a "
+"single lesion's extreme value and the categories are not valid: sum the "
+"target-lesion diameters per visit first (or enter one percent change per "
+"patient and visit). Otherwise check for duplicated rows."
+msgstr ""
+"Veriler lezyon başına bir satır içeriyorsa her hasta tek bir lezyonun uç "
+"değerine göre kategorize edilir ve kategoriler geçerli olmaz: önce her vizit "
+"için hedef lezyon çaplarını toplayın (ya da hasta ve vizit başına bir yüzde "
+"değişim girin). Aksi halde yinelenen satırları kontrol edin."
+
+#: R/waterfall.b.R
+msgid ""
+"If the rows are lesions, the smallest lesion change is not the patient's "
+"response: sum the target-lesion diameters per visit first."
+msgstr ""
+"Satırlar lezyonlarsa en küçük lezyon değişimi hastanın yanıtı değildir: önce "
+"her vizit için hedef lezyon çaplarını toplayın."
+
+#: R/waterfall.b.R
 msgid "Ignores censoring; %s; n=%d with duration data"
 msgstr "Sansürlemeyi yok sayar; %s; süre verisi olan n=%d"
 
@@ -9636,6 +9898,16 @@ msgstr "Bu verilerde ICC(2,1) için %%95 GA genişliği: %s."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"In this dataset a regional measurement differs from the reference by an "
+"amount that changes with the level, so it should be calibrated across the "
+"range of the marker before being used in its place."
+msgstr ""
+"Bu veri setinde bir bölgesel ölçüm referanstan düzeye göre değişen bir "
+"miktarda farklıdır; bu nedenle referansın yerine kullanılmadan önce "
+"belirtecin tüm aralığı boyunca kalibre edilmelidir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "In this dataset region '%s' differs systematically from the other regions, "
 "which agree with one another, so the regions should not be used "
 "interchangeably until the difference is resolved."
@@ -9699,6 +9971,16 @@ msgid ""
 "under relaxed correlation and variability thresholds, so sampling broader "
 "tissue or multiple regions should be considered."
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"In this dataset the regions differ by an amount that changes with the level, "
+"so they should not be used interchangeably until the difference is resolved "
+"across the range of the marker."
+msgstr ""
+"Bu veri setinde bölgeler düzeye göre değişen bir miktarda farklıdır; bu "
+"nedenle fark belirtecin tüm aralığı boyunca giderilene kadar bölgeler "
+"birbirinin yerine kullanılmamalıdır."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -10059,6 +10341,45 @@ msgid "It affects the pair(s) %s."
 msgstr "Etkilenen bölge çift(ler)i: %s."
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"It is not graded as a material systematic difference, because unequal "
+"measurement error can exaggerate a slope, and no single correction removes "
+"it."
+msgstr ""
+"Eşit olmayan ölçüm hatası bir eğimi abartabileceğinden önemli bir sistematik "
+"fark olarak derecelendirilmez ve tek bir düzeltme bu farkı ortadan kaldırmaz."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"It lies beyond the ±%s margin at both ends of the observed range, so "
+"agreement across the range is not supported. A slope alone is not graded as "
+"material, because unequal measurement error can exaggerate it."
+msgstr ""
+"Fark, gözlenen aralığın her iki ucunda ±%s marjının ötesinde kalmaktadır; bu "
+"nedenle aralık boyunca uyum desteklenmez. Eşit olmayan ölçüm hatası bir "
+"eğimi abartabileceğinden tek başına bir eğim önemli olarak derecelendirilmez."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"It lies beyond the ±%s margin at the high end of the observed range, so "
+"agreement across the range is not supported. A slope alone is not graded as "
+"material, because unequal measurement error can exaggerate it."
+msgstr ""
+"Fark, gözlenen aralığın yüksek ucunda ±%s marjının ötesinde kalmaktadır; bu "
+"nedenle aralık boyunca uyum desteklenmez. Eşit olmayan ölçüm hatası bir "
+"eğimi abartabileceğinden tek başına bir eğim önemli olarak derecelendirilmez."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"It lies beyond the ±%s margin at the low end of the observed range, so "
+"agreement across the range is not supported. A slope alone is not graded as "
+"material, because unequal measurement error can exaggerate it."
+msgstr ""
+"Fark, gözlenen aralığın düşük ucunda ±%s marjının ötesinde kalmaktadır; bu "
+"nedenle aralık boyunca uyum desteklenmez. Eşit olmayan ölçüm hatası bir "
+"eğimi abartabileceğinden tek başına bir eğim önemli olarak derecelendirilmez."
+
+#: R/ihcheterogeneity.b.R
 msgid "Its 95%% CI extends down to %s, below the threshold."
 msgstr "%%95 GA'sı eşiğin altında, %s değerine kadar iner."
 
@@ -10310,6 +10631,24 @@ msgid "Line graph showing individual patient response trajectories over time"
 msgstr "Zaman içindeki bireysel hasta yanıt gidişatını gösteren çizgi grafik"
 
 #: R/pathagreement.b.R
+msgid ""
+"Linear (equal-spacing) weighted kappa: a disagreement of d categories on the "
+"k-category ordered scale receives credit 1 - d/(k - 1). Unused declared "
+"categories count towards k."
+msgstr ""
+"Doğrusal (eşit aralıklı) ağırlıklı kappa: k kategorili sıralı ölçekte d "
+"kategorilik bir uyumsuzluk 1 - d/(k - 1) puan alır. Kullanılmayan tanımlı "
+"kategoriler de k'ye dahil edilir."
+
+#: R/pathagreement.b.R
+msgid "Linear-weighted kappa"
+msgstr "Doğrusal ağırlıklı kappa"
+
+#: R/pathagreement.b.R
+msgid "Linear-Weighted Kappa by Rater Pair"
+msgstr "Değerlendirici Çiftine Göre Doğrusal Ağırlıklı Kappa"
+
+#: R/pathagreement.b.R
 msgid "Linear/equal weighting"
 msgstr ""
 
@@ -10351,10 +10690,10 @@ msgstr "Düşük (≤%%%s)"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Low (CV = %.1f%%, graded against your %s%% threshold) - measurements of the "
+"Low (CV = %s%%, graded against your %s%% threshold) - measurements of the "
 "same case were consistent."
 msgstr ""
-"Düşük (CV = %%%.1f, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
+"Düşük (CV = %%%s, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
 "ölçümleri tutarlıydı."
 
 #: R/pathagreement.b.R
@@ -11314,18 +11653,18 @@ msgstr "Orta (%%%s-%%%s)"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Moderate (CV = %.1f%%, graded against your %s%% threshold) - measurements of "
+"Moderate (CV = %s%%, graded against your %s%% threshold) - measurements of "
 "the same case varied moderately."
 msgstr ""
-"Orta (CV = %%%.1f, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
+"Orta (CV = %%%s, %%%s eşiğinize göre derecelendirildi) - aynı vakanın "
 "ölçümleri orta düzeyde farklılık gösterdi."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Moderate (ICC = %.2f): a substantial part of the variation in scores comes "
+"Moderate (ICC = %.3f): a substantial part of the variation in scores comes "
 "from which measurement was used."
 msgstr ""
-"Orta (ICC = %.2f): skorlardaki değişkenliğin önemli bir kısmı hangi ölçümün "
+"Orta (ICC = %.3f): skorlardaki değişkenliğin önemli bir kısmı hangi ölçümün "
 "kullanıldığından kaynaklanır."
 
 #: R/pathagreement.b.R
@@ -11362,8 +11701,8 @@ msgid "Moderate reliability"
 msgstr "Orta düzeyde güvenilirlik"
 
 #: R/ihcheterogeneity.b.R
-msgid "Moderate reliability band (ICC = %.2f)."
-msgstr "Orta düzeyde güvenilirlik kategorisi (ICC = %.2f)."
+msgid "Moderate reliability band (ICC = %.3f)."
+msgstr "Orta düzeyde güvenilirlik kategorisi (ICC = %.3f)."
 
 #: R/waterfall.b.R
 msgid ""
@@ -11666,6 +12005,14 @@ msgstr ""
 #: R/pathagreement-reader-data.R
 msgid "No case rows remain after removing metadata."
 msgstr "Üstveri çıkarıldıktan sonra olgu satırı kalmadı."
+
+#: R/pathagreement.b.R
+msgid ""
+"No case was rated by every rater, so Cases counts the cases with at least "
+"two ratings."
+msgstr ""
+"Hiçbir olgu tüm değerlendiriciler tarafından değerlendirilmediğinden Olgu "
+"sütunu, en az iki değerlendirmesi olan olguları sayar."
 
 #: R/ihcheterogeneity.b.R
 msgid "No CI available for comparison"
@@ -11998,6 +12345,17 @@ msgid ""
 "No rater characteristics found. Add META_ rows (for example META_experience) "
 "to the dataset, select the case ID variable, and enable metadata rows."
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"No rater used both {level1} and {level2}, so their order on a shared ordered "
+"scale is not defined. Weighted kappa, ordinal Krippendorff's alpha, ICC and "
+"Gwet's AC2 therefore use nominal scoring."
+msgstr ""
+"Hiçbir değerlendirici hem {level1} hem de {level2} kategorisini "
+"kullanmadığından, ortak bir sıralı ölçekte bunların sırası tanımlı değildir. "
+"Bu nedenle ağırlıklı kappa, sıralı Krippendorff alfası, ICC ve Gwet AC2 "
+"nominal puanlama kullanır."
 
 #: R/swimmerplot.b.R
 msgid "no recorded response"
@@ -12376,6 +12734,12 @@ msgstr ""
 "yoktur."
 
 #: R/pathagreement.b.R
+msgid "Not defined: no case was rated by every rater."
+msgstr ""
+"Tanımlı değil: hiçbir olgu tüm değerlendiriciler tarafından "
+"değerlendirilmedi."
+
+#: R/pathagreement.b.R
 msgid "Not defined: this rater is the only member of the style group."
 msgstr "Tanımlı değil: bu değerlendirici stil grubunun tek üyesidir."
 
@@ -12385,9 +12749,13 @@ msgstr "Sistematik farkları test etmek için yeterli eşleştirilmiş gözlem y
 
 #: R/waterfall.b.R
 msgid ""
-"Not equivalent to RECIST v1.1 'Best Overall Response', which requires "
-"confirmation."
-msgstr "Doğrulama gerektiren RECIST v1.1 'En İyi Genel Yanıt' ile eşdeğer değildir."
+"Not equivalent to RECIST v1.1 'Best Overall Response', which combines "
+"target, non-target and new-lesion assessments and, in non-randomized trials "
+"with response as the primary endpoint, requires confirmation."
+msgstr ""
+"RECIST v1.1 'En İyi Genel Yanıt' ile eşdeğer değildir; bu yanıt hedef, hedef "
+"dışı ve yeni lezyon değerlendirmelerini birleştirir ve yanıtın birincil "
+"sonlanım noktası olduğu randomize olmayan çalışmalarda doğrulama gerektirir."
 
 #: R/ihcheterogeneity.b.R
 #: R/pathagreement.b.R
@@ -12454,6 +12822,15 @@ msgstr ""
 #: R/waterfall.b.R
 msgid "Not evaluable by supplied category"
 msgstr "Verilen kategoriye göre değerlendirilemez"
+
+#: R/pathagreement.b.R
+msgid ""
+"Not every rater used every ordered category, so all raters were analyzed on "
+"one shared ordered scale ({scale}). Categories a rater never used: {missing}."
+msgstr ""
+"Her değerlendirici her sıralı kategoriyi kullanmadığından tüm "
+"değerlendiriciler tek bir ortak sıralı ölçekte ({scale}) analiz edildi. Bir "
+"değerlendiricinin hiç kullanmadığı kategoriler: {missing}."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -12943,14 +13320,16 @@ msgstr ""
 msgid ""
 "Optional per-patient RECIST category (CR/PR/SD/PD, or NE for not evaluable). "
 "It overrides the computed category, and counts a patient with no measured "
-"value (e.g. PD before the first scan). Affects coloring and metrics. "
-"Per-visit values are reduced to the best one up to the first PD."
+"value (e.g. PD before the first scan). Affects coloring and metrics. If the "
+"values vary within any patient, the column is read per visit: the best "
+"category up to and including the first progression is used."
 msgstr ""
 "İsteğe bağlı hasta başına RECIST kategorisi (CR/PR/SD/PD veya "
 "değerlendirilemez için NE). Hesaplanan kategorinin yerine geçer ve ölçülmüş "
 "değeri olmayan bir hastayı da sayar (örneğin ilk taramadan önce PD). "
-"Renklendirmeyi ve ölçütleri etkiler. Ziyaret bazlı değerler, ilk PD'ye "
-"kadarki en iyi değere indirgenir."
+"Renklendirmeyi ve ölçütleri etkiler. Değerler herhangi bir hastada "
+"değişiyorsa sütun ziyaret bazlı okunur: ilk progresyon dahil o ana kadarki "
+"en iyi kategori kullanılır."
 
 #: waterfall/options/confirmationVar.description.jamovi
 msgid ""
@@ -13003,6 +13382,38 @@ msgid "Ordinal clinical cutoff"
 msgstr ""
 
 #: R/pathagreement-reader-data.R
+msgid "Ordinal cutoff mode needs at least two ordered categories."
+msgstr "Sıralı eşik modu en az iki sıralı kategori gerektirir."
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Ordinal cutoff mode needs one shared category order, and the readers' "
+"category orders cannot be combined into one."
+msgstr ""
+"Sıralı eşik modu tek bir ortak kategori sırası gerektirir ve "
+"değerlendiricilerin kategori sıraları tek bir sırada birleştirilemez."
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Ordinal cutoff mode needs one shared category order, but {rater1} places "
+"{level1} before {level2} while {rater2} places {level2} before {level1}."
+msgstr ""
+"Sıralı eşik modu tek bir ortak kategori sırası gerektirir, ancak {rater1} "
+"{level1} düzeyini {level2} düzeyinden önce sıralarken {rater2} {level2} "
+"düzeyini {level1} düzeyinden önce sıralıyor."
+
+#: R/pathagreement-reader-data.R
+msgid ""
+"Ordinal cutoff mode needs one shared category order, but no reader used both "
+"{level1} and {level2}, so their order is not defined. Declare the full level "
+"order in every reader column."
+msgstr ""
+"Sıralı eşik modu tek bir ortak kategori sırası gerektirir, ancak hiçbir "
+"değerlendirici hem {level1} hem de {level2} kategorisini kullanmadığından "
+"bunların sırası tanımlı değildir. Her değerlendirici sütununda tam düzey "
+"sırasını tanımlayın."
+
+#: R/pathagreement-reader-data.R
 msgid ""
 "Ordinal cutoff mode requires ordered factors with a common declared level "
 "order."
@@ -13021,6 +13432,17 @@ msgstr ""
 "değişkenleri sırasız metin kategorileridir, bu nedenle nominal alfa "
 "raporlanır. Sıralı alfa elde etmek için jamovi'de değişkenlerin ölçüm türünü "
 "düzeyler klinik sırada olacak şekilde Sıralı (Ordinal) olarak ayarlayın."
+
+#: R/pathagreement.b.R
+msgid ""
+"Ordinal Krippendorff's alpha needs one shared ordered scale, and the raters' "
+"category orders could not be combined into one (see the message on category "
+"order), so nominal alpha is reported."
+msgstr ""
+"Sıralı Krippendorff alfası tek bir ortak sıralı ölçek gerektirir ve "
+"değerlendiricilerin kategori sıraları tek bir sırada birleştirilemedi "
+"(kategori sırasıyla ilgili mesaja bakınız); bu nedenle nominal alfa "
+"raporlanmaktadır."
 
 #: R/pathagreement-reader-report.R
 msgid "Ordinal order"
@@ -13160,6 +13582,16 @@ msgstr "Genel / tüm kesit / sıcak nokta (isteğe bağlı)"
 #: R/utils-eventindicator.R
 msgid "overall survival"
 msgstr "genel sağkalım"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Overall: agreement was not confirmed, because a difference between "
+"measurements changes with the level and lies beyond your margin at one or "
+"both ends of the observed range."
+msgstr ""
+"Genel: uyum doğrulanmadı, çünkü ölçümler arasındaki bir fark düzeye göre "
+"değişmekte ve gözlenen aralığın bir veya her iki ucunda marjınızın ötesinde "
+"kalmaktadır."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -13332,6 +13764,18 @@ msgstr "Çift seçimi"
 #: pathagreement/options/readerModalityComparison.title
 msgid "Paired fixed-reader modality comparison"
 msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Paired mean differences with their 95% CIs and Bland-Altman 95% limits of "
+"agreement. The percentage-margin rules (ruled out, material) were not "
+"applied, because the measurements look like an ordinal score or coarsely "
+"binned values."
+msgstr ""
+"Eşleştirilmiş ortalama farklar, %95 GA'ları ve Bland-Altman %95 uyum "
+"sınırlarıyla birlikte. Ölçümler sıralı bir skora ya da kaba aralıklarla "
+"kaydedilmiş değerlere benzediği için yüzde-marj kuralları (dışlandı, önemli) "
+"uygulanmadı."
 
 #: pathagreement/results/readerModalityContrast.title
 msgid "Paired Modality Differences (Percentage Points)"
@@ -14035,6 +14479,17 @@ msgstr ""
 "yaklaşık %.0f pozitif sonuç beklenir."
 
 #: R/diagnosticmeta.b.R
+msgid ""
+"Pooled sensitivity plus specificity is below 1 (diagnostic odds ratio below "
+"1): the test performs worse than chance as coded. Check the TP/FP/FN/TN "
+"column assignment and that a positive result means disease present."
+msgstr ""
+"Birleştirilmiş duyarlılık artı özgüllük 1'in altında (tanısal olasılık oranı "
+"1'in altında): test, kodlandığı haliyle şanstan daha kötü performans "
+"gösteriyor. TP/FP/FN/TN sütun atamalarını ve pozitif sonucun hastalığın "
+"varlığı anlamına geldiğini kontrol edin."
+
+#: R/diagnosticmeta.b.R
 msgid "Pooled Specificity"
 msgstr "Havuzlanmış Özgüllük"
 
@@ -14074,10 +14529,10 @@ msgstr "Zayıf"
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Poor (ICC = %.2f): much of the variation in scores comes from which "
+"Poor (ICC = %.3f): much of the variation in scores comes from which "
 "measurement was used rather than from differences between cases."
 msgstr ""
-"Zayıf (ICC = %.2f): skorlardaki değişkenliğin büyük kısmı vakalar arasındaki "
+"Zayıf (ICC = %.3f): skorlardaki değişkenliğin büyük kısmı vakalar arasındaki "
 "farklardan değil, hangi ölçümün kullanıldığından kaynaklanmaktadır."
 
 #: R/pathagreement.b.R
@@ -14098,8 +14553,8 @@ msgid "Poor reliability (negative ICC)"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Poor reliability band (ICC = %.2f)."
-msgstr "Zayıf güvenilirlik bandı (ICC = %.2f)."
+msgid "Poor reliability band (ICC = %.3f)."
+msgstr "Zayıf güvenilirlik bandı (ICC = %.3f)."
 
 #: R/pathagreement.b.R
 msgid "Poorly separated group"
@@ -14490,6 +14945,24 @@ msgid "Q Statistic"
 msgstr "Q İstatistiği"
 
 #: R/pathagreement.b.R
+msgid ""
+"Quadratic (Fleiss-Cohen) weighted kappa: a disagreement of d categories on "
+"the k-category ordered scale receives credit 1 - (d/(k - 1))^2. Unused "
+"declared categories count towards k."
+msgstr ""
+"Karesel (Fleiss-Cohen) ağırlıklı kappa: k kategorili sıralı ölçekte d "
+"kategorilik bir uyumsuzluk 1 - (d/(k - 1))^2 puan alır. Kullanılmayan "
+"tanımlı kategoriler de k'ye dahil edilir."
+
+#: R/pathagreement.b.R
+msgid "Quadratic-weighted kappa"
+msgstr "Karesel ağırlıklı kappa"
+
+#: R/pathagreement.b.R
+msgid "Quadratic-Weighted Kappa by Rater Pair"
+msgstr "Değerlendirici Çiftine Göre Karesel Ağırlıklı Kappa"
+
+#: R/pathagreement.b.R
 msgid "Quadratic/squared weighting"
 msgstr ""
 
@@ -14519,7 +14992,8 @@ msgid ""
 "mean): ruled out when its 90 percent CI lies inside the margin (two "
 "one-sided tests), shown to be material when a Bonferroni-adjusted CI lies "
 "entirely beyond it, and inconclusive otherwise. Optional variance "
-"components, sample-size planning for ICC precision (Bonett 2002) and "
+"components, sample-size planning for the precision of the consistency "
+"ICC(3,1) (expected exact F-interval width, starting from Bonett 2002) and "
 "comparisons between spatial compartments."
 msgstr ""
 "Bölgesel IHC ölçümlerinin (biyopsiler, kor örnekleri, alanlar) bir vakayı ne "
@@ -14533,9 +15007,9 @@ msgstr ""
 "değerlendirilir: yüzde 90 GA marj içinde kaldığında fark dışlanır (iki tek "
 "yönlü test), Bonferroni düzeltmeli bir GA tamamen marjın ötesinde kaldığında "
 "farkın önemli olduğu gösterilmiş olur, aksi halde sonuç belirsizdir. İsteğe "
-"bağlı olarak varyans bileşenleri, ICC kesinliği için örneklem büyüklüğü "
-"planlaması (Bonett 2002) ve uzamsal kompartmanlar arası karşılaştırmalar "
-"sunar."
+"bağlı olarak varyans bileşenleri, tutarlılık ICC(3,1) kesinliği için "
+"örneklem büyüklüğü planlaması (beklenen kesin F-aralığı genişliği, Bonett "
+"2002'den başlayarak) ve uzamsal kompartmanlar arası karşılaştırmalar sunar."
 
 #: R/diagnosticmeta.b.R
 msgid "Quick Assessment Tips"
@@ -14927,14 +15401,6 @@ msgstr "RECIST PR veya daha iyisi; %s; n=%d yanıt veren"
 #: waterfall/options/showThresholds.title
 msgid "RECIST thresholds"
 msgstr "RECIST eşikleri"
-
-#: R/waterfall.b.R
-msgid "RECIST v1.1 Categories:"
-msgstr "RECIST v1.1 Kategorileri:"
-
-#: R/waterfall.b.R
-msgid "RECIST v1.1 thresholds:"
-msgstr "RECIST v1.1 eşikleri:"
 
 #: R/diagnosticmeta.b.R
 #: pathagreement/results/raterBiasTable.columns.title
@@ -15490,6 +15956,14 @@ msgstr "Zaman değişkeni ile hasta başına birden fazla ölçüm gerektirir"
 msgid "Requires one measurement per patient (for single timepoint data)"
 msgstr "Hasta başına bir ölçüm gerektirir (tek zaman noktası verileri için)"
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Resolve the difference across the range of the marker before using the "
+"regions interchangeably; see the Sampling Bias Analysis table."
+msgstr ""
+"Bölgeleri birbirinin yerine kullanmadan önce farkı belirtecin tüm aralığı "
+"boyunca giderin; Örnekleme Yanlılığı Analizi tablosuna bakınız."
+
 #: R/swimmerplot.b.R
 msgid "Response"
 msgstr ""
@@ -15519,6 +15993,18 @@ msgstr "Yanıt Kategorileri (Basitleştirilmiş Eşik Tabanlı)"
 #: waterfall/results/summaryTable.title
 msgid "Response Categories (threshold-based, not full RECIST v1.1)"
 msgstr "Yanıt Kategorileri (eşik tabanlı, tam RECIST v1.1 değildir)"
+
+#: R/waterfall.b.R
+msgid "Response categories (thresholds adapted from RECIST v1.1):"
+msgstr "Yanıt kategorileri (eşikler RECIST v1.1'den uyarlanmıştır):"
+
+#: R/swimmerplot.b.R
+msgid ""
+"Response categories were taken as recorded in the data; confirmation of "
+"complete or partial response was not assessed by this analysis."
+msgstr ""
+"Yanıt kategorileri verilerde kaydedildiği şekliyle alındı; tam veya kısmi "
+"yanıtın doğrulanması bu analizde değerlendirilmedi."
 
 #: R/swimmerplot-html.R
 msgid "Response Categories:"
@@ -16376,9 +16862,10 @@ msgid ""
 "this table is slow for large cohorts, so it is capped. The plot, the "
 "statistics and every other table use all %d patients."
 msgstr ""
-"%d/%d hastanın ilki, grafiğin sırasıyla gösterilir. Büyük topluluklarda bu "
-"tabloyu oluşturmak yavaş olduğundan sınırlandırılmıştır. Grafik, "
-"istatistikler ve diğer tüm tablolar %d hastanın tamamını kullanır."
+"%2$d hastanın ilk %1$d tanesi, grafiğin kullandığı sırayla gösteriliyor. "
+"Büyük topluluklarda bu tabloyu oluşturmak yavaş olduğundan "
+"sınırlandırılmıştır. Grafik, istatistikler ve diğer tüm tablolar %3$d "
+"hastanın tamamını kullanır."
 
 #: R/ihcheterogeneity.b.R
 msgid "Shown to be below the threshold on their own (upper 95%% limit below it): %s."
@@ -17469,6 +17956,18 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"Systematic differences were described with paired mean differences (95% CI) "
+"and Bland-Altman 95% limits of agreement; the percentage-margin rules were "
+"not applied, because the measurements looked like an ordinal score or "
+"coarsely binned values."
+msgstr ""
+"Sistematik farklar eşleştirilmiş ortalama farklar (%95 GA) ve Bland-Altman "
+"%95 uyum sınırlarıyla betimlendi; ölçümler sıralı bir skora ya da kaba "
+"aralıklarla kaydedilmiş değerlere benzediği için yüzde-marj kuralları "
+"uygulanmadı."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "Systematic differences were not assessed because the reference had the same "
 "value in every case."
 msgstr ""
@@ -17531,6 +18030,10 @@ msgstr "Yalnızca geçici sonuçlar (0.667 ile 0.80'in altı)"
 #: ihcheterogeneity/results/compartmentTests.columns.title
 msgid "Test"
 msgstr "Test"
+
+#: R/diagnosticmeta.b.R
+msgid "Test performs below chance"
+msgstr "Test şanstan daha kötü performans gösteriyor"
 
 #: diagnosticmeta/results/metaregression.columns.title
 #: pathagreement/results/characteristicAssociations.columns.title
@@ -17851,6 +18354,30 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
+"The correlation and CV thresholds (correlation ≥ %s, CV ≤ %s%%) are met, but "
+"a difference between regions changes with the level and lies beyond the %s%% "
+"margin at one or both ends of the observed range, so agreement across the "
+"range is not supported."
+msgstr ""
+"Korelasyon ve CV eşikleri (korelasyon ≥ %s, CV ≤ %%%s) karşılanıyor, ancak "
+"bölgeler arasındaki bir fark düzeye göre değişmekte ve gözlenen aralığın bir "
+"veya her iki ucunda %%%s marjının ötesinde kalmaktadır; bu nedenle aralık "
+"boyunca uyum desteklenmemektedir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The correlation and CV thresholds (correlation ≥ %s, CV ≤ %s%%) are met, but "
+"a difference from the reference changes with the level and lies beyond the "
+"%s%% margin at one or both ends of the observed range, so agreement across "
+"the range is not supported."
+msgstr ""
+"Korelasyon ve CV eşikleri (korelasyon ≥ %s, CV ≤ %%%s) karşılanıyor, ancak "
+"referanstan bir fark düzeye göre değişmekte ve gözlenen aralığın bir veya "
+"her iki ucunda %%%s marjının ötesinde kalmaktadır; bu nedenle aralık boyunca "
+"uyum desteklenmemektedir."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
 "The correlation and CV thresholds you set are met, every region's "
 "correlation reaches the correlation threshold as a point estimate, and the "
 "average difference of every comparison was shown to lie within your margin "
@@ -18000,6 +18527,88 @@ msgstr ""
 "değerler testin beklenen yönünü destekler. Farklı duyarlılık ve özgüllük "
 "çiftleri aynı tanısal odds oranını verebilir. Bu nedenle oranı her iki "
 "doğruluk ölçüsüyle birlikte yorumlayın."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between region '%s' and the reference changes with the level: "
+"an estimated %s where the mean of the two measurements is %s (90%% CI %s to "
+"%s) and %s at %s (90%% CI %s to %s)."
+msgstr ""
+"'%s' bölgesi ile referans arasındaki fark düzeye göre değişmektedir: tahmini "
+"fark %s (iki ölçümün ortalaması %s iken; %%90 GA %s ile %s) ve %s (düzey %s; "
+"%%90 GA %s ile %s)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between region '%s' and the reference follows an exact linear "
+"relation with the level: %s where the mean of the two measurements is %s and "
+"%s at %s (no residual variance)."
+msgstr ""
+"'%s' bölgesi ile referans arasındaki fark düzeyle tam doğrusal bir ilişki "
+"izlemektedir: %s (iki ölçümün ortalaması %s iken) ve %s (düzey %s); artık "
+"varyans yok."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between regions '%s' and '%s' changes with the level: an "
+"estimated %s where the mean of the two measurements is %s (90%% CI %s to %s) "
+"and %s at %s (90%% CI %s to %s)."
+msgstr ""
+"'%s' ve '%s' bölgeleri arasındaki fark düzeye göre değişmektedir: tahmini "
+"fark %s (iki ölçümün ortalaması %s iken; %%90 GA %s ile %s) ve %s (düzey %s; "
+"%%90 GA %s ile %s)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between regions '%s' and '%s' follows an exact linear "
+"relation with the level: %s where the mean of the two measurements is %s and "
+"%s at %s (no residual variance)."
+msgstr ""
+"'%s' ve '%s' bölgeleri arasındaki fark düzeyle tam doğrusal bir ilişki "
+"izlemektedir: %s (iki ölçümün ortalaması %s iken) ve %s (düzey %s); artık "
+"varyans yok."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between the mean of all regions and the reference changes "
+"with the level: an estimated %s where the mean of the two measurements is %s "
+"(90%% CI %s to %s) and %s at %s (90%% CI %s to %s)."
+msgstr ""
+"Tüm bölgelerin ortalaması ile referans arasındaki fark düzeye göre "
+"değişmektedir: tahmini fark %s (iki ölçümün ortalaması %s iken; %%90 GA %s "
+"ile %s) ve %s (düzey %s; %%90 GA %s ile %s)."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between the mean of all regions and the reference follows an "
+"exact linear relation with the level: %s where the mean of the two "
+"measurements is %s and %s at %s (no residual variance)."
+msgstr ""
+"Tüm bölgelerin ortalaması ile referans arasındaki fark düzeyle tam doğrusal "
+"bir ilişki izlemektedir: %s (iki ölçümün ortalaması %s iken) ve %s (düzey "
+"%s); artık varyans yok."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The difference between the mean of all regions and the reference was not "
+"ruled out either."
+msgstr "Tüm bölgelerin ortalaması ile referans arasındaki fark da dışlanamadı."
+
+#: R/ihcheterogeneity.b.R
+msgid "The difference of region %s from the reference was not ruled out either."
+msgstr "%s bölgesinin referanstan farkı da dışlanamadı."
+
+#: R/ihcheterogeneity.b.R
+msgid "The difference within the region pair %s was not ruled out either."
+msgstr "%s bölge çifti içindeki fark da dışlanamadı."
+
+#: R/ihcheterogeneity.b.R
+msgid "The differences of regions %s from the reference were not ruled out either."
+msgstr "%s bölgelerinin referanstan farkları da dışlanamadı."
+
+#: R/ihcheterogeneity.b.R
+msgid "The differences within the region pairs %s were not ruled out either."
+msgstr "%s bölge çiftleri içindeki farklar da dışlanamadı."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -18383,9 +18992,35 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The lower 95%% confidence limit of the mean correlation (%s) is below that "
-"threshold."
-msgstr "Ortalama korelasyonun %%95 alt güven sınırı (%s) bu eşiğin altındadır."
+"The lower 95%% confidence limit of the correlation of region %s with the "
+"reference is below the %s threshold, although the point estimate meets it."
+msgstr ""
+"%s bölgesinin referansla korelasyonunun %%95 alt güven sınırı, nokta tahmini "
+"%s eşiğini karşılasa da bu eşiğin altındadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The lower 95%% confidence limit of the correlation of the region pair %s is "
+"below the %s threshold, although the point estimate meets it."
+msgstr ""
+"%s bölge çiftinin korelasyonunun %%95 alt güven sınırı, nokta tahmini %s "
+"eşiğini karşılasa da bu eşiğin altındadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The lower 95%% confidence limits of the correlations of regions %s with the "
+"reference are below the %s threshold, although the point estimates meet it."
+msgstr ""
+"%s bölgelerinin referansla korelasyonlarının %%95 alt güven sınırları, nokta "
+"tahminleri %s eşiğini karşılasa da bu eşiğin altındadır."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The lower 95%% confidence limits of the correlations of the region pairs %s "
+"are below the %s threshold, although the point estimates meet it."
+msgstr ""
+"%s bölge çiftlerinin korelasyonlarının %%95 alt güven sınırları, nokta "
+"tahminleri %s eşiğini karşılasa da bu eşiğin altındadır."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -18716,6 +19351,16 @@ msgid ""
 msgstr ""
 "Kalite eşikleri (korelasyon %s, CV %%%s) analiz seçeneklerinde belirlenir; "
 "sonuçlar analiz edilen vakaları tanımlar ve harici bir doğrulama değildir."
+
+#: R/pathagreement.b.R
+msgid ""
+"The raters' ordered category scales cannot be combined into one order. "
+"Weighted kappa, ordinal Krippendorff's alpha, ICC and Gwet's AC2 therefore "
+"use nominal scoring."
+msgstr ""
+"Değerlendiricilerin sıralı kategori ölçekleri tek bir sırada "
+"birleştirilemez. Bu nedenle ağırlıklı kappa, sıralı Krippendorff alfası, ICC "
+"ve Gwet AC2 nominal puanlama kullanır."
 
 #: R/waterfall.b.R
 msgid ""
@@ -19169,19 +19814,19 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The weakest pair of regions, '%s', correlated %.2f, shown to be below your "
-"%.2f threshold; the average was %.2f."
+"The weakest pair of regions, '%s', correlated %.3f, shown to be below your "
+"%.2f threshold; the average was %.3f."
 msgstr ""
-"En zayıf bölge çifti '%s', %.2f korelasyon gösterdi ve %.2f eşiğinizin "
-"altında olduğu gösterildi; ortalama %.2f idi."
+"En zayıf bölge çifti '%s', %.3f korelasyon gösterdi ve %.2f eşiğinizin "
+"altında olduğu gösterildi; ortalama %.3f idi."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The weakest region, '%s', correlated %.2f with the reference, shown to be "
-"below your %.2f threshold; the average was %.2f."
+"The weakest region, '%s', correlated %.3f with the reference, shown to be "
+"below your %.2f threshold; the average was %.3f."
 msgstr ""
-"En zayıf bölge olan '%s', referansla %.2f korelasyon gösterdi ve bu değerin "
-"%.2f eşiğinizin altında olduğu gösterildi; ortalama %.2f idi."
+"En zayıf bölge olan '%s', referansla %.3f korelasyon gösterdi ve bu değerin "
+"%.2f eşiğinizin altında olduğu gösterildi; ortalama %.3f idi."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -19466,6 +20111,12 @@ msgid ""
 msgstr ""
 "Bu görselleştirme bir zaman değişkeni (yanıt gidişatını çizmek için) ve "
 "'Örümcek grafiği' seçeneğinin etkinleştirilmesini gerektirir."
+
+#: R/waterfall.b.R
+msgid "Thresholds adapted from RECIST v1.1 (not a lesion-level assessment):"
+msgstr ""
+"Eşikler RECIST v1.1'den uyarlanmıştır (lezyon düzeyinde bir değerlendirme "
+"değildir):"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -20243,24 +20894,43 @@ msgstr "Duyarlılık analizi için çalışmaları belirlemekte bu grafiği kull
 #: package/analyses/waterfall.description
 #: waterfall/options.description.main
 msgid ""
-"Use this when you have one tumor burden number per patient: either a percent "
-"change from baseline you have already calculated (one row per patient), or a "
-"single measurement recorded at each visit (one row per patient per visit). "
-"It draws waterfall and spider plots, assigns each patient a best response "
-"from their largest shrinkage from baseline (with a time variable, up to the "
-"first progression), and reports ORR and DCR with exact binomial confidence "
-"intervals, group comparison, time to response and duration of response. When "
-"a time variable is supplied, progression is measured against the patient's "
-"smallest recorded burden (nadir), not against baseline. Categories are named "
-"CR, PR, SD and PD and the thresholds are adapted from RECIST v1.1, but this "
-"is NOT a RECIST v1.1 implementation: because it never sees individual "
-"lesions it cannot sum target lesions, detect a new lesion, or judge "
-"non-target progression, and it cannot apply the 4-week confirmation rule (a "
-"confirmation column only adds markers to the plot; to count confirmed "
-"responses, supply confirmed categories through the category override). If "
-"your data list each lesion separately, sum the target lesions per patient "
-"and visit first."
+"Use this when you have one tumor burden number per patient or per visit: "
+"either a percent change from baseline you have already calculated (one row "
+"per patient, or one row per visit with a time variable), or a raw "
+"measurement recorded at each visit (one row per patient per visit, with a "
+"time variable). It draws waterfall and spider plots, assigns each patient a "
+"best response from their largest shrinkage from baseline (with a time "
+"variable, up to the first progression), and reports ORR and DCR with exact "
+"binomial confidence intervals, group comparison, time to response and "
+"duration of response. When a time variable is supplied, progression is "
+"measured against the patient's smallest recorded burden (nadir), not against "
+"baseline. Categories are named CR, PR, SD and PD and the thresholds are "
+"adapted from RECIST v1.1, but this is NOT a RECIST v1.1 implementation: "
+"because it never sees individual lesions it cannot sum target lesions, "
+"detect a new lesion, or judge non-target progression, and it cannot apply "
+"the 4-week confirmation rule (a confirmation column only adds markers to the "
+"plot; to count confirmed responses, supply confirmed categories through the "
+"category override). If your data list each lesion separately, sum the target "
+"lesions per patient and visit first."
 msgstr ""
+"Hasta başına veya vizit başına tek bir tümör yükü değeriniz olduğunda "
+"kullanın: önceden hesapladığınız başlangıca göre yüzde değişim (hasta başına "
+"bir satır ya da zaman değişkeniyle vizit başına bir satır) veya her vizitte "
+"kaydedilen ham bir ölçüm (zaman değişkeniyle hasta ve vizit başına bir "
+"satır). Şelale ve örümcek grafikleri çizer, her hastaya başlangıca göre en "
+"büyük küçülmesinden (zaman değişkeni varsa ilk progresyona kadar) bir en iyi "
+"yanıt atar ve ORR ile DCR'yi kesin binom güven aralıklarıyla, grup "
+"karşılaştırması, yanıta kadar geçen süre ve yanıt süresiyle birlikte "
+"raporlar. Zaman değişkeni verildiğinde progresyon başlangıca göre değil, "
+"hastanın kaydedilen en küçük tümör yüküne (nadir) göre ölçülür. Kategoriler "
+"CR, PR, SD ve PD olarak adlandırılır ve eşikler RECIST v1.1'den "
+"uyarlanmıştır, ancak bu bir RECIST v1.1 uygulaması DEĞİLDİR: tek tek "
+"lezyonları görmediği için hedef lezyonları toplayamaz, yeni lezyonu "
+"saptayamaz ya da hedef dışı progresyonu değerlendiremez; 4 haftalık "
+"doğrulama kuralını da uygulayamaz (doğrulama sütunu yalnızca grafiğe "
+"işaretçi ekler; doğrulanmış yanıtları saymak için doğrulanmış kategorileri "
+"kategori geçersiz kılma aracılığıyla verin). Verileriniz her lezyonu ayrı "
+"listeliyorsa önce hedef lezyonları hasta ve vizit başına toplayın."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -20665,9 +21335,25 @@ msgstr ""
 msgid "Weighted kappa"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Weighted Kappa (linear weights)"
+msgstr "Ağırlıklı Kappa (doğrusal ağırlıklar)"
+
+#: R/pathagreement.b.R
+msgid "Weighted Kappa (linear weights): {first} vs {second}"
+msgstr "Ağırlıklı Kappa (doğrusal ağırlıklar): {first} - {second}"
+
 #: pathagreement/options/wght.title
 msgid "Weighted Kappa (Ordinal Variables only)"
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Weighted Kappa (quadratic weights)"
+msgstr "Ağırlıklı Kappa (karesel ağırlıklar)"
+
+#: R/pathagreement.b.R
+msgid "Weighted Kappa (quadratic weights): {first} vs {second}"
+msgstr "Ağırlıklı Kappa (karesel ağırlıklar): {first} - {second}"
 
 #: pathagreement/options/showWeightedKappaGuide.title
 #: pathagreement/results/weightedKappaGuide.title
@@ -20677,6 +21363,16 @@ msgstr ""
 #: pathagreement/ui[5][1]/showWeightedKappaGuide.label
 msgid "Weighted kappa guide"
 msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Weighted kappa needs one shared ordered scale, and the raters' category "
+"orders could not be combined into one (see the message on category order). "
+"Analysis reverted to unweighted kappa."
+msgstr ""
+"Ağırlıklı kappa tek bir ortak sıralı ölçek gerektirir ve değerlendiricilerin "
+"kategori sıraları tek bir sırada birleştirilemedi (kategori sırasıyla ilgili "
+"mesaja bakınız). Analiz ağırlıksız kappaya döndü."
 
 #: R/pathagreement.b.R
 msgid ""

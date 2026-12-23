@@ -122,9 +122,14 @@ res_pair <- pathagreement(
   sft  = TRUE
 )
 res_pair$kappaTable$asDF
-#>                method     kappa         se  ci_lower  ci_upper       z            p interpretation
-#> "cohens" Cohen's Kappa 0.8019189 0.04996694 0.7039855 0.8998523 7.17478 7.242333e-13 Almost Perfect
+#>                                     method     kappa         se  ci_lower  ci_upper       z            p interpretation
+#> "cohens" Weighted Kappa (quadratic weights) 0.8019189 0.04996694 0.7039855 0.8998523 7.17478 7.242333e-13 Almost Perfect
 ```
+
+The method label and a table note name the weights actually applied. If a rater never used a
+category (one column holds only the levels that occur in it, as jamovi columns do), ordered
+columns are placed on one shared scale so the weighted statistic is still computed; a message
+names the categories each rater did not use.
 
 For three or more raters, check `exct = TRUE` to report Conger's (1980) kappa (which uses
 rater-specific marginals rather than pooled marginals). Note that Conger's kappa is a distinct
@@ -218,7 +223,8 @@ discordance, kappa `0.200`). Reporting both populations keeps borderline uncerta
 When readers can record an indeterminate or nondiagnostic call, declare it explicitly with
 `readerNondiagnostic = TRUE` and `readerNondiagnosticLevel` and enable
 `readerAllObservedAgreement = TRUE`. Determinate sensitivity/specificity excludes indeterminate
-calls, while `readerObservedAgreement` retains them in the observed reference denominators so
+calls, while the all-observed agreement table (`readerObservedAgreement`, shown when
+`readerAllObservedAgreement = TRUE`) retains them in the observed reference denominators so
 indeterminate rate and definitive agreement are both reported transparently:
 
 ```{r reader-nondiagnostic}
@@ -275,8 +281,12 @@ and threshold-crossing transitions.
   requires non-negative values). Krippendorff's alpha uses cases with at least two observed ratings
   (allowing partial ratings), whereas Fleiss' and Conger's kappa use complete cases rated by all
   raters.
-- **Intraclass correlation coefficient (ICC)**: Set `icc = TRUE` on shared ordinal or numeric
-  scales to report ICC(2,1) alongside agreement coefficients (Koo & Li, 2016).
+- **Intraclass correlation coefficient (ICC)**: `icc = TRUE` reports ICC(2,1) alongside the
+  agreement coefficients (Koo & Li, 2016). It needs every rater column set to the Ordinal measure
+  type with the levels in the same clinical order, and it is computed on the level codes
+  (1, 2, 3, ...), which treats adjacent categories as equally spaced. A rater who never used a
+  level is still placed on the common scale. Conflicting level orders fall back to nominal
+  statistics, and no ICC is reported. Numeric score columns are not accepted as rater variables.
 - **Heatmap palette & nondiagnostic validation (1.2.0)**: `heatmapTheme = "jamovi"`
   (**jamovi (follow global)**) follows the palette chosen in jamovi's settings (default remains
   viridis). In reader workflows with nondiagnostic tracking, mistyped factor labels are rejected

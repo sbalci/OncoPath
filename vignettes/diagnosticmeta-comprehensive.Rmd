@@ -311,7 +311,8 @@ size as exploratory: it can suggest a source of heterogeneity, not establish one
 
 ### Presentation Options
 
-`forest_plot`, `sroc_plot` and `funnel_plot` control the three figures; `color_palette` sets their
+`forest_plot`, `sroc_plot` and `funnel_plot` control the three figures (the funnel plot also
+requires `publication_bias = TRUE`); `color_palette` sets their
 color scheme and `show_plot_explanations` adds a note under each explaining how to read it.
 `show_individual_studies` adds the per-study sensitivity and specificity table, which is worth
 keeping — a pooled estimate without the studies behind it is hard to sanity-check.
@@ -349,7 +350,7 @@ default with **+0.5 to the zero cells only**.
 
 4. **Analysis Options**:
    - ✅ **Bivariate random-effects model** (enabled by default)
-   - **Proportional-hazards SROC model (Holling)**: Separate random-effects APMLE summary ROC model
+   - **Proportional-hazards SROC analysis**: Separate random-effects APMLE summary ROC model (Holling)
    - **Heterogeneity assessment (study variability)**: Q statistic, I-squared, and tau-squared
    - **Meta-regression (covariate effects)**: Enable for covariate investigation
    - **Publication bias assessment (Deeks' test)**: Deeks' test of funnel-plot asymmetry
