@@ -67,8 +67,10 @@
 #' Waterfall Plot Raw Longitudinal Dataset
 #'
 #' Fifteen synthetic patients for the \code{waterfall} analysis with raw
-#' input and the spider plot: one row per patient per visit. The values are
-#' the same as in the jamovi example \code{waterfall_raw_longitudinal.omv}.
+#' input and the spider plot: one row per patient per visit. The jamovi workbook
+#' \code{waterfall_raw_longitudinal.omv} uses a different synthetic series.
+#' With raw measurements in millimeters, the R dataset has 11 responders
+#' among 15 patients and the workbook has 12 among 15.
 #'
 #' @format A data frame with 60 rows and 3 variables:
 #' \describe{

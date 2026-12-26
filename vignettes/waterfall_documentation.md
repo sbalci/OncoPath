@@ -1,12 +1,25 @@
 # Treatment Response Analysis Documentation
 
-This document provides a comprehensive overview of the Treatment Response Analysis module, detailing its features, user interface elements, and the underlying R functions.
+Open **Data Library → OncoPath** and select the workbook that matches the available measurements.
+
+Use dated post-baseline response labels for per-visit overrides. In that mode
+an untimed category does not replace a measured response. A single static
+best-response category supplies no onset date.
+
+| Workbook | Variable roles and settings | Check in the results |
+| --- | --- | --- |
+| Waterfall Plot | `PatientID`, `Response` and `Treatment`, percentage changes, no time variable, category labels | 7/20 objective responses (35%) and 16/20 with disease control (80%). Sort by patient ID to inspect PT07 at −30% and PT17 at +20%. |
+| Waterfall and Spider Plot | `PatientID`, `Measurement` and `Time`, raw mm, months, median line, spider and duration options | 12/15 objective responses (80%). PT15 has a best change of −40% at month 2 and progresses at month 6. Median time to first response is two months. |
+
+The standalone R dataset `waterfall_raw_longitudinal` and corresponding CSV use a different
+synthetic measurement series. Their 11/15 responses (73.3%) and median time to first
+response of four months are specific to those values.
 
 ## Feature Summary
 
 The Treatment Response analysis creates waterfall plots from one tumor burden change per patient
 and spider plots from repeated measurements. It uses thresholds adapted from RECIST v1.1 and can
-accept a supplied response category. The full lesion-level assessment is performed upstream.
+accept a supplied response category. If a protocol requires a lesion-level assessment, complete that assessment upstream.
 
 The module's features can be broadly categorized as follows:
 
@@ -72,7 +85,10 @@ The following table provides a detailed mapping of the module's features, from t
 | **Data export** | | | | |
 | Add response category to data | `addResponseCategory` | Response category column | `addResponseCategory` | `.generateReportsAndContent` |
 
-When the override is interpreted as per-visit, a recognized category controls classification at
+The override switches to per-visit mode across the dataset when at least one patient
+has distinct assessed post-baseline categories. NE alone does not trigger this change.
+Check negative raw measurements before interpreting the results. They make the patient
+unevaluable. A recognized per-visit category controls classification at
 its visit. A supplied PD takes precedence when multiple categories are recorded at the same time.
 Measured progression is considered at visits without a recognized category. Visits coded `NE`
 (with or without a partial measurement) are excluded from nadir tracking, waterfall bars, DoR

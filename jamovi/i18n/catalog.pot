@@ -166,16 +166,8 @@ msgstr ""
 msgid "% Time"
 msgstr ""
 
-#: R/waterfall.b.R
-msgid "%.1f %s (%s; %d of %d responders progressed)"
-msgstr ""
-
 #: R/swimmerplot.b.R
 msgid "%.1f %s (95%% CI %s)"
-msgstr ""
-
-#: R/waterfall.b.R
-msgid "%.1f %s (n=%d responders)"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -375,17 +367,17 @@ msgstr ""
 msgid ""
 "%d of %d patients were excluded from the response analysis because a usable "
 "baseline could not be established (baseline missing, zero, or non-numeric). "
-"Excluded: %s. The response rates are computed over the %d evaluable "
-"patients, except the all-patients ORR row, which counts the not-evaluable "
-"and excluded patients as non-responders."
+"Excluded: %s. Primary rates use the %d evaluable patients. The all-patient "
+"ORR and DCR rows count excluded and non-evaluable patients as having neither "
+"response nor disease control."
 msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
 "%d of %d patients were excluded from the response analysis because they have "
-"no non-missing response value. Excluded: %s. The response rates are computed "
-"over the %d evaluable patients, except the all-patients ORR row, which "
-"counts the not-evaluable and excluded patients as non-responders."
+"no non-missing response value. Excluded: %s. Primary rates use the %d "
+"evaluable patients. The all-patient ORR and DCR rows count excluded and "
+"non-evaluable patients as having neither response nor disease control."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -511,7 +503,8 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "%d of %d studies were excluded from the meta-regression because the "
-"covariate is missing; the pooled estimates above use all %d."
+"covariate is missing. The remaining %d studies have a covariate value. This "
+"exclusion applies only to meta-regression."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -722,11 +715,11 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"%d study/studies contain a zero cell. No correction is applied to the data: "
-"every model (bivariate, proportional-hazards SROC, heterogeneity and "
-"meta-regression) adds 0.5 to all four cells of those studies, so each model "
-"uses every study. Deeks' test and the funnel plot use the raw counts and add "
-"0.5 to every study."
+"%d study/studies contain a zero cell. For each eligible study with a zero "
+"cell, every model (bivariate, proportional-hazards SROC, heterogeneity and "
+"meta-regression) adds 0.5 to all four cells. Meta-regression also requires "
+"an available covariate value. Deeks' test and the funnel plot use the raw "
+"counts and add 0.5 to every study."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -738,14 +731,14 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 msgid ""
 "%d study/studies with a zero cell were corrected by adding 1/N to every "
-"cell, where N is the study size. A cell of 1/N gives such a study a logit "
-"variance of about N, so the models give it almost no weight, and these are "
-"the studies with 100%% sensitivity or specificity: the pooled accuracy is "
-"pulled toward lower values. In simulations of high-accuracy tests the 95%% "
-"confidence interval for pooled sensitivity covered the true value in only "
-"31-55%% of meta-analyses under this option, against 58-69%% under the "
-"default. This is not a published correction; use the default unless you are "
-"deliberately running a sensitivity analysis."
+"cell, where N is the study size. The affected sensitivity or specificity can "
+"be 0%% or 100%% before correction. A corrected cell of 1/N can give that "
+"estimate almost no weight. Pooled accuracy may rise or fall depending on "
+"which cell is zero and how the studies are weighted. In simulations of "
+"high-accuracy tests the 95%% confidence interval for pooled sensitivity "
+"covered the true value in only 31-55%% of meta-analyses under this option, "
+"against 58-69%% under the default. This is not a published correction; use "
+"the default unless you are deliberately running a sensitivity analysis."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -764,6 +757,14 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "%s (reference)"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "%s %s (%s, %d of %d responders progressed)"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "%s %s (n=%d responders)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -786,6 +787,13 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"%s meta-regression includes covariate levels with fewer than 3 studies (%s). "
+"Check the fitted contrast coding below before interpreting "
+"polynomial-contrast or other coefficients involving these levels."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "%s meta-regression on %d studies with a covariate contributing %d model "
 "parameter(s) (%d residual degrees of freedom). The usual recommendation is "
 "at least 10 studies per covariate, so estimates may be unstable and "
@@ -797,13 +805,6 @@ msgid ""
 "%s meta-regression: covariate level(s) with fewer than 3 studies - %s. %s is "
 "the reference level: every coefficient compares another level with it, so "
 "none should be interpreted on its own."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
-"%s meta-regression: covariate level(s) with fewer than 3 studies - %s. Every "
-"polynomial-contrast coefficient of an ordered covariate uses all of its "
-"levels, so all of them rest partly on these few studies."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -1063,7 +1064,7 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "• Identifies training needs and calibration opportunities"
+msgid "• Highlights differences in category use for review"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -2359,12 +2360,6 @@ msgstr ""
 msgid "<strong>Best practices:</strong>"
 msgstr ""
 
-#: R/pathagreement.b.R
-msgid ""
-"<strong>Bias detection:</strong> This identifies systematic tendencies in "
-"individual raters for review in training or calibration."
-msgstr ""
-
 #: R/diagnosticmeta.b.R
 msgid ""
 "<strong>Bivariate modeling</strong> - Jointly analyzes sensitivity and "
@@ -2666,6 +2661,12 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
+"<strong>Negative Likelihood Ratio:</strong> %s - A negative result leaves "
+"the odds of disease unchanged."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
 "<strong>Negative Likelihood Ratio:</strong> %s - A negative test is %sx more "
 "likely in healthy than disease"
 msgstr ""
@@ -2772,6 +2773,12 @@ msgstr ""
 msgid "<strong>Patient Population:</strong> Disease stage, severity, demographics"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"<strong>Peer disagreement:</strong> This compares each reader with the other "
+"readers. It cannot establish which reader is correct."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "<strong>Point Scatter:</strong> Studies clustered tightly = consistent test "
@@ -2800,6 +2807,12 @@ msgstr ""
 msgid ""
 "<strong>Pooled Specificity:</strong> Proportion of non-diseased cases "
 "correctly identified <ul> <li>Excellent specificity (≥90%): few false alarms"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"<strong>Positive Likelihood Ratio:</strong> %s - A positive result leaves "
+"the odds of disease unchanged."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -3215,7 +3228,7 @@ msgstr ""
 #: R/pathagreement.b.R
 msgid ""
 "<tr style='background-color: rgba(88, 88, 88, 0.06); color: inherit;'><th "
-"style='padding: 8px; border: 1px solid #ddd; text-align: left;'>Kappa/alpha "
+"style='padding: 8px; border: 1px solid #ddd; text-align: left;'>Kappa "
 "value</th><th style='padding: 8px; border: 1px solid #ddd; text-align: "
 "left;'>Convention label</th><th style='padding: 8px; border: 1px solid #ddd; "
 "text-align: left;'>Interpretation note</th></tr>"
@@ -3379,7 +3392,7 @@ msgid "95% CI of Upper Limit"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "95% CI overlaps every other compartment: no clear difference"
+msgid "95% CI overlaps all other available intervals"
 msgstr ""
 
 #: ihcheterogeneity/results/reproducibilitytable.columns.title
@@ -3398,6 +3411,10 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "95%% CI (Median): (%.1f%%, %.1f%%)"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "95%% CI %.1f%% to %.1f%%"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -3642,6 +3659,14 @@ msgid ""
 "outcome types easy to see."
 msgstr ""
 
+#: R/waterfall.b.R
+msgid ""
+"A supplied category identifies %d responder(s) without a known response "
+"onset. They count toward ORR. Time in response per 100 person-time units "
+"cannot be estimated for the cohort. Timing summaries use only responders "
+"with a known onset."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "A systematic difference is present, and averaging more regions removes "
@@ -3872,14 +3897,6 @@ msgstr ""
 msgid "Actual tumor measurements (mm, cm, sum of diameters)"
 msgstr ""
 
-#: waterfall/options/showResponseDuration.description.jamovi
-msgid ""
-"Add a dedicated efficacy table with: - Median time to first response (RECIST "
-"PR or better) - Kaplan-Meier median duration of response (censoring-aware) - "
-"Number of responders and events Requires a time variable (raw measurements "
-"or per-visit percentage changes)."
-msgstr ""
-
 #: waterfall/options/showClinicalSignificance.description.jamovi
 msgid ""
 "Add clinical significance context to results: - The range of response rates "
@@ -4025,29 +4042,11 @@ msgid "Agreement is <strong>almost perfect</strong>."
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid ""
-"Agreement is <strong>fair</strong>; there is some consistency but "
-"substantial disagreement remains."
-msgstr ""
-
-#: R/pathagreement.b.R
 msgid "Agreement is <strong>moderate</strong>."
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid ""
-"Agreement is <strong>slight</strong>; raters are close to making independent "
-"judgments."
-msgstr ""
-
-#: R/pathagreement.b.R
 msgid "Agreement is <strong>substantial</strong>."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"Agreement is <strong>worse than chance</strong>; raters systematically "
-"disagree. Review the rating criteria."
 msgstr ""
 
 #: pathagreement/results/pairwiseTable.columns.title
@@ -4189,6 +4188,10 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement-reader-report.R
+msgid "All observed"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
 msgid "All paired cases"
 msgstr ""
 
@@ -4265,6 +4268,12 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "An intraclass correlation could not be estimated from these data."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"An inverse rank correlation at or near -1 was observed for %s. The Fisher "
+"interval is undefined at this boundary."
 msgstr ""
 
 #: swimmerplot/ui[7].label
@@ -4361,6 +4370,12 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "Any additional clinical factors"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Any reported percentage intervals use the Fieller method and account for "
+"uncertainty in the comparison mean."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -4501,6 +4516,10 @@ msgstr ""
 msgid "Automatically Select Number of Groups"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "available"
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "Available columns:"
 msgstr ""
@@ -4517,6 +4536,7 @@ msgid ""
 "are Fieller intervals, which allow for the uncertainty in the reference mean."
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerPopulation/available.title
 msgid "Available for each reader"
 msgstr ""
@@ -4553,6 +4573,10 @@ msgstr ""
 #: R/pathagreement.b.R
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Ba"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Balanced accuracy"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -4750,6 +4774,7 @@ msgstr ""
 msgid "Bias-corrected and accelerated (BCa)"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerWorkflow/binary.title
 msgid "Binary reader diagnostics"
 msgstr ""
@@ -4885,6 +4910,7 @@ msgstr ""
 msgid "Both observed"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerPopulation/both.title
 msgid "Both populations"
 msgstr ""
@@ -5126,10 +5152,20 @@ msgid ""
 "excluded); Spearman trend correlation respects tied sequence values."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Cases with a defined CV out of all cases in each affected compartment: %s. "
+"Interpret bands based on few cases cautiously."
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "Cases with at least one dissenting rater, worst first (at most 50 shown). "
 "Agreement score is the proportion of raters who chose the modal rating."
+msgstr ""
+
+#: ihcheterogeneity/results/spatialanalysistable.columns.title
+msgid "Cases With Defined CV"
 msgstr ""
 
 #: pathagreement/results/cutoffDisagreementCases.title
@@ -5154,28 +5190,8 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
-"Categories are thresholds applied to one tumor burden value per patient and "
-"visit (CR -100%, PR at least -30%, PD at least +20%)."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid ""
 "Categories for %d patient(s) were taken from the response-category variable, "
 "not derived from the thresholds."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid ""
-"Categories used thresholds adapted from RECIST v1.1 (complete response "
-"-100%, partial response at least -30%, progressive disease at least +20% and "
-"at least 5 mm)."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid ""
-"Categories used thresholds adapted from RECIST v1.1 (complete response "
-"-100%, partial response at least -30%, progressive disease at least +20%; "
-"the 5 mm absolute rule was not applied)."
 msgstr ""
 
 #: pathagreement/results/categoryTable.columns.title
@@ -5211,6 +5227,10 @@ msgstr ""
 
 #: waterfall/ui[0][6].label
 msgid "Category Override (optional)"
+msgstr ""
+
+#: pathagreement/results/raterBiasTable.columns.title
+msgid "Category use vs peers"
 msgstr ""
 
 #: pathagreement/options/categoryAnalysis.title
@@ -5651,6 +5671,10 @@ msgstr ""
 msgid "Clustering settings"
 msgstr ""
 
+#: R/swimmerplot.b.R
+msgid "Coded raw times"
+msgstr ""
+
 #: pathagreement/results/gwetACTable.columns.title
 msgid "Coefficient"
 msgstr ""
@@ -5816,6 +5840,12 @@ msgstr ""
 msgid "Comparator"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Compare category use with peers. Assess accuracy separately against a "
+"suitable reference."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "Compare triangle position to individual studies for consistency"
 msgstr ""
@@ -5883,6 +5913,12 @@ msgid "Compartment Heterogeneity Comparison"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"Compartment tests were omitted because the measurements appear ordinal or "
+"coarsely binned. Compare category distributions or agreement instead."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
 msgid "Compartments with fewer than %d cases are not analyzed: %s."
 msgstr ""
 
@@ -5914,9 +5950,9 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"Complete agreement: cases on which every rater gave the same rating. "
-"Pairwise agreement (used by PABAK and the trend plot) is higher whenever "
-"there are more than 2 raters."
+"Complete agreement requires all raters to agree on a case. Pairwise "
+"agreement counts matching pairs of ratings and can be higher with more than "
+"two raters."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -6094,6 +6130,12 @@ msgstr ""
 msgid "Conger's Kappa (exact)"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Conger's kappa uses unweighted ratings here. For a weighted ordinal "
+"coefficient use Krippendorff's alpha (ordinal) or Gwet's AC2."
+msgstr ""
+
 #: pathagreement/results/outlierTable.columns.title
 msgid "Consensus"
 msgstr ""
@@ -6138,10 +6180,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Consider contacting study authors for additional data"
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid "Consider targeted training. {tendency}"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -6310,10 +6348,9 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
-"CR: best change of -100% (the measured burden disappeared). Threshold-based; "
-"not a RECIST v1.1 complete response. A RECIST complete response with nodal "
-"target lesions keeps their short axes (<10 mm) in the sum, so it appears "
-"here as PR."
+"CR means a 100% decrease in measured burden here. RECIST v1.1 can classify a "
+"complete response with a nonzero sum when residual target lymph nodes have "
+"short axes below 10 mm. Review nodal disease separately."
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -6727,6 +6764,10 @@ msgstr ""
 msgid "Detail"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "determinate"
+msgstr ""
+
 #: pathagreement/options/modalityPopulation/determinate.title
 msgid "Determinate in every reading"
 msgstr ""
@@ -6758,12 +6799,6 @@ msgstr ""
 
 #: pathagreement/ui[10][2]/pathologyContext.label
 msgid "Diagnostic accuracy metrics (requires reference standard)"
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
-"Diagnostic accuracy metrics need a reference/expert standard variable. "
-"Assign one to see per-rater accuracy and the confusion matrix."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -6872,6 +6907,13 @@ msgstr ""
 msgid "Disagreement"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Disagreement counts ratings outside the most frequent choices of the other "
+"readers. Category use is compared only when the other readers have a unique "
+"most frequent rating. Peer agreement does not establish diagnostic accuracy."
+msgstr ""
+
 #: pathagreement/results/raterBiasTable.columns.title
 msgid "Disagreement Level"
 msgstr ""
@@ -6904,6 +6946,10 @@ msgstr ""
 
 #: pathagreement/results/discordantCasesTable.columns.title
 msgid "Discord Score"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Discordance"
 msgstr ""
 
 #: pathagreement/ui[9][3][0].label
@@ -7078,12 +7124,6 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"Each rater's percentages use that rater's non-missing ratings as the "
-"denominator."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid ""
 "Each reader pair uses both-observed calls. Near-cutoff results are "
 "conditional on either member of that pair entering the stated band. Excluded "
 "counts are relative to all non-metadata case rows. Positive/negative "
@@ -7149,6 +7189,10 @@ msgid ""
 "characteristics use Fisher's exact test (10,000 simulations, seeded) when "
 "any expected count is below 5; effect size is Cramér's V, or epsilon-squared "
 "for numeric characteristics."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Early stage"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -7254,8 +7298,21 @@ msgstr ""
 msgid "Enter baseline and comparison modalities. Available: {modalities}"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid ""
+"Enter both baseline and comparison reader column names to see ordinal "
+"transitions."
+msgstr ""
+
 #: R/pathagreement-reader-data.R
 msgid "Enter both selected reader column names."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"Enter one burden value per patient per visit. If you record individual "
+"target lesions, sum their diameters for each patient and visit before "
+"analysis. This module cannot evaluate lesion selection or non-target disease."
 msgstr ""
 
 #: R/pathagreement-reader-data.R
@@ -7378,6 +7435,22 @@ msgstr ""
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerTransitionsTable.columns.title
 msgid "Estimate"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Estimated kappa is below zero. Sampling variation and imbalanced category "
+"frequencies can produce a low kappa even when observed agreement is high."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Estimated kappa is in the fair agreement range."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Estimated kappa is in the slight agreement range. Check how often each rater "
+"used each category."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -7597,10 +7670,6 @@ msgid ""
 "differences between cases, not from which measurement was used."
 msgstr ""
 
-#: R/pathagreement.b.R
-msgid "Excellent consistency with consensus"
-msgstr ""
-
 #: R/ihcheterogeneity.b.R
 #: R/pathagreement.b.R
 msgid "Excellent reliability"
@@ -7638,6 +7707,10 @@ msgstr ""
 msgid ""
 "Excluded from the univariate heterogeneity models (sensitivity: %d; "
 "specificity: %d): studies whose logit or its variance is not finite."
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Excluded level"
 msgstr ""
 
 #: ihcheterogeneity/results/samplesizetable.columns.title
@@ -7927,6 +8000,13 @@ msgstr ""
 msgid "Follow-up Density:"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"For %d of %d comparisons with constant paired differences, the raw mean "
+"difference is descriptive. Its paired test, confidence interval and limits "
+"of agreement are unavailable."
+msgstr ""
+
 #: R/waterfall.b.R
 msgid ""
 "For %d patient(s) a change below -100%%, which is not possible, was capped "
@@ -7948,6 +8028,13 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "For date/time data, ensure correct format is selected"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"For Krippendorff's alpha, 0.667 and 0.80 are conventional guides for "
+"tentative and reliable conclusions. Neither is a clinical acceptance "
+"threshold."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -8927,6 +9014,7 @@ msgstr ""
 #: pathagreement/results/krippTable.columns.title
 #: pathagreement/results/gwetACTable.columns.title
 #: pathagreement/results/pabakTable.columns.title
+#: pathagreement/results/raterBiasTable.columns.title
 #: swimmerplot/results/groupComparisonTest.columns.title
 msgid "Interpretation"
 msgstr ""
@@ -9108,6 +9196,10 @@ msgstr ""
 #: pathagreement/results/readerOriginalAgreement.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Kappa"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "kappa"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -9346,6 +9438,10 @@ msgstr ""
 msgid "Line graph showing individual patient response trajectories over time"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "Linear"
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "Linear (equal-spacing) weighted kappa: a disagreement of d categories on the "
@@ -9385,6 +9481,7 @@ msgstr ""
 msgid "Long-format rating"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerFormat/long.title
 msgid "Long: case, reader and modality"
 msgstr ""
@@ -9908,8 +10005,8 @@ msgstr ""
 msgid ""
 "Metadata Rows Method Guide:\n"
 "\n"
-"If you checked \"Metadata rows in the dataset\" above, your dataset should "
-"include special rows:\n"
+"Select the case ID column before enabling metadata rows. Use the following "
+"format so these rows can be excluded from case counts.\n"
 "\n"
 "1. Add rows at the bottom of your data\n"
 "2. Set case_id to: META_experience, META_specialty,\n"
@@ -9928,6 +10025,7 @@ msgstr ""
 msgid "Metadata rows removed"
 msgstr ""
 
+#: R/pathagreement-reader-data.R
 #: R/pathagreement.b.R
 msgid ""
 "Metadata rows require a case ID variable. Select the variable containing "
@@ -10212,16 +10310,16 @@ msgstr ""
 msgid "Minimum response value for labels to be displayed."
 msgstr ""
 
-#: R/pathagreement.b.R
-msgid "Minor calibration may be needed. {tendency}"
-msgstr ""
-
 #: R/ihcheterogeneity.b.R
 msgid "Minor contributor"
 msgstr ""
 
 #: pathagreement/results/readerDataSummary.columns.title
 msgid "Missing"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "missing"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -10252,6 +10350,7 @@ msgstr ""
 msgid "Missing/unmapped pair"
 msgstr ""
 
+#: R/diagnosticmeta.b.R
 #: R/pathagreement.b.R
 msgid "Mixed"
 msgstr ""
@@ -10536,6 +10635,10 @@ msgstr ""
 msgid "Negative"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "negative"
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "Negative counts: %d study/studies."
 msgstr ""
@@ -10550,6 +10653,10 @@ msgstr ""
 
 #: pathagreement/results/readerAccuracyTable.columns.title
 msgid "Negative match"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Negative specific agreement"
 msgstr ""
 
 #: R/pathagreement-reader-transitions.R
@@ -10586,6 +10693,11 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Next step"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
+msgid "No"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -11075,6 +11187,10 @@ msgstr ""
 msgid "Non-zero values at time = 0"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "nondiagnostic"
+msgstr ""
+
 #: R/pathagreement-reader-data.R
 msgid "Nondiagnostic and positive/negative reader labels must differ."
 msgstr ""
@@ -11138,6 +11254,10 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Not adequate for substitution:"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Not applicable to long input"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -11248,6 +11368,10 @@ msgid ""
 "responders)"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Not estimable (no jointly complete cases)"
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "Not estimable with fewer than 2 responders"
 msgstr ""
@@ -11270,6 +11394,10 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Not estimable: regression standard error is zero or undefined"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid "Not estimable: the fitted line has no residual variation"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -11316,7 +11444,7 @@ msgid "not reached (%d of %d responders progressed)"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "not reached (95%% CI lower limit %.1f %s; %d of %d responders progressed)"
+msgid "not reached (95%% CI lower limit %s %s, %d of %d responders progressed)"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -11437,6 +11565,7 @@ msgstr ""
 msgid "Numerator"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerWorkflow/numeric_cutoff.title
 msgid "Numeric clinical cutoff"
 msgstr ""
@@ -11484,6 +11613,10 @@ msgstr ""
 msgid ""
 "Objective Response Rate, all %d patients (not evaluable counted as "
 "non-responders)"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Observed agreement"
 msgstr ""
 
 #: pathagreement/results/readerTransitionMatrix.title
@@ -11598,6 +11731,10 @@ msgid ""
 "One 2[[TIMES]]2 table per independent study: rows that share participants "
 "(several readers, cut-offs or algorithms on one cohort) are not separate "
 "studies"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid "One measurement per visit"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -11747,6 +11884,7 @@ msgstr ""
 msgid "Ordinal boundary category"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerWorkflow/ordinal_cutoff.title
 msgid "Ordinal clinical cutoff"
 msgstr ""
@@ -11841,11 +11979,10 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"ORR and DCR are computed over all %d patients, as RECIST 1.1 section 4.9.1 "
-"requires: %d recorded as NE (not evaluable) and %d with no recorded response "
-"count as non-responders rather than being dropped. Over the %d CR/PR/SD/PD "
-"patients alone the rates would be ORR %.1f%% and DCR %.1f%%; those are "
-"per-protocol figures and are not what the tables report."
+"ORR and DCR are computed over all %d patients analyzed. The %d recorded as "
+"NE (not evaluable) and %d with no recorded response count as non-responders. "
+"In the response-evaluable subset of %d patients (CR/PR/SD/PD), ORR would be "
+"%.1f%% and DCR %.1f%%."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -11905,10 +12042,6 @@ msgstr ""
 
 #: ihcheterogeneity/ui[5].label
 msgid "Output Options"
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid "Over-diagnoses '{category}'"
 msgstr ""
 
 #: ihcheterogeneity/options/wholesection.title
@@ -12290,6 +12423,10 @@ msgid "Patient outcome tracking in longitudinal studies"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+msgid "Patient population"
+msgstr ""
+
+#: R/diagnosticmeta.b.R
 msgid "Patient spectrum should be clinically relevant"
 msgstr ""
 
@@ -12426,16 +12563,6 @@ msgstr ""
 msgid "Percent change looks multiplied by 100"
 msgstr ""
 
-#: R/waterfall.b.R
-msgid ""
-"Percent changes calculated assuming time=0 is baseline for each patient. "
-"Duplicate time=0 rows are rejected during validation. Verify: (1) No "
-"measurements before time=0; (2) time=0 is the pre-treatment baseline (not "
-"post-treatment). A patient with no time=0 row stops the analysis; a patient "
-"whose time=0 value is missing, zero or non-numeric is excluded and listed in "
-"a notice."
-msgstr ""
-
 #: pathagreement/results/consensusSummary.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
 #: pathagreement/results/styleGroupProfiles.columns.title
@@ -12489,10 +12616,9 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
-"Percentages and the response rates below are computed over evaluable "
-"patients only (CR/PR/SD/PD), except the all-patients ORR row, which counts "
-"patients with an unknown category as non-responders. See the Important "
-"Information panel for who was excluded and why."
+"Percentages and primary rates use evaluable patients (CR/PR/SD/PD). The "
+"all-patient ORR and DCR rows count excluded and non-evaluable patients as "
+"having neither response nor disease control. See the notices for exclusions."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -12501,6 +12627,12 @@ msgid ""
 "who have one or the {N} patients in the analysis - a patient with several "
 "markers counts several times. Median Time is measured from each patient's "
 "own start, in {unit}."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Percentages use each rater's observed ratings as the denominator. They are "
+"undefined for a rater with no observed ratings."
 msgstr ""
 
 #: pathagreement/options/bootstrapCIType/percentile.title
@@ -12779,6 +12911,10 @@ msgstr ""
 msgid "Positive"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "positive"
+msgstr ""
+
 #: pathagreement/options/positiveRule.title
 msgid "Positive call when score is"
 msgstr ""
@@ -12793,6 +12929,10 @@ msgstr ""
 
 #: pathagreement/results/readerAccuracyTable.columns.title
 msgid "Positive match"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Positive specific agreement"
 msgstr ""
 
 #: R/pathagreement-reader-transitions.R
@@ -12932,7 +13072,8 @@ msgstr ""
 #: R/waterfall.b.R
 msgid ""
 "Progression also requires the RECIST v1.1 absolute increase of at least 5 mm "
-"over the nadir."
+"from a positive nadir. After a zero measurement, this analysis counts any "
+"regrowth as progression."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -13125,6 +13266,10 @@ msgstr ""
 msgid "Q Statistic"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "Quadratic"
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "Quadratic (Fleiss-Cohen) weighted kappa: a disagreement of d categories on "
@@ -13239,6 +13384,10 @@ msgstr ""
 msgid ""
 "Rater {rater} has categories that were never used: {unused}. Confirm that "
 "the declared category scale is correct before interpreting weighted analyses."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Rater {rater} has no observed ratings."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -13371,16 +13520,6 @@ msgstr ""
 
 #: waterfall/options/inputType/raw.title
 msgid "Raw measurements"
-msgstr ""
-
-#: R/waterfall.b.R
-msgid ""
-"Raw measurements assume one target lesion per patient timepoint. If your "
-"data contains multiple lesions, percent changes will be INCORRECT. RECIST "
-"v1.1 requires summing diameters of up to 5 target lesions (max 2 per organ). "
-"Pre-process your data to sum target lesions before using this analysis, or "
-"switch to 'Percentage changes' input with pre-calculated RECIST-compliant "
-"values."
 msgstr ""
 
 #: R/waterfall.b.R
@@ -13546,7 +13685,6 @@ msgid "RECIST thresholds"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-#: pathagreement/results/raterBiasTable.columns.title
 msgid "Recommendation"
 msgstr ""
 
@@ -13659,6 +13797,10 @@ msgstr ""
 
 #: pathagreement/results/readerAccuracyTable.columns.title
 msgid "Reference negative, reader positive"
+msgstr ""
+
+#: R/pathagreement-reader-status.R
+msgid "Reference not assessed"
 msgstr ""
 
 #: R/pathagreement-reader-data.R
@@ -14161,6 +14303,10 @@ msgstr ""
 msgid "Response Metrics"
 msgstr ""
 
+#: R/waterfall.b.R
+msgid "Response onset unavailable"
+msgstr ""
+
 #: R/swimmerplot.b.R
 msgid "Response Pattern Analysis:"
 msgstr ""
@@ -14400,7 +14546,7 @@ msgid "Safety event monitoring and adverse event reporting"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
-msgid "Same CV band as every other compartment"
+msgid "Same CV band as all other compartments with a computable CV"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -14598,6 +14744,10 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement.b.R
+msgid "Select a reference or comparator for per-rater comparisons."
+msgstr ""
+
+#: R/pathagreement.b.R
 msgid "Select at least 2 raters."
 msgstr ""
 
@@ -14632,6 +14782,7 @@ msgid "Select distinct columns for case ID, reader ID, modality and rating."
 msgstr ""
 
 #: R/pathagreement-reader-data.R
+#: R/pathagreement.b.R
 msgid "Select distinct reader columns."
 msgstr ""
 
@@ -14684,6 +14835,7 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+#: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
@@ -14779,6 +14931,11 @@ msgstr ""
 msgid "Share of raters differing from the modal rating, {cases} cases"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "shared"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerPopulation/shared.title
 msgid "Shared across all readers"
 msgstr ""
@@ -14836,6 +14993,14 @@ msgstr ""
 
 #: waterfall/options/showMedian.description.jamovi
 msgid "Show the median best response as a horizontal line on the waterfall plot."
+msgstr ""
+
+#: waterfall/options/showResponseDuration.description.jamovi
+msgid ""
+"Show the median time to first response and Kaplan-Meier median duration "
+"among responders with known response onset, with counts of responders and "
+"events. Review the notes for responders without timing. Requires a time "
+"variable (raw measurements or per-visit percentage changes)."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -14902,10 +15067,6 @@ msgid ""
 "Single regions of a case differ by about %s%% (root-mean-square within-case "
 "CV). Averaging equally precise regions can reduce independent random "
 "regional errors. Shared errors and systematic offsets can persist."
-msgstr ""
-
-#: R/waterfall.b.R
-msgid "Single-lesion assumption"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -14988,6 +15149,13 @@ msgstr ""
 msgid ""
 "Some annotation variables have more than one value for a patient across "
 "rows: %s. The track shows the first recorded value."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"Some ratings fall outside the two reference categories. Each one-vs-rest "
+"comparison counts these ratings in the rest group. Check label matching and "
+"use the binary reader workflow to declare nondiagnostic calls."
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -15156,6 +15324,7 @@ msgid "Specific events occurring during treatment"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
+#: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
@@ -15627,10 +15796,6 @@ msgstr ""
 msgid "Substantial between-study heterogeneity"
 msgstr ""
 
-#: R/pathagreement.b.R
-msgid "Substantial recalibration may be needed. {tendency}"
-msgstr ""
-
 #: R/swimmerplot.b.R
 msgid "Suggestions:"
 msgstr ""
@@ -15826,24 +15991,12 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"Systematic differences were described with paired mean differences (95% CI) "
-"and Bland-Altman 95% limits of agreement; the percentage-margin rules were "
-"not applied, because the measurements looked like an ordinal score or "
-"coarsely binned values."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "Systematic differences were not assessed because the reference had the same "
 "value in every case."
 msgstr ""
 
 #: ihcheterogeneity/options/sampling_strategy/systematic.title
 msgid "Systematic sampling"
-msgstr ""
-
-#: pathagreement/results/raterBiasTable.columns.title
-msgid "Systematic Tendency"
 msgstr ""
 
 #: pathagreement/options/targetDefinition.title
@@ -15952,6 +16105,20 @@ msgid ""
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+msgid ""
+"The 95%% limits of agreement extending furthest from zero are %s to %s "
+"(region '%s'): an individual case can differ from the reference by about "
+"this much."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"The 95%% limits of agreement extending furthest from zero are %s to %s "
+"(region '%s'): in an individual case this region can differ from region '%s' "
+"by about this much."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
 msgid "The adjustment also counts the comparisons that could not be made."
 msgstr ""
 
@@ -16039,6 +16206,20 @@ msgstr ""
 msgid ""
 "The bootstrap interval for Krippendorff's alpha was withheld because only "
 "{valid} of {total} resamples yielded a finite alpha."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"The burden rules used disappearance for CR and a decrease of at least 30% "
+"short of disappearance for PR. PD required an increase of at least 20% and 5 "
+"mm from a positive nadir or regrowth from zero."
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"The burden rules used disappearance for CR, a decrease of at least 30% short "
+"of disappearance for PR and an increase of at least 20% or regrowth from "
+"zero for PD. The 5 mm absolute rule was not applied."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -16485,23 +16666,6 @@ msgid ""
 "categories."
 msgstr ""
 
-#: R/waterfall.b.R
-msgid ""
-"The headline duration of response is the censoring-aware Kaplan-Meier "
-"median; the crude median in the Time-to-Response table ignores censoring and "
-"understates DoR. Progression is detected as a >=20% increase over the NADIR "
-"(the smallest burden recorded so far), or any reappearance after a complete "
-"response, following RECIST v1.1. Two limitations remain. (1) The >=5 mm "
-"absolute increase that RECIST v1.1 also requires is applied only to raw "
-"measurements with a stated unit; without it small sums are called "
-"progression more often than RECIST would, which shortens DoR, while unseen "
-"new-lesion or non-target progression pushes the other way. (2) No log-rank "
-"test or Cox regression for covariates is provided. For formal "
-"progression-free survival (PFS) or duration of response analysis, use "
-"dedicated survival analysis functions. Current calculations are exploratory "
-"only."
-msgstr ""
-
 #: R/diagnosticmeta.b.R
 msgid ""
 "The heterogeneity analysis could not be completed (%s). Other results are "
@@ -16612,6 +16776,15 @@ msgid ""
 "incomplete set were excluded."
 msgstr ""
 
+#: R/waterfall.b.R
+msgid ""
+"The Kaplan-Meier median duration of response accounts for censoring. The "
+"crude median treats censored durations as complete and can underestimate "
+"duration. The analysis has no death input. Check the last adequate "
+"assessment and progression rules before comparing these estimates with a "
+"trial endpoint."
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "The list is capped across pairs; all discordant cases contribute to the "
@@ -16647,6 +16820,10 @@ msgstr ""
 msgid ""
 "The mada package is not available, so the proportional-hazards SROC model "
 "could not be fitted."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "The mean of all regions could not be compared with the reference."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -16734,13 +16911,6 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid ""
 "The measurements look like an ordinal score or coarsely binned values, so "
-"per-case CV tests should be interpreted with caution; compare category "
-"distributions or agreement instead."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"The measurements look like an ordinal score or coarsely binned values, so "
 "the continuous percentage-margin rules (90% equivalence CI and Bonferroni "
 "materiality CI) were not applied. Assess agreement with weighted kappa or "
 "category agreement."
@@ -16775,6 +16945,12 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "The milestone values are numbers (%s), but Time Input Type is Date/time."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"The most frequent category accounts for {share}% of ratings in this "
+"comparison."
 msgstr ""
 
 #: R/pathagreement-reader-data.R
@@ -17068,13 +17244,13 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "the selected distance"
+msgid ""
+"The score is the largest proportion of disagreeing cross-group rater pairs "
+"across any two style groups. Cases at or above the threshold are listed."
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid ""
-"The selected overall agreement method requires jointly complete rows, so it "
-"could not be calculated."
+msgid "the selected distance"
 msgstr ""
 
 #: R/pathagreement-reader-data.R
@@ -17220,6 +17396,20 @@ msgid ""
 "analysis, not a published criterion."
 msgstr ""
 
+#: R/swimmerplot.b.R
+msgid ""
+"The time variable '%s' has labels that differ from its stored numeric "
+"values. The analysis uses the stored values. Check their units or supply a "
+"numeric column with the intended times."
+msgstr ""
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"The total of TP, FP, FN and TN exceeds the supported limit of %d "
+"participants per study in analysis row(s) %s. Check the counts and column "
+"assignments."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "The total variance split into between-case, between-method and residual "
@@ -17258,18 +17448,6 @@ msgstr ""
 msgid ""
 "The weakest region, '%s', correlated %s with the reference, shown to be "
 "below your %s threshold; the average was %s."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"The widest 95%% limits of agreement are %s to %s (region '%s'): an "
-"individual case can differ from the reference by about this much."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
-"The widest 95%% limits of agreement are %s to %s (region '%s'): in an "
-"individual case this region can differ from region '%s' by about this much."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -17407,6 +17585,10 @@ msgid ""
 "validation and biomarker diagnostic accuracy synthesis."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "This pair agreed exactly on {share}% of its cases."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "This relaxed band (correlation threshold minus 0.2, CV threshold times 1.5) "
@@ -17465,6 +17647,13 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "Thresholds adapted from RECIST v1.1 (not a lesion-level assessment):"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"Thresholds for one burden value per patient and visit are disappearance for "
+"CR, at least a 30% decrease from baseline for PR short of CR, and at least a "
+"20% increase for PD."
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -18029,10 +18218,6 @@ msgstr ""
 msgid "Undefined bootstrap draws; CI unavailable"
 msgstr ""
 
-#: R/pathagreement.b.R
-msgid "Under-diagnoses '{category}'"
-msgstr ""
-
 #: R/diagnosticmeta.b.R
 msgid "Understanding Bivariate and Proportional-Hazards SROC Models"
 msgstr ""
@@ -18080,6 +18265,10 @@ msgstr ""
 msgid "Unknown ordinal boundary. Available: {levels}"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
+msgid "unmapped"
+msgstr ""
+
 #: R/pathagreement-reader-long.R
 msgid ""
 "Unmapped long-input ratings. Map positive/negative labels or explicitly "
@@ -18100,6 +18289,7 @@ msgstr ""
 msgid "Unusually Large Growth Values Detected:"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/wght/unweighted.title
 msgid "Unweighted"
 msgstr ""
@@ -18132,6 +18322,14 @@ msgstr ""
 
 #: R/swimmerplot-html.R
 msgid "Use Date/time for:"
+msgstr ""
+
+#: R/waterfall.b.R
+msgid ""
+"Use exactly one pretreatment baseline row at time 0 per patient. A missing "
+"or zero baseline value prevents calculation of percentage change. A supplied "
+"response category can still contribute to response rates without a "
+"measurable change."
 msgstr ""
 
 #: pathagreement/options/tie_breaking/global_mode.title
@@ -18185,6 +18383,14 @@ msgid ""
 "plot; to count confirmed responses, supply confirmed categories through the "
 "category override). If your data list each lesion separately, sum the target "
 "lesions per patient and visit first."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Uses '{category}' less often than peers"
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid "Uses '{category}' more often than peers"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -18513,6 +18719,34 @@ msgid ""
 "regional measurements represent the biomarker expression of a case."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"We evaluated %d of %d planned comparisons with the reference and skipped %d "
+"because fewer than %d cases had the required measurements."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"We evaluated %d of %d planned region pairs and skipped %d because fewer than "
+"%d cases had both measurements."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "We expressed each difference as a percentage of the mean of the two regions."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "We expressed each difference as a percentage of the reference mean."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"We used Fieller intervals for percentage differences. A 90%% interval "
+"entirely within the %s%% margin supported equivalence. An interval entirely "
+"beyond the margin supported a material difference after Bonferroni "
+"adjustment for all planned comparisons, including those skipped."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "Weak evidence against disease"
 msgstr ""
@@ -18616,6 +18850,21 @@ msgstr ""
 msgid "What This Plot Shows"
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"When paired differences varied across cases, we used paired t-tests, 95% "
+"confidence intervals for mean differences and Bland-Altman 95% limits of "
+"agreement."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"When paired differences varied, we reported 95% confidence intervals for "
+"their means and Bland-Altman 95% limits of agreement. Because the "
+"measurements appeared ordinal or coarsely binned, the percentage-margin "
+"rules were not applied."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid "When reporting your meta-analysis results, include:"
 msgstr ""
@@ -18697,6 +18946,7 @@ msgstr ""
 msgid "Wide scatter of points = substantial between-study heterogeneity"
 msgstr ""
 
+#: R/pathagreement-reader-report.R
 #: pathagreement/options/readerFormat/wide.title
 msgid "Wide: one column per reader"
 msgstr ""
@@ -18794,6 +19044,13 @@ msgid ""
 "type gives trajectories computed against the time = 0 baseline."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"With two matching categories, macro PPA and macro NPA both average agreement "
+"across the two comparator categories. For separate positive and negative "
+"agreement, select the binary reader workflow and specify both labels."
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid "Within-case CV (%)"
 msgstr ""
@@ -18883,6 +19140,11 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "Years from Baseline"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
+msgid "Yes"
 msgstr ""
 
 #: swimmerplot/options/censorCoding/yes_censored.title

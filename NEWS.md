@@ -1,11 +1,92 @@
 # OncoPath 1.2.0 (2026-12-23)
 
-## Pre-submission review, 2026-12-23 (re-run affected saved analyses)
+## Recalculating results after the release review
 
-An independent review checked every displayed statistic of the five analyses against other
-software (mada, metafor, irr, irrCAC, vcd, psych, lme4, survival, binom.test) on the bundled and
-hand-built data, under many option and data-coding combinations. No displayed number was wrong.
-The fixes below correct labels, explanations and verdicts that could mislead.
+Recalculate saved analyses before reporting estimates. This revision keeps the existing
+defaults and clinical cutoffs.
+
+- **Reader agreement.** Numeric identifiers retain their precision when matching
+  modalities and resampling clusters. Cutoff tables distinguish scores that display
+  alike but fall on opposite sides of the boundary. The clinical summary describes
+  the observed agreement and uncertainty around a negative kappa. The style-group
+  threshold uses disagreement between cross-group reader pairs. Missing transition
+  labels now prompt for a selection. Generated R syntax quotes variable names.
+- **Diagnostic meta-analysis.** The Deeks table and funnel withhold the test when
+  residual variation vanishes. Moderator names follow the fitted contrasts.
+  Near-integer counts agree with displayed totals, neutral likelihood ratios have
+  consistent interpretations, and study labels stay separate from pooled estimates.
+- **IHC heterogeneity.** Spatial summaries distinguish all cases from those with a
+  defined CV. Exact inverse ranks and constant differences no longer imply that an
+  unavailable interval was estimated. Adjusted confidence levels retain precision
+  near 100%. The limits furthest from zero are identified by that criterion.
+- **Treatment response.** In columns interpreted per visit, baseline or untimed
+  categories no longer supply the best response when timed post-baseline categories
+  are absent. A genuine patient-level override remains available.
+- **Swimmer plots.** Raw times in coded factors use the stored numeric values.
+  A warning identifies labels that differ from those values. Swimmer and waterfall
+  inputs now handle explicit missing factor levels.
+- Updated Turkish output, refreshed guided workbooks and added regression tests for
+  all five analyses.
+
+## Additional release checks, 2026-12-26
+
+Re-run saved analyses after updating, especially multi-reader panels, analyses with
+missing or excluded observations, and comparisons of ordinal IHC scores. Earlier
+saved workbooks can retain results computed by the previous version.
+
+- **Reader agreement** waits for a case ID when metadata rows are enabled.
+  A reader's use of categories is described relative to peers without diagnosing
+  error or recommending training. Pairwise results retain separate rows even
+  when reader names contain “vs”. The overview names the method actually used.
+  Summaries count contributing ratings, and inactive references are distinguished
+  from missing observations.
+- **Treatment response** keeps supplied responders in the response count when
+  onset is unknown and withholds the cohort time-in-response rate in that case.
+  Small positive times and confidence limits remain visible. Both all-patient
+  ORR and DCR rows now explain exclusions. **Swimmer Plot** labels the subset
+  with evaluable response and translates the ORR and DCR confidence intervals.
+- **Diagnostic meta-analysis** omits missing factor levels from moderator
+  models and explains why reciprocal corrections can move estimates in either
+  direction. **IHC heterogeneity** reports skipped comparisons in the methods
+  text. Both analyses show instructions when opened without assignments in R.
+- **Teaching examples** now demonstrate peer comparisons, regional reporting
+  and denominator checks. Archive validation checks the embedded ggswim commit
+  against the source pin.
+
+- **Pathology Interrater Reliability** now uses pairable ratings for Krippendorff’s
+  alpha on complete panels of three or more readers. For the 12-reader example,
+  nominal alpha changes from 0.54942 to 0.54985. A constant panel has undefined
+  alpha. Agreement calculations preserve case, whitespace and category order.
+  Duplicate reader selections are rejected. An explicit missing factor level in R
+  counts as missing, while the text label `"NA"` remains a category.
+- **Consensus and reference comparisons** leave a tied overall mode unresolved.
+  The interpretation distinguishes a comparator from a disease reference and
+  accounts for additional reader categories. The overview updates when weights
+  change. Switching back from long-format ratings restores categorical selection.
+- **Diagnostic Test Meta-Analysis** clears previous estimates, notes, summaries
+  and plots before validating an edit. Warnings about sparse moderator groups now
+  follow the fitted model’s contrasts, including a user-specified reference.
+- **IHC Heterogeneity** omits tests comparing compartment means and coefficients
+  of variation when scores appear ordinal or coarsely grouped. Descriptions of
+  overlap and variability refer only to groups with estimable values.
+- **Treatment Response** excludes patients with invalid negative measurements
+  when deciding how to apply supplied categories to other patients. The output
+  explains the baseline, shrinkage, progression and censoring rules. A single
+  burden value cannot establish a lesion-level RECIST response. The plot uses
+  explicit bar positions for the optional response labels. Previously these
+  could disappear from jamovi plots even when the option was selected.
+- **Swimmer Plot** preserves short durations in tables, labels and reports.
+  A day displayed in years now reads 0.00274 instead of zero.
+- **Data Library** includes seven revised workbooks with 13 saved analyses.
+  Each starts with an exercise and a result to check. The raw waterfall workbook
+  and the R dataset have different measurements and yield 12/15 and 11/15
+  responders respectively. Use one dataset throughout a comparison.
+
+## Pre-submission review, 2026-12-23
+
+The earlier review compared selected examples with mada, metafor, irr, irrCAC,
+vcd, psych, lme4, survival and binom.test. The additional checks above cover cases
+where agreement between two implementations can conceal a shared error.
 
 - **Pathology Interrater Reliability (`pathagreement`).**
   - Ordered rater columns whose categories differ only because a rater never used one (for example

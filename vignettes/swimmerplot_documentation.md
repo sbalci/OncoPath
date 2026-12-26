@@ -1,6 +1,25 @@
 # Swimmer Plot Analysis Documentation
 
-This document gives an overview of the Swimmer Plot analysis: its features, the user interface elements and the R functions behind them.
+Open **Data Library → OncoPath → Swimmer Plot Analysis**. Use the first analysis for
+milestones and the second for event markers, status arrows and a manuscript example.
+The synthetic timelines cover 20 patients. Times are in months from observation start.
+
+For **Raw values**, use one time unit for starts, ends, milestones and events.
+If an R factor carries numeric `values` metadata, the stored values determine the
+times. Check the warning when labels differ. For example, codes 1 through 6
+labelled 11 through 16 represent times 1 through 6. Convert the column to the
+intended numeric times before analysis if the labels represent the true times.
+
+| Check | Setting | Expected result |
+| --- | --- | --- |
+| Observed duration | Leave `censorVar` empty | Median 19.5 months, 391 person-months |
+| Potential follow-up | Set `censorVar` to `FollowUpStatus` and `censorCoding` to `yes_event` | Reverse Kaplan–Meier median 23 months (95% CI 20 to upper limit not reached) |
+| Ambiguous direction | Return `censorCoding` to `auto` while keeping the Yes/No column | Prompt to choose the coding, no arrows, observed median 19.5 months |
+| Event markers | Assign `EventType` and `EventTime` with `showEventMarkers` on | 20 treatment starts, independent of the six terminal events |
+
+Use a time unit suited to the duration. With numeric values, the unit labels the data.
+With date input, it determines the conversion. For example, observation from January 1 to
+January 2, 2025 spans one day, or about 0.00274 years.
 
 ## Feature Summary
 
@@ -54,7 +73,7 @@ The table maps each feature from the user interface to the underlying R function
 | Person-time analysis | `personTimeAnalysis` | Person-time analysis | `personTimeTable`, `advancedMetrics`, `interpretation`, `copyReadyReport` | `.updatePersonTimeTable`, `.updateAdvancedMetrics` |
 | Response analysis | `responseAnalysis` | Response analysis | `summary`, `personTimeTable`, `advancedMetrics`, `groupComparisonTest`, `interpretation`, `summaryData`, `copyReadyReport` | `.calculateSummaryStats`, `.updateAdvancedMetrics`, `.updateGroupComparisonTests` |
 | Clinical glossary | `showGlossary` | Clinical glossary | `clinicalGlossary` | `.generateClinicalGlossary` |
-| Copy-ready text | `showCopyReady` | Copy-ready manuscript text | `copyReadyReport` | `.generateCopyReadyReport` |
+| Copy-ready manuscript text | `showCopyReady` | Copy-ready manuscript text | `copyReadyReport` | `.generateCopyReadyReport` |
 | About | `showAbout` | About this analysis | `aboutAnalysis` | `.generateAboutAnalysis` |
 | **Export** | | | | |
 | Timeline data | `exportTimeline` | Timeline data | `timelineData`, `exportInfo` | `.updateExportData` |
@@ -64,5 +83,5 @@ The table maps each feature from the user interface to the underlying R function
 
 - ORR and DCR are computed over every patient in the analysis; patients recorded as NE or with no response count as non-responders. They are withheld when any response value is not CR, PR, SD, PD or NE.
 - When a patient has different responses on different rows, the category used is the best response recorded up to and including the first PD, unconfirmed; a value repeated on each of a patient's rows is used as it is.
-- Rows with a missing or unreadable patient ID, start or end time are excluded, and a notice says how many and which responses and censoring values they carried.
+- Rows with a missing or unreadable patient ID, start or end time are excluded, and the notices explain the exclusions.
 - A grouping variable whose value differs between a patient's rows skips the group comparison only, with a notice.

@@ -29,6 +29,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../GUI_EXAMPLES.html">Workbooks</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -64,7 +65,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-20</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/diagnosticmeta-comprehensive.Rmd" class="external-link"><code>vignettes/diagnosticmeta-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>diagnosticmeta-comprehensive.Rmd</code></div>
@@ -75,10 +76,9 @@ Team</h4>
 <div class="section level2">
 <h2 id="introduction">Introduction<a class="anchor" aria-label="anchor" href="#introduction"></a>
 </h2>
-<p>Diagnostic test meta-analysis is essential for synthesizing evidence
-from multiple studies evaluating the accuracy of diagnostic tests in
-pathology research. This module performs comprehensive meta-analysis of
-diagnostic test accuracy studies, specifically designed for:</p>
+<p>Use this analysis to summarize sensitivity and specificity from
+independent studies of the same diagnostic question. It supports the
+following applications.</p>
 <ul>
 <li>
 <strong>Immunohistochemistry (IHC) marker validation</strong> across
@@ -189,13 +189,16 @@ patient-level or causal comparison of tests.</p>
 study proportions. Sparse counts and continuity corrections can
 materially affect its estimates and coverage; compare with a binomial
 bivariate model when errors are rare. A confidence interval describes
-the pooled mean, while a prediction interval includes estimated
-between-study spread and assumes a similar future study. Neither
-validates a new laboratory. PPV and NPV are plug-in calculations at the
-specified prevalence, with no propagated uncertainty or local
-calibration. A sensitivity or specificity p-value tests 50% for that
-margin; it does not test overall chance discrimination or a clinically
-acceptable threshold.</p>
+uncertainty in the summary operating point, obtained by
+back-transforming the estimated mean logits. A marginal prediction
+interval also includes estimated between-study spread for a comparable
+future study. It describes underlying accuracy and excludes the extra
+sampling error in a future observed proportion. Neither validates a new
+laboratory. PPV and NPV are plug-in calculations at the specified
+prevalence, with no propagated uncertainty or local calibration. A
+sensitivity or specificity p-value tests 50% for that margin; it does
+not test overall chance discrimination or a clinically acceptable
+threshold.</p>
 <p>See the <a href="https://training.cochrane.org/sites/training.cochrane.org/files/public/uploads/resources/downloadable_resources/English/DTA_Handbook_v1/DTA%20Handbook%20Chapter%2011%20201312.pdf" class="external-link">Cochrane
 DTA Handbook, chapter 11</a> for interpretation of pooled accuracy and
 predictive values.</p>
@@ -463,8 +466,9 @@ study</li>
 <div class="section level3">
 <h3 id="bivariate-random-effects-model">Bivariate Random-Effects Model<a class="anchor" aria-label="anchor" href="#bivariate-random-effects-model"></a>
 </h3>
-<p>The <strong>bivariate random-effects model</strong> (Reitsma et al.)
-is the recommended model for pooling sensitivity and specificity:</p>
+<p>The default <strong>bivariate random-effects model</strong> (Reitsma
+et al.) estimates a summary operating point for the included
+studies.</p>
 <ul>
 <li>Jointly analyzes sensitivity and specificity</li>
 <li>Accounts for the between-study correlation between them</li>
@@ -473,15 +477,12 @@ thresholds, read the curve and the prediction region rather than the
 single pooled point</li>
 <li>Provides pooled estimates with confidence intervals</li>
 </ul>
-</div>
-<div class="section level3">
-<h3 id="key-features">Key Features:<a class="anchor" aria-label="anchor" href="#key-features"></a>
-</h3>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Conceptual framework (not executable)</span></span>
-<span><span class="co"># logit(sensitivity_i) ~ N(μ_sens, τ²_sens)</span></span>
-<span><span class="co"># logit(specificity_i) ~ N(μ_spec, τ²_spec)</span></span>
-<span><span class="co"># Correlation between sensitivity and specificity accounted for</span></span></code></pre></div>
+<p>The implementation fits logit sensitivity and logit false-positive
+rate jointly. Specificity is one minus the false-positive rate, so the
+endpoints reverse when converting its interval. A joint prediction
+region on the ROC plot and two separate prediction intervals answer
+different questions. The region describes plausible pairs. Each interval
+describes a single margin.</p>
 </div>
 <div class="section level3">
 <h3 id="holling-proportional-hazards-summary-roc">Holling Proportional-Hazards Summary ROC<a class="anchor" aria-label="anchor" href="#holling-proportional-hazards-summary-roc"></a>
@@ -512,10 +513,17 @@ fitness for any clinical role.</p>
 <div class="section level3">
 <h3 id="meta-regression">Meta-Regression<a class="anchor" aria-label="anchor" href="#meta-regression"></a>
 </h3>
-<p>Investigates heterogeneity sources:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># logit(sensitivity_i) = β₀ + β₁ × covariate_i + ε_i</span></span>
-<span><span class="co"># Common covariates: population, methodology, geography</span></span></code></pre></div>
+<p>OncoPath fits two separate models for the moderator, one for logit
+sensitivity and one for logit specificity. Selecting a moderator leaves
+the bivariate summary unchanged. A study missing its moderator can
+contribute to pooling while being excluded from these models. Check the
+counts and factor coding in the table notes before interpreting a
+contrast. For example, if five of 20 studies lack imaging modality, the
+regression can use 15 studies while pooling uses 20. Blank labels and
+true missing values, including an explicit missing factor level made by
+<code><a href="https://rdrr.io/r/base/factor.html" class="external-link">addNA()</a></code>, are excluded. A named level such as
+<code>"Unknown"</code> enters the model as its own group. Use it only if
+that comparison was intended.</p>
 </div>
 </div>
 <div class="section level2">
@@ -524,15 +532,9 @@ fitness for any clinical role.</p>
 <p>The call below uses the bundled
 <code>diagnosticmeta_test_categorical</code> dataset, which contains the
 same 20 synthetic studies as the jamovi workbook.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/OncoPath/">OncoPath</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">diagnosticmeta_test_categorical</span>, package <span class="op">=</span> <span class="st">"OncoPath"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">diagnosticmeta_test_categorical</span>, <span class="fl">3</span><span class="op">)</span></span>
-<span><span class="co">#&gt;     study true_positives false_positives false_negatives true_negatives year quality_score imaging_modality</span></span>
-<span><span class="co">#&gt; 1 Study_1             81              10              30            153 2015             5               CT</span></span>
-<span><span class="co">#&gt; 2 Study_2             56               6               6            120 2019             7       Ultrasound</span></span>
-<span><span class="co">#&gt; 3 Study_3             84               4              11            100 2015             7               CT</span></span>
-<span></span>
 <span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/diagnosticmeta.html">diagnosticmeta</a></span><span class="op">(</span></span>
 <span>  data            <span class="op">=</span> <span class="va">diagnosticmeta_test_categorical</span>,</span>
 <span>  study           <span class="op">=</span> <span class="st">"study"</span>,</span>
@@ -550,7 +552,10 @@ same 20 synthetic studies as the jamovi workbook.</p>
 <span>  confidence_level        <span class="op">=</span> <span class="fl">95</span>,     <span class="co"># whole percentage from 50 to 99</span></span>
 <span>  zero_cell_correction    <span class="op">=</span> <span class="st">"none"</span>, <span class="co"># none | constant | zero_cells | reciprocal_n</span></span>
 <span>  forest_plot             <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  sroc_plot               <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  sroc_plot               <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  funnel_plot             <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_individual_studies <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show_interpretation     <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p>Match these arguments to the study design:</p>
 <ul>
@@ -565,7 +570,11 @@ per-study table and plotted study points use raw counts.</li>
 applies the 0.5 addition to the points shown in the forest and SROC
 plots. <code>"zero_cells"</code> adds 0.5 only to zero cells and can
 change the fit. <code>"reciprocal_n"</code> adds 1/N to all four cells
-of a zero-cell study, which can greatly reduce its weight.</li>
+of a zero-cell study, which can greatly reduce its weight. With positive
+denominators, zero true positives means 0% sensitivity and zero false
+negatives means 100%. Down-weighting the affected estimates can move the
+pooled result in either direction. Compare estimates and intervals
+across fits.</li>
 <li>Deeks’ test starts from raw counts under every setting and applies
 its own correction.</li>
 </ul>
@@ -614,31 +623,115 @@ evidence of absent publication bias.</p>
 column naming a study-level characteristic. With
 <code>imaging_modality</code> the model estimates two contrasts (MRI and
 ultrasound against CT) for each of sensitivity and specificity, on the
-logit scale:</p>
-<pre><code>    measure                  parameter estimate std_error ci_lower ci_upper z_value p_value
-Sensitivity                  Intercept     1.62      0.32     0.94     2.29    5.06  &lt;0.001
-Sensitivity       imaging_modality MRI    -0.04      0.41    -0.91     0.83   -0.09    0.93
-Sensitivity imaging_modality Ultrasound   -0.32      0.45    -1.26     0.63   -0.71    0.48
-Specificity                  Intercept     2.54      0.32     1.86     3.21    7.91  &lt;0.001
-Specificity       imaging_modality MRI    -0.40      0.40    -1.25     0.44   -1.01    0.33
-Specificity imaging_modality Ultrasound   -0.84      0.42    -1.74     0.05   -1.99    0.059</code></pre>
-<p><em>(Note: random-effects meta-regression uses modified Knapp-Hartung
-<code>test = "adhoc"</code> inference, so <code>z_value</code> is titled
-<strong>Test Statistic</strong> (t) and residual variance factors below
-1 are truncated at 1. On <code>diagnosticmeta_test_categorical</code>,
-both residual factors exceed 1, so these estimates match unmodified
-Knapp-Hartung identically.)</em></p>
-<p>No contrast reaches p &lt; 0.05. Twenty studies for two parameters is
-the minimum the Cochrane DTA Handbook suggests (about ten studies per
-covariate parameter), so treat a meta-regression of this size as
-exploratory: it can suggest a source of heterogeneity, not establish
-one.</p>
+logit scale.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">coef_table</span> <span class="op">&lt;-</span> <span class="va">res</span><span class="op">$</span><span class="va">metaregression</span><span class="op">$</span><span class="va">asDF</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">coef_table</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Measure"</span>, <span class="st">"Term"</span>, <span class="st">"Estimate"</span>, <span class="st">"SE"</span>, <span class="st">"Lower"</span>, <span class="st">"Upper"</span>, <span class="st">"t"</span>, <span class="st">"p"</span><span class="op">)</span></span>
+<span><span class="va">coef_table</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/format.pval.html" class="external-link">format.pval</a></span><span class="op">(</span><span class="va">coef_table</span><span class="op">$</span><span class="va">p</span>, digits <span class="op">=</span> <span class="fl">3</span>, eps <span class="op">=</span> <span class="fl">0.001</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">coef_table</span>, digits <span class="op">=</span> <span class="fl">3</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>             caption <span class="op">=</span> <span class="st">"Separate logit models with 95% confidence intervals"</span><span class="op">)</span></span></code></pre></div>
+<table style="width:99%;" class="table">
+<caption>Separate logit models with 95% confidence intervals</caption>
+<colgroup>
+<col width="14%">
+<col width="34%">
+<col width="10%">
+<col width="7%">
+<col width="8%">
+<col width="7%">
+<col width="8%">
+<col width="8%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">Measure</th>
+<th align="left">Term</th>
+<th align="right">Estimate</th>
+<th align="right">SE</th>
+<th align="right">Lower</th>
+<th align="right">Upper</th>
+<th align="right">t</th>
+<th align="left">p</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Sensitivity</td>
+<td align="left">Intercept</td>
+<td align="right">1.615</td>
+<td align="right">0.324</td>
+<td align="right">0.931</td>
+<td align="right">2.299</td>
+<td align="right">4.984</td>
+<td align="left">&lt;0.001</td>
+</tr>
+<tr class="even">
+<td align="left">Sensitivity</td>
+<td align="left">imaging_modality MRI</td>
+<td align="right">-0.037</td>
+<td align="right">0.407</td>
+<td align="right">-0.897</td>
+<td align="right">0.822</td>
+<td align="right">-0.092</td>
+<td align="left">0.9279</td>
+</tr>
+<tr class="odd">
+<td align="left">Sensitivity</td>
+<td align="left">imaging_modality Ultrasound</td>
+<td align="right">-0.318</td>
+<td align="right">0.445</td>
+<td align="right">-1.258</td>
+<td align="right">0.622</td>
+<td align="right">-0.714</td>
+<td align="left">0.4850</td>
+</tr>
+<tr class="even">
+<td align="left">Specificity</td>
+<td align="left">Intercept</td>
+<td align="right">2.542</td>
+<td align="right">0.316</td>
+<td align="right">1.875</td>
+<td align="right">3.208</td>
+<td align="right">8.047</td>
+<td align="left">&lt;0.001</td>
+</tr>
+<tr class="odd">
+<td align="left">Specificity</td>
+<td align="left">imaging_modality MRI</td>
+<td align="right">-0.397</td>
+<td align="right">0.396</td>
+<td align="right">-1.232</td>
+<td align="right">0.438</td>
+<td align="right">-1.004</td>
+<td align="left">0.3295</td>
+</tr>
+<tr class="even">
+<td align="left">Specificity</td>
+<td align="left">imaging_modality Ultrasound</td>
+<td align="right">-0.842</td>
+<td align="right">0.417</td>
+<td align="right">-1.721</td>
+<td align="right">0.037</td>
+<td align="right">-2.021</td>
+<td align="left">0.0593</td>
+</tr>
+</tbody>
+</table>
+<p>The random-effects regressions use modified Knapp–Hartung inference.
+The column stored as <code>z_value</code> contains a <strong>t</strong>
+statistic here, with 17 residual degrees of freedom per model. For
+example, the specificity contrast for ultrasound versus CT is about
+−0.842 (95% CI −1.721 to 0.037). Exponentiating gives an odds ratio of
+0.43 for a negative test among participants without the target
+condition. The interval includes zero on the logit scale. There are only
+five CT studies, nine MRI studies and six ultrasound studies. These
+exploratory contrasts cannot establish whether the modalities are
+equivalent or which performs best.</p>
 </div>
 <div class="section level3">
 <h3 id="presentation-options">Presentation Options<a class="anchor" aria-label="anchor" href="#presentation-options"></a>
 </h3>
 <p><code>forest_plot</code>, <code>sroc_plot</code> and
-<code>funnel_plot</code> control the three figures;
+<code>funnel_plot</code> control the three figures (the funnel plot also
+requires <code>publication_bias = TRUE</code>);
 <code>color_palette</code> sets their color scheme and
 <code>show_plot_explanations</code> adds a note under each explaining
 how to read it. <code>show_individual_studies</code> adds the per-study
@@ -649,9 +742,24 @@ estimate without the studies behind it is hard to sanity-check.</p>
 <div class="section level2">
 <h2 id="using-the-analysis-in-jamovi">Using the Analysis in jamovi<a class="anchor" aria-label="anchor" href="#using-the-analysis-in-jamovi"></a>
 </h2>
-<p>Open <strong>Diagnostic Test Meta-Analysis</strong> from the jamovi
-Data Library to explore its two saved analyses on the same 20 synthetic
-studies.</p>
+<p>Open <strong>☰ → Open → Data Library → OncoPath → Diagnostic Test
+Meta-Analysis</strong>. The two saved analyses use the same 20 synthetic
+studies. Select a results table to see the analysis settings. Use
+<strong>Save As</strong> to keep a copy for the exercises.</p>
+<ol style="list-style-type: decimal">
+<li>In the REML analysis, enable <strong>Individual study
+results</strong> and check Study_1. The 81 true positives and 30 false
+negatives give 81/111 = 73.0% sensitivity. The 153 true negatives and 10
+false positives give 153/163 = 93.9% specificity.</li>
+<li>In <strong>Reporting Options</strong>, enable <strong>Clinical
+interpretation</strong>. With the REML estimates held fixed, PPV is
+28.5% at 5% prevalence and 65.4% at 20% prevalence. These are
+hypothetical settings. The study counts do not supply a prevalence
+estimate for your laboratory.</li>
+<li>In <strong>Analysis Options</strong>, toggle <strong>Meta-regression
+(covariate effects)</strong>. Check which table changes and which pooled
+estimates stay fixed.</li>
+</ol>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -727,8 +835,8 @@ meta-regression</li>
 <li>✅ <strong>Bivariate random-effects model</strong> (enabled by
 default)</li>
 <li>
-<strong>Proportional-hazards SROC model (Holling)</strong>: Separate
-random-effects APMLE summary ROC model</li>
+<strong>Proportional-hazards SROC analysis</strong>: Separate
+random-effects APMLE summary ROC model (Holling)</li>
 <li>
 <strong>Heterogeneity assessment (study variability)</strong>: Q
 statistic, I-squared, and tau-squared</li>
@@ -770,7 +878,7 @@ small-study-effects plot, enabled with the corresponding test</li>
 <div class="section level4">
 <h4 id="pooled-sensitivity-and-specificity">Pooled Sensitivity and Specificity<a class="anchor" aria-label="anchor" href="#pooled-sensitivity-and-specificity"></a>
 </h4>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Pooled estimates for diagnostic_data above (bivariate model, REML)</span></span>
 <span><span class="co"># Pooled Sensitivity: 85.8% (95% CI: 78.0%-91.1%)</span></span>
 <span><span class="co"># Pooled Specificity: 80.8% (95% CI: 74.7%-85.8%)</span></span></code></pre></div>
@@ -783,7 +891,7 @@ Intervals</strong>: Range of plausible values for true parameters</p>
 <div class="section level4">
 <h4 id="diagnostic-accuracy-measures">Diagnostic Accuracy Measures<a class="anchor" aria-label="anchor" href="#diagnostic-accuracy-measures"></a>
 </h4>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example calculations for interpretation</span></span>
 <span><span class="va">pooled_sens</span> <span class="op">&lt;-</span> <span class="fl">0.858</span></span>
 <span><span class="va">pooled_spec</span> <span class="op">&lt;-</span> <span class="fl">0.808</span></span>
@@ -853,18 +961,13 @@ different sensitivity and specificity pairs. <a href="https://doi.org/10.1016/S0
 <div class="section level3">
 <h3 id="heterogeneity-assessment">Heterogeneity Assessment<a class="anchor" aria-label="anchor" href="#heterogeneity-assessment"></a>
 </h3>
-<p><strong>I² Statistic Interpretation</strong> (Higgins’ conventional
-bands, borrowed from intervention reviews): - <strong>I² &lt;
-25%</strong>: Little heterogeneity on that margin. With few studies I²
-is imprecise, and on its own it does not show that pooling is
-appropriate - <strong>I² 25-50%</strong>: Moderate heterogeneity -
-investigate sources - <strong>I² &gt; 50%</strong>: Substantial
-heterogeneity - expected whenever studies use different positivity
-thresholds; read the SROC curve and the prediction region rather than
-the pooled point</p>
-<p>The analysis reports I² separately for sensitivity and for
-specificity. Neither describes the bivariate model; the prediction
-interval does.</p>
+<p>The analysis reports I² separately for sensitivity and specificity.
+Each value describes a univariate logit model. Conventional percentage
+bands can obscure how much accuracy actually varies across settings,
+especially with few studies. Compare study points, thresholds,
+prediction intervals and the joint SROC prediction region. A high I²
+alone cannot identify a threshold effect. <a href="https://www.cochrane.org/sites/default/files/learning_modules/DTA_modules/7.4%20Planning%20analyses%20Corrected/story.html" class="external-link">Cochrane
+guidance on planning a diagnostic accuracy synthesis</a></p>
 <p><strong>Clinical Sources of Heterogeneity</strong>: - Patient
 population differences (disease stage, demographics) - Technical
 variations (antibody sources, protocols) - Methodological differences
@@ -897,7 +1000,7 @@ result like this cannot rule out publication bias.</li>
 <h3 id="ihc-marker-validation">IHC Marker Validation<a class="anchor" aria-label="anchor" href="#ihc-marker-validation"></a>
 </h3>
 <p>When validating immunohistochemistry markers:</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Clinical decision framework</span></span>
 <span><span class="va">create_clinical_table</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">sens</span>, <span class="va">spec</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="co"># Calculate predictive values at different prevalences</span></span>
@@ -990,7 +1093,7 @@ studies</li>
 <h3 id="meta-regression-results">Meta-Regression Results<a class="anchor" aria-label="anchor" href="#meta-regression-results"></a>
 </h3>
 <p>When investigating covariates:</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Example meta-regression results</span></span>
 <span><span class="co"># Sensitivity ~ Patient Population</span></span>
 <span><span class="co"># Advanced vs. Mixed: β = -0.45, p = 0.02</span></span>
@@ -1000,6 +1103,22 @@ studies</li>
 <p>Describe covariate estimates as exploratory study-level associations.
 Consider the uncertainty, the number of comparisons, and study features
 that may be confounded with the covariate.</p>
+</div>
+<div class="section level3">
+<h3 id="checking-contrasts-and-the-funnel-plot">Checking contrasts and the funnel plot<a class="anchor" aria-label="anchor" href="#checking-contrasts-and-the-funnel-plot"></a>
+</h3>
+<p>For a categorical moderator, identify the fitted reference level
+before interpreting a coefficient. With custom treatment coding in R,
+check the contrast matrix against the displayed group labels. A positive
+logit coefficient means higher odds for the modeled outcome relative to
+that reference. A study without a moderator value can contribute to
+pooling while being excluded from the regression.</p>
+<p>The <a href="https://pubmed.ncbi.nlm.nih.gov/16085191/" class="external-link">Deeks
+regression</a> needs residual variation to estimate the slope’s standard
+error. Ten distinct study identifiers with only two distinct
+combinations of effective sample size and log diagnostic odds ratio can
+give a perfect line. In that case the p-value is unavailable. Check
+independence and the original counts before interpreting the funnel.</p>
 </div>
 <div class="section level3">
 <h3 id="quality-assessment">Quality Assessment<a class="anchor" aria-label="anchor" href="#quality-assessment"></a>
@@ -1042,9 +1161,12 @@ first, then search for unpublished studies</p>
 <h2 id="sample-results-interpretation">Sample Results Interpretation<a class="anchor" aria-label="anchor" href="#sample-results-interpretation"></a>
 </h2>
 <div class="section level3">
-<h3 id="complete-example-output">Complete Example Output<a class="anchor" aria-label="anchor" href="#complete-example-output"></a>
+<h3 id="the-ten-study-example">The ten-study example<a class="anchor" aria-label="anchor" href="#the-ten-study-example"></a>
 </h3>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<p>This summary uses the synthetic <code>diagnostic_data</code> created
+at the start of the article. The Data Library example uses a different
+set of 20 studies.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Sample results summary</span></span>
 <span><span class="va">results_summary</span> <span class="op">&lt;-</span> <span class="st">"</span></span>
 <span><span class="st">Bivariate Meta-Analysis Results (n=10 studies, N=7,314 participants):</span></span>
@@ -1088,26 +1210,18 @@ first, then search for unpublished studies</p>
 <h3 id="clinical-translation">Clinical Translation<a class="anchor" aria-label="anchor" href="#clinical-translation"></a>
 </h3>
 <blockquote>
-<p><strong>Summary</strong>: Across 10 studies the IHC marker has a
-pooled sensitivity of 85.8% and specificity of 80.8%. A positive result
-multiplies the pre-test odds of disease by about 4.5 (weak evidence on
-the conventional 2-5-10 scale), and a negative result multiplies them by
-about 0.18 (moderate evidence against disease). Heterogeneity is
-substantial: a new laboratory could see a sensitivity anywhere from
-about 47% to 98% and a specificity from about 52% to 94%. Deeks’ test
-found no funnel asymmetry, but with 10 studies that does not rule out
-publication bias.</p>
+<p>The ten synthetic studies yielded summary sensitivity of 85.8% and
+specificity of 80.8%. At a pre-test probability of 10%, the likelihood
+ratios translate to about 33% probability of disease after a positive
+result and 1.9% after a negative result. These calculations assume the
+operating point applies in that setting. The broad prediction intervals
+make that assumption uncertain. Deeks’ test had little power to detect
+asymmetry.</p>
 </blockquote>
-<p><strong>Recommendations</strong>: 1. <strong>Report the prediction
-interval with the pooled pair</strong>: it, not the pooled point, says
-what a new setting can expect 2. <strong>Negative LR of 0.18 is
-moderate, not strong</strong>: a negative result lowers the probability
-of disease but does not rule it out on its own 3. <strong>Choose the
-role from the clinical context</strong>: screening or confirmation
-depends on prevalence and on the cost of each kind of error, which the
-meta-analysis does not know 4. <strong>Investigate
-heterogeneity</strong>: patient spectrum, staining protocol and
-thresholds, with meta-regression if there are enough studies</p>
+<p>Before using the result in another setting, compare patient spectrum,
+staining protocol and thresholds. The clinical consequences of false
+positives and false negatives determine how much uncertainty is
+acceptable.</p>
 </div>
 </div>
 <div class="section level2">

@@ -29,6 +29,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../GUI_EXAMPLES.html">Workbooks</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -64,7 +65,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-20</h4>
+            <h4 data-toc-skip class="date">2026-12-26</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/HEAD/vignettes/swimmerplot-unified-comprehensive.Rmd" class="external-link"><code>vignettes/swimmerplot-unified-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>swimmerplot-unified-comprehensive.Rmd</code></div>
@@ -75,19 +76,20 @@ Balci</h4>
 <div class="section level2">
 <h2 id="what-a-swimmer-plot-is-for">What a Swimmer Plot Is For<a class="anchor" aria-label="anchor" href="#what-a-swimmer-plot-is-for"></a>
 </h2>
-<p>A swimmer plot draws one horizontal lane per patient, from the start
-to the end of their time on study, so a reader can see at once who
-stayed on treatment, for how long, and what happened along the way. In
-jamovi the analysis is under <strong>OncoPath → Patient Follow-Up Plots
-→ Swimmer Plot</strong>; in R it is <code><a href="../reference/swimmerplot.html">swimmerplot()</a></code>.</p>
-<p>Besides the plot, the analysis reports:</p>
+<p>A swimmer plot shows one lane per patient. Define what each interval
+represents before choosing columns. An interval from enrollment to last
+contact measures observation time. An interval from first to last dose
+measures time on treatment. They answer different questions.</p>
+<p>In jamovi, choose <strong>OncoPath → Patient Follow-Up Plots →
+Swimmer Plot</strong>. In R, call <code><a href="../reference/swimmerplot.html">swimmerplot()</a></code>.</p>
+<p>The analysis also reports the following estimates.</p>
 <ul>
 <li>the objective response rate (ORR, CR + PR) and disease control rate
 (DCR, CR + PR + SD) with exact (Clopper-Pearson) 95% confidence
-intervals, over every patient in the analysis;</li>
-<li>median follow-up: the reverse Kaplan-Meier estimate (Schemper and
-Smith 1996) when you supply a censoring status, otherwise the plain
-median of the observed durations, labeled as such;</li>
+intervals, over every patient in the analysis.</li>
+<li>median follow-up using reverse Kaplan–Meier (Schemper and Smith
+1996) when the status coding is usable and the estimate is available.
+Otherwise it reports the median observed duration.</li>
 <li>person-time by best response, a milestone summary and an
 event-marker summary.</li>
 </ul>
@@ -100,22 +102,54 @@ be assessed as a responder).</p>
 <h2 id="the-example-data">The Example Data<a class="anchor" aria-label="anchor" href="#the-example-data"></a>
 </h2>
 <p><code>swimmerplot_sample</code> is a synthetic dataset of 20
-patients. Times are in months from the start of treatment.</p>
+patients. Times are in months from the start of observation.
+<code>TreatmentStart</code> records a later milestone.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/OncoPath/">OncoPath</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="va">swimmerplot_sample</span>, package <span class="op">=</span> <span class="st">"OncoPath"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">swimmerplot_sample</span>, <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   PatientID StartTime EndTime Response Surgery TreatmentStart ResponseAssessment Progression       EventType EventTime</span></span>
-<span><span class="co">#&gt; 1     PT001         0      24       CR       1              2                  6          NA Treatment Start         2</span></span>
-<span><span class="co">#&gt; 2     PT002         0      18       PR       2              3                  6          12 Treatment Start         3</span></span>
-<span><span class="co">#&gt; 3     PT003         0      22       SD       1              2                  6          16 Treatment Start         2</span></span>
-<span><span class="co">#&gt; 4     PT004         0      15       PD       3              4                  8          10 Treatment Start         4</span></span></code></pre></div>
-<p>The <strong>Swimmer Plot Analysis</strong> workbook in jamovi’s
-<strong>Open → Data Library → OncoPath</strong> has two saved setups.
-The first uses four milestone columns and observed follow-up. The second
-assigns event type and event time and selects <strong>Yes/TRUE = event,
-No/FALSE = censored</strong> for the supplied synthetic Yes/No status.
-Open either analysis in the results panel to inspect its choices.</p>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">swimmerplot_sample</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PatientID"</span>, <span class="st">"StartTime"</span>, <span class="st">"EndTime"</span>, <span class="st">"Response"</span><span class="op">)</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   PatientID StartTime EndTime Response</span></span>
+<span><span class="co">#&gt; 1     PT001         0      24       CR</span></span>
+<span><span class="co">#&gt; 2     PT002         0      18       PR</span></span>
+<span><span class="co">#&gt; 3     PT003         0      22       SD</span></span>
+<span><span class="co">#&gt; 4     PT004         0      15       PD</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="compare-the-two-saved-analyses">Compare the two saved analyses<a class="anchor" aria-label="anchor" href="#compare-the-two-saved-analyses"></a>
+</h3>
+<p>Open <strong>☰ → Open → Data Library → OncoPath → Swimmer Plot
+Analysis</strong>. Save a copy, then select each analysis in the results
+pane.</p>
+<ol style="list-style-type: decimal">
+<li>In the milestones analysis, open <strong>Analysis &amp;
+Interpretation → Clinical glossary</strong>. In the milestone table,
+find the nine progression records. Their median time of 14 months
+describes those nine records only. The median observed duration across
+all 20 patients is 19.5 months.</li>
+<li>In the event-marker analysis, inspect <strong>Censoring/Event
+Status</strong> (<code>FollowUpStatus</code>) and <strong>Censoring
+coding</strong> (<strong>Yes/TRUE = event, No/FALSE =
+censored</strong>). Six patients have a terminal event and 14 are
+censored. The <strong>Copy-ready manuscript text</strong> gives a
+reverse Kaplan–Meier follow-up estimate of 23 months. The lower 95%
+confidence limit is 20 months. The upper limit was not reached
+(NR).</li>
+<li>Try <strong>Automatic</strong> for these Yes/No values. The notice
+asks for a direction, the arrows disappear and the observed median
+returns. Restore <strong>Yes/TRUE = event</strong>. Neither setting
+changes the 11 responses or the 17 patients with disease control.</li>
+</ol>
+<p>The <code>EventType</code> and <code>EventTime</code> columns place
+treatment-start markers on the plot. The terminal status at
+<code>EndTime</code> determines censoring. These are separate
+inputs.</p>
+<p>For <strong>Raw values</strong>, use one time unit for starts, ends,
+milestones and events. If an R factor carries numeric
+<code>values</code> metadata, the stored values determine the times.
+Check the warning when labels differ. For example, codes 1 through 6
+labelled 11 through 16 represent times 1 through 6. Convert the column
+to the intended numeric times before analysis if the labels represent
+the true times.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="a-basic-swimmer-plot">A Basic Swimmer Plot<a class="anchor" aria-label="anchor" href="#a-basic-swimmer-plot"></a>
@@ -129,41 +163,51 @@ Open either analysis in the results panel to inspect its choices.</p>
 <span>  responseVar <span class="op">=</span> <span class="st">"Response"</span>,</span>
 <span>  timeUnit    <span class="op">=</span> <span class="st">"months"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">res</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"confidence_interval"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
-<p>With these data the analysis reports 5 CR, 6 PR, 6 SD and 3 PD among
-20 patients:</p>
-<pre><code>                                                                            metric_name
-"median_followup"  Median Follow-up Time (observed durations; no censoring information)
-"iqr"                                          Interquartile Range (observed durations)
-"person_time"                                                   Total Study Person-Time
-"followup_density"                                                    Follow-up Density
-"orr"                                                     Objective Response Rate (ORR)
-"dcr"                                                        Disease Control Rate (DCR)
-                   metric_value confidence_interval
-"median_followup"        19.500                &lt;NA&gt;
-"iqr"                     7.500                &lt;NA&gt;
-"person_time"           391.000                &lt;NA&gt;
-"followup_density"        5.115                &lt;NA&gt;
-"orr"                    55.000         31.5 - 76.9
-"dcr"                    85.000         62.1 - 96.8</code></pre>
-<p>ORR and DCR are shown only when <strong>every</strong> response value
-is a RECIST category (CR, PR, SD, PD or NE; “complete/partial remission”
-are read as CR/PR). A coding such as Response / Stable / Progression
-withholds them, and a notice names the value that could not be read.
-“NA” or “N/A” written as text counts as no recorded response. When a
-patient has different responses on different rows, the category used is
-the best response recorded up to the first PD; it carries no
-confirmation of CR/PR and no minimum duration for SD, and the output
-says so. A patient-level best response repeated on each of the patient’s
-rows is used as it is.</p>
+<span><span class="va">res</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"confidence_interval"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="co">#&gt;                                                                             metric_name</span></span>
+<span><span class="co">#&gt; "median_followup"  Median Follow-up Time (observed durations; no censoring information)</span></span>
+<span><span class="co">#&gt; "iqr"                                          Interquartile Range (observed durations)</span></span>
+<span><span class="co">#&gt; "person_time"                                                   Total Study Person-Time</span></span>
+<span><span class="co">#&gt; "followup_density"                                                    Follow-up Density</span></span>
+<span><span class="co">#&gt; "orr"                                                     Objective Response Rate (ORR)</span></span>
+<span><span class="co">#&gt; "dcr"                                                        Disease Control Rate (DCR)</span></span>
+<span><span class="co">#&gt;                    metric_value confidence_interval</span></span>
+<span><span class="co">#&gt; "median_followup"        19.500                &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "iqr"                     7.500                &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "person_time"           391.000                &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "followup_density"        5.115                &lt;NA&gt;</span></span>
+<span><span class="co">#&gt; "orr"                    55.000         31.5 - 76.9</span></span>
+<span><span class="co">#&gt; "dcr"                    85.000         62.1 - 96.8</span></span></code></pre></div>
+<p>The 20 patients contribute 391 person-months. Five complete responses
+(CR) plus six partial responses (PR) give an ORR of 11/20 or 55% (95% CI
+31.5–76.9%). Adding six stable disease (SD) cases gives a DCR of 17/20
+or 85% (95% CI 62.1–96.8%). Three patients have progressive disease
+(PD). A patient recorded as NE (not evaluable) or with no response
+recorded stays in the denominator and contributes to neither
+numerator.</p>
+<p>In a copy, clear the response of one patient with SD. The primary ORR
+stays at 11/20 and DCR becomes 16/20. The notice also gives the
+response-evaluable subset of 19 patients, with ORR 11/19 and DCR 16/19.
+Restricting to known responses does not establish adherence to a trial
+protocol. See the per-protocol definition in <a href="https://database.ich.org/sites/default/files/E9_Guideline.pdf" class="external-link">ICH
+E9, section 5.2.2</a>.</p>
+<p>The analysis needs at least one assessed response. It accepts CR, PR,
+SD, PD and NE, including synonyms such as “complete remission” and
+“partial remission”. An unfamiliar label such as “Response” withholds
+both rates. A notice names the unreadable value. “NA” or “N/A” written
+as text counts as no recorded response. When a patient has different
+responses on different rows, the analysis uses the best response
+recorded through the first PD. It does not confirm CR or PR or require a
+minimum duration of SD. A patient-level best response repeated on each
+of the patient’s rows is used as it is.</p>
 </div>
 <div class="section level2">
 <h2 id="milestones-and-events">Milestones and Events<a class="anchor" aria-label="anchor" href="#milestones-and-events"></a>
 </h2>
-<p>Up to five milestone variables can be added; each holds the time (or
-date) at which that milestone happened for each patient. The milestone
-name defaults to the variable’s own name.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<p>Add up to five milestone variables. Each holds the time (or date) at
+which that milestone happened for each patient. The milestone name
+defaults to the variable’s own name.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_ms</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/swimmerplot.html">swimmerplot</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">swimmerplot_sample</span>,</span>
 <span>  patientID   <span class="op">=</span> <span class="st">"PatientID"</span>,</span>
@@ -173,7 +217,8 @@ name defaults to the variable’s own name.</p>
 <span>  milestone1Name <span class="op">=</span> <span class="st">"Surgery"</span>,             milestone1Date <span class="op">=</span> <span class="st">"Surgery"</span>,</span>
 <span>  milestone2Name <span class="op">=</span> <span class="st">"Treatment start"</span>,     milestone2Date <span class="op">=</span> <span class="st">"TreatmentStart"</span>,</span>
 <span>  milestone3Name <span class="op">=</span> <span class="st">"Response assessment"</span>, milestone3Date <span class="op">=</span> <span class="st">"ResponseAssessment"</span>,</span>
-<span>  milestone4Name <span class="op">=</span> <span class="st">"Progression"</span>,         milestone4Date <span class="op">=</span> <span class="st">"Progression"</span></span>
+<span>  milestone4Name <span class="op">=</span> <span class="st">"Progression"</span>,         milestone4Date <span class="op">=</span> <span class="st">"Progression"</span>,</span>
+<span>  showGlossary <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res_ms</span><span class="op">$</span><span class="va">milestoneTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;        milestone_name n_events median_time    time_range</span></span>
@@ -194,18 +239,18 @@ follow-up can only be the median of the observed durations, which
 understates follow-up when events are common. Supply a status column
 with <code>censorVar</code> to draw status arrows on the patients still
 at risk and to estimate follow-up by the reverse Kaplan-Meier method.
-This assumes censoring is independent of the terminal event. Use a
-status whose event definition matches the end of follow-up; progression
-or treatment completion is not interchangeable with death in an
-overall-survival follow-up analysis. For multiple rows, patient duration
-spans the earliest start to the latest end, including gaps; so gaps are
-part of follow-up. The person-time table merges overlapping intervals
-and excludes gaps. The patient’s latest episode end must have a recorded
-status for reverse Kaplan–Meier follow-up and status arrows. If multiple
-rows share that end, a recorded event takes precedence. When status is
-unknown there, the timeline remains visible.</p>
-<p>How the status column is read is set with
-<code>censorCoding</code>:</p>
+This assumes censoring is independent of the terminal event. Match the
+status to the endpoint. For overall survival, death is the terminal
+event. A progression or treatment-completion date alone cannot determine
+vital status.</p>
+<p>For multiple rows, patient duration spans the earliest start to the
+latest end, including gaps. The person-time table merges overlapping
+intervals and excludes gaps. The patient’s latest episode end must have
+a recorded status for reverse Kaplan–Meier follow-up and status arrows.
+If multiple rows share that end, a recorded event takes precedence. When
+status is unknown there, the timeline remains visible.</p>
+<p>Use <code>censorCoding</code> to specify the meaning of each
+status.</p>
 <table class="table">
 <colgroup>
 <col width="50%">
@@ -241,17 +286,18 @@ unknown there, the timeline remains visible.</p>
 </tr>
 </tbody>
 </table>
-<p>Yes/No, TRUE/FALSE and 1/2 columns are never read in a guessed
-direction: until you choose a coding, no arrows are drawn. Words such as
-“Completed”, “Progressed” or “Active” describe treatment or disease, not
-follow-up status; recode such a column first. Every reading is stated in
-a notice.</p>
-<p><code>swimmerplot_sample</code> has no status column. The example
-below adds one for illustration only (1 = died, 0 = alive at the data
-cutoff):</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<p>Choose a direction explicitly for Yes/No, TRUE/FALSE and 1/2 columns,
+and for a numeric column containing only zeros or only ones. Until then
+the analysis draws no status arrows. Words such as “Completed”,
+“Progressed” or “Active” describe treatment or disease. Obtain a
+separate endpoint status column. A notice states how the analysis read
+the values.</p>
+<p>The R dataset omits the workbook’s extra <code>FollowUpStatus</code>
+column. Recreate its coding as follows.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">sw</span> <span class="op">&lt;-</span> <span class="va">swimmerplot_sample</span></span>
-<span><span class="va">sw</span><span class="op">$</span><span class="va">Status</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/integer.html" class="external-link">as.integer</a></span><span class="op">(</span><span class="va">sw</span><span class="op">$</span><span class="va">PatientID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PT003"</span>, <span class="st">"PT004"</span>, <span class="st">"PT010"</span>, <span class="st">"PT011"</span>, <span class="st">"PT015"</span>, <span class="st">"PT019"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">event_ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PT003"</span>, <span class="st">"PT004"</span>, <span class="st">"PT010"</span>, <span class="st">"PT011"</span>, <span class="st">"PT015"</span>, <span class="st">"PT019"</span><span class="op">)</span></span>
+<span><span class="va">sw</span><span class="op">$</span><span class="va">FollowUpStatus</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">sw</span><span class="op">$</span><span class="va">PatientID</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">event_ids</span>, <span class="st">"Yes"</span>, <span class="st">"No"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">res_cens</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/swimmerplot.html">swimmerplot</a></span><span class="op">(</span></span>
 <span>  data        <span class="op">=</span> <span class="va">sw</span>,</span>
@@ -259,7 +305,12 @@ cutoff):</p>
 <span>  startTime   <span class="op">=</span> <span class="st">"StartTime"</span>,</span>
 <span>  endTime     <span class="op">=</span> <span class="st">"EndTime"</span>,</span>
 <span>  responseVar <span class="op">=</span> <span class="st">"Response"</span>,</span>
-<span>  censorVar   <span class="op">=</span> <span class="st">"Status"</span>          <span class="co"># 0/1, read automatically with 1 = event</span></span>
+<span>  censorVar   <span class="op">=</span> <span class="st">"FollowUpStatus"</span>,</span>
+<span>  censorCoding <span class="op">=</span> <span class="st">"yes_event"</span>,</span>
+<span>  showEventMarkers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  eventVar <span class="op">=</span> <span class="st">"EventType"</span>,</span>
+<span>  eventTimeVar <span class="op">=</span> <span class="st">"EventTime"</span>,</span>
+<span>  showCopyReady <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res_cens</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"confidence_interval"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                                                    metric_name metric_value</span></span>
@@ -276,16 +327,17 @@ cutoff):</p>
 variable (for example the treatment arm) for between-group comparisons.
 If any patient’s episodes carry different groups, the comparison is
 skipped with a notice, because episode-specific treatments cannot define
-independent patient groups; the plot, follow-up and response rates are
-still reported.</li>
+independent patient groups. The plot, follow-up and response rates
+remain available.</li>
 <li>Rows without a start or end time are left out, and a notice lists
 the responses and censoring values they carried. An ongoing treatment
 line needs the data cutoff as its end time.</li>
 <li>
 <code>timeType = "datetime"</code> reads start, end, milestone and
 event-time columns as dates, using <code>dateFormat</code> (for example
-<code>"ymd"</code>); <code>timeUnit</code> then sets the unit the
-durations are shown in.</li>
+<code>"ymd"</code>). Choose <strong>Days</strong> for short periods. For
+numeric time input, <code>timeUnit</code> labels values in their
+original unit without rescaling them.</li>
 <li>
 <code>timeDisplay</code> switches between time from each patient’s
 own start (<code>"relative"</code>) and the original axis
@@ -304,8 +356,10 @@ times).</li>
 look.</li>
 <li>When all patients have the terminal event (zero censored), reverse
 Kaplan-Meier follow-up is undefined and potential study follow-up is not
-identifiable from event times alone; the output labels the value as
-<strong>median observed time to event</strong>.</li>
+identifiable from event times alone. The metric is labeled “Median
+Follow-up Time (observed durations; reverse Kaplan-Meier not
+estimable)”, and the accompanying note and the copy-ready text call it
+the <strong>median observed time to event</strong>.</li>
 <li>
 <code>showGlossary</code>, <code>showCopyReady</code> and
 <code>showAbout</code> add a glossary, paste-ready sentences and a
@@ -316,8 +370,9 @@ description of the method; <code>exportTimeline</code> and
 <div class="section level2">
 <h2 id="reference">Reference<a class="anchor" aria-label="anchor" href="#reference"></a>
 </h2>
-<p>Schemper M, Smith TL. A note on quantifying follow-up in studies of
-failure time. <em>Control Clin Trials</em>. 1996;17(4):343-346.</p>
+<p>Schemper M, Smith TL. <a href="https://pubmed.ncbi.nlm.nih.gov/8889347/" class="external-link">A note on quantifying
+follow-up in studies of failure time</a>. <em>Control Clin Trials</em>.
+1996;17(4):343-346.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

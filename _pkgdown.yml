@@ -18,12 +18,15 @@ home:
 
 navbar:
   structure:
-    left:  [intro, reference, articles, news]
+    left:  [intro, examples, reference, articles, news]
     right: [search, github]
   components:
     home:
       icon: fas fa-home fa-lg
       href: index.html
+    examples:
+      text: Workbooks
+      href: GUI_EXAMPLES.html
     reference:
       text: Reference
       href: reference/index.html

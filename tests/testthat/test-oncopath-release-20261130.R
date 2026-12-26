@@ -83,7 +83,10 @@ test_that("pathagreement: ordinal Krippendorff's alpha is not computed on alphab
   d <- data.frame(a = factor(mk()), b = factor(mk()), c = factor(mk()))
   res <- OncoPath::pathagreement(data = d, vars = c("a", "b", "c"), kripp = TRUE, krippMethod = "ordinal")
   m <- t(sapply(d, function(x) match(as.character(x), sort(lv))))
-  expect_equal(res$krippTable$asDF$alpha, irr::kripp.alpha(m, "nominal")$value, tolerance = 1e-8)
+  # Compare pairs within a case to two distinct ratings drawn from the full panel.
+  observed <- mean(apply(m, 2, function(case) mean(utils::combn(case, 2, diff) != 0)))
+  expected <- mean(utils::combn(as.vector(m), 2, diff) != 0)
+  expect_equal(res$krippTable$asDF$alpha, 1 - observed / expected, tolerance = 1e-8)
   expect_match(html_text(res$warnings$content), "nominal alpha is reported", fixed = TRUE)
 })
 

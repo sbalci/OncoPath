@@ -40,8 +40,8 @@ Reliability**; in R it is `pathagreement()`.
    explicitly, supports paired-modality long-format studies, and estimates patient-cluster
    bootstrap intervals when multiple specimens come from the same patient.
 
-If you have continuous regional measurements from the same tumor (for example whole-section vs.
-core-biopsy Ki-67 percentages), use **IHC Heterogeneity Analysis** (`ihcheterogeneity`) instead.
+For continuous measurements from different regions of the same tumor, such as whole-section
+and core-biopsy Ki-67 percentages, use **IHC Heterogeneity Analysis** (`ihcheterogeneity`).
 
 Open **Pathology Interrater Style Clustering** in jamovi’s **Open → Data Library → OncoPath**
 to compare standard multi-reader agreement and a two-reader quadratic-weighted kappa.
@@ -53,6 +53,12 @@ workflows with annotated settings. Each workbook uses synthetic cases.
 The bundled `pathagreement_clustering` dataset contains 80 synthetic endometrial pathology cases
 classified by 12 pathologists (`A` through `L`) and an expert `Reference` on a three-level ordered
 scale (`Benign < EIN < Adenocarcinoma`).
+
+In **Multi-reader agreement, consensus and style**, check that **Categorical Reader Variables**
+contains A through L. Keep `Reference` separate and choose **Expert consensus comparator**
+under **Reference Interpretation and Reader Study Design**. Each column should represent a
+different reader. Confirm the order of the grades and check the labels for differences in
+capitalization and spaces. For example, `EIN` and `ein` count as separate categories.
 
 ```{r standard-data}
 library(OncoPath)
@@ -73,9 +79,10 @@ res_multi <- pathagreement(
   vars              = LETTERS[1:12],
   caseID            = "Case_ID",
   referenceStandard = "Reference",
+  referenceType     = "consensus",
   fleissCI          = TRUE,
   kripp             = TRUE,
-  krippMethod       = "ordinal",
+  krippMethod       = "nominal",
   gwetAC            = TRUE,
   pabak             = TRUE,
   consensus         = TRUE,
@@ -85,7 +92,7 @@ res_multi <- pathagreement(
 )
 ```
 
-With these data (`OncoPath` 1.2.0):
+The example illustrates why the definition of agreement matters.
 
 - **Complete unanimous agreement** across all 12 pathologists occurs on `13.8%` (11/80) of cases,
   yet **majority consensus** (>50% agreement) is reached on `79/80` (`98.8%`) of cases (`11`
@@ -94,18 +101,49 @@ With these data (`OncoPath` 1.2.0):
   same as a two-step disagreement (`Benign` vs. `Adenocarcinoma`):
   - **Fleiss' kappa**: `0.549` (SE `0.032`, 95% CI `0.485` to `0.614`, Moderate).
   - **Gwet's AC1**: `0.573` (95% CI `0.514` to `0.632`, Moderate).
-  - **PABAK**: `0.565` (pairwise observed agreement `Po = 0.710`).
+  - **PABAK**: `0.565` (pairwise observed agreement `Po = 0.710`). With three categories
+    the calculation uses the Brennan–Prediger chance agreement of 1/3.
+  - **Krippendorff's alpha (nominal)**: `0.550`.
 - **Ordinal coefficients** give partial credit for adjacent-grade disagreements. Gwet's AC2 and
   weighted Cohen's kappa preserve the full declared category order (including any unused
   intermediate level); Krippendorff's ordinal alpha weights ranks by observed marginal counts, so
   an unused intermediate level has no effect on it:
-  - **Krippendorff's alpha (ordinal)**: `0.682`.
+  - **Krippendorff's alpha (ordinal)**: `0.683`. To reproduce this value, open
+    **Advanced: Statistical Methods** and change **Data measurement level** to **Ordinal**
+    (`krippMethod = "ordinal"`). The same readers now receive partial credit for adjacent grades.
   - **Gwet's AC2 (ordinal weights)**: `0.704` (95% CI `0.652` to `0.755`, Substantial).
 - **Diagnostic style clustering** (`performClustering = TRUE`, Ward linkage, 3 groups) separates
   three rater clusters with distinct diagnostic patterns:
   - `Style 1`: `A, B, C, D, E, F, G, H` (8 raters, mean within-group agreement `77.7%`).
   - `Style 2`: `I, J` (2 raters, `73.8%`).
   - `Style 3`: `K, L` (2 raters, `70.0%`).
+
+For **Discordant case threshold**, compare every reader in one style group with
+every reader in another. Count the discordant pairs and divide by the number of
+cross-group pairs. The score is the largest such proportion across group pairs.
+If two readers in one group both choose EIN and a reader in the other group chooses
+Benign, both cross-group pairs disagree. The score is 1, even though two readers
+agree with the majority.
+
+The style groups describe rating patterns in this sample. They do not establish which group
+makes better diagnoses. Under **Advanced: Consensus Analysis**, switch **Consensus threshold**
+from majority to unanimous. The number of cases meeting the threshold drops from 79 to 11.
+With 12 readers, a majority needs 7 votes and a super majority needs 8. The summary counts
+unanimous cases separately. If you use the most frequent category overall to resolve a 6–6
+split, it must be unique and one of the tied choices. Resolved ties remain separate from
+cases that met the voting threshold.
+
+**Rater disagreement with consensus** (`raterBiasAnalysis = TRUE`) compares each
+reader with the other readers. A difference in category use can reflect the case mix
+or the peers' decisions. Even a reader who matches a reference on all ten cases can
+disagree with two peers who both differ from that reference on four cases. Use
+the reference table for the separate comparison with the reference.
+See the [FDA guidance on reporting diagnostic agreement](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda).
+
+Read case and category counts alongside the selected coefficient. A complete panel
+can omit a category that occurs exclusively in partial panels. Pairwise Cohen
+comparisons can use different cases. If the requested coefficient cannot be
+estimated, check the primary method and the warning before quoting a fallback estimate.
 
 ### Pairwise Weighted Kappa for Ordered Scales
 
@@ -125,6 +163,11 @@ res_pair$kappaTable$asDF
 #>                                     method     kappa         se  ci_lower  ci_upper       z            p interpretation
 #> "cohens" Weighted Kappa (quadratic weights) 0.8019189 0.04996694 0.7039855 0.8998523 7.17478 7.242333e-13 Almost Perfect
 ```
+
+Readers A and B agree exactly in 64 of 80 cases. In **Step 1: Core Agreement Analysis**,
+change **Weighting scheme** from **Squared** to **Unweighted**. Kappa falls from 0.802 to
+0.656 while the count of exact matches stays at 64. Squared weights give 0.75 credit to an
+adjacent-grade disagreement on this three-level scale, while unweighted kappa gives it zero.
 
 The method label and a table note name the weights actually applied. If a rater never used a
 category (one column holds only the levels that occur in it, as jamovi columns do), ordered
@@ -148,6 +191,19 @@ The bundled `ihc_reader_reproducibility` dataset has 180 synthetic specimens fro
 (`score1..score3`), four-level ordered grades (`grade1..grade3`), and binary calls with
 `Indeterminate` entries (`call1..call3`), alongside a binary `reference` (`Absent`/`Present`).
 
+Start with **Numeric cutoff and patient-cluster intervals**. The study uses `case_id` for a
+specimen and `patient_id` for the patient who supplied it. Keep these assignments separate.
+Under **Reader Accuracy and Cutoff Agreement**, choose **At or above cutoff** and set the
+cutoff to 50 and the width to 5. A score of exactly 50 counts as positive. The cutoff, band
+and disease reference are assumptions of this simulation.
+
+When the wide data include reader characteristics, select `case_id` before
+turning on **Metadata rows in the dataset**. For example, a row labeled
+`META_experience` with 31 and 65 years would otherwise resemble two scores on
+opposite sides of the cutoff. The analysis waits for the ID before computing
+agreement. With reference accuracy off, the availability table labels the
+reference as unassessed. Turning it back on restores the reference groups.
+
 ```{r reader-numeric}
 data(ihc_reader_reproducibility, package = "OncoPath")
 
@@ -162,6 +218,7 @@ res_cutoff <- pathagreement(
   referencePositive = "Present",
   referenceNegative = "Absent",
   referenceType     = "disease",
+  readerPopulation  = "both",
   caseID            = "case_id",
   readerCluster     = "patient_id",
   readerBootstrap   = TRUE,
@@ -175,12 +232,14 @@ res_cutoff <- pathagreement(
 Use a separate reference column from the readings being evaluated. Record how the
 reference was established and whether the reference assessment was independent. A
 separate column can still encode a consensus that incorporates the index readers.
-For a comparator, report positive and negative percent agreement rather than
-disease sensitivity and specificity.
+For a comparator, report positive and negative percent agreement (PPA and NPA). PPA uses
+comparator-positive cases as its denominator. Pairwise positive agreement treats the two
+readers symmetrically and answers a different question.
+See the [FDA guidance on comparing diagnostic tests](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/statistical-guidance-reporting-results-studies-evaluating-diagnostic-tests-guidance-industry-and-fda).
 
 Each reader has `174` usable readings (`6` missing out of `180` specimens) across `90` patient
 clusters. Because two specimens share each `patient_id`, confidence intervals resample whole
-patient clusters (`readerCluster = "patient_id"`):
+patient clusters (`readerCluster = "patient_id"`). These are the available-case rows.
 
 ```
  reader population   n units            metric estimate lower upper               status
@@ -195,9 +254,13 @@ patient clusters (`readerCluster = "patient_id"`):
  score3  available 174    90 balanced_accuracy    0.766 0.691 0.835 Percentile bootstrap
 ```
 
-`score3` shows higher sensitivity (`79.0%`) but lower specificity (`74.2%`) than `score1` and
-`score2`, illustrating a reader-level operating-point shift that an overall agreement coefficient
-alone does not reveal.
+For `score1`, 61 of 86 reference-positive specimens tested positive and 83 of 88
+reference-negative specimens tested negative. Select **Both populations** for **Accuracy
+case population** to compare those results with the **shared** rows. The 162 specimens
+from 84 patients with all three readings give `score1` sensitivity of 75.6% and specificity
+of 94.0%. A change in the set of specimens can change both estimates even when the cutoff
+stays fixed. Use the same cases for a descriptive comparison of readers. Separate intervals
+for each reader do not test a paired difference.
 
 ### Agreement Overall vs. Near the Clinical Cutoff
 
@@ -217,6 +280,37 @@ borderline instability:
 Across all 168 paired specimens, agreement is `85.7%` (kappa `0.699`). Among the 55 specimens
 where either reader scored within `50 +/- 5`, observed agreement falls to `60.0%` (`40.0%`
 discordance, kappa `0.200`). Reporting both populations keeps borderline uncertainty visible.
+The pair table needs both readings from that pair. It does not require the third reader
+or a reference value. This explains why it contains 168 specimens while the shared accuracy
+table contains 162.
+
+### Comparing Original Grades With Binary Calls
+
+In **Ordinal cutoff and adjacent categories**, inspect the level order
+`Absent < Weak < Moderate < Strong`. Set **Ordinal boundary category** to `Moderate` and
+**Near-cutoff categories** to `Weak;Moderate`. Either of these grades from either reader
+puts a determinate pair in the near-cutoff subset.
+
+```{r reader-ordinal}
+res_ord <- pathagreement(
+  data = ihc_reader_reproducibility,
+  readerWorkflow = "ordinal_cutoff",
+  vars = c("grade1", "grade2", "grade3"),
+  ordinalCutoff = "Moderate", positiveRule = "ge",
+  nearCutoffLevels = "Weak;Moderate", wght = "squared",
+  referenceStandard = "reference", referenceType = "disease",
+  referencePositive = "Present", referenceNegative = "Absent",
+  caseID = "case_id", readerCluster = "patient_id",
+  readerBootstrap = TRUE, bootstrapSamples = 500, seed = 42
+)
+res_ord$readerOriginalAgreement$asDF
+```
+
+For `grade1` and `grade2`, quadratic-weighted kappa across the original four grades is
+0.688. After classifying Moderate and Strong as positive, binary kappa is 0.699 on the
+same 168 specimens. A change from Moderate to Strong affects the original grade only.
+A change from Weak to Moderate also crosses the cutoff. Here the near-cutoff subset
+contains 154 specimens, so the ordinal band selects a much larger group than the numeric band.
 
 ### Tracking Nondiagnostic and Indeterminate Calls
 
@@ -242,13 +336,29 @@ res_nd <- pathagreement(
   referenceNegative          = "Absent",
   referenceType              = "disease",
   caseID                     = "case_id",
-  readerCluster              = "patient_id"
+  readerCluster              = "patient_id",
+  readerBootstrap            = TRUE,
+  bootstrapSamples           = 500,
+  seed                       = 42
 )
 ```
 
-For `call1`, 2 of 175 observed readings are `Indeterminate` (determinate-result yield `98.9%`),
-and definitive agreement across all 175 observed readings with an eligible reference is `81.7%`
-(`143/175`).
+For `call1`, five readings are missing and two are `Indeterminate`. The determinate table
+therefore uses 173 specimens, with 60/85 positive matches and 83/88 negative matches.
+The all-observed table keeps the two indeterminate calls in their reference groups, one
+positive and one negative. The matching counts stay the same, but the rates become 60/86
+and 83/89. The determinate-result yield is 173/175 (98.9%) and definitive agreement is
+143/175 (81.7%). Report the numbers and reasons for missing and indeterminate results
+separately, as discussed in [STARD 2015, items 15 and 16](https://pmc.ncbi.nlm.nih.gov/articles/PMC5128957/).
+
+### Check identifiers and boundaries
+
+Import long or zero-padded IDs as text. A patient can contribute several cases,
+so keep the case ID for matching and the patient ID for resampling. Once an
+import has rounded an identifier, the original digits cannot be recovered.
+With a strict greater-than cutoff, the exact cutoff is negative. Inspect the
+stored score when a displayed rounded value appears inconsistent with a call.
+In wide ordinal analyses, enter both reader names for a transition comparison.
 
 ### Paired-Modality Long-Format Studies
 
@@ -278,9 +388,10 @@ and threshold-crossing transitions.
   `interval`, and `ratio` settings downgrade to `nominal` with a warning because text labels have
   no declared order or metric spacing; ordered non-numeric factors downgrade `interval`/`ratio`
   to `ordinal`; factors whose labels parse as numeric values retain `interval`/`ratio` (ratio
-  requires non-negative values). Krippendorff's alpha uses cases with at least two observed ratings
-  (allowing partial ratings), whereas Fleiss' and Conger's kappa use complete cases rated by all
-  raters.
+  requires non-negative values). In [Krippendorff’s calculation](https://www.asc.upenn.edu/sites/default/files/2021-03/Computing%20Krippendorff%27s%20Alpha-Reliability.pdf),
+  a case with at least two observed ratings contributes in proportion to the number of ratings
+  it received. A single rating provides no pair and is excluded. Alpha is undefined when all
+  usable ratings fall in one category. Fleiss’ and Conger’s kappa use cases rated by all readers.
 - **Intraclass correlation coefficient (ICC)**: `icc = TRUE` reports ICC(2,1) alongside the
   agreement coefficients (Koo & Li, 2016). It needs every rater column set to the Ordinal measure
   type with the levels in the same clinical order, and it is computed on the level codes
