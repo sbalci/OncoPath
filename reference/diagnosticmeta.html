@@ -17,7 +17,7 @@ values at assumed prevalences; and forest, SROC and funnel plots."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,7 +25,8 @@ values at assumed prevalences; and forest, SROC and funnel plots."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../GUI_EXAMPLES.html">Workbooks</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/swimmerplot-unified-comprehensive.html">Swimmer Plot</a></li>
@@ -119,7 +120,10 @@ values at assumed prevalences; and forest, SROC and funnel plots.</p>
 
 
 <dt id="arg-covariate">covariate<a class="anchor" aria-label="anchor" href="#arg-covariate"></a></dt>
-<dd><p>Optional covariate for meta-regression analysis</p></dd>
+<dd><p>Optional covariate for meta-regression. Studies with a
+missing or blank covariate are excluded from the regression and may still
+contribute to pooling. A missing factor level in R counts as missing. An
+explicitly named category such as 'Unknown' remains a level in the model.</p></dd>
 
 
 <dt id="arg-bivariate-analysis">bivariate_analysis<a class="anchor" aria-label="anchor" href="#arg-bivariate-analysis"></a></dt>
@@ -141,8 +145,10 @@ I-squared and Q statistics</p></dd>
 
 
 <dt id="arg-publication-bias">publication_bias<a class="anchor" aria-label="anchor" href="#arg-publication-bias"></a></dt>
-<dd><p>Assess publication bias using Deeks' funnel plot
-test</p></dd>
+<dd><p>Deeks' funnel plot asymmetry test for small-study
+effects. Asymmetry can reflect publication bias, heterogeneity or threshold
+differences, and a non-significant result does not rule out publication
+bias.</p></dd>
 
 
 <dt id="arg-confidence-level">confidence_level<a class="anchor" aria-label="anchor" href="#arg-confidence-level"></a></dt>
@@ -160,9 +166,9 @@ so 'Method of Moments' gives DerSimonian-Laird and 'Variance components'
 gives the Hedges estimator in those two tables. 'Method of Moments' is the
 multivariate extension of DerSimonian-Laird (via mvmeta), so choosing it
 gives a DerSimonian-Laird-type estimator in the bivariate model as well;
-REML is preferred for diagnostic accuracy data because the moment
-estimators are non-iterative and truncate negative variance components to
-zero.</p></dd>
+REML is preferred for diagnostic accuracy data because 'mm' is
+non-iterative (while 'vc' is iterative) and both truncate negative variance
+components to zero.</p></dd>
 
 
 <dt id="arg-zero-cell-correction">zero_cell_correction<a class="anchor" aria-label="anchor" href="#arg-zero-cell-correction"></a></dt>
@@ -178,13 +184,14 @@ pooled results (only the study points of the forest and SROC plots differ),
 so 'zero_cells' is the alternative to compare when checking how sensitive a
 result is to the correction. 'zero_cells' adds 0.5 only to the zero cells
 themselves. 'reciprocal_n' adds 1/N to all cells of affected studies, where
-N is the study's total sample size; a cell of 1/N gives that study a logit
-variance of about N, so the zero-cell studies (the 100 percent sensitivity
-or specificity studies) get almost no weight and the pooled accuracy is
-biased downward. In simulations of high-accuracy tests its 95 percent
-confidence interval for pooled sensitivity covered the true value in only
-31-55 percent of meta-analyses, against 58-69 percent under the default; it
-is not a published correction, so prefer the default. Deeks' test and the
+N is the study's total sample size; a corrected cell of 1/N can give the
+affected logit a variance of about N and the estimate almost no weight. A
+zero cell can correspond to zero or perfect sensitivity or specificity. The
+direction of the change in pooled accuracy depends on the data and the
+weights. In simulations of high-accuracy tests its 95 percent confidence
+interval for pooled sensitivity covered the true value in only 31-55
+percent of meta-analyses, against 58-69 percent under the default; it is
+not a published correction, so prefer the default. Deeks' test and the
 funnel plot always use the raw counts, whatever this setting: when any
 study has a zero cell they add 0.5 to EVERY study (correcting only the
 affected studies would build a size-related trend into the test's own
@@ -203,7 +210,9 @@ procedures those names denote in Sweeting et al. 2004.)</p></dd>
 
 
 <dt id="arg-funnel-plot">funnel_plot<a class="anchor" aria-label="anchor" href="#arg-funnel-plot"></a></dt>
-<dd><p>Generate funnel plot for publication bias assessment</p></dd>
+<dd><p>Generate the Deeks funnel plot of small-study effects
+(shown together with the publication bias assessment, which must also be
+selected).</p></dd>
 
 
 <dt id="arg-show-individual-studies">show_individual_studies<a class="anchor" aria-label="anchor" href="#arg-show-individual-studies"></a></dt>

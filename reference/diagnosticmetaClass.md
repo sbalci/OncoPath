@@ -16,6 +16,8 @@ used internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
+- [`diagnosticmetaClass$init()`](#method-diagnosticmetaClass-init)
+
 - [`diagnosticmetaClass$asSource()`](#method-diagnosticmetaClass-asSource)
 
 - [`diagnosticmetaClass$clone()`](#method-diagnosticmetaClass-clone)
@@ -39,7 +41,6 @@ Inherited methods
 - [`jmvcore::Analysis$addAddon()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-addAddon)
 - [`jmvcore::Analysis$asProtoBuf()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-asProtoBuf)
 - [`jmvcore::Analysis$check()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-check)
-- [`jmvcore::Analysis$init()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-init)
 - [`jmvcore::Analysis$optionsChangedHandler()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-optionsChangedHandler)
 - [`jmvcore::Analysis$postInit()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-postInit)
 - [`jmvcore::Analysis$print()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-print)
@@ -50,6 +51,22 @@ Inherited methods
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
 - `diagnosticmetaBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `diagnosticmetaClass$init()`
+
+Initialize the welcome view when no variables are selected.
+
+#### Usage
+
+    diagnosticmetaClass$init(noThrow = FALSE)
+
+#### Arguments
+
+- `noThrow`:
+
+  Whether to record initialization errors in the results.
 
 ------------------------------------------------------------------------
 

@@ -2,10 +2,9 @@
 
 ## Introduction
 
-Diagnostic test meta-analysis is essential for synthesizing evidence
-from multiple studies evaluating the accuracy of diagnostic tests in
-pathology research. This module performs comprehensive meta-analysis of
-diagnostic test accuracy studies, specifically designed for:
+Use this analysis to summarize sensitivity and specificity from
+independent studies of the same diagnostic question. It supports the
+following applications.
 
 - **Immunohistochemistry (IHC) marker validation** across multiple
   studies
@@ -67,13 +66,16 @@ The Reitsma analysis uses normal approximations on logit-transformed
 study proportions. Sparse counts and continuity corrections can
 materially affect its estimates and coverage; compare with a binomial
 bivariate model when errors are rare. A confidence interval describes
-the pooled mean, while a prediction interval includes estimated
-between-study spread and assumes a similar future study. Neither
-validates a new laboratory. PPV and NPV are plug-in calculations at the
-specified prevalence, with no propagated uncertainty or local
-calibration. A sensitivity or specificity p-value tests 50% for that
-margin; it does not test overall chance discrimination or a clinically
-acceptable threshold.
+uncertainty in the summary operating point, obtained by
+back-transforming the estimated mean logits. A marginal prediction
+interval also includes estimated between-study spread for a comparable
+future study. It describes underlying accuracy and excludes the extra
+sampling error in a future observed proportion. Neither validates a new
+laboratory. PPV and NPV are plug-in calculations at the specified
+prevalence, with no propagated uncertainty or local calibration. A
+sensitivity or specificity p-value tests 50% for that margin; it does
+not test overall chance discrimination or a clinically acceptable
+threshold.
 
 See the [Cochrane DTA Handbook, chapter
 11](https://training.cochrane.org/sites/training.cochrane.org/files/public/uploads/resources/downloadable_resources/English/DTA_Handbook_v1/DTA%20Handbook%20Chapter%2011%20201312.pdf)
@@ -187,8 +189,8 @@ Individual Study Performance Metrics {.table}
 
 ### Bivariate Random-Effects Model
 
-The **bivariate random-effects model** (Reitsma et al.) is the
-recommended model for pooling sensitivity and specificity:
+The default **bivariate random-effects model** (Reitsma et al.)
+estimates a summary operating point for the included studies.
 
 - Jointly analyzes sensitivity and specificity
 - Accounts for the between-study correlation between them
@@ -197,15 +199,12 @@ recommended model for pooling sensitivity and specificity:
   single pooled point
 - Provides pooled estimates with confidence intervals
 
-### Key Features:
-
-``` r
-
-# Conceptual framework (not executable)
-# logit(sensitivity_i) ~ N(μ_sens, τ²_sens)
-# logit(specificity_i) ~ N(μ_spec, τ²_spec)
-# Correlation between sensitivity and specificity accounted for
-```
+The implementation fits logit sensitivity and logit false-positive rate
+jointly. Specificity is one minus the false-positive rate, so the
+endpoints reverse when converting its interval. A joint prediction
+region on the ROC plot and two separate prediction intervals answer
+different questions. The region describes plausible pairs. Each interval
+describes a single margin.
 
 ### Holling Proportional-Hazards Summary ROC
 
@@ -227,13 +226,17 @@ coded. The AUC alone cannot establish fitness for any clinical role.
 
 ### Meta-Regression
 
-Investigates heterogeneity sources:
-
-``` r
-
-# logit(sensitivity_i) = β₀ + β₁ × covariate_i + ε_i
-# Common covariates: population, methodology, geography
-```
+OncoPath fits two separate models for the moderator, one for logit
+sensitivity and one for logit specificity. Selecting a moderator leaves
+the bivariate summary unchanged. A study missing its moderator can
+contribute to pooling while being excluded from these models. Check the
+counts and factor coding in the table notes before interpreting a
+contrast. For example, if five of 20 studies lack imaging modality, the
+regression can use 15 studies while pooling uses 20. Blank labels and
+true missing values, including an explicit missing factor level made by
+[`addNA()`](https://rdrr.io/r/base/factor.html), are excluded. A named
+level such as `"Unknown"` enters the model as its own group. Use it only
+if that comparison was intended.
 
 ## Running It From R
 
@@ -245,12 +248,6 @@ workbook.
 
 library(OncoPath)
 data(diagnosticmeta_test_categorical, package = "OncoPath")
-head(diagnosticmeta_test_categorical, 3)
-#>     study true_positives false_positives false_negatives true_negatives year quality_score imaging_modality
-#> 1 Study_1             81              10              30            153 2015             5               CT
-#> 2 Study_2             56               6               6            120 2019             7       Ultrasound
-#> 3 Study_3             84               4              11            100 2015             7               CT
-
 res <- diagnosticmeta(
   data            = diagnosticmeta_test_categorical,
   study           = "study",
@@ -268,7 +265,10 @@ res <- diagnosticmeta(
   confidence_level        = 95,     # whole percentage from 50 to 99
   zero_cell_correction    = "none", # none | constant | zero_cells | reciprocal_n
   forest_plot             = TRUE,
-  sroc_plot               = TRUE
+  sroc_plot               = TRUE,
+  funnel_plot             = TRUE,
+  show_individual_studies = TRUE,
+  show_interpretation     = TRUE
 )
 ```
 
@@ -282,25 +282,28 @@ Match these arguments to the study design:
   0.5 addition to the points shown in the forest and SROC plots.
   `"zero_cells"` adds 0.5 only to zero cells and can change the fit.
   `"reciprocal_n"` adds 1/N to all four cells of a zero-cell study,
-  which can greatly reduce its weight.
+  which can greatly reduce its weight. With positive denominators, zero
+  true positives means 0% sensitivity and zero false negatives means
+  100%. Down-weighting the affected estimates can move the pooled result
+  in either direction. Compare estimates and intervals across fits.
 - Deeks’ test starts from raw counts under every setting and applies its
   own correction.
 
 ### What Comes Back
 
     bivariateresults
-                     parameter estimate ci_lower ci_upper
-            Pooled Sensitivity    81.67    76.63    85.83
-            Pooled Specificity    89.19    85.73    91.90
-     Positive Likelihood Ratio     7.56     5.60    10.21
-     Negative Likelihood Ratio     0.21     0.16     0.27
-         Diagnostic Odds Ratio    36.77    22.59    59.85
+                     parameter estimate ci_lower ci_upper p_value
+            Pooled Sensitivity    81.67    76.63    85.83  <0.001
+            Pooled Specificity    89.19    85.73    91.90  <0.001
+     Positive Likelihood Ratio     7.56     5.60    10.21      NA
+     Negative Likelihood Ratio     0.21     0.16     0.27      NA
+         Diagnostic Odds Ratio    36.77    22.59    59.85      NA
 
-    hsrocresults (proportional-hazards SROC)
-                                  parameter estimate std_error z_value p_value
-      Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  <0.001
-             Between-study variance (tau^2)   0.0027    0.0018
-                                        AUC   0.918     0.014
+    hsrocresults (proportional-hazards SROC, random-effects APMLE)
+                                                   parameter estimate std_error z_value p_value
+                       Diagnostic accuracy parameter (theta)   0.0897    0.0163  -56.00  <0.001
+                              Between-study variance (tau^2)   0.0027    0.0018
+     Area under the SROC curve (AUC = 1/(1 + theta))          0.918     0.014
 
     heterogeneity
          measure q_statistic df  p_value i_squared tau_squared
@@ -330,25 +333,43 @@ evidence of absent publication bias.
 `meta_regression = TRUE` requires a `covariate` column naming a
 study-level characteristic. With `imaging_modality` the model estimates
 two contrasts (MRI and ultrasound against CT) for each of sensitivity
-and specificity, on the logit scale:
+and specificity, on the logit scale.
 
-                  parameter estimate    SE p_value
-    Sensitivity   Intercept     1.62  0.32  <0.001
-                  MRI          -0.04  0.41   0.93
-                  Ultrasound   -0.32  0.45   0.48
-    Specificity   Intercept     2.54  0.32  <0.001
-                  MRI          -0.40  0.40   0.33
-                  Ultrasound   -0.84  0.42   0.059
+``` r
 
-No contrast reaches p \< 0.05. Twenty studies for two parameters is the
-minimum the Cochrane DTA Handbook suggests (about ten studies per
-covariate parameter), so treat a meta-regression of this size as
-exploratory: it can suggest a source of heterogeneity, not establish
-one.
+coef_table <- res$metaregression$asDF
+names(coef_table) <- c("Measure", "Term", "Estimate", "SE", "Lower", "Upper", "t", "p")
+coef_table$p <- format.pval(coef_table$p, digits = 3, eps = 0.001)
+knitr::kable(coef_table, digits = 3, row.names = FALSE,
+             caption = "Separate logit models with 95% confidence intervals")
+```
+
+| Measure | Term | Estimate | SE | Lower | Upper | t | p |
+|:---|:---|---:|---:|---:|---:|---:|:---|
+| Sensitivity | Intercept | 1.615 | 0.324 | 0.931 | 2.299 | 4.984 | \<0.001 |
+| Sensitivity | imaging_modality MRI | -0.037 | 0.407 | -0.897 | 0.822 | -0.092 | 0.9279 |
+| Sensitivity | imaging_modality Ultrasound | -0.318 | 0.445 | -1.258 | 0.622 | -0.714 | 0.4850 |
+| Specificity | Intercept | 2.542 | 0.316 | 1.875 | 3.208 | 8.047 | \<0.001 |
+| Specificity | imaging_modality MRI | -0.397 | 0.396 | -1.232 | 0.438 | -1.004 | 0.3295 |
+| Specificity | imaging_modality Ultrasound | -0.842 | 0.417 | -1.721 | 0.037 | -2.021 | 0.0593 |
+
+Separate logit models with 95% confidence intervals {.table
+style="width:100%;"}
+
+The random-effects regressions use modified Knapp–Hartung inference. The
+column stored as `z_value` contains a **t** statistic here, with 17
+residual degrees of freedom per model. For example, the specificity
+contrast for ultrasound versus CT is about −0.842 (95% CI −1.721 to
+0.037). Exponentiating gives an odds ratio of 0.43 for a negative test
+among participants without the target condition. The interval includes
+zero on the logit scale. There are only five CT studies, nine MRI
+studies and six ultrasound studies. These exploratory contrasts cannot
+establish whether the modalities are equivalent or which performs best.
 
 ### Presentation Options
 
-`forest_plot`, `sroc_plot` and `funnel_plot` control the three figures;
+`forest_plot`, `sroc_plot` and `funnel_plot` control the three figures
+(the funnel plot also requires `publication_bias = TRUE`);
 `color_palette` sets their color scheme and `show_plot_explanations`
 adds a note under each explaining how to read it.
 `show_individual_studies` adds the per-study sensitivity and specificity
@@ -357,8 +378,22 @@ behind it is hard to sanity-check.
 
 ## Using the Analysis in jamovi
 
-Open **Diagnostic Test Meta-Analysis** from the jamovi Data Library to
-explore its two saved analyses on the same 20 synthetic studies.
+Open **☰ → Open → Data Library → OncoPath → Diagnostic Test
+Meta-Analysis**. The two saved analyses use the same 20 synthetic
+studies. Select a results table to see the analysis settings. Use **Save
+As** to keep a copy for the exercises.
+
+1.  In the REML analysis, enable **Individual study results** and check
+    Study_1. The 81 true positives and 30 false negatives give 81/111 =
+    73.0% sensitivity. The 153 true negatives and 10 false positives
+    give 153/163 = 93.9% specificity.
+2.  In **Reporting Options**, enable **Clinical interpretation**. With
+    the REML estimates held fixed, PPV is 28.5% at 5% prevalence and
+    65.4% at 20% prevalence. These are hypothetical settings. The study
+    counts do not supply a prevalence estimate for your laboratory.
+3.  In **Analysis Options**, toggle **Meta-regression (covariate
+    effects)**. Check which table changes and which pooled estimates
+    stay fixed.
 
 | Saved configuration | What to compare |
 |----|----|
@@ -382,29 +417,36 @@ and compare the default with **+0.5 to the zero cells only**.
 
 3.  **Variable Assignment**:
 
-    - **Study Identifier**: Select study name/ID variable
-    - **True Positives**: Select TP column
-    - **False Positives**: Select FP column
-    - **False Negatives**: Select FN column  
-    - **True Negatives**: Select TN column
-    - **Covariate** (optional): Variable for meta-regression
+    - **Study Identifier (required)**: Select study name/ID variable
+    - **True Positives (disease+, test+)**: Select TP column
+    - **False Positives (disease-, test+)**: Select FP column
+    - **False Negatives (disease+, test-)**: Select FN column
+    - **True Negatives (disease-, test-)**: Select TN column
+    - **Meta-Regression Covariate (optional)**: Variable for
+      meta-regression
 
 4.  **Analysis Options**:
 
-    - ✅ **Bivariate Random-Effects Model** (recommended)
-    - ✅ **Proportional-Hazards SROC Analysis**: Holling summary ROC
-      model
-    - ✅ **Heterogeneity Assessment**: Study variation evaluation
-    - **Meta-Regression**: Enable for covariate investigation
-    - **Publication Bias**: Deeks’ test of funnel-plot asymmetry
+    - ✅ **Bivariate random-effects model** (enabled by default)
+    - **Proportional-hazards SROC analysis**: Separate random-effects
+      APMLE summary ROC model (Holling)
+    - **Heterogeneity assessment (study variability)**: Q statistic,
+      I-squared, and tau-squared
+    - **Meta-regression (covariate effects)**: Enable for covariate
+      investigation
+    - **Publication bias assessment (Deeks’ test)**: Deeks’ test of
+      funnel-plot asymmetry
+    - **Individual study results**: Per-study sensitivity, specificity,
+      and Wilson intervals
 
 5.  **Visualization Options**:
 
-    - ✅ **Forest Plot**: Study-specific sensitivity/specificity
-    - ✅ **Summary ROC Plot**: Observed sensitivity and false-positive
-      rate pairs, with bivariate summary overlays when estimable
-    - ✅ **Funnel Plot**: Deeks’ small-study-effects plot, enabled with
-      the corresponding test
+    - **Forest plot (sensitivity & specificity)**: Study-specific
+      sensitivity/specificity
+    - **Summary ROC plot**: Observed sensitivity and false-positive rate
+      pairs, with bivariate summary overlays when estimable
+    - **Funnel plot (publication bias)**: Deeks’ small-study-effects
+      plot, enabled with the corresponding test
 
 ## Interpreting Results
 
@@ -472,17 +514,14 @@ different sensitivity and specificity pairs. [Glas et al.,
 
 ### Heterogeneity Assessment
 
-**I² Statistic Interpretation** (Higgins’ conventional bands, borrowed
-from intervention reviews): - **I² \< 25%**: Little heterogeneity on
-that margin. With few studies I² is imprecise, and on its own it does
-not show that pooling is appropriate - **I² 25-50%**: Moderate
-heterogeneity - investigate sources - **I² \> 50%**: Substantial
-heterogeneity - expected whenever studies use different positivity
-thresholds; read the SROC curve and the prediction region rather than
-the pooled point
-
-The analysis reports I² separately for sensitivity and for specificity.
-Neither describes the bivariate model; the prediction interval does.
+The analysis reports I² separately for sensitivity and specificity. Each
+value describes a univariate logit model. Conventional percentage bands
+can obscure how much accuracy actually varies across settings,
+especially with few studies. Compare study points, thresholds,
+prediction intervals and the joint SROC prediction region. A high I²
+alone cannot identify a threshold effect. [Cochrane guidance on planning
+a diagnostic accuracy
+synthesis](https://www.cochrane.org/sites/default/files/learning_modules/DTA_modules/7.4%20Planning%20analyses%20Corrected/story.html)
 
 **Clinical Sources of Heterogeneity**: - Patient population differences
 (disease stage, demographics) - Technical variations (antibody sources,
@@ -587,6 +626,22 @@ Describe covariate estimates as exploratory study-level associations.
 Consider the uncertainty, the number of comparisons, and study features
 that may be confounded with the covariate.
 
+### Checking contrasts and the funnel plot
+
+For a categorical moderator, identify the fitted reference level before
+interpreting a coefficient. With custom treatment coding in R, check the
+contrast matrix against the displayed group labels. A positive logit
+coefficient means higher odds for the modeled outcome relative to that
+reference. A study without a moderator value can contribute to pooling
+while being excluded from the regression.
+
+The [Deeks regression](https://pubmed.ncbi.nlm.nih.gov/16085191/) needs
+residual variation to estimate the slope’s standard error. Ten distinct
+study identifiers with only two distinct combinations of effective
+sample size and log diagnostic odds ratio can give a perfect line. In
+that case the p-value is unavailable. Check independence and the
+original counts before interpreting the funnel.
+
 ### Quality Assessment
 
 Use **QUADAS-3** to assess risk of bias and applicability for each
@@ -619,7 +674,11 @@ explanation first, then search for unpublished studies
 
 ## Sample Results Interpretation
 
-### Complete Example Output
+### The ten-study example
+
+This summary uses the synthetic `diagnostic_data` created at the start
+of the article. The Data Library example uses a different set of 20
+studies.
 
 ``` r
 
@@ -665,25 +724,18 @@ cat(results_summary)
 
 ### Clinical Translation
 
-> **Summary**: Across 10 studies the IHC marker has a pooled sensitivity
-> of 85.8% and specificity of 80.8%. A positive result multiplies the
-> pre-test odds of disease by about 4.5 (weak evidence on the
-> conventional 2-5-10 scale), and a negative result multiplies them by
-> about 0.18 (moderate evidence against disease). Heterogeneity is
-> substantial: a new laboratory could see a sensitivity anywhere from
-> about 47% to 98% and a specificity from about 52% to 94%. Deeks’ test
-> found no funnel asymmetry, but with 10 studies that does not rule out
-> publication bias.
+> The ten synthetic studies yielded summary sensitivity of 85.8% and
+> specificity of 80.8%. At a pre-test probability of 10%, the likelihood
+> ratios translate to about 33% probability of disease after a positive
+> result and 1.9% after a negative result. These calculations assume the
+> operating point applies in that setting. The broad prediction
+> intervals make that assumption uncertain. Deeks’ test had little power
+> to detect asymmetry.
 
-**Recommendations**: 1. **Report the prediction interval with the pooled
-pair**: it, not the pooled point, says what a new setting can expect 2.
-**Negative LR of 0.18 is moderate, not strong**: a negative result
-lowers the probability of disease but does not rule it out on its own 3.
-**Choose the role from the clinical context**: screening or confirmation
-depends on prevalence and on the cost of each kind of error, which the
-meta-analysis does not know 4. **Investigate heterogeneity**: patient
-spectrum, staining protocol and thresholds, with meta-regression if
-there are enough studies
+Before using the result in another setting, compare patient spectrum,
+staining protocol and thresholds. The clinical consequences of false
+positives and false negatives determine how much uncertainty is
+acceptable.
 
 ## Best Practices
 

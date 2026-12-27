@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,7 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../GUI_EXAMPLES.html">Workbooks</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/swimmerplot-unified-comprehensive.html">Swimmer Plot</a></li>
@@ -40,6 +41,151 @@
       <small>Source: <a href="https://github.com/sbalci/OncoPath/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.0" id="oncopath-120-2026-12-23">OncoPath 1.2.0 (2026-12-23)<a class="anchor" aria-label="anchor" href="#oncopath-120-2026-12-23"></a></h2>
+<div class="section level3">
+<h3 id="recalculating-results-after-the-release-review-1-2-0">Recalculating results after the release review<a class="anchor" aria-label="anchor" href="#recalculating-results-after-the-release-review-1-2-0"></a></h3>
+<p>Recalculate saved analyses before reporting estimates. This revision keeps the existing defaults and clinical cutoffs.</p>
+<ul><li>
+<strong>Reader agreement.</strong> Numeric identifiers retain their precision when matching modalities and resampling clusters. Cutoff tables distinguish scores that display alike but fall on opposite sides of the boundary. The clinical summary describes the observed agreement and uncertainty around a negative kappa. The style-group threshold uses disagreement between cross-group reader pairs. Missing transition labels now prompt for a selection. Generated R syntax quotes variable names.</li>
+<li>
+<strong>Diagnostic meta-analysis.</strong> The Deeks table and funnel withhold the test when residual variation vanishes. Moderator names follow the fitted contrasts. Near-integer counts agree with displayed totals, neutral likelihood ratios have consistent interpretations, and study labels stay separate from pooled estimates.</li>
+<li>
+<strong>IHC heterogeneity.</strong> Spatial summaries distinguish all cases from those with a defined CV. Exact inverse ranks and constant differences no longer imply that an unavailable interval was estimated. Adjusted confidence levels retain precision near 100%. The limits furthest from zero are identified by that criterion.</li>
+<li>
+<strong>Treatment response.</strong> In columns interpreted per visit, baseline or untimed categories no longer supply the best response when timed post-baseline categories are absent. A genuine patient-level override remains available.</li>
+<li>
+<strong>Swimmer plots.</strong> Raw times in coded factors use the stored numeric values. A warning identifies labels that differ from those values. Swimmer and waterfall inputs now handle explicit missing factor levels.</li>
+<li>Updated Turkish output, refreshed guided workbooks and added regression tests for all five analyses.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="additional-release-checks-1-2-0">Additional release checks, 2026-12-26<a class="anchor" aria-label="anchor" href="#additional-release-checks-1-2-0"></a></h3>
+<p>Re-run saved analyses after updating, especially multi-reader panels, analyses with missing or excluded observations, and comparisons of ordinal IHC scores. Earlier saved workbooks can retain results computed by the previous version.</p>
+<ul><li><p><strong>Reader agreement</strong> waits for a case ID when metadata rows are enabled. A reader’s use of categories is described relative to peers without diagnosing error or recommending training. Pairwise results retain separate rows even when reader names contain “vs”. The overview names the method actually used. Summaries count contributing ratings, and inactive references are distinguished from missing observations.</p></li>
+<li><p><strong>Treatment response</strong> keeps supplied responders in the response count when onset is unknown and withholds the cohort time-in-response rate in that case. Small positive times and confidence limits remain visible. Both all-patient ORR and DCR rows now explain exclusions. <strong>Swimmer Plot</strong> labels the subset with evaluable response and translates the ORR and DCR confidence intervals.</p></li>
+<li><p><strong>Diagnostic meta-analysis</strong> omits missing factor levels from moderator models and explains why reciprocal corrections can move estimates in either direction. <strong>IHC heterogeneity</strong> reports skipped comparisons in the methods text. Both analyses show instructions when opened without assignments in R.</p></li>
+<li><p><strong>Teaching examples</strong> now demonstrate peer comparisons, regional reporting and denominator checks. Archive validation checks the embedded ggswim commit against the source pin.</p></li>
+<li><p><strong>Pathology Interrater Reliability</strong> now uses pairable ratings for Krippendorff’s alpha on complete panels of three or more readers. For the 12-reader example, nominal alpha changes from 0.54942 to 0.54985. A constant panel has undefined alpha. Agreement calculations preserve case, whitespace and category order. Duplicate reader selections are rejected. An explicit missing factor level in R counts as missing, while the text label <code>"NA"</code> remains a category.</p></li>
+<li><p><strong>Consensus and reference comparisons</strong> leave a tied overall mode unresolved. The interpretation distinguishes a comparator from a disease reference and accounts for additional reader categories. The overview updates when weights change. Switching back from long-format ratings restores categorical selection.</p></li>
+<li><p><strong>Diagnostic Test Meta-Analysis</strong> clears previous estimates, notes, summaries and plots before validating an edit. Warnings about sparse moderator groups now follow the fitted model’s contrasts, including a user-specified reference.</p></li>
+<li><p><strong>IHC Heterogeneity</strong> omits tests comparing compartment means and coefficients of variation when scores appear ordinal or coarsely grouped. Descriptions of overlap and variability refer only to groups with estimable values.</p></li>
+<li><p><strong>Treatment Response</strong> excludes patients with invalid negative measurements when deciding how to apply supplied categories to other patients. The output explains the baseline, shrinkage, progression and censoring rules. A single burden value cannot establish a lesion-level RECIST response. The plot uses explicit bar positions for the optional response labels. Previously these could disappear from jamovi plots even when the option was selected.</p></li>
+<li><p><strong>Swimmer Plot</strong> preserves short durations in tables, labels and reports. A day displayed in years now reads 0.00274 instead of zero.</p></li>
+<li><p><strong>Data Library</strong> includes seven revised workbooks with 13 saved analyses. Each starts with an exercise and a result to check. The raw waterfall workbook and the R dataset have different measurements and yield 12/15 and 11/15 responders respectively. Use one dataset throughout a comparison.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="pre-submission-review-1-2-0">Pre-submission review, 2026-12-23<a class="anchor" aria-label="anchor" href="#pre-submission-review-1-2-0"></a></h3>
+<p>The earlier review compared selected examples with mada, metafor, irr, irrCAC, vcd, psych, lme4, survival and binom.test. The additional checks above cover cases where agreement between two implementations can conceal a shared error.</p>
+<ul><li>
+<strong>Pathology Interrater Reliability (<code>pathagreement</code>).</strong>
+<ul><li>Ordered rater columns whose categories differ only because a rater never used one (for example one pathologist never called “Absent”) are now placed on one shared ordinal scale. Before, the weighted kappa, ordinal Krippendorff’s alpha, Gwet’s AC2 and ICC all fell back to their nominal forms, and the message wrongly blamed unordered text categories. On the bundled IHC data the kappa moves from 0.377 (unweighted) to 0.604 (quadratic-weighted), the value vcd gives. Raters whose category orders truly conflict still fall back, with a message naming the conflict and saying that ICC is not calculated. Integer-coded grades (IHC 0/1/2/3 as an Ordinal column) are ordered by their values, so a rater who used only 0 and 3 is merged too. When every rating column is ordered, the declared orders also govern Krippendorff’s alpha: a rater whose numeric levels were reordered against the others now gives nominal alpha, as the message says (ordinal alpha was computed from the numeric codes beside a message saying nominal). The ordinal clinical-cutoff reader workflow uses the same shared scale.</li>
+<li>Weighted kappa is labelled by the weights actually applied (“Weighted Kappa (linear weights)”, “… (quadratic weights)”) in tables, plots, the heatmap legend, the stability table and the copy-ready text, with a note on the weights; it used to be called “Cohen’s Kappa” everywhere.</li>
+<li>The summary sentences state which cases a percentage is based on (“of the 34 cases rated by every rater”), and the overview notes when the primary method used more cases than the Cases column.</li>
+<li>Heatmap: fixed colour limits and a grey diagonal, so the self-agreement cells no longer anchor the colour scale; a rater pair with no shared case is labelled “n/a”. Partial-only data show an empty Complete Agreement cell with a footnote instead of <code>NaN</code>.</li>
+<li>When weighted kappa falls back to unweighted kappa, the reason is a table footnote that fits the data (unordered ratings, or ordered scales that cannot be combined). It used to be appended to the interpretation cell, always citing an inconsistent ordered scale, and the copy-ready sentence repeated it mid-sentence (“was moderate. note: …”).</li>
+<li>The copy-ready report of one rater pair among three or more raters names the pair from the analysis itself. It used to read the pair out of the translated method label, so in Turkish it described all raters while quoting one pair’s estimate.</li>
+<li>The diagnostic-style heatmaps label each row with its case (the Case ID, or “Case <row>”); the axis used to show the row’s position after clustering, so “Case 7” was not case 7.</row></li>
+</ul></li>
+<li>
+<strong>IHC Heterogeneity Analysis (<code>ihcheterogeneity</code>).</strong>
+<ul><li>With two or more regions, the report names every region (or pair) whose lower 95% correlation limit is below the threshold although the point estimate meets it. This caveat, listed in 1.1.8, never appeared because it read an interval that only exists for one region.</li>
+<li>A difference that changes with the level and whose 90% interval lies beyond the margin at the low end, the high end or both ends of the observed range (after the three-slope guard) is now described as such, and the verdict reads “Agreement not confirmed, the difference changes with the level” instead of “Agreement thresholds met, not confirmed”. A slope alone is still never graded material. It replaces only the “thresholds met” verdicts; a moderate or inadequate grade stays as it is and the difference is reported in a warning. An end counts as beyond the margin only if it stays beyond, with the slope still shown, whichever single case is left out: on skewed Ki-67 data with 10 to 20 cases and no true level-dependence, one or two high-value cases made it fire in 3 to 5.5% of simulated datasets, now 1 to 1.5% (up to 4% when one measurement is far noisier than the other). A strong level effect (slope 0.75) is still found in 83% of datasets with 15 cases and in all with 30.</li>
+<li>The narrative lists every comparison that was not ruled out, not only the largest, and describes in full every one that lies beyond the margin at an end of the range.</li>
+<li>Numbers printed next to a threshold, band edge or margin get the decimals needed to stay on the correct side (a lower limit of 0.8996 used to print as 0.900 “below the 0.9 threshold”): percentage confidence limits beside the margin (an upper limit of 5.04% printed as 5.0% beside “inconclusive at the 5% margin”), correlations and their limits beside the threshold, the ICC beside its band edges, and the threshold itself in the summary (0.825 printed as 0.82).</li>
+<li>The plain-language summary shows the ICC, correlations and CVs with the precision of the tables, so a value rounded to a band edge (ICC 0.897 shown as 0.90) no longer looks contradictory.</li>
+<li>For ordinal or binned scores, the Methods text no longer describes margin rules that were not applied.</li>
+</ul></li>
+<li>
+<strong>Swimmer Plot (<code>swimmerplot</code>).</strong>
+<ul><li>A patient whose only row is excluded (for example an ongoing line with a blank end time) is now named in the notice and in the copy-ready text as left out of every count and denominator (“start and end times missing or invalid”, which includes an end before the start). The notice used to say the patient’s rates came from “remaining rows” that did not exist.</li>
+<li>The copy-ready text always says that response categories were taken as recorded and that confirmation was not assessed; the follow-up interval uses the same precision as its estimate; milestone time ranges keep two decimals.</li>
+</ul></li>
+<li>
+<strong>Treatment Response (<code>waterfall</code>).</strong>
+<ul><li>The “Repeated visit times” notice now names one-row-per-lesion data as the likely cause (each patient would be categorized from one lesion’s extreme value) and is a strong warning when more than half of the patients repeat a visit time. The “Several rows per patient” notice says the same for lesion rows without a time variable.</li>
+<li>Sort by Patient ID draws the IDs under the bars, in natural order (PT2 before PT10); numeric IDs are ordered by value.</li>
+<li>The naive median duration of response is blank, with the reason, when the only responder has no assessment after the response; it showed 0, as if the response had ended at once (the earlier fix below applied only from two responders up).</li>
+<li>Help texts keep to “thresholds adapted from RECIST v1.1”: no RECIST heading over the thresholds, an accurate description of when RECIST requires confirmation, and “exploratory description of treatment activity” instead of “drug efficacy evaluation”.</li>
+</ul></li>
+<li>
+<strong>Diagnostic Test Meta-Analysis (<code>diagnosticmeta</code>).</strong>
+<ul><li>A pooled DOR below 1 raises a notice and a table note asking to check the TP/FP/FN/TN column assignment: a strong warning that the test performs worse than chance when the whole DOR interval is below 1, otherwise a warning that the test was not shown to discriminate.</li>
+<li>Meta-regression names any covariate level with fewer than 3 studies. When that level is the reference, the note says every coefficient is compared with it; for an ordered covariate, that every polynomial-contrast coefficient uses it.</li>
+</ul></li>
+<li>
+<strong>Turkish translations.</strong> The pathagreement copy-ready report is translated whole: headings, sentences, the agreement bands and method names spliced into them (it used to read “…was orta” inside English text), and its statistics (“%95 GA”). Its confidence intervals read “0.150 to 0.660” instead of “0.150-0.660”, which was ambiguous with a negative lower limit. Krippendorff’s alpha method labels are translated, and “Alfasu” is corrected to “Alfası”. The messages about Krippendorff’s alpha on a scale the categories cannot support name the scale as a translated word (“Krippendorff’s alpha for interval data …”); it was the English option value, so a Turkish message read “Interval Krippendorff alfası”. The new and reworded messages are translated. Ten older Turkish messages (nine in IHC Heterogeneity, one each in Treatment Response and Swimmer Plot) placed their numbers in the wrong positions, for example a fitted difference where its level belongs; they now use positional markers and were checked by formatting them with test values. The Turkish catalog is now complete: the 942 strings that still showed in English (most of them in Pathology Interrater Reliability, plus option labels, help panels and dataset descriptions across the module) are translated, with “reader” rendered as “değerlendirici” and “pooled” as “birleştirilmiş” as elsewhere in the module. The Pathology Interrater Reliability metadata-rows guide named a checkbox, “Use metadata rows”, that the panel does not have; it now names the real one, “Metadata rows in the dataset”.</li>
+<li>
+<strong>Documentation.</strong> Option descriptions, vignettes and the waterfall guide were checked against the code and corrected (ICC requirements in pathagreement, the ICC(2,1) vs ICC(3,1) explanation in ihcheterogeneity, per-visit percentage input in waterfall, Deeks’ test described as a test of funnel asymmetry, UI labels and menu paths). Every R example in the README and vignettes was run.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="interface-and-reliability-improvements-1-2-0">Interface and reliability improvements<a class="anchor" aria-label="anchor" href="#interface-and-reliability-improvements-1-2-0"></a></h3>
+<ul><li>
+<strong>Top-level variable selection.</strong> All five analyses place their variable selector first in the options panel with consistent Title Case section headings and variable boxes.</li>
+<li>
+<strong>Diagnostic Test Meta-Analysis.</strong> Bivariate model failures now report solely through the error notice panel rather than duplicating the failure message as a table footnote.</li>
+<li>
+<strong>Pathology Interrater Reliability.</strong> Refined reader-workflow error handling and corrected the accented spelling of Cramér’s V in table notes.</li>
+<li>
+<strong>Ribbon icon.</strong> Declared the <code>OncoPath</code> ribbon icon in <code>jamovi/0000.yaml</code> and removed the duplicate icon file.</li>
+<li>
+<strong>Pathology Interrater Reliability, reader workflows.</strong> Messages, settings labels and interval statuses are translated (Turkish added). A nondiagnostic label that matches no level of the reader columns now stops the analysis and lists the levels; before, a typo left the nondiagnostic level in the ordinal scale without a message. Reader and reference labels stay typed text because they apply to several reader columns or to an optional reference; a label that matches nothing is rejected with the available levels listed.</li>
+<li>
+<strong>Pathology Interrater Reliability, heatmap.</strong> The colour list offers “jamovi (follow global)”, which draws the gradient in the palette chosen in jamovi’s settings. Viridis stays the default.</li>
+<li>
+<strong>Swimmer Plot.</strong> The instruction panel is hidden once the plot is drawn and returns when a variable is missing or the data fail validation.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="pre-release-critical-review-fixes-re-run-affected-saved-analyses-1-2-0">Pre-release critical review fixes (re-run affected saved analyses)<a class="anchor" aria-label="anchor" href="#pre-release-critical-review-fixes-re-run-affected-saved-analyses-1-2-0"></a></h3>
+<ul><li>
+<strong>Pathology Interrater Reliability (<code>pathagreement</code>).</strong>
+<ul><li>Fixed a crash in the combined dendrogram/heatmap when clustering 5 to 9 cases.</li>
+<li>Fixed a <code>categoryTable</code> crash when the reference standard had exactly one non-missing case in a category not used by the raters.</li>
+<li>
+<code>ordinal_cutoff</code> with <code>useMetadataRows = TRUE</code> now strips metadata-only factor levels while preserving the declared clinical category order.</li>
+<li>
+<code>numeric_cutoff</code> with nondiagnostic tracking now rejects non-numeric/non-finite nondiagnostic codes instead of silently ignoring them.</li>
+<li>Eliminated blank <code>NA</code> ghost rows on partial-only data (<code>n_cases == 0</code>) and clearly labeled sparse rater pairs with fewer than 2 overlapping cases.</li>
+<li>Added <code>multiraterMethod</code>, <code>krippMethod</code>, <code>wght</code>, and <code>exct</code> to <code>stabilityTable</code> <code>clearWith</code> and <code>referenceType</code> to <code>referenceComparison</code> <code>clearWith</code>.</li>
+<li>Nominal case clustering now uses Ward-exact proportion-disagreement distances instead of Euclidean distances on arbitrary integer codes, and the <code>pheatmap</code> colorbar uses discrete category breaks and labels.</li>
+<li>Comparator mode (<code>referenceType = "consensus"</code> / <code>"method"</code>) now consistently labels <code>Kappa vs Comparator</code>, <code>Concordance Level</code>, <code>Mean PPA and NPA</code>, and confusion-matrix axes.</li>
+<li>Krippendorff’s alpha now validates non-negative values for ratio scales, reports the exact requested scale when downgrading unordered text factors, and suppresses redundant notice re-rendering inside bootstrap/jackknife loops.</li>
+<li>Added unweighted-kappa clarification notes on secondary tables, pairwise caveat in <code>clinicalSummary</code>, UI enable guards for long-format/binary controls, <code>continuous</code> suggestion on <code>rating</code>, <code><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings()</a></code> around <code><a href="https://rdrr.io/pkg/vcd/man/Kappa.html" class="external-link">vcd::Kappa()</a></code>, <code>-1e-12</code> tolerance on negative ICC labeling, and legible Group 2 / heatmap legend placement.</li>
+</ul></li>
+<li>
+<strong>Treatment Response (<code>waterfall</code>).</strong>
+<ul><li>Excluded <code>NE</code>/<code>Unknown</code> visits carrying partial numeric measurements from nadir tracking, best-bar selection, DoR censoring, and person-time across all datasets.</li>
+<li>Resolved duplicate-timestamp numeric progression ties consistently in favor of PD.</li>
+<li>Capped the percentage-mode progression nadir at baseline (100%), updated the non-zero <code>time = 0</code> warning text, and rejected duplicate <code>time = 0</code> rows in percentage mode.</li>
+<li>Blanked naive DoR when no responder has post-response follow-up (instead of printing <code>0.0</code>).</li>
+<li>Displayed <code>timeUnitLabel</code> in <code>responseDurationTable</code> and <code>personTimeTable</code>, included pre-excluded patients in the waterfall plot caption, switched <code>survfit</code> CI lookup to version-safe matching, added <code>responseCategoryVar</code> to <code>guidedAnalysis</code>/<code>todo</code>/<code>todo2</code> <code>clearWith</code>, scaled ongoing-arrow lengths to the y-range, moved combined-plot captions below annotation tracks, and aligned UI label wording with <code>waterfall.u.yaml</code>.</li>
+</ul></li>
+<li>
+<strong>Swimmer Plot (<code>swimmerplot</code>).</strong>
+<ul><li>Added explicit <code>na.value</code> to <code>viridis</code>, <code>monochrome</code>, <code>contrast</code>, and <code>jamovi</code> palettes so missing-response lanes stay visible (never invisible or bright red).</li>
+<li>Updated zero-censoring and observed-duration wording in tables and copy-ready text so all-event cohorts report “median observed time to event” rather than claiming potential study follow-up is identifiable.</li>
+<li>Fixed Fisher’s exact test non-finite odds-ratio upper bounds to print <code>Inf</code> instead of <code>NR</code>.</li>
+<li>Scoped duplicate milestone checks to active slots (<code>&lt;= maxMilestones</code>) and skipped duplicate variables to prevent double-counting.</li>
+<li>Fixed <code>interpretation</code> person-time text to report mean person-time per patient (consistent with gapped intervals), fixed the <code>censor_status</code> tibble warning and <code>missing_endpoint</code> method, filtered non-finite milestone values, checked <code>length(unique(num)) == 1</code> for single-value censoring columns, flagged same-end-time event/censoring conflicts (<code>&gt;=</code>), sorted <code>personTimeTable</code> in clinical order, gated person-time in <code>copyReadyReport</code> on <code>personTimeAnalysis</code>, supported <code>POSIXlt</code> in <code>is_date_scale</code>, stripped blank strings before date-type detection, expanded the <code>Event Markers</code> section by default, improved <code>ggswim_dark</code> contrast, harmonized <code>exportSummary</code> rounding, and aligned UI label wording.</li>
+</ul></li>
+<li>
+<strong>IHC Heterogeneity Analysis (<code>ihcheterogeneity</code>).</strong>
+<ul><li>Fixed exact-linear and stuck-constant proportional bias detection so deterministic slope errors cannot silently pass as “ruled out” or “Agreement thresholds met”; exact-linear rows report the slope with a blank p-value and explanatory note.</li>
+<li>Fixed ordinal/binned narrative contradictions in Clinical Interpretation, Report Sentences, and <code>samplingbiastable</code>.</li>
+<li>Distinguished exact-proportional Fieller <code>NA</code> intervals from near-zero comparison means and suppressed misleading “more cases” advice when no interval exists.</li>
+<li>Matched Bonferroni materiality CIs in <code>.inconclusiveSentence()</code> when 90% CIs lie outside the margin, and calibrated <code>cv_floor</code> on rare-positivity (&gt;=95% zero) cohorts using positive values’ quantile.</li>
+<li>Guarded Brown-Forsythe against zero within-compartment variance (<code>F ~ 1e32</code> explosion), removed double HTML escaping in <code>samplesizetable</code> notes, fixed inter-regional consistency (quoted slash-name skipped pairs, <code>k = 2</code> CIs and <code>k &gt;= 3</code> ranges in reports, <code>point_below</code> pairs, comparator names, and unestimable row display), switched spatial compartment means to case-weighted means, added missing <code>clearWith</code> entries, and added Bland &amp; Altman (1995) to the methodology panel references.</li>
+</ul></li>
+<li>
+<strong>Diagnostic Test Meta-Analysis (<code>diagnosticmeta</code>).</strong>
+<ul><li>Switched meta-regression from unmodified Knapp-Hartung (<code>test = "knha"</code>) to modified Knapp-Hartung (<code>test = "adhoc"</code>), preventing anticonservative SE shrinkage below fixed-effect SEs when residual heterogeneity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>E</mi></msub><mo>&lt;</mo><mi>k</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">Q_E &lt; k - p</annotation></semantics></math> (values on the bundled <code>diagnosticmeta_test_categorical</code> example are unchanged because <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s^2 &gt; 1</annotation></semantics></math>).</li>
+<li>Scoped the prediction-interval low-variance note strictly to the wide margin(s) with <code>tau^2</code> smaller than pooled-mean variance.</li>
+<li>Fixed detached LR CI notes for reversed/neutral likelihood ratios, aligned zero-margin continuity-correction caveats across Pooled Test Performance, Clinical Decision Metrics, clipboard text (plus fixed-effects disclosure), and <code>&lt; 90%</code> pooled accuracy.</li>
+<li>Clarified Holling PHM random-effects APMLE independence and global FPR <code>[0, 1]</code> AUC extrapolation (removed unused <code>confidence_level</code> from <code>hsrocresults</code> <code>clearWith</code>), resolved three contradictory static HTML statements, added an always-on plug-in no-uncertainty note to <code>predictiveValues</code>, attached <code>zero_cell_warning</code> only after bivariate fit succeeds, expanded <code>likelihoodRatioGuide</code> from 6 to 12 bands (adding minimal, uninformative, and reversed entries), corrected the <code>vc</code> estimator description, and deduplicated a repeated sentence in the bivariate <code>scope</code> note.</li>
+</ul></li>
+<li>
+<strong>Documentation and translations.</strong> Updated <code>README.Rmd</code>/<code>README.md</code>, <code>CITATION.cff</code>, all five comprehensive vignettes, feature reference documents, and Turkish translations (<code>tr.po</code>/<code>tr.json</code>).</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.8" id="oncopath-118-2026-12-01">OncoPath 1.1.8 (2026-12-01)<a class="anchor" aria-label="anchor" href="#oncopath-118-2026-12-01"></a></h2>
 <div class="section level3">

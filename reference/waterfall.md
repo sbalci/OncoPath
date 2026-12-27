@@ -1,9 +1,10 @@
 # Treatment Response: Patient-Level Burden
 
-Use this when you have one tumor burden number per patient: either a
-percent change from baseline you have already calculated (one row per
-patient), or a single measurement recorded at each visit (one row per
-patient per visit). It draws waterfall and spider plots, assigns each
+Use this when you have one tumor burden number per patient or per visit:
+either a percent change from baseline you have already calculated (one
+row per patient, or one row per visit with a time variable), or a raw
+measurement recorded at each visit (one row per patient per visit, with
+a time variable). It draws waterfall and spider plots, assigns each
 patient a best response from their largest shrinkage from baseline (with
 a time variable, up to the first progression), and reports ORR and DCR
 with exact binomial confidence intervals, group comparison, time to
@@ -157,11 +158,15 @@ waterfall(
   before the first scan) is counted with that category. NE, "not
   evaluable" and UNK are read as Unknown (not evaluable), and the full
   names (e.g. "Partial response") are accepted. Give one value per
-  patient. When a patient's values differ across rows they are read as
-  per-visit responses: the category is the best one in time order (row
-  order without a time variable) up to and including the first PD (CR,
-  then PR, then SD, then PD; NE visits do not count), and a notice names
-  those patients.
+  patient, or one per visit. When the values differ across rows for at
+  least one patient, the whole column is read as per-visit responses: a
+  recognised category controls its visit (PD takes precedence among
+  conflicting categories at the same time), progression is still derived
+  from the measurement at visits without a recognised category, and the
+  category is the best one in time order (row order without a time
+  variable) up to and including the first progression (CR, then PR, then
+  SD, then PD; NE visits do not count). A notice names the patients with
+  differing values.
 
 - showCategoryLabels:
 
@@ -291,10 +296,12 @@ waterfall(
 
 - showResponseDuration:
 
-  Show a censoring-aware time-to-response (TTR) and duration-of-response
-  (DoR) table. DoR is summarized with the Kaplan-Meier median
-  (accounting for responders still in response at last follow-up), which
-  the naive median understates.
+  Show time to response (TTR) and duration of response (DoR) for
+  responders with an identifiable response onset. The Kaplan-Meier
+  median DoR accounts for right censoring. The naive median treats
+  censored times as complete. A supplied response category alone cannot
+  establish onset. If any responder lacks timing, the overall time in
+  response per 100 person-time units is unavailable.
 
 - seed:
 

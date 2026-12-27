@@ -67,7 +67,11 @@ diagnosticmeta(
 
 - covariate:
 
-  Optional covariate for meta-regression analysis
+  Optional covariate for meta-regression. Studies with a missing or
+  blank covariate are excluded from the regression and may still
+  contribute to pooling. A missing factor level in R counts as missing.
+  An explicitly named category such as 'Unknown' remains a level in the
+  model.
 
 - bivariate_analysis:
 
@@ -87,7 +91,9 @@ diagnosticmeta(
 
 - publication_bias:
 
-  Assess publication bias using Deeks' funnel plot test
+  Deeks' funnel plot asymmetry test for small-study effects. Asymmetry
+  can reflect publication bias, heterogeneity or threshold differences,
+  and a non-significant result does not rule out publication bias.
 
 - confidence_level:
 
@@ -106,8 +112,8 @@ diagnosticmeta(
   'Method of Moments' is the multivariate extension of DerSimonian-Laird
   (via mvmeta), so choosing it gives a DerSimonian-Laird-type estimator
   in the bivariate model as well; REML is preferred for diagnostic
-  accuracy data because the moment estimators are non-iterative and
-  truncate negative variance components to zero.
+  accuracy data because 'mm' is non-iterative (while 'vc' is iterative)
+  and both truncate negative variance components to zero.
 
 - zero_cell_correction:
 
@@ -124,16 +130,17 @@ diagnosticmeta(
   compare when checking how sensitive a result is to the correction.
   'zero_cells' adds 0.5 only to the zero cells themselves.
   'reciprocal_n' adds 1/N to all cells of affected studies, where N is
-  the study's total sample size; a cell of 1/N gives that study a logit
-  variance of about N, so the zero-cell studies (the 100 percent
-  sensitivity or specificity studies) get almost no weight and the
-  pooled accuracy is biased downward. In simulations of high-accuracy
-  tests its 95 percent confidence interval for pooled sensitivity
-  covered the true value in only 31-55 percent of meta-analyses, against
-  58-69 percent under the default; it is not a published correction, so
-  prefer the default. Deeks' test and the funnel plot always use the raw
-  counts, whatever this setting: when any study has a zero cell they add
-  0.5 to EVERY study (correcting only the affected studies would build a
+  the study's total sample size; a corrected cell of 1/N can give the
+  affected logit a variance of about N and the estimate almost no
+  weight. A zero cell can correspond to zero or perfect sensitivity or
+  specificity. The direction of the change in pooled accuracy depends on
+  the data and the weights. In simulations of high-accuracy tests its 95
+  percent confidence interval for pooled sensitivity covered the true
+  value in only 31-55 percent of meta-analyses, against 58-69 percent
+  under the default; it is not a published correction, so prefer the
+  default. Deeks' test and the funnel plot always use the raw counts,
+  whatever this setting: when any study has a zero cell they add 0.5 to
+  EVERY study (correcting only the affected studies would build a
   size-related trend into the test's own outcome variable), and no
   asymmetry verdict is reported when more than a quarter of the studies
   have a zero cell. (The former option keys 'treatment_arm' and
@@ -150,7 +157,8 @@ diagnosticmeta(
 
 - funnel_plot:
 
-  Generate funnel plot for publication bias assessment
+  Generate the Deeks funnel plot of small-study effects (shown together
+  with the publication bias assessment, which must also be selected).
 
 - show_individual_studies:
 

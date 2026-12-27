@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.8</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,6 +28,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../GUI_EXAMPLES.html">Workbooks</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
@@ -63,7 +64,7 @@
                         <h4 data-toc-skip class="author">ClinicoPath
 Development Team</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/ihcheterogeneity-comprehensive.Rmd" class="external-link"><code>vignettes/ihcheterogeneity-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>ihcheterogeneity-comprehensive.Rmd</code></div>
@@ -102,23 +103,32 @@ reference measurement on the same scale. Leave unavailable measurements
 missing. The pooled comparison with the reference uses only patients
 with all selected regional measurements, while each region’s individual
 comparison uses its own paired observations.</p>
+<p>For example, suppose half the cases have only regions 1 and 2, and
+the other half have only regions 3 and 4. With a reference, the four
+individual comparisons can be estimated, but there is no four-region
+mean to compare. Without a reference, only two of six pairs overlap.
+Check <strong>Copy-ready report sentences</strong> and the notes to see
+which comparisons had at least three paired observations.</p>
 <div class="section level3">
 <h3 id="in-jamovi">In jamovi<a class="anchor" aria-label="anchor" href="#in-jamovi"></a>
 </h3>
-<p>Open the IHC heterogeneity example from the OncoPath Data Library.
-Select a saved analysis to see its settings, or choose <strong>OncoPath
-→ IHC Analysis → IHC Heterogeneity Analysis</strong> to start a new
-one.</p>
+<p>Open the <strong>IHC Heterogeneity</strong> example from the OncoPath
+Data Library. Select a saved analysis to see its settings, or choose
+<strong>OncoPath → IHC Analysis → IHC Heterogeneity Analysis</strong> to
+start a new one.</p>
 <ol style="list-style-type: decimal">
 <li>For a reference-based analysis, place the overall score in
-<strong>Overall / whole slide / hotspot</strong> and choose the
-corresponding region columns. For an inter-regional analysis, leave the
-reference empty and select at least two regions.</li>
+<strong>Overall / Whole Slide / Hotspot (optional)</strong> and choose
+the corresponding region columns. For an inter-regional analysis, leave
+the reference empty and select at least two regions.</li>
 <li>In <strong>Analysis Configuration</strong>, choose the focus.
-<strong>Comprehensive analysis</strong> includes variability plots,
-variance components and sample-size planning. Toggle those individually
-under <strong>Additional Analyses</strong> when the selected focus
-leaves them optional.</li>
+<strong>Comprehensive analysis</strong> automatically enables
+variability plots, variance components and sample-size planning (those
+checkboxes are disabled while <strong>Comprehensive</strong> is
+selected). Choose <strong>Reproducibility &amp; bias assessment</strong>
+to toggle those individually under <strong>Additional Analyses</strong>.
+<strong>Variance component analysis</strong> already includes the plots
+and variance components.</li>
 <li>Set the study’s margin and thresholds under <strong>Clinical
 Thresholds</strong>. Under <strong>Output Options</strong>, choose
 <strong>Clinical interpretation</strong> to view the threshold-based
@@ -127,8 +137,68 @@ useful for study planning.</li>
 </ol>
 </div>
 <div class="section level3">
+<h3 id="follow-the-two-saved-analyses">Follow the two saved analyses<a class="anchor" aria-label="anchor" href="#follow-the-two-saved-analyses"></a>
+</h3>
+<p>The Data Library workbook contains 50 synthetic cases. Use
+<strong>Save As</strong> before changing options. Each score is the
+percentage of positive cells.</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr class="header">
+<th>What to inspect</th>
+<th>With <code>wholesection</code>
+</th>
+<th>Without a reference</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Comparison</td>
+<td>Each biopsy minus the whole-section value, then the mean of all four
+biopsies minus that value</td>
+<td>Six pairs of biopsies, each in the order shown in the row label</td>
+</tr>
+<tr class="even">
+<td>Cases used</td>
+<td>Biopsies 1–3 each have 50 pairs. Biopsy 4 and the four-biopsy mean
+each have 48.</td>
+<td>Comparisons involving biopsy 4 use 48 pairs. The others use 50.</td>
+</tr>
+<tr class="odd">
+<td>Agreement ICC</td>
+<td>0.897 across the reference and four regions</td>
+<td>0.873 across the four regions</td>
+</tr>
+<tr class="even">
+<td>Reading the differences</td>
+<td>The four-biopsy mean is 0.89 percentage points below the reference.
+The estimated limits of agreement run from −8.91 to +7.12 points.</td>
+<td>Biopsy 2 minus biopsy 1 averages just +0.08 points, yet the limits
+run from −31.73 to +31.90 points.</td>
+</tr>
+</tbody>
+</table>
+<p>In the first analysis, record the mean difference and its interval
+for biopsy 1. Under <strong>Clinical Thresholds</strong>, change
+<strong>Systematic difference margin (%)</strong> from 5 to 10. Biopsy 1
+changes from inconclusive to within the wider margin. The raw difference
+and interval stay fixed because the margin changes the criterion used to
+interpret them. Restore the original value. This exercise shows the
+effect of a setting. A real study needs a prespecified margin.</p>
+<p>A margin of 5% of a reference mean of 40% corresponds to <strong>2
+percentage points</strong>. This controls the acceptable
+<strong>mean</strong> difference. It places no bound on the difference
+for an individual case. Assess agreement at a clinical cutoff
+separately.</p>
+</div>
+<div class="section level3">
 <h3 id="synthetic-data-for-r">Synthetic data for R<a class="anchor" aria-label="anchor" href="#synthetic-data-for-r"></a>
 </h3>
+<p>The following code creates a separate 40-case example with three
+biopsies. Its outputs differ from the saved workbook.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://www.serdarbalci.com/OncoPath/">OncoPath</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">11</span><span class="op">)</span></span>
@@ -145,14 +215,13 @@ useful for study planning.</li>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ihc</span><span class="op">)</span></span></code></pre></div>
 <p><code>wholesection</code> is optional. Without it, the analysis
-compares every pair of regions with each other. That answers “do two
-cores agree?” rather than “does a core represent the tumor?”. It is a
-weaker question, but the only one available when no whole-section score
-exists. Each pair’s correlation then gets its own estimate and
-approximate 95% CI, as each region does with a reference. The average of
-multiple Spearman correlations is descriptive. The component
-correlations may share cases, so their intervals do not provide an
-interval for the average.</p>
+compares regions with enough paired measurements. This addresses
+agreement between cores. It cannot establish that a core represents the
+whole tumor. Each estimable pair’s correlation then gets its own
+estimate and approximate 95% CI, as each region does with a reference.
+The average of multiple Spearman correlations is descriptive. The
+component correlations may share cases, so their intervals do not
+provide an interval for the average.</p>
 </div>
 </div>
 <div class="section level2">
@@ -196,7 +265,9 @@ not <em>shown</em> to be below it. A region shown to be below the
 threshold (its whole interval below it) sets the correlation the verdict
 grades. A region below it as a point estimate only does not, but it
 stops the verdict from reading “agreement thresholds met”: at best the
-verdict is “met, not confirmed”.</p>
+verdict is “met, not confirmed”. The report also names every region
+whose lower 95% limit falls below the threshold although its point
+estimate meets it; here that is Biopsy2 (0.757, lower limit 0.554).</p>
 <p>Both ICCs are reported deliberately. <strong>ICC(3,1)</strong>
 measures consistency after allowing for systematic differences in
 measurement means; it is not a rank correlation.
@@ -232,15 +303,29 @@ and check how low-expression cases affect it.</p>
              Biopsy2 vs reference  +0.3% (90% CI -7.0% to 7.6%): inconclusive at the 5% margin
              Biopsy3 vs reference +3.6% (90% CI -6.6% to 13.7%): inconclusive at the 5% margin
  Mean of all regions vs reference  +1.5% (90% CI -2.7% to 5.8%): inconclusive at the 5% margin</code></pre>
+<p>The excerpt omits the estimated precision of each limit of agreement,
+paired Hedges’ g and the columns for the slope of the difference on the
+pair mean. For Biopsy3 the slope is 0.461 (unadjusted p &lt; 0.001).
+Unequal measurement error can create a slope even with no proportional
+bias. Here the slopes against the two measurements and their mean do not
+all support the same trend, so this finding alone does not change the
+assessment.</p>
+<p>When a trend passes the analysis’s checks, examine the fitted
+differences at the 5th and 95th percentiles of the pair mean. The
+analysis also checks the influence of individual cases before flagging a
+non-exact trend beyond the margin. These checks are exploratory.
+Repeated measurements help distinguish differences in precision from
+genuine changes in bias.</p>
 <p><code>clinical_impact</code> shows the result against
-<code>bias_margin</code>, here 5% of the reference mean. A difference is
-ruled out when its 90% Fieller interval lies inside the margin (two
-one-sided tests). A material difference requires a two-sided
-Bonferroni-adjusted interval entirely beyond the margin (95% for one
-planned comparison, 98.75% for four). All four rows are inconclusive.
-The estimates range from 0.3% to 3.6%, and every 90% interval reaches
-beyond 5%. The p-values test whether the raw average difference is zero.
-<a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ratimean.htm" class="external-link">NIST’s
+<code>bias_margin</code>, here 5% of the reference mean. For an ordinary
+paired comparison without a flagged trend, the analysis rules out a mean
+difference beyond the margin when its 90% Fieller interval lies inside
+the margin (two one-sided tests). A material difference requires a
+two-sided Bonferroni-adjusted interval entirely beyond the margin (95%
+for one planned comparison, 98.75% for four). All four rows are
+inconclusive. The estimates range from 0.3% to 3.6%, and every 90%
+interval reaches beyond 5%. The p-values test whether the raw average
+difference is zero. <a href="https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ratimean.htm" class="external-link">NIST’s
 paired ratio-of-means interval</a></p>
 <p>If the recorded differences are constant across cases, the usual
 paired-t and limits-of-agreement summaries stay blank. A constant
@@ -263,7 +348,12 @@ mean and spread across the measurement range. <a href="https://doi.org/10.1177/0
                  Method Variance     0.00        0.0  Small share of total variance
                   Total Variance   298.84      100.0 Sum of all variance components</code></pre>
 <p><strong>34.2% of the total variance is within-case</strong> in this
-fitted model. This component includes regional differences and residual
+fitted model. (<code>Method Variance = 0.00</code> is a small negative
+ANOVA estimate, truncated to zero for display. The negative estimate
+means the between-method mean square is smaller than the residual mean
+square. That same fact makes <code>ICC(2,1)</code> slightly exceed
+<code>ICC(3,1)</code>, because both ICCs use the untruncated mean
+squares.) This component includes regional differences and residual
 measurement variation; it cannot be attributed entirely to where the
 tumor was sampled. A threshold applied to a single core can be affected
 by either. Report the variance model and its assumptions alongside this
@@ -306,9 +396,10 @@ errors and errors in the reference can persist.</p>
 <div class="section level2">
 <h2 id="inter-regional-analysis">Inter-Regional Analysis<a class="anchor" aria-label="anchor" href="#inter-regional-analysis"></a>
 </h2>
-<p>Clear <strong>Overall / whole slide / hotspot</strong> in jamovi, or
-omit <code>wholesection</code> in R. The analysis then compares the
-three pairs, reporting each mean difference in the displayed direction
+<p>Clear <strong>Overall / Whole Slide / Hotspot (optional)</strong> in
+jamovi, or omit <code>wholesection</code> in R. The analysis then
+compares the three pairs, reporting each mean difference in the
+displayed direction
 <code>first-named region − second-named region</code>. Relative
 differences use the absolute value of the mean of the two readings
 across paired cases as the denominator.</p>
@@ -321,10 +412,11 @@ across paired cases as the denominator.</p>
 <div class="section level2">
 <h2 id="spatial-compartments">Spatial Compartments<a class="anchor" aria-label="anchor" href="#spatial-compartments"></a>
 </h2>
-<p>Use <code>spatial_id</code> (the <strong>Spatial region ID</strong>
-box) to group different patients by sampling compartment. Turn on both
-checkboxes under <strong>Spatial Compartments</strong> to see
-descriptive comparisons and exploratory tests.</p>
+<p>Use <code>spatial_id</code> (the <strong>Spatial Region ID
+(optional)</strong> box) to group different patients by sampling
+compartment. Turn on both checkboxes under <strong>Spatial
+Compartments</strong> to see descriptive comparisons and exploratory
+tests.</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_spatial</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/ihcheterogeneity.html">ihcheterogeneity</a></span><span class="op">(</span></span>
 <span>  data                <span class="op">=</span> <span class="va">ihc</span>,</span>
@@ -339,13 +431,23 @@ descriptive comparisons and exploratory tests.</p>
            Kruskal-Wallis test (per-case CV)     0.354   1  NA   0.552
  Brown-Forsythe test (spread of per-case CV)     0.125   1  38   0.725
         Kruskal-Wallis test (per-case means)     0.089   1  NA   0.766</code></pre>
-<p>The compartments in this example were assigned by row, not by
-biology. These particular tests are non-significant; random assignment
-does not guarantee a non-significant result. The Kruskal-Wallis test on
-per-case CV compares the distributions of CVs; the other two compare
-their spread and the distribution of per-case biomarker means.
-Interpreting Kruskal-Wallis as a test of medians additionally requires
-similarly shaped distributions.</p>
+<p>The simulation assigns compartment labels by row. The Kruskal–Wallis
+tests compare distributions of per-case CVs and per-case means across
+groups. Interpreting a rank difference as a median difference requires
+similarly shaped distributions. The Brown–Forsythe test compares the
+spread of the CVs. The three unadjusted p-values are exploratory. A
+large p-value cannot establish equality.</p>
+<p>Compare <strong>Cases</strong> and <strong>Cases With Defined
+CV</strong> in the spatial summary. The second count is the denominator
+for the root mean square of the individual CVs. For example, three pairs
+(0, 0), (0, 0) and (20, 35) give just one defined CV, about 38.57%. That
+single case cannot characterize a whole compartment.</p>
+<p>The CV tests use complete measurement sets after excluding regions
+observed in fewer than five usable cases overall. Near-zero case means
+can further reduce that sample. The biomarker-level test uses the
+available readings for each case. Check the notes for omissions before
+comparing the tests. Interval overlap in the descriptive ICC table is a
+visual guide and does not test equality of ICCs.</p>
 <p><code>spatial_id</code> assigns one compartment to each case (row),
 so these are comparisons of independent case groups. They do not
 estimate a paired center-versus-front effect within the same tumors.
@@ -386,12 +488,26 @@ placed ones.</li>
 <code>showGlossary</code> a statistics glossary, both useful when the
 output is going to a tumor board rather than a statistician.</li>
 <li>Scores that take only a few whole-number values (HER2 0 to 3+, an
-Allred score, or a percentage recorded in coarse steps) are not graded:
-the CV and the percentage margin assume a finely measured continuous
-scale. Assess an ordinal score with weighted kappa using the
-<strong>Pathology Interrater Reliability</strong>
-(<code>pathagreement</code>) analysis instead.</li>
+Allred score, or a percentage recorded in coarse steps) may trigger the
+ordinal warning. When this happens, OncoPath withholds the sampling
+verdict and compartment tests. The CV and the percentage margin require
+a finely measured scale with a meaningful zero. Assess an ordinal score
+with weighted kappa using the <strong>Pathology Interrater
+Reliability</strong> (<code>pathagreement</code>) analysis instead.</li>
 </ul>
+<div class="section level3">
+<h3 id="checking-the-generated-interpretation">Checking the generated interpretation<a class="anchor" aria-label="anchor" href="#checking-the-generated-interpretation"></a>
+</h3>
+<p>An inverse rank correlation at the boundary can be reported without a
+Fisher interval. A constant paired offset has no estimated spread for a
+paired test or limits of agreement. The methods and results identify
+these exceptions. When several regions are compared, check which limit
+lies furthest from zero. An interval displaced by a large bias can be
+narrow. Its width measures a different feature of the paired
+differences. The limits use the mean difference and the SD of paired
+differences, as described by <a href="https://pubmed.ncbi.nlm.nih.gov/10501650/" class="external-link">Bland and
+Altman</a>.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="limitations">Limitations<a class="anchor" aria-label="anchor" href="#limitations"></a>
