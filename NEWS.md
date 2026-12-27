@@ -1,3 +1,11 @@
+# OncoPath 1.2.2 (2026-12-27)
+
+- Synchronized package and jamovi module release metadata to version `1.2.2` (`2026-12-27`) across the ClinicoPath module suite. No changes to analysis methods, defaults, or clinical cutoffs since `1.2.0`.
+
+# OncoPath 1.2.1 (2026-12-27)
+
+- Updated package and jamovi module release metadata and release date to version `1.2.1` (`2026-12-27`). No changes to analysis behavior since `1.2.0`.
+
 # OncoPath 1.2.0 (2026-12-23)
 
 ## Recalculating results after the release review
