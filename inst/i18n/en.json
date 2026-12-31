@@ -98,16 +98,13 @@
             "{response} Rate ({n}/{N})": [
                 ""
             ],
+            "{title}: {detail}": [
+                ""
+            ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
                 ""
             ],
             "%": [
-                ""
-            ],
-            "% Patients": [
-                ""
-            ],
-            "% Time": [
                 ""
             ],
             "%.1f %s (95%% CI %s)": [
@@ -1184,9 +1181,6 @@
             "<p style='margin: 0;'>Minimum requirements met. Analysis will begin automatically.</p>": [
                 ""
             ],
-            "<p><strong>Error:</strong> {message}</p>": [
-                ""
-            ],
             "<p><strong>High within-group agreement</strong> suggests a consistent diagnostic approach within a style group.</p>": [
                 ""
             ],
@@ -2000,16 +1994,13 @@
             "Accounts for correlation between sensitivity and specificity": [
                 ""
             ],
-            "Accuracy %": [
+            "Accuracy": [
                 ""
             ],
             "Accuracy case population": [
                 ""
             ],
             "Accuracy Level": [
-                ""
-            ],
-            "Accuracy reader column name": [
                 ""
             ],
             "Actual calendar dates with multiple format support": [
@@ -2033,6 +2024,9 @@
             "Additional Analyses": [
                 ""
             ],
+            "Additional Output": [
+                ""
+            ],
             "Additional output": [
                 ""
             ],
@@ -2051,23 +2045,8 @@
             "Advanced Options": [
                 ""
             ],
-            "Advanced: Consensus Analysis": [
-                ""
-            ],
-            "Advanced: Detailed Analysis (pairwise, bias, trends)": [
-                ""
-            ],
-            "Advanced: Diagnostic Style Clustering (Usubutun method)": [
-                ""
-            ],
-            "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)": [
-                ""
-            ],
             "Agreement": [
                 "Agreement"
-            ],
-            "Agreement %": [
-                ""
             ],
             "Agreement Across Sequential Case Groups": [
                 ""
@@ -2288,9 +2267,6 @@
             "Analysis Information": [
                 ""
             ],
-            "Analysis Messages": [
-                ""
-            ],
             "Analysis Methods": [
                 ""
             ],
@@ -2444,10 +2420,7 @@
             "Average silhouette width: {width}": [
                 ""
             ],
-            "Avg Within-Group Agreement %": [
-                ""
-            ],
-            "Ba": [
+            "Average Within-Group Agreement": [
                 ""
             ],
             "Balanced accuracy": [
@@ -2483,7 +2456,10 @@
             "Baseline not at time 0": [
                 ""
             ],
-            "Baseline reader column name (wide input)": [
+            "Baseline Reader (transitions)": [
+                ""
+            ],
+            "Baseline reader (wide input)": [
                 ""
             ],
             "Baseline Status": [
@@ -2543,7 +2519,7 @@
             "Between-Case Variance": [
                 ""
             ],
-            "Between-Group Agreement %": [
+            "Between-Group Agreement": [
                 ""
             ],
             "Between-study heterogeneity is substantial - the prediction interval spans a wide range of accuracy - so this pooled pair does not describe any single population or laboratory. Read the prediction region and the subgroup or meta-regression results rather than the pooled point.": [
@@ -2711,10 +2687,10 @@
             "Call": [
                 ""
             ],
-            "Call1": [
+            "Call (reader 1)": [
                 ""
             ],
-            "Call2": [
+            "Call (reader 2)": [
                 ""
             ],
             "Cannot access coefficients: %s": [
@@ -2792,6 +2768,12 @@
             "Cases {start}-{end}": [
                 ""
             ],
+            "Cases above a cross-group disagreement threshold": [
+                ""
+            ],
+            "Cases Above the Cross-Group Disagreement Threshold": [
+                ""
+            ],
             "Cases counts the {complete} cases rated by every rater; Krippendorff's alpha used {used} cases with at least two ratings.": [
                 ""
             ],
@@ -2799,12 +2781,6 @@
                 ""
             ],
             "Cases counts the cases rated by every rater; each pairwise Cohen's kappa row uses every case rated by both raters of its pair (pair sizes are listed under Kappa Statistics).": [
-                ""
-            ],
-            "Cases Distinguishing Diagnostic Styles": [
-                ""
-            ],
-            "Cases distinguishing diagnostic styles": [
                 ""
             ],
             "Cases Needed": [
@@ -2820,6 +2796,12 @@
                 ""
             ],
             "Cases were ordered by '{variable}' (cases with missing sequence values were excluded); Spearman trend correlation respects tied sequence values.": [
+                ""
+            ],
+            "Cases where groups differ in their most common diagnosis": [
+                ""
+            ],
+            "Cases Where Style Groups Differ in Their Most Common Diagnosis": [
                 ""
             ],
             "Cases with a defined CV out of all cases in each affected compartment: %s. Interpret bands based on few cases cautiously.": [
@@ -2864,7 +2846,7 @@
             "Category kappa": [
                 ""
             ],
-            "Category kappa and Agreement % collapse ratings to “this category vs. all others” (one-vs-rest exact agreement is high for rare categories). Frequency counts cases in which at least one rater used the category. Sensitivity and specificity (or PPA/NPA) are shown as proportions (0 to 1).": [
+            "Category kappa and Agreement collapse ratings to “this category vs. all others” (one-vs-rest exact agreement is high for rare categories). Frequency counts cases in which at least one rater used the category. Sensitivity and specificity (or PPA/NPA) are shown as proportions (0 to 1).": [
                 ""
             ],
             "Category Override (optional)": [
@@ -2975,7 +2957,13 @@
             "Choose a reader workflow.": [
                 ""
             ],
+            "Choose both readers of the selected pair.": [
+                ""
+            ],
             "Choose Input type": [
+                ""
+            ],
+            "Choose the baseline and comparison readers to see ordinal transitions.": [
                 ""
             ],
             "Choose the censoring coding": [
@@ -3074,6 +3062,9 @@
             "Clinical Milestones": [
                 ""
             ],
+            "Clinical Output and Interpretation": [
+                ""
+            ],
             "Clinical recommendations": [
                 ""
             ],
@@ -3126,6 +3117,12 @@
                 ""
             ],
             "Cluster: {column}": [
+                ""
+            ],
+            "Clustered Heatmap, Cases in Rows": [
+                ""
+            ],
+            "Clustered Heatmap, Raters in Rows": [
                 ""
             ],
             "Clustering Analysis Interpretation Guide": [
@@ -3278,7 +3275,10 @@
             "Comparison modality label": [
                 ""
             ],
-            "Comparison reader column name (wide input)": [
+            "Comparison Reader (transitions)": [
+                ""
+            ],
+            "Comparison reader (wide input)": [
                 ""
             ],
             "Comparison Status": [
@@ -3317,7 +3317,7 @@
             "competing risks": [
                 ""
             ],
-            "Complete Agreement %": [
+            "Complete Agreement": [
                 ""
             ],
             "Complete agreement requires all raters to agree on a case. Pairwise agreement counts matching pairs of ratings and can be higher with more than two raters.": [
@@ -3521,6 +3521,9 @@
             "Copy-ready report sentences": [
                 ""
             ],
+            "Core Agreement Analysis": [
+                ""
+            ],
             "Correlation": [
                 ""
             ],
@@ -3611,7 +3614,7 @@
             "Custom time": [
                 ""
             ],
-            "CV (%)": [
+            "CV": [
                 ""
             ],
             "CV (coefficient of variation):": [
@@ -3686,9 +3689,6 @@
             "Data Type Mismatch": [
                 ""
             ],
-            "Data Validation Error": [
-                ""
-            ],
             "Data validation failed.": [
                 ""
             ],
@@ -3735,9 +3735,6 @@
                 ""
             ],
             "DCR": [
-                ""
-            ],
-            "DCR (%)": [
                 ""
             ],
             "DCR (Disease Control Rate - Unconfirmed):": [
@@ -3836,6 +3833,9 @@
             "Detail": [
                 ""
             ],
+            "Detailed Analysis (pairwise, bias, trends)": [
+                ""
+            ],
             "determinate": [
                 ""
             ],
@@ -3881,19 +3881,13 @@
             "Diagnostic Patterns by Style Group": [
                 ""
             ],
+            "Diagnostic Style Clustering (Usubutun method)": [
+                ""
+            ],
             "Diagnostic Style Clustering Results": [
                 ""
             ],
             "Diagnostic Style Dendrogram": [
-                ""
-            ],
-            "Diagnostic Style Group Summary": [
-                ""
-            ],
-            "Diagnostic Style Groups Summary": [
-                ""
-            ],
-            "Diagnostic Style Heatmap": [
                 ""
             ],
             "Diagnostic Test Meta-Analysis": [
@@ -4172,12 +4166,6 @@
             "Enter baseline and comparison modalities. Available: {modalities}": [
                 ""
             ],
-            "Enter both baseline and comparison reader column names to see ordinal transitions.": [
-                ""
-            ],
-            "Enter both selected reader column names.": [
-                ""
-            ],
             "Enter one burden value per patient per visit. If you record individual target lesions, sum their diameters for each patient and visit before analysis. This module cannot evaluate lesion selection or non-target disease.": [
                 ""
             ],
@@ -4199,9 +4187,6 @@
             "Equal/linear": [
                 ""
             ],
-            "Error": [
-                ""
-            ],
             "Error calculating Gwet's coefficients: {error}. Ensure the ratings have adequate variability and complete cases.": [
                 ""
             ],
@@ -4221,9 +4206,6 @@
                 ""
             ],
             "Error in stability analysis: {error}. Ensure enough complete cases are available for bootstrap resampling.": [
-                ""
-            ],
-            "Error in Swimmer Plot Analysis": [
                 ""
             ],
             "Error in trend analysis: {error}. Ensure the rows are in the intended case order and contain enough complete ratings.": [
@@ -4361,7 +4343,7 @@
             "Every share depends on how much the cases differ from one another, and the share labels are descriptive cut-offs, not clinical sizes: judge how much the measurements disagree from the within-case CV, and a systematic offset from the Sampling Bias Analysis table.": [
                 ""
             ],
-            "Exact agreement %": [
+            "Exact agreement": [
                 ""
             ],
             "Exact binomial": [
@@ -4532,7 +4514,10 @@
             "First rater against the reference standard": [
                 ""
             ],
-            "First reader column name": [
+            "First reader of the pair": [
+                ""
+            ],
+            "First Reader of the Pair": [
                 ""
             ],
             "Fisher exact test has cells with counts below 5 (minimum cell count = %d). The test remains valid, but interpret p-values cautiously with small cell counts. Consider grouping categories or collecting more data.": [
@@ -4671,9 +4656,6 @@
                 ""
             ],
             "Fractional counts: %d study/studies.": [
-                ""
-            ],
-            "Frequencies by Rater 2": [
                 ""
             ],
             "Frequency": [
@@ -4871,9 +4853,6 @@
             "Hierarchical Clustering Dendrogram ({groups} groups)": [
                 ""
             ],
-            "Hierarchical Clustering Heatmap (Raters by Cases)": [
-                ""
-            ],
             "Hierarchical clustering of {count} pathologists": [
                 ""
             ],
@@ -4902,12 +4881,6 @@
                 ""
             ],
             "High variability": [
-                ""
-            ],
-            "High-disagreement cases": [
-                ""
-            ],
-            "High-Disagreement Cases Between Style Groups": [
                 ""
             ],
             "Higher": [
@@ -4943,7 +4916,7 @@
             "I[[SUP2]] Statistic Interpretation:": [
                 ""
             ],
-            "I² (%)": [
+            "I²": [
                 ""
             ],
             "I² is not reported here: a univariate I² ignores the between-study correlation between sensitivity and specificity (the threshold effect) and does not describe the bivariate model (Cochrane DTA Handbook, chapter 10). The Heterogeneity Assessment table reports Q, tau-squared and a univariate I² computed SEPARATELY for sensitivity and for specificity - read those as descriptive summaries of each margin, not as the heterogeneity of the bivariate model.": [
@@ -5058,9 +5031,6 @@
                 ""
             ],
             "Important Considerations for Regulatory Documentation": [
-                ""
-            ],
-            "Important Information": [
                 ""
             ],
             "Important Note": [
@@ -5348,9 +5318,6 @@
             "Kappa vs Comparator": [
                 ""
             ],
-            "Kappa vs Gold Standard": [
-                ""
-            ],
             "Kappa vs Reference": [
                 ""
             ],
@@ -5555,22 +5522,22 @@
             "Lower than %s (95%% CIs do not overlap)": [
                 ""
             ],
-            "Macro NPA %": [
+            "Macro NPA": [
                 ""
             ],
-            "Macro NPV %": [
+            "Macro NPV": [
                 ""
             ],
-            "Macro PPA %": [
+            "Macro PPA": [
                 ""
             ],
-            "Macro PPV %": [
+            "Macro PPV": [
                 ""
             ],
-            "Macro sensitivity %": [
+            "Macro sensitivity": [
                 ""
             ],
-            "Macro specificity %": [
+            "Macro specificity": [
                 ""
             ],
             "mada package is not available": [
@@ -5810,6 +5777,9 @@
             "Members": [
                 ""
             ],
+            "META_ rows in the dataset describe the raters": [
+                ""
+            ],
             "Meta-Analysis": [
                 ""
             ],
@@ -5856,12 +5826,6 @@
                 ""
             ],
             "Meta-regression skipped": [
-                ""
-            ],
-            "Metadata rows in the dataset (see guide below)": [
-                ""
-            ],
-            "Metadata Rows Method Guide:\n\nSelect the case ID column before enabling metadata rows. Use the following format so these rows can be excluded from case counts.\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
                 ""
             ],
             "Metadata rows removed": [
@@ -6242,9 +6206,6 @@
             "Natural-language summary of heterogeneity analysis results": [
                 ""
             ],
-            "Near": [
-                ""
-            ],
             "Near cutoff": [
                 ""
             ],
@@ -6395,7 +6356,7 @@
             "No eligible readings": [
                 ""
             ],
-            "No evaluable patients: response rates cannot be reported. See the Important Information panel for why patients were not evaluable.": [
+            "No evaluable patients: response rates cannot be reported. The notices above say why patients were not evaluable.": [
                 ""
             ],
             "No event markers to summarize: none of the event times could be converted to a time on this timeline.": [
@@ -6761,9 +6722,6 @@
             "Not stated (5 mm rule not applied)": [
                 ""
             ],
-            "Note": [
-                ""
-            ],
             "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
                 ""
             ],
@@ -6777,9 +6735,6 @@
                 ""
             ],
             "Nothing selected to display": [
-                ""
-            ],
-            "Notices": [
                 ""
             ],
             "NPA": [
@@ -6962,6 +6917,9 @@
             "Optional variable indicating confirmation status (e.g., Confirmed vs Unconfirmed). A distinct marker is drawn at each bar tip per level; ORR and DCR are not changed (use the category override for that).": [
                 ""
             ],
+            "Optional: rater characteristics from META_ rows": [
+                ""
+            ],
             "Optional. Variables shown as colored annotation rows under the waterfall, aligned with each patient's bar.": [
                 ""
             ],
@@ -7028,9 +6986,6 @@
             "ORR": [
                 ""
             ],
-            "ORR (%)": [
-                ""
-            ],
             "ORR (Objective Response Rate - Unconfirmed):": [
                 ""
             ],
@@ -7050,6 +7005,9 @@
                 ""
             ],
             "ORR/DCR confidence-interval table": [
+                ""
+            ],
+            "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)": [
                 ""
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
@@ -7373,9 +7331,6 @@
             "Percentage": [
                 ""
             ],
-            "Percentage (%)": [
-                ""
-            ],
             "Percentage achieving threshold-based response or stable disease (CR + PR + SD) without confirmation. Exploratory endpoint only.": [
                 ""
             ],
@@ -7467,9 +7422,6 @@
                 ""
             ],
             "Planning ICC 0.90 (lower limit of excellent reliability)": [
-                ""
-            ],
-            "Planning: Study Design and Sample Size": [
                 ""
             ],
             "Plasma (purple-pink)": [
@@ -7886,6 +7838,9 @@
             "Rater {rater} used only 1 category. Results for metrics requiring category variation may be unreliable.": [
                 ""
             ],
+            "Rater 1": [
+                ""
+            ],
             "Rater Agreement Heatmap": [
                 ""
             ],
@@ -7901,13 +7856,7 @@
             "Rater characteristics (optional, for association testing)": [
                 ""
             ],
-            "Rater characteristics are read from META_ rows in the dataset (see guide below).": [
-                ""
-            ],
             "Rater clustering (diagnostic styles)": [
-                ""
-            ],
-            "Rater Clustering Dendrogram": [
                 ""
             ],
             "Rater Clustering Heatmap": [
@@ -7920,6 +7869,12 @@
                 ""
             ],
             "Rater clustering needs at least 5 cases, so it was skipped.": [
+                ""
+            ],
+            "Rater Dendrogram, Colored by Style Group": [
+                ""
+            ],
+            "Rater Dendrogram, Style Groups Boxed": [
                 ""
             ],
             "Rater disagreement with consensus": [
@@ -8022,6 +7977,12 @@
                 ""
             ],
             "Reader data: {message}": [
+                ""
+            ],
+            "Reader for balanced accuracy": [
+                ""
+            ],
+            "Reader for Balanced Accuracy": [
                 ""
             ],
             "Reader ID": [
@@ -8183,10 +8144,10 @@
             "Reference-conditioned rates require a reference/comparator variable.": [
                 ""
             ],
-            "Reference-negative among negative calls %": [
+            "Reference-negative among negative calls": [
                 ""
             ],
-            "Reference-positive among positive calls %": [
+            "Reference-positive among positive calls": [
                 ""
             ],
             "Reference/Expert Standard (optional)": [
@@ -8364,12 +8325,6 @@
                 ""
             ],
             "Reproducibility Metric": [
-                ""
-            ],
-            "Reproducible reader R code": [
-                ""
-            ],
-            "Reproducible Reader R Code": [
                 ""
             ],
             "Required Action": [
@@ -8702,10 +8657,10 @@
             "Scope:": [
                 ""
             ],
-            "Score1": [
+            "Score (reader 1)": [
                 ""
             ],
-            "Score2": [
+            "Score (reader 2)": [
                 ""
             ],
             "SD (Stable Disease - Threshold):": [
@@ -8729,7 +8684,10 @@
             "Second positive": [
                 ""
             ],
-            "Second reader column name": [
+            "Second reader of the pair": [
+                ""
+            ],
+            "Second Reader of the Pair": [
                 ""
             ],
             "See the Clinical Assessment.": [
@@ -8745,9 +8703,6 @@
                 ""
             ],
             "Select a reference or comparator for per-rater comparisons.": [
-                ""
-            ],
-            "Select at least 2 raters.": [
                 ""
             ],
             "Select at least one regional measurement (Regional Measurement 1 to 4, or Additional Regional Measurements).": [
@@ -8810,9 +8765,6 @@
             "sensitivity": [
                 ""
             ],
-            "Sensitivity (%)": [
-                ""
-            ],
             "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values are plug-in estimates from pooled sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or establishing local calibration.": [
                 ""
             ],
@@ -8855,7 +8807,13 @@
             "Share of cases differing from the other raters": [
                 ""
             ],
+            "Share of patients": [
+                ""
+            ],
             "Share of raters differing from the modal rating, {cases} cases": [
+                ""
+            ],
+            "Share of time": [
                 ""
             ],
             "shared": [
@@ -9104,9 +9062,6 @@
             "specificity": [
                 ""
             ],
-            "Specificity (%)": [
-                ""
-            ],
             "Specificity heterogeneity model failed": [
                 ""
             ],
@@ -9311,15 +9266,6 @@
             "Std. Error": [
                 ""
             ],
-            "Step 1: Core Agreement Analysis": [
-                ""
-            ],
-            "Step 2: Clinical Output and Interpretation": [
-                ""
-            ],
-            "Step 3: Visualization (optional)": [
-                ""
-            ],
             "Step-by-Step Progress:": [
                 ""
             ],
@@ -9335,9 +9281,6 @@
             "Strong evidence FOR disease when test positive": [
                 ""
             ],
-            "Strong warning": [
-                ""
-            ],
             "Studies (circles), chance line (dot-dash)": [
                 ""
             ],
@@ -9351,6 +9294,9 @@
                 ""
             ],
             "Study": [
+                ""
+            ],
+            "Study Design and Sample Size": [
                 ""
             ],
             "Study Design:": [
@@ -9380,6 +9326,9 @@
             "Style {group}: {rating}": [
                 ""
             ],
+            "Style clustering can compare the groups by experience, training, specialty, institution or volume. Add one row per characteristic below the cases, write META_ and its name in the case ID column, and put each rater's value in that rater's column. Then select the case ID variable and tick the META_ rows checkbox, so these rows are not counted as cases.": [
+                ""
+            ],
             "Style Distance Metric": [
                 ""
             ],
@@ -9396,6 +9345,12 @@
                 ""
             ],
             "Style Group Diagnostic Patterns": [
+                ""
+            ],
+            "Style Groups: Members and Shared Characteristics": [
+                ""
+            ],
+            "Style Groups: Separation and Cluster Quality": [
                 ""
             ],
             "Style Interpretation": [
@@ -9537,9 +9492,6 @@
                 ""
             ],
             "Target precision must be positive and smaller than both the target kappa and 1 minus the target kappa, so the requested confidence interval stays within 0 to 1.": [
-                ""
-            ],
-            "Technical: System Options": [
                 ""
             ],
             "Tentative conclusions only (0.667 to below 0.80)": [
@@ -10766,9 +10718,6 @@
             "Valid": [
                 ""
             ],
-            "Validation Messages": [
-                ""
-            ],
             "Validation:": [
                 ""
             ],
@@ -10908,9 +10857,6 @@
                 ""
             ],
             "Ward's method (minimize variance)": [
-                ""
-            ],
-            "Warning": [
                 ""
             ],
             "Warning: %d missing response values found. Those rows take no part in best response; a patient with no value at all is excluded unless a response category is supplied for them.": [
@@ -11165,7 +11111,7 @@
             "Within-compartment spread of absolute deviations is zero (distinct constant spreads across compartments), so the F-test is undefined.": [
                 ""
             ],
-            "Within-Group Agreement %": [
+            "Within-Group Agreement": [
                 ""
             ],
             "Without a reference every pair of regions is compared, and each difference is a percentage of the mean of the two regions; the regions are judged to agree only when every pair is ruled out.": [

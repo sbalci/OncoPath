@@ -150,20 +150,16 @@ msgstr ""
 msgid "{response} Rate ({n}/{N})"
 msgstr ""
 
+#: R/utils-native-notices.R
+msgid "{title}: {detail}"
+msgstr ""
+
 #: R/utils-followup.R
 msgid "{txt} ({v1}% CI {ciLower} to {ciUpper})"
 msgstr ""
 
 #: diagnosticmeta/ui[2][0]/confidence_level.suffix
 msgid "%"
-msgstr ""
-
-#: waterfall/results/personTimeTable.columns.title
-msgid "% Patients"
-msgstr ""
-
-#: waterfall/results/personTimeTable.columns.title
-msgid "% Time"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -2250,10 +2246,6 @@ msgid ""
 "automatically.</p>"
 msgstr ""
 
-#: R/swimmerplot.b.R
-msgid "<p><strong>Error:</strong> {message}</p>"
-msgstr ""
-
 #: R/pathagreement.b.R
 msgid ""
 "<p><strong>High within-group agreement</strong> suggests a consistent "
@@ -3364,7 +3356,7 @@ msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
 #: swimmerplot/results/advancedMetrics.columns.title
-#: waterfall/results/groupComparisonTable.columns.title
+#: waterfall/results/groupComparisonTable.columns.superTitle
 msgid "95% CI"
 msgstr ""
 
@@ -3845,7 +3837,7 @@ msgstr ""
 msgid "About This Analysis"
 msgstr ""
 
-#: pathagreement/ui[5][1]/showAboutAnalysis.label
+#: pathagreement/ui[3][1]/showAboutAnalysis.label
 #: swimmerplot/options/showAbout.title
 #: waterfall/options/showAboutAnalysis.title
 msgid "About this analysis"
@@ -3873,7 +3865,7 @@ msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Accuracy %"
+msgid "Accuracy"
 msgstr ""
 
 #: pathagreement/options/readerPopulation.title
@@ -3883,10 +3875,6 @@ msgstr ""
 #: R/pathagreement.b.R
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Accuracy Level"
-msgstr ""
-
-#: pathagreement/options/compositeReader.title
-msgid "Accuracy reader column name"
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -3923,6 +3911,10 @@ msgstr ""
 msgid "Additional Analyses"
 msgstr ""
 
+#: pathagreement/ui[12].label
+msgid "Additional Output"
+msgstr ""
+
 #: pathagreement/ui[12][0][0].label
 msgid "Additional output"
 msgstr ""
@@ -3949,33 +3941,14 @@ msgstr ""
 msgid "Advanced Options"
 msgstr ""
 
-#: pathagreement/ui[7].label
-msgid "Advanced: Consensus Analysis"
-msgstr ""
-
-#: pathagreement/ui[10].label
-msgid "Advanced: Detailed Analysis (pairwise, bias, trends)"
-msgstr ""
-
-#: pathagreement/ui[9].label
-msgid "Advanced: Diagnostic Style Clustering (Usubutun method)"
-msgstr ""
-
-#: pathagreement/ui[8].label
-msgid "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)"
-msgstr ""
-
 #: R/pathagreement.b.R
 #: package/analyses/pathagreement.menuSubgroup
 #: pathagreement/options.menuSubgroup
-msgid "Agreement"
-msgstr ""
-
 #: pathagreement/results/pairwiseTable.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/agreementTrendTable.columns.title
 #: pathagreement/results/referenceComparison.columns.title
-msgid "Agreement %"
+msgid "Agreement"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -4021,11 +3994,12 @@ msgid ""
 msgstr ""
 
 #: pathagreement/options/heatmap.title
+#: pathagreement/ui[4].label
 #: pathagreement/results/heatmapPlot.title
 msgid "Agreement Heatmap"
 msgstr ""
 
-#: pathagreement/ui[6][0]/heatmap.label
+#: pathagreement/ui[4][0]/heatmap.label
 msgid "Agreement heatmap"
 msgstr ""
 
@@ -4071,7 +4045,7 @@ msgstr ""
 msgid "Agreement Score"
 msgstr ""
 
-#: pathagreement/ui[10][2]/agreementStabilityAnalysis.label
+#: pathagreement/ui[8][2]/agreementStabilityAnalysis.label
 msgid "Agreement stability (bootstrap)"
 msgstr ""
 
@@ -4093,7 +4067,7 @@ msgstr ""
 msgid "Agreement Trend Analysis"
 msgstr ""
 
-#: pathagreement/ui[10][0]/agreementTrendAnalysis.label
+#: pathagreement/ui[8][0]/agreementTrendAnalysis.label
 msgid "Agreement trend over case sequence"
 msgstr ""
 
@@ -4101,7 +4075,7 @@ msgstr ""
 msgid "Agreement Trend Plot"
 msgstr ""
 
-#: pathagreement/ui[6][0][0].label
+#: pathagreement/ui[4][0][0].label
 msgid "Agreement visualization"
 msgstr ""
 
@@ -4252,7 +4226,7 @@ msgstr ""
 msgid "Alpha"
 msgstr ""
 
-#: pathagreement/ui[8][0][0].label
+#: pathagreement/ui[6][0][0].label
 msgid "Alternative agreement coefficients"
 msgstr ""
 
@@ -4321,10 +4295,6 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "Analysis Information"
-msgstr ""
-
-#: pathagreement/results/warnings.title
-msgid "Analysis Messages"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -4422,7 +4392,7 @@ msgstr ""
 msgid "Association Interpretation"
 msgstr ""
 
-#: pathagreement/ui[9][5]/raterCharacteristics.label
+#: pathagreement/ui[7][5]/raterCharacteristics.label
 msgid "Association with rater characteristics"
 msgstr ""
 
@@ -4435,7 +4405,7 @@ msgstr ""
 msgid "Assumptions & Caveats"
 msgstr ""
 
-#: pathagreement/ui[5][1]/showAssumptions.label
+#: pathagreement/ui[3][1]/showAssumptions.label
 msgid "Assumptions and caveats"
 msgstr ""
 
@@ -4567,15 +4537,12 @@ msgid "Average silhouette width: {width}"
 msgstr ""
 
 #: pathagreement/results/styleSummaryTable.columns.title
-msgid "Avg Within-Group Agreement %"
-msgstr ""
-
-#: R/pathagreement.b.R
-#: pathagreement/results/kappaBalancedTable.columns.title
-msgid "Ba"
+msgid "Average Within-Group Agreement"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
+#: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Balanced accuracy"
 msgstr ""
 
@@ -4620,8 +4587,12 @@ msgstr ""
 msgid "Baseline not at time 0"
 msgstr ""
 
+#: pathagreement/ui[0][12].label
+msgid "Baseline Reader (transitions)"
+msgstr ""
+
 #: pathagreement/options/transitionBaseline.title
-msgid "Baseline reader column name (wide input)"
+msgid "Baseline reader (wide input)"
 msgstr ""
 
 #: pathagreement/results/readerTransitionMatrix.columns.title
@@ -4713,7 +4684,7 @@ msgid "Between-Case Variance"
 msgstr ""
 
 #: pathagreement/results/styleGroupSummary.columns.title
-msgid "Between-Group Agreement %"
+msgid "Between-Group Agreement"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -4830,7 +4801,7 @@ msgstr ""
 msgid "Blue-white-red"
 msgstr ""
 
-#: pathagreement/ui[8][1][0].label
+#: pathagreement/ui[6][1][0].label
 msgid "Bootstrap analysis"
 msgstr "Bootstrap analysis"
 
@@ -4850,7 +4821,7 @@ msgstr ""
 msgid "Bootstrap Confidence Intervals"
 msgstr ""
 
-#: pathagreement/ui[8][1]/bootstrap.label
+#: pathagreement/ui[6][1]/bootstrap.label
 msgid "Bootstrap confidence intervals"
 msgstr ""
 
@@ -4883,7 +4854,7 @@ msgstr ""
 msgid "Bootstrap Samples"
 msgstr ""
 
-#: pathagreement/ui[8][1]/bootstrapSamples.label
+#: pathagreement/ui[6][1]/bootstrapSamples.label
 msgid "Bootstrap samples (100-5000)"
 msgstr ""
 
@@ -4979,11 +4950,11 @@ msgid "Call"
 msgstr ""
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Call1"
+msgid "Call (reader 1)"
 msgstr ""
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Call2"
+msgid "Call (reader 2)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -5019,7 +4990,7 @@ msgstr ""
 msgid "Case Difficulty"
 msgstr ""
 
-#: pathagreement/ui[10][1]/caseDifficultyScoring.label
+#: pathagreement/ui[8][1]/caseDifficultyScoring.label
 msgid "Case difficulty"
 msgstr ""
 
@@ -5073,11 +5044,11 @@ msgstr ""
 msgid "Case rows"
 msgstr ""
 
-#: pathagreement/ui[7][0]/show_consensus_table.label
+#: pathagreement/ui[5][0]/show_consensus_table.label
 msgid "Case-by-case consensus results"
 msgstr ""
 
-#: pathagreement/ui[10][1][0].label
+#: pathagreement/ui[8][1][0].label
 msgid "Case-level analysis"
 msgstr ""
 
@@ -5098,6 +5069,14 @@ msgstr ""
 msgid "Cases {start}-{end}"
 msgstr ""
 
+#: pathagreement/ui[7][3]/identifyDiscordant.label
+msgid "Cases above a cross-group disagreement threshold"
+msgstr ""
+
+#: pathagreement/results/discordantCasesCluster.title
+msgid "Cases Above the Cross-Group Disagreement Threshold"
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "Cases counts the {complete} cases rated by every rater; Krippendorff's alpha "
@@ -5115,14 +5094,6 @@ msgid ""
 "Cases counts the cases rated by every rater; each pairwise Cohen's kappa row "
 "uses every case rated by both raters of its pair (pair sizes are listed "
 "under Kappa Statistics)."
-msgstr ""
-
-#: pathagreement/results/discordantCasesTable.title
-msgid "Cases Distinguishing Diagnostic Styles"
-msgstr ""
-
-#: pathagreement/ui[9][3]/identifyDiscordantCases.label
-msgid "Cases distinguishing diagnostic styles"
 msgstr ""
 
 #: ihcheterogeneity/results/samplesizetable.columns.superTitle
@@ -5152,6 +5123,14 @@ msgid ""
 "excluded); Spearman trend correlation respects tied sequence values."
 msgstr ""
 
+#: pathagreement/ui[7][3]/identifyDiscordantCases.label
+msgid "Cases where groups differ in their most common diagnosis"
+msgstr ""
+
+#: pathagreement/results/discordantCasesTable.title
+msgid "Cases Where Style Groups Differ in Their Most Common Diagnosis"
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Cases with a defined CV out of all cases in each affected compartment: %s. "
@@ -5176,7 +5155,7 @@ msgstr ""
 msgid "Cases with Poor Agreement"
 msgstr ""
 
-#: pathagreement/ui[10][1]/outlierAnalysis.label
+#: pathagreement/ui[8][1]/outlierAnalysis.label
 msgid "Cases with poor agreement"
 msgstr ""
 
@@ -5196,7 +5175,6 @@ msgstr ""
 
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
-#: pathagreement/results/crosstabTable.columns.title
 #: waterfall/results/summaryTable.columns.title
 msgid "Category"
 msgstr ""
@@ -5219,7 +5197,7 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid ""
-"Category kappa and Agreement % collapse ratings to “this category vs. all "
+"Category kappa and Agreement collapse ratings to “this category vs. all "
 "others” (one-vs-rest exact agreement is high for rare categories). Frequency "
 "counts cases in which at least one rater used the category. Sensitivity and "
 "specificity (or PPA/NPA) are shown as proportions (0 to 1)."
@@ -5238,7 +5216,7 @@ msgstr ""
 msgid "Category-Specific Agreement"
 msgstr ""
 
-#: pathagreement/ui[10][1]/categoryAnalysis.label
+#: pathagreement/ui[8][1]/categoryAnalysis.label
 msgid "Category-specific agreement"
 msgstr ""
 
@@ -5393,15 +5371,23 @@ msgstr ""
 msgid "Choose a reader workflow."
 msgstr ""
 
+#: R/pathagreement-reader-data.R
+msgid "Choose both readers of the selected pair."
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "Choose Input type"
+msgstr ""
+
+#: R/pathagreement-reader-report.R
+msgid "Choose the baseline and comparison readers to see ordinal transitions."
 msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "Choose the censoring coding"
 msgstr ""
 
-#: pathagreement/ui[9][2]/autoSelectGroups.label
+#: pathagreement/ui[7][2]/autoSelectGroups.label
 msgid "Choose the number of groups automatically (silhouette)"
 msgstr ""
 
@@ -5480,7 +5466,7 @@ msgstr ""
 msgid "Clinical Assessment:"
 msgstr ""
 
-#: pathagreement/ui[10][2][0].label
+#: pathagreement/ui[8][2][0].label
 msgid "Clinical context analysis"
 msgstr ""
 
@@ -5565,6 +5551,10 @@ msgstr ""
 msgid "Clinical Milestones"
 msgstr ""
 
+#: pathagreement/ui[3].label
+msgid "Clinical Output and Interpretation"
+msgstr ""
+
 #: ihcheterogeneity/options/generate_recommendations.title
 #: ihcheterogeneity/ui[5]/generate_recommendations.label
 msgid "Clinical recommendations"
@@ -5580,7 +5570,7 @@ msgstr ""
 msgid "Clinical Reporting Options"
 msgstr ""
 
-#: pathagreement/ui[5][0][0].label
+#: pathagreement/ui[3][0][0].label
 msgid "Clinical reports"
 msgstr ""
 
@@ -5607,7 +5597,7 @@ msgstr ""
 msgid "Clinical Summary"
 msgstr ""
 
-#: pathagreement/ui[5][0]/showClinicalSummary.label
+#: pathagreement/ui[3][0]/showClinicalSummary.label
 #: waterfall/options/showClinicalSummary.title
 msgid "Clinical summary"
 msgstr ""
@@ -5647,15 +5637,23 @@ msgstr ""
 msgid "Cluster: {column}"
 msgstr ""
 
+#: pathagreement/results/diagnosticStyleHeatmap.title
+msgid "Clustered Heatmap, Cases in Rows"
+msgstr ""
+
+#: pathagreement/results/clusteringHeatmap.title
+msgid "Clustered Heatmap, Raters in Rows"
+msgstr ""
+
 #: pathagreement/results/clusteringInterpretation.title
 msgid "Clustering Analysis Interpretation Guide"
 msgstr ""
 
-#: pathagreement/ui[9][4]/showClusteringHeatmap.label
+#: pathagreement/ui[7][4]/showClusteringHeatmap.label
 msgid "Clustering heatmap"
 msgstr ""
 
-#: pathagreement/ui[9][4]/showClusteringInterpretation.label
+#: pathagreement/ui[7][4]/showClusteringInterpretation.label
 msgid "Clustering interpretation guide"
 msgstr ""
 
@@ -5667,7 +5665,7 @@ msgstr ""
 msgid "Clustering requires at least 3 raters."
 msgstr ""
 
-#: pathagreement/ui[9][1][0].label
+#: pathagreement/ui[7][1][0].label
 msgid "Clustering settings"
 msgstr ""
 
@@ -5740,7 +5738,7 @@ msgid ""
 "in the document."
 msgstr ""
 
-#: pathagreement/ui[6][0]/heatmapTheme.label
+#: pathagreement/ui[4][0]/heatmapTheme.label
 msgid "Color theme"
 msgstr ""
 
@@ -5887,8 +5885,12 @@ msgstr ""
 msgid "Comparison modality label"
 msgstr ""
 
+#: pathagreement/ui[0][13].label
+msgid "Comparison Reader (transitions)"
+msgstr ""
+
 #: pathagreement/options/transitionComparison.title
-msgid "Comparison reader column name (wide input)"
+msgid "Comparison reader (wide input)"
 msgstr ""
 
 #: pathagreement/results/readerTransitionMatrix.columns.title
@@ -5945,7 +5947,7 @@ msgid "competing risks"
 msgstr ""
 
 #: pathagreement/results/overviewTable.columns.title
-msgid "Complete Agreement %"
+msgid "Complete Agreement"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -6010,7 +6012,7 @@ msgstr ""
 msgid "Confidence interval"
 msgstr ""
 
-#: pathagreement/ui[4][2]/fleissCI.label
+#: pathagreement/ui[2][2]/fleissCI.label
 msgid "Confidence intervals (recommended)"
 msgstr ""
 
@@ -6114,7 +6116,7 @@ msgstr ""
 msgid "Conger's exact kappa (3 or more raters)"
 msgstr ""
 
-#: pathagreement/ui[4][2]/exct.label
+#: pathagreement/ui[2][2]/exct.label
 msgid "Conger's exact kappa (rater-specific marginals)"
 msgstr ""
 
@@ -6145,6 +6147,7 @@ msgid "Consensus Achieved"
 msgstr ""
 
 #: pathagreement/options/consensus.title
+#: pathagreement/ui[5].label
 msgid "Consensus Analysis"
 msgstr ""
 
@@ -6156,7 +6159,7 @@ msgstr ""
 msgid "Consensus Score"
 msgstr ""
 
-#: pathagreement/ui[7][0]/consensus.label
+#: pathagreement/ui[5][0]/consensus.label
 msgid "Consensus scoring"
 msgstr ""
 
@@ -6168,7 +6171,7 @@ msgstr ""
 msgid "Consensus Summary Statistics"
 msgstr ""
 
-#: pathagreement/ui[7][0]/consensus_method.label
+#: pathagreement/ui[5][0]/consensus_method.label
 msgid "Consensus threshold"
 msgstr ""
 
@@ -6255,6 +6258,10 @@ msgstr ""
 #: ihcheterogeneity/options/showReportSentences.title
 #: ihcheterogeneity/ui[5]/showReportSentences.label
 msgid "Copy-ready report sentences"
+msgstr ""
+
+#: pathagreement/ui[2].label
+msgid "Core Agreement Analysis"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -6396,7 +6403,7 @@ msgid "Custom time"
 msgstr ""
 
 #: ihcheterogeneity/results/spatialanalysistable.columns.title
-msgid "CV (%)"
+msgid "CV"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -6464,7 +6471,7 @@ msgstr ""
 msgid "Data input type"
 msgstr ""
 
-#: pathagreement/ui[8][0]/krippMethod.label
+#: pathagreement/ui[6][0]/krippMethod.label
 msgid "Data measurement level"
 msgstr ""
 
@@ -6488,7 +6495,7 @@ msgstr ""
 msgid "Data Type"
 msgstr ""
 
-#: pathagreement/ui[4][1][0].label
+#: pathagreement/ui[2][1][0].label
 msgid "Data type and weighting"
 msgstr ""
 
@@ -6502,10 +6509,6 @@ msgstr ""
 
 #: R/swimmerplot-html.R
 msgid "Data Type Mismatch"
-msgstr ""
-
-#: R/swimmerplot.b.R
-msgid "Data Validation Error"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -6576,11 +6579,8 @@ msgid "Days, weeks, months, years"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "DCR"
-msgstr ""
-
 #: waterfall/results/groupComparisonTable.columns.title
-msgid "DCR (%)"
+msgid "DCR"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -6764,6 +6764,10 @@ msgstr ""
 msgid "Detail"
 msgstr ""
 
+#: pathagreement/ui[8].label
+msgid "Detailed Analysis (pairwise, bias, trends)"
+msgstr ""
+
 #: R/pathagreement-reader-report.R
 msgid "determinate"
 msgstr ""
@@ -6797,7 +6801,7 @@ msgstr ""
 msgid "Diagnosis"
 msgstr ""
 
-#: pathagreement/ui[10][2]/pathologyContext.label
+#: pathagreement/ui[8][2]/pathologyContext.label
 msgid "Diagnostic accuracy metrics (requires reference standard)"
 msgstr ""
 
@@ -6825,25 +6829,16 @@ msgstr ""
 msgid "Diagnostic Patterns by Style Group"
 msgstr ""
 
+#: pathagreement/ui[7].label
+msgid "Diagnostic Style Clustering (Usubutun method)"
+msgstr ""
+
 #: pathagreement/results/diagnosticStyleTable.title
 msgid "Diagnostic Style Clustering Results"
 msgstr ""
 
 #: R/pathagreement.b.R
-#: pathagreement/results/diagnosticStyleDendrogram.title
 msgid "Diagnostic Style Dendrogram"
-msgstr ""
-
-#: pathagreement/results/styleSummaryTable.title
-msgid "Diagnostic Style Group Summary"
-msgstr ""
-
-#: pathagreement/results/styleGroupSummary.title
-msgid "Diagnostic Style Groups Summary"
-msgstr ""
-
-#: pathagreement/results/diagnosticStyleHeatmap.title
-msgid "Diagnostic Style Heatmap"
 msgstr ""
 
 #: package/datasets/DiagnosticTestMeta-Analysis.name
@@ -6926,7 +6921,7 @@ msgstr ""
 msgid "Disagreement Score"
 msgstr ""
 
-#: pathagreement/ui[9][3]/discordantThreshold.label
+#: pathagreement/ui[7][3]/discordantThreshold.label
 msgid "Disagreement threshold (0.2-0.8)"
 msgstr ""
 
@@ -6952,7 +6947,7 @@ msgstr ""
 msgid "Discordance"
 msgstr ""
 
-#: pathagreement/ui[9][3][0].label
+#: pathagreement/ui[7][3][0].label
 msgid "Discordant case analysis"
 msgstr ""
 
@@ -7031,7 +7026,7 @@ msgstr ""
 msgid "Distance"
 msgstr ""
 
-#: pathagreement/ui[9][1]/styleDistanceMetric.label
+#: pathagreement/ui[7][1]/styleDistanceMetric.label
 msgid "Distance metric"
 msgstr ""
 
@@ -7203,7 +7198,7 @@ msgstr ""
 msgid "Easy (high consensus)"
 msgstr ""
 
-#: pathagreement/ui[5][1][0].label
+#: pathagreement/ui[3][1][0].label
 msgid "Educational content"
 msgstr ""
 
@@ -7298,16 +7293,6 @@ msgstr ""
 msgid "Enter baseline and comparison modalities. Available: {modalities}"
 msgstr ""
 
-#: R/pathagreement-reader-report.R
-msgid ""
-"Enter both baseline and comparison reader column names to see ordinal "
-"transitions."
-msgstr ""
-
-#: R/pathagreement-reader-data.R
-msgid "Enter both selected reader column names."
-msgstr ""
-
 #: R/waterfall.b.R
 msgid ""
 "Enter one burden value per patient per visit. If you record individual "
@@ -7337,10 +7322,6 @@ msgstr ""
 
 #: pathagreement/options/wght/equal.title
 msgid "Equal/linear"
-msgstr ""
-
-#: R/utils-notices.R
-msgid "Error"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -7381,10 +7362,6 @@ msgstr ""
 msgid ""
 "Error in stability analysis: {error}. Ensure enough complete cases are "
 "available for bootstrap resampling."
-msgstr ""
-
-#: R/swimmerplot.b.R
-msgid "Error in Swimmer Plot Analysis"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -7623,7 +7600,7 @@ msgid ""
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Exact agreement %"
+msgid "Exact agreement"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -7872,7 +7849,11 @@ msgid "First rater against the reference standard"
 msgstr ""
 
 #: pathagreement/options/readerPair1.title
-msgid "First reader column name"
+msgid "First reader of the pair"
+msgstr ""
+
+#: pathagreement/ui[0][9].label
+msgid "First Reader of the Pair"
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -8110,10 +8091,6 @@ msgstr ""
 msgid "Fractional counts: %d study/studies."
 msgstr ""
 
-#: pathagreement/results/crosstabTable.columns.title
-msgid "Frequencies by Rater 2"
-msgstr ""
-
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
 #: pathagreement/results/styleGroupProfiles.columns.title
@@ -8128,7 +8105,7 @@ msgstr ""
 msgid "Frequency Tables"
 msgstr ""
 
-#: pathagreement/ui[5][0]/sft.label
+#: pathagreement/ui[3][0]/sft.label
 msgid "Frequency tables for each rater"
 msgstr ""
 
@@ -8185,7 +8162,7 @@ msgstr ""
 msgid "ggswim (light)"
 msgstr ""
 
-#: pathagreement/ui[5][1]/showStatisticalGlossary.label
+#: pathagreement/ui[3][1]/showStatisticalGlossary.label
 msgid "Glossary of statistical terms"
 msgstr ""
 
@@ -8310,7 +8287,7 @@ msgstr ""
 msgid "Gwet's AC1"
 msgstr ""
 
-#: pathagreement/ui[8][0]/gwetAC.label
+#: pathagreement/ui[6][0]/gwetAC.label
 msgid "Gwet's AC1/AC2 coefficients (prevalence-robust)"
 msgstr ""
 
@@ -8331,7 +8308,7 @@ msgstr ""
 msgid "H-score:"
 msgstr ""
 
-#: pathagreement/ui[7][0]/tie_breaking.label
+#: pathagreement/ui[5][0]/tie_breaking.label
 msgid "Handle ties by"
 msgstr ""
 
@@ -8339,7 +8316,7 @@ msgstr ""
 msgid "Heatmap Color Scheme"
 msgstr ""
 
-#: pathagreement/ui[9][4]/heatmapColorScheme.label
+#: pathagreement/ui[7][4]/heatmapColorScheme.label
 msgid "Heatmap color scheme"
 msgstr ""
 
@@ -8395,10 +8372,6 @@ msgstr ""
 msgid "Hierarchical Clustering Dendrogram ({groups} groups)"
 msgstr ""
 
-#: pathagreement/results/clusteringHeatmap.title
-msgid "Hierarchical Clustering Heatmap (Raters by Cases)"
-msgstr ""
-
 #: R/pathagreement.b.R
 msgid "Hierarchical clustering of {count} pathologists"
 msgstr ""
@@ -8446,14 +8419,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "High variability"
-msgstr ""
-
-#: pathagreement/ui[9][3]/identifyDiscordant.label
-msgid "High-disagreement cases"
-msgstr ""
-
-#: pathagreement/results/discordantCasesCluster.title
-msgid "High-Disagreement Cases Between Style Groups"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -8514,7 +8479,7 @@ msgid "I[[SUP2]] Statistic Interpretation:"
 msgstr ""
 
 #: diagnosticmeta/results/heterogeneity.columns.title
-msgid "I² (%)"
+msgid "I²"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -8589,7 +8554,7 @@ msgstr ""
 msgid "Identify baseline measurements (time = 0)"
 msgstr ""
 
-#: pathagreement/ui[9][0][0].label
+#: pathagreement/ui[7][0][0].label
 msgid ""
 "Identify diagnostic style groups (e.g., conservative vs. aggressive)\n"
 "among raters based on their diagnosis patterns.\n"
@@ -8711,11 +8676,6 @@ msgstr ""
 
 #: R/swimmerplot-html.R
 msgid "Important Considerations for Regulatory Documentation"
-msgstr ""
-
-#: swimmerplot/results/notices.title
-#: waterfall/results/notices.title
-msgid "Important Information"
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -9049,7 +9009,7 @@ msgstr ""
 msgid "interval"
 msgstr ""
 
-#: pathagreement/ui[8][1]/bootstrapCIType.label
+#: pathagreement/ui[6][1]/bootstrapCIType.label
 msgid "Interval method"
 msgstr ""
 
@@ -9085,7 +9045,7 @@ msgstr ""
 msgid "Intraclass Correlation Coefficient"
 msgstr ""
 
-#: pathagreement/ui[8][0]/icc.label
+#: pathagreement/ui[6][0]/icc.label
 msgid "Intraclass correlation coefficient (ICC)"
 msgstr ""
 
@@ -9223,9 +9183,6 @@ msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Kappa vs Gold Standard"
-msgstr ""
-
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Kappa vs Reference"
 msgstr ""
@@ -9291,7 +9248,7 @@ msgstr ""
 msgid "Krippendorff's Alpha ({level})"
 msgstr ""
 
-#: pathagreement/ui[8][0]/kripp.label
+#: pathagreement/ui[6][0]/kripp.label
 msgid "Krippendorff's alpha (allows partial ratings)"
 msgstr ""
 
@@ -9465,7 +9422,7 @@ msgstr ""
 msgid "Linear/equal weighting ({status})"
 msgstr ""
 
-#: pathagreement/ui[9][1]/clusteringMethod.label
+#: pathagreement/ui[7][1]/clusteringMethod.label
 msgid "Linkage method"
 msgstr ""
 
@@ -9519,6 +9476,7 @@ msgstr ""
 #: R/pathagreement.b.R
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "Lower"
 msgstr ""
 
@@ -9535,31 +9493,31 @@ msgid "Lower than %s (95%% CIs do not overlap)"
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Macro NPA %"
+msgid "Macro NPA"
 msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro NPV %"
+msgid "Macro NPV"
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Macro PPA %"
-msgstr ""
-
-#: R/pathagreement.b.R
-#: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro PPV %"
+msgid "Macro PPA"
 msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro sensitivity %"
+msgid "Macro PPV"
 msgstr ""
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro specificity %"
+msgid "Macro sensitivity"
+msgstr ""
+
+#: R/pathagreement.b.R
+#: pathagreement/results/diagnosticAccuracyTable.columns.title
+msgid "Macro specificity"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -9926,6 +9884,10 @@ msgstr ""
 msgid "Members"
 msgstr ""
 
+#: pathagreement/ui[7][5]/useMetadataRows.label
+msgid "META_ rows in the dataset describe the raters"
+msgstr ""
+
 #: package/analyses/diagnosticmeta.menuSubgroup
 #: diagnosticmeta/options.menuSubgroup
 msgid "Meta-Analysis"
@@ -9995,30 +9957,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Meta-regression skipped"
-msgstr ""
-
-#: pathagreement/ui[9][5]/useMetadataRows.label
-msgid "Metadata rows in the dataset (see guide below)"
-msgstr ""
-
-#: pathagreement/ui[9][6][0].label
-msgid ""
-"Metadata Rows Method Guide:\n"
-"\n"
-"Select the case ID column before enabling metadata rows. Use the following "
-"format so these rows can be excluded from case counts.\n"
-"\n"
-"1. Add rows at the bottom of your data\n"
-"2. Set case_id to: META_experience, META_specialty,\n"
-"   META_institution, or META_volume\n"
-"3. Fill rater columns with corresponding values\n"
-"\n"
-"Example:\n"
-"case_id          | Rater_A | Rater_B | Rater_C\n"
-"1                | EIN     | Benign  | EIN\n"
-"2                | Benign  | Benign  | Adenoca\n"
-"META_experience  | 25      | 13      | 8\n"
-"META_specialty   | GYN     | GYN     | GEN"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -10598,11 +10536,8 @@ msgstr ""
 msgid "Natural-language summary of heterogeneity analysis results"
 msgstr ""
 
-#: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Near"
-msgstr ""
-
 #: R/pathagreement-reader-report.R
+#: pathagreement/results/cutoffDisagreementCases.columns.title
 msgid "Near cutoff"
 msgstr ""
 
@@ -10840,8 +10775,8 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid ""
-"No evaluable patients: response rates cannot be reported. See the Important "
-"Information panel for why patients were not evaluable."
+"No evaluable patients: response rates cannot be reported. The notices above "
+"say why patients were not evaluable."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -11478,10 +11413,6 @@ msgstr ""
 msgid "Not stated (5 mm rule not applied)"
 msgstr ""
 
-#: R/utils-notices.R
-msgid "Note"
-msgstr ""
-
 #: R/diagnosticmeta.b.R
 msgid ""
 "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance "
@@ -11511,11 +11442,6 @@ msgstr ""
 msgid "Nothing selected to display"
 msgstr ""
 
-#: diagnosticmeta/results/notices.title
-#: ihcheterogeneity/results/notices.title
-msgid "Notices"
-msgstr ""
-
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 msgid "NPA"
@@ -11529,7 +11455,7 @@ msgstr ""
 msgid "NR"
 msgstr ""
 
-#: pathagreement/ui[9][2]/nStyleGroups.label
+#: pathagreement/ui[7][2]/nStyleGroups.label
 msgid "Number of groups (if manual, 2-10)"
 msgstr ""
 
@@ -11554,7 +11480,7 @@ msgstr ""
 msgid "Number of Style Groups"
 msgstr ""
 
-#: pathagreement/ui[9][2][0].label
+#: pathagreement/ui[7][2][0].label
 msgid "Number of style groups"
 msgstr ""
 
@@ -11850,6 +11776,10 @@ msgid ""
 "DCR are not changed (use the category override for that)."
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid "Optional: rater characteristics from META_ rows"
+msgstr ""
+
 #: waterfall/options/annotationVars.description.jamovi
 msgid ""
 "Optional. Variables shown as colored annotation rows under the waterfall, "
@@ -11962,11 +11892,8 @@ msgid "Original Value"
 msgstr ""
 
 #: R/waterfall.b.R
-msgid "ORR"
-msgstr ""
-
 #: waterfall/results/groupComparisonTable.columns.title
-msgid "ORR (%)"
+msgid "ORR"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -12006,6 +11933,10 @@ msgstr ""
 
 #: waterfall/options/showConfidenceIntervals.title
 msgid "ORR/DCR confidence-interval table"
+msgstr ""
+
+#: pathagreement/ui[6].label
+msgid "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)"
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -12169,7 +12100,7 @@ msgstr ""
 msgid "PABAK"
 msgstr ""
 
-#: pathagreement/ui[8][0]/pabak.label
+#: pathagreement/ui[6][0]/pabak.label
 msgid "PABAK (prevalence- and bias-adjusted kappa)"
 msgstr ""
 
@@ -12317,7 +12248,7 @@ msgstr ""
 msgid "Pairwise Rater Analysis"
 msgstr ""
 
-#: pathagreement/ui[10][0]/pairwiseAnalysis.label
+#: pathagreement/ui[8][0]/pairwiseAnalysis.label
 msgid "Pairwise rater comparisons"
 msgstr ""
 
@@ -12563,16 +12494,13 @@ msgstr ""
 msgid "Percent change looks multiplied by 100"
 msgstr ""
 
+#: ihcheterogeneity/results/variancetable.columns.title
 #: pathagreement/results/consensusSummary.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
 #: pathagreement/results/styleGroupProfiles.columns.title
 #: swimmerplot/results/eventMarkerTable.columns.title
 #: waterfall/results/summaryTable.columns.title
 msgid "Percentage"
-msgstr ""
-
-#: ihcheterogeneity/results/variancetable.columns.title
-msgid "Percentage (%)"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -12733,10 +12661,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Planning ICC 0.90 (lower limit of excellent reliability)"
-msgstr ""
-
-#: pathagreement/ui[11].label
-msgid "Planning: Study Design and Sample Size"
 msgstr ""
 
 #: diagnosticmeta/options/color_palette/plasma.title
@@ -13037,7 +12961,7 @@ msgstr ""
 msgid "Prevalence"
 msgstr ""
 
-#: pathagreement/ui[4][0]/multiraterMethod.label
+#: pathagreement/ui[2][0]/multiraterMethod.label
 msgid "Primary analysis method"
 msgstr ""
 
@@ -13337,7 +13261,7 @@ msgid "Random sampling"
 msgstr ""
 
 #: pathagreement/options/seed.title
-#: pathagreement/ui[8][1]/seed.label
+#: pathagreement/ui[6][1]/seed.label
 #: waterfall/options/seed.title
 #: waterfall/ui[2][1][1]/seed.label
 msgid "Random seed"
@@ -13396,6 +13320,10 @@ msgid ""
 "variation may be unreliable."
 msgstr ""
 
+#: pathagreement/results/crosstabTable.columns.title
+msgid "Rater 1"
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid "Rater Agreement Heatmap"
 msgstr ""
@@ -13412,22 +13340,12 @@ msgstr ""
 msgid "Rater Characteristic"
 msgstr ""
 
-#: pathagreement/ui[9][5][0].label
+#: pathagreement/ui[7][5][0].label
 msgid "Rater characteristics (optional, for association testing)"
 msgstr ""
 
-#: pathagreement/ui[9][5][2].label
-msgid ""
-"Rater characteristics are read from META_ rows in the dataset (see guide "
-"below)."
-msgstr ""
-
-#: pathagreement/ui[9][0]/performClustering.label
+#: pathagreement/ui[7][0]/performClustering.label
 msgid "Rater clustering (diagnostic styles)"
-msgstr ""
-
-#: pathagreement/results/clusterDendrogram.title
-msgid "Rater Clustering Dendrogram"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -13446,8 +13364,16 @@ msgstr ""
 msgid "Rater clustering needs at least 5 cases, so it was skipped."
 msgstr ""
 
+#: pathagreement/results/diagnosticStyleDendrogram.title
+msgid "Rater Dendrogram, Colored by Style Group"
+msgstr ""
+
+#: pathagreement/results/clusterDendrogram.title
+msgid "Rater Dendrogram, Style Groups Boxed"
+msgstr ""
+
 #: pathagreement/options/raterBiasAnalysis.title
-#: pathagreement/ui[10][0]/raterBiasAnalysis.label
+#: pathagreement/ui[8][0]/raterBiasAnalysis.label
 msgid "Rater disagreement with consensus"
 msgstr ""
 
@@ -13464,7 +13390,7 @@ msgstr ""
 msgid "Rater Pair"
 msgstr ""
 
-#: pathagreement/ui[10][0][0].label
+#: pathagreement/ui[8][0][0].label
 msgid "Rater-level analysis"
 msgstr ""
 
@@ -13569,7 +13495,7 @@ msgstr ""
 msgid "Reader accuracy against reference"
 msgstr ""
 
-#: pathagreement/ui[3].label
+#: pathagreement/ui[11].label
 msgid "Reader Accuracy and Cutoff Agreement"
 msgstr ""
 
@@ -13599,6 +13525,14 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Reader data: {message}"
+msgstr ""
+
+#: pathagreement/options/compositeReader.title
+msgid "Reader for balanced accuracy"
+msgstr ""
+
+#: pathagreement/ui[0][11].label
+msgid "Reader for Balanced Accuracy"
 msgstr ""
 
 #: pathagreement/options/readerID.title
@@ -13759,7 +13693,7 @@ msgstr ""
 msgid "Reference interpretation"
 msgstr ""
 
-#: pathagreement/ui[2].label
+#: pathagreement/ui[10].label
 msgid "Reference Interpretation and Reader Study Design"
 msgstr ""
 
@@ -13828,11 +13762,11 @@ msgid "Reference-conditioned rates require a reference/comparator variable."
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Reference-negative among negative calls %"
+msgid "Reference-negative among negative calls"
 msgstr ""
 
 #: R/pathagreement.b.R
-msgid "Reference-positive among positive calls %"
+msgid "Reference-positive among positive calls"
 msgstr ""
 
 #: pathagreement/options/referenceStandard.title
@@ -14127,14 +14061,6 @@ msgstr ""
 
 #: ihcheterogeneity/results/reproducibilitytable.columns.title
 msgid "Reproducibility Metric"
-msgstr ""
-
-#: pathagreement/options/readerCode.title
-msgid "Reproducible reader R code"
-msgstr ""
-
-#: pathagreement/results/readerRCode.title
-msgid "Reproducible Reader R Code"
 msgstr ""
 
 #: R/swimmerplot-html.R
@@ -14570,7 +14496,7 @@ msgstr ""
 msgid "Sample Size Planning"
 msgstr ""
 
-#: pathagreement/ui[11][0]/sampleSizePlanning.label
+#: pathagreement/ui[9][0]/sampleSizePlanning.label
 msgid "Sample size planning"
 msgstr ""
 
@@ -14679,11 +14605,11 @@ msgid "Scope:"
 msgstr ""
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Score1"
+msgid "Score (reader 1)"
 msgstr ""
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Score2"
+msgid "Score (reader 2)"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -14722,7 +14648,11 @@ msgid "Second positive"
 msgstr ""
 
 #: pathagreement/options/readerPair2.title
-msgid "Second reader column name"
+msgid "Second reader of the pair"
+msgstr ""
+
+#: pathagreement/ui[0][10].label
+msgid "Second Reader of the Pair"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -14745,10 +14675,6 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "Select a reference or comparator for per-rater comparisons."
-msgstr ""
-
-#: R/pathagreement.b.R
-msgid "Select at least 2 raters."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -14837,6 +14763,7 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
+#: diagnosticmeta/results/individualstudies.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Sensitivity"
@@ -14844,10 +14771,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "sensitivity"
-msgstr ""
-
-#: diagnosticmeta/results/individualstudies.columns.title
-msgid "Sensitivity (%)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -14927,8 +14850,16 @@ msgstr ""
 msgid "Share of cases differing from the other raters"
 msgstr ""
 
+#: waterfall/results/personTimeTable.columns.title
+msgid "Share of patients"
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid "Share of raters differing from the modal rating, {cases} cases"
+msgstr ""
+
+#: waterfall/results/personTimeTable.columns.title
+msgid "Share of time"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -15326,6 +15257,7 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
+#: diagnosticmeta/results/individualstudies.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Specificity"
@@ -15333,10 +15265,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "specificity"
-msgstr ""
-
-#: diagnosticmeta/results/individualstudies.columns.title
-msgid "Specificity (%)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15548,7 +15476,7 @@ msgstr ""
 msgid "Statistical comparison of heterogeneity metrics between compartments"
 msgstr ""
 
-#: pathagreement/ui[6][0]/heatmapDetails.label
+#: pathagreement/ui[4][0]/heatmapDetails.label
 msgid "Statistical details in heatmap"
 msgstr ""
 
@@ -15565,7 +15493,7 @@ msgstr ""
 msgid "Statistical Interpretation:"
 msgstr ""
 
-#: pathagreement/ui[4][0][0].label
+#: pathagreement/ui[2][0][0].label
 msgid "Statistical method selection"
 msgstr ""
 
@@ -15573,7 +15501,7 @@ msgstr ""
 msgid "Statistical Method Selection Guide"
 msgstr ""
 
-#: pathagreement/ui[4][2][0].label
+#: pathagreement/ui[2][2][0].label
 msgid "Statistical options"
 msgstr ""
 
@@ -15657,18 +15585,6 @@ msgstr ""
 msgid "Std. Error"
 msgstr ""
 
-#: pathagreement/ui[4].label
-msgid "Step 1: Core Agreement Analysis"
-msgstr ""
-
-#: pathagreement/ui[5].label
-msgid "Step 2: Clinical Output and Interpretation"
-msgstr ""
-
-#: pathagreement/ui[6].label
-msgid "Step 3: Visualization (optional)"
-msgstr ""
-
 #: R/waterfall.b.R
 msgid "Step-by-Step Progress:"
 msgstr ""
@@ -15687,10 +15603,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Strong evidence FOR disease when test positive"
-msgstr ""
-
-#: R/utils-notices.R
-msgid "Strong warning"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -15712,6 +15624,10 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 #: diagnosticmeta/results/individualstudies.columns.title
 msgid "Study"
+msgstr ""
+
+#: pathagreement/ui[9].label
+msgid "Study Design and Sample Size"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -15752,6 +15668,15 @@ msgstr ""
 msgid "Style {group}: {rating}"
 msgstr ""
 
+#: R/pathagreement.b.R
+msgid ""
+"Style clustering can compare the groups by experience, training, specialty, "
+"institution or volume. Add one row per characteristic below the cases, write "
+"META_ and its name in the case ID column, and put each rater's value in that "
+"rater's column. Then select the case ID variable and tick the META_ rows "
+"checkbox, so these rows are not counted as cases."
+msgstr ""
+
 #: pathagreement/options/styleDistanceMetric.title
 msgid "Style Distance Metric"
 msgstr ""
@@ -15778,6 +15703,14 @@ msgstr ""
 
 #: pathagreement/results/discordantCasesCluster.columns.title
 msgid "Style Group Diagnostic Patterns"
+msgstr ""
+
+#: pathagreement/results/styleSummaryTable.title
+msgid "Style Groups: Members and Shared Characteristics"
+msgstr ""
+
+#: pathagreement/results/styleGroupSummary.title
+msgid "Style Groups: Separation and Cluster Quality"
 msgstr ""
 
 #: pathagreement/results/styleGroupSummary.columns.title
@@ -16016,11 +15949,11 @@ msgstr ""
 msgid "Target Kappa Value"
 msgstr ""
 
-#: pathagreement/ui[11][0]/targetKappa.label
+#: pathagreement/ui[9][0]/targetKappa.label
 msgid "Target kappa value (0.02-0.98)"
 msgstr ""
 
-#: pathagreement/ui[11][0]/targetPrecision.label
+#: pathagreement/ui[9][0]/targetPrecision.label
 msgid "Target precision (95% CI half-width, e.g., 0.1)"
 msgstr ""
 
@@ -16033,10 +15966,6 @@ msgid ""
 "Target precision must be positive and smaller than both the target kappa and "
 "1 minus the target kappa, so the requested confidence interval stays within "
 "0 to 1."
-msgstr ""
-
-#: pathagreement/ui[12].label
-msgid "Technical: System Options"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -18300,6 +18229,7 @@ msgstr ""
 
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
 msgstr ""
 
@@ -18403,10 +18333,6 @@ msgstr ""
 #: pathagreement/results/cutoffAgreementTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Valid"
-msgstr ""
-
-#: waterfall/results/todo2.title
-msgid "Validation Messages"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -18604,7 +18530,7 @@ msgstr ""
 msgid "Viridis (blue-purple)"
 msgstr ""
 
-#: pathagreement/ui[9][4][0].label
+#: pathagreement/ui[7][4][0].label
 #: waterfall/ui[2][1][0].label
 msgid "Visualization"
 msgstr ""
@@ -18632,10 +18558,6 @@ msgstr ""
 
 #: pathagreement/options/clusteringMethod/ward.title
 msgid "Ward's method (minimize variance)"
-msgstr ""
-
-#: R/utils-notices.R
-msgid "Warning"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -18802,7 +18724,7 @@ msgstr ""
 msgid "Weighted Kappa Guide"
 msgstr ""
 
-#: pathagreement/ui[5][1]/showWeightedKappaGuide.label
+#: pathagreement/ui[3][1]/showWeightedKappaGuide.label
 msgid "Weighted kappa guide"
 msgstr ""
 
@@ -18825,7 +18747,7 @@ msgid ""
 "same order. Analysis reverted to unweighted kappa."
 msgstr ""
 
-#: pathagreement/ui[4][1]/wght.label
+#: pathagreement/ui[2][1]/wght.label
 msgid "Weighting scheme"
 msgstr ""
 
@@ -19091,7 +19013,7 @@ msgstr ""
 
 #: pathagreement/results/diagnosticStyleTable.columns.title
 #: pathagreement/results/styleGroupSummary.columns.title
-msgid "Within-Group Agreement %"
+msgid "Within-Group Agreement"
 msgstr ""
 
 #: R/ihcheterogeneity.b.R

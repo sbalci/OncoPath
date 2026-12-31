@@ -1,13 +1,12 @@
 # Regression tests for the OncoPath 1.1.7 re-audit (2026-11-30). Each test fails on 1.1.6.
 
-html_text <- function(x) gsub("\\s+", " ", gsub("<[^>]+>", " ", x))
 
 test_that("swimmerplot: exclusion notice names no phantom '()' response or status", {
   d <- data.frame(id = c("A", "B", "C", "D"), s = 0, e = c(5, 8, NA, 12),
                   r = c("PR", "SD", NA, "CR"), c = c(0, 1, NA, 1))
   res <- OncoPath::swimmerplot(data = d, patientID = "id", startTime = "s", endTime = "e",
                                responseVar = "r", censorVar = "c")
-  txt <- html_text(res$notices$content)
+  txt <- .native_notice_text(res)
   expect_match(txt, "Rows excluded", fixed = TRUE)
   expect_false(grepl("not used: ()", txt, fixed = TRUE))
   expect_false(grepl("recorded response that is not used", txt, fixed = TRUE))
@@ -18,7 +17,7 @@ test_that("swimmerplot: an event on an excluded row is named in the exclusion no
                   ev = c("Scan", "Death", "Scan"), evt = c(4, 12, 3))
   res <- OncoPath::swimmerplot(data = d, patientID = "id", startTime = "s", endTime = "e",
                                showEventMarkers = TRUE, eventVar = "ev", eventTimeVar = "evt")
-  expect_match(html_text(res$notices$content), "event marker that is not drawn or counted: A (Death)", fixed = TRUE)
+  expect_match(.native_notice_text(res), "event marker that is not drawn or counted: A (Death)", fixed = TRUE)
 })
 
 test_that("waterfall: an NE visit without a measurement does not extend duration of response", {
@@ -87,7 +86,7 @@ test_that("pathagreement: ordinal Krippendorff's alpha is not computed on alphab
   observed <- mean(apply(m, 2, function(case) mean(utils::combn(case, 2, diff) != 0)))
   expected <- mean(utils::combn(as.vector(m), 2, diff) != 0)
   expect_equal(res$krippTable$asDF$alpha, 1 - observed / expected, tolerance = 1e-8)
-  expect_match(html_text(res$warnings$content), "nominal alpha is reported", fixed = TRUE)
+  expect_match(.native_notice_text(res), "nominal alpha is reported", fixed = TRUE)
 })
 
 test_that("pathagreement: Gwet and PABAK bands agree with kappa at the cut-points", {
@@ -140,5 +139,5 @@ test_that("pathagreement: data-dependent rows exist when .init() sees no data ro
   expect_equal(a$results$diagnosticStyleTable$rowCount, 12)
   expect_gt(a$results$agreementTrendTable$rowCount, 0)
   expect_equal(a$results$consensusTable$rowCount, nrow(d))
-  expect_false(grepl("not found", html_text(a$results$warnings$content), fixed = TRUE))
+  expect_false(grepl("not found", .native_notice_text(a), fixed = TRUE))
 })

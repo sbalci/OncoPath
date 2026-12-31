@@ -98,17 +98,14 @@
             "{response} Rate ({n}/{N})": [
                 "{response} oranı ({n}/{N})"
             ],
+            "{title}: {detail}": [
+                "{title}: {detail}"
+            ],
             "{txt} ({v1}% CI {ciLower} to {ciUpper})": [
                 "{txt} (%{v1} GA {ciLower} - {ciUpper})"
             ],
             "%": [
                 "%"
-            ],
-            "% Patients": [
-                "% Hasta"
-            ],
-            "% Time": [
-                "% Zaman"
             ],
             "%.1f %s (95%% CI %s)": [
                 "%.1f %s (%%95 GA %s)"
@@ -1184,9 +1181,6 @@
             "<p style='margin: 0;'>Minimum requirements met. Analysis will begin automatically.</p>": [
                 "<p style='margin: 0;'>Minimum gereksinimler karşılandı. Analiz otomatik olarak başlayacak.</p>"
             ],
-            "<p><strong>Error:</strong> {message}</p>": [
-                "<p><strong>Hata:</strong> {message}</p>"
-            ],
             "<p><strong>High within-group agreement</strong> suggests a consistent diagnostic approach within a style group.</p>": [
                 "<p><strong>Yüksek grup içi uyum</strong>, bir stil grubu içinde tutarlı bir tanısal yaklaşıma işaret eder.</p>"
             ],
@@ -2000,17 +1994,14 @@
             "Accounts for correlation between sensitivity and specificity": [
                 "Duyarlılık ile özgüllük arasındaki korelasyonu dikkate alır"
             ],
-            "Accuracy %": [
-                "Doğruluk %"
+            "Accuracy": [
+                "Doğruluk"
             ],
             "Accuracy case population": [
                 "Doğruluk olgu popülasyonu"
             ],
             "Accuracy Level": [
                 "Doğruluk Düzeyi"
-            ],
-            "Accuracy reader column name": [
-                "Doğruluk değerlendiricisi sütun adı"
             ],
             "Actual calendar dates with multiple format support": [
                 "Çoklu format desteğiyle gerçek takvim tarihleri"
@@ -2033,6 +2024,9 @@
             "Additional Analyses": [
                 "Ek Analizler"
             ],
+            "Additional Output": [
+                "Ek Çıktı"
+            ],
             "Additional output": [
                 "Ek çıktı"
             ],
@@ -2051,23 +2045,8 @@
             "Advanced Options": [
                 "Gelişmiş Seçenekler"
             ],
-            "Advanced: Consensus Analysis": [
-                "Gelişmiş: Uzlaşı Analizi"
-            ],
-            "Advanced: Detailed Analysis (pairwise, bias, trends)": [
-                "Gelişmiş: Ayrıntılı Analiz (ikili, yanlılık, eğilimler)"
-            ],
-            "Advanced: Diagnostic Style Clustering (Usubutun method)": [
-                "Gelişmiş: Tanısal Stil Kümelemesi (Usubütün yöntemi)"
-            ],
-            "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)": [
-                "Gelişmiş: İstatistiksel Yöntemler (Krippendorff, ICC, Gwet vb.)"
-            ],
             "Agreement": [
                 "Uyum"
-            ],
-            "Agreement %": [
-                "Uyum %"
             ],
             "Agreement Across Sequential Case Groups": [
                 "Ardışık Olgu Grupları Boyunca Uyum"
@@ -2288,9 +2267,6 @@
             "Analysis Information": [
                 "Analiz Bilgisi"
             ],
-            "Analysis Messages": [
-                "Analiz Mesajları"
-            ],
             "Analysis Methods": [
                 "Analiz yöntemleri"
             ],
@@ -2444,11 +2420,8 @@
             "Average silhouette width: {width}": [
                 "Ortalama siluet genişliği: {width}"
             ],
-            "Avg Within-Group Agreement %": [
-                "Ort. Grup İçi Uyum %"
-            ],
-            "Ba": [
-                "Ba"
+            "Average Within-Group Agreement": [
+                "Ortalama Grup İçi Uyum"
             ],
             "Balanced accuracy": [
                 "Dengeli doğruluk"
@@ -2483,8 +2456,11 @@
             "Baseline not at time 0": [
                 "Başlangıç zaman 0 noktasında değil"
             ],
-            "Baseline reader column name (wide input)": [
-                "Başlangıç değerlendiricisi sütun adı (geniş girdi)"
+            "Baseline Reader (transitions)": [
+                "Başlangıç Değerlendiricisi (geçişler)"
+            ],
+            "Baseline reader (wide input)": [
+                "Başlangıç değerlendiricisi (geniş girdi)"
             ],
             "Baseline Status": [
                 "Başlangıç Durumu"
@@ -2543,8 +2519,8 @@
             "Between-Case Variance": [
                 "Vakalar Arası Varyans"
             ],
-            "Between-Group Agreement %": [
-                "Gruplar Arası Uyum %"
+            "Between-Group Agreement": [
+                "Gruplar Arası Uyum"
             ],
             "Between-study heterogeneity is substantial - the prediction interval spans a wide range of accuracy - so this pooled pair does not describe any single population or laboratory. Read the prediction region and the subgroup or meta-regression results rather than the pooled point.": [
                 "Çalışmalar arası heterojenlik belirgindir - tahmin aralığı geniş bir doğruluk aralığını kapsar - bu nedenle havuzlanmış bu çift tek bir popülasyonu veya laboratuvarı tanımlamaz. Havuzlanmış nokta yerine tahmin bölgesini ve alt grup ya da meta-regresyon sonuçlarını inceleyin."
@@ -2711,11 +2687,11 @@
             "Call": [
                 "Test sonucu"
             ],
-            "Call1": [
-                "Karar1"
+            "Call (reader 1)": [
+                "Karar (değerlendirici 1)"
             ],
-            "Call2": [
-                "Karar2"
+            "Call (reader 2)": [
+                "Karar (değerlendirici 2)"
             ],
             "Cannot access coefficients: %s": [
                 "Katsayılara erişilemiyor: %s"
@@ -2792,6 +2768,12 @@
             "Cases {start}-{end}": [
                 "Olgular {start}-{end}"
             ],
+            "Cases above a cross-group disagreement threshold": [
+                "Gruplar arası uyumsuzluk eşiğinin üzerindeki olgular"
+            ],
+            "Cases Above the Cross-Group Disagreement Threshold": [
+                "Gruplar Arası Uyumsuzluk Eşiğinin Üzerindeki Olgular"
+            ],
             "Cases counts the {complete} cases rated by every rater; Krippendorff's alpha used {used} cases with at least two ratings.": [
                 "Olgu sütunu, tüm değerlendiricilerin değerlendirdiği {complete} olguyu sayar; Krippendorff alfası en az iki değerlendirmesi olan {used} olguyu kullandı."
             ],
@@ -2800,12 +2782,6 @@
             ],
             "Cases counts the cases rated by every rater; each pairwise Cohen's kappa row uses every case rated by both raters of its pair (pair sizes are listed under Kappa Statistics).": [
                 "Olgu sütunu, tüm değerlendiricilerin değerlendirdiği olguları sayar; ikili Cohen kappa satırlarının her biri, çiftteki iki değerlendiricinin de değerlendirdiği tüm olguları kullanır (çift büyüklükleri Kappa İstatistikleri altında listelenmiştir)."
-            ],
-            "Cases Distinguishing Diagnostic Styles": [
-                "Tanısal Stilleri Ayırt Eden Olgular"
-            ],
-            "Cases distinguishing diagnostic styles": [
-                "Tanısal stilleri ayırt eden olgular"
             ],
             "Cases Needed": [
                 "Gereken Vaka Sayısı"
@@ -2821,6 +2797,12 @@
             ],
             "Cases were ordered by '{variable}' (cases with missing sequence values were excluded); Spearman trend correlation respects tied sequence values.": [
                 "Olgular '{variable}' değişkenine göre sıralandı (sıra değeri eksik olan olgular çıkarıldı); Spearman trend korelasyonu eşit sıra değerlerini dikkate alır."
+            ],
+            "Cases where groups differ in their most common diagnosis": [
+                "Grupların en sık tanısının farklı olduğu olgular"
+            ],
+            "Cases Where Style Groups Differ in Their Most Common Diagnosis": [
+                "Stil Gruplarının En Sık Tanısının Farklı Olduğu Olgular"
             ],
             "Cases with a defined CV out of all cases in each affected compartment: %s. Interpret bands based on few cases cautiously.": [
                 "Etkilenen her bölmede CV hesaplanabilen olgu sayısı ve toplam olgu sayısı: %s. Az sayıda olguya dayanan sınıfları dikkatle yorumlayın."
@@ -2864,8 +2846,8 @@
             "Category kappa": [
                 "Kategori kappası"
             ],
-            "Category kappa and Agreement % collapse ratings to “this category vs. all others” (one-vs-rest exact agreement is high for rare categories). Frequency counts cases in which at least one rater used the category. Sensitivity and specificity (or PPA/NPA) are shown as proportions (0 to 1).": [
-                "Kategori kappası ve Uyum %, değerlendirmeleri “bu kategori ve diğer tüm kategoriler” biçiminde ikiye indirger (bire karşı diğerleri yaklaşımında kesin uyum, nadir kategoriler için yüksektir). Sıklık, en az bir değerlendiricinin kategoriyi kullandığı olguları sayar. Duyarlılık ve özgüllük (ya da PPA/NPA) oran olarak (0 ile 1 arasında) gösterilir."
+            "Category kappa and Agreement collapse ratings to “this category vs. all others” (one-vs-rest exact agreement is high for rare categories). Frequency counts cases in which at least one rater used the category. Sensitivity and specificity (or PPA/NPA) are shown as proportions (0 to 1).": [
+                "Kategori kappası ve Uyum, değerlendirmeleri “bu kategori ve diğer tüm kategoriler” biçiminde ikiye indirger (bire karşı diğerleri yaklaşımında kesin uyum, nadir kategoriler için yüksektir). Sıklık, en az bir değerlendiricinin kategoriyi kullandığı olguları sayar. Duyarlılık ve özgüllük (ya da PPA/NPA) oran olarak (0 ile 1 arasında) gösterilir."
             ],
             "Category Override (optional)": [
                 "Kategori Geçersiz Kılma (isteğe bağlı)"
@@ -2975,8 +2957,14 @@
             "Choose a reader workflow.": [
                 "Bir değerlendirici iş akışı seçin."
             ],
+            "Choose both readers of the selected pair.": [
+                "Seçilen değerlendirici çiftinin iki değerlendiricisini de seçin."
+            ],
             "Choose Input type": [
                 "Giriş Türünü Seçin"
+            ],
+            "Choose the baseline and comparison readers to see ordinal transitions.": [
+                "Sıralı geçişleri görmek için başlangıç ve karşılaştırma değerlendiricilerini seçin."
             ],
             "Choose the censoring coding": [
                 "Sansürleme kodlamasını seçin"
@@ -3074,6 +3062,9 @@
             "Clinical Milestones": [
                 "Klinik Kilometre Taşları"
             ],
+            "Clinical Output and Interpretation": [
+                "Klinik Çıktı ve Yorumlama"
+            ],
             "Clinical recommendations": [
                 "Klinik öneriler"
             ],
@@ -3127,6 +3118,12 @@
             ],
             "Cluster: {column}": [
                 "Küme: {column}"
+            ],
+            "Clustered Heatmap, Cases in Rows": [
+                "Kümelenmiş Isı Haritası, Olgular Satırlarda"
+            ],
+            "Clustered Heatmap, Raters in Rows": [
+                "Kümelenmiş Isı Haritası, Değerlendiriciler Satırlarda"
             ],
             "Clustering Analysis Interpretation Guide": [
                 "Kümeleme Analizi Yorum Kılavuzu"
@@ -3278,8 +3275,11 @@
             "Comparison modality label": [
                 "Karşılaştırma modalitesi etiketi"
             ],
-            "Comparison reader column name (wide input)": [
-                "Karşılaştırma değerlendiricisi sütun adı (geniş girdi)"
+            "Comparison Reader (transitions)": [
+                "Karşılaştırma Değerlendiricisi (geçişler)"
+            ],
+            "Comparison reader (wide input)": [
+                "Karşılaştırma değerlendiricisi (geniş girdi)"
             ],
             "Comparison Status": [
                 "Karşılaştırma Durumu"
@@ -3317,8 +3317,8 @@
             "competing risks": [
                 "yarışan riskler"
             ],
-            "Complete Agreement %": [
-                "Tam Uyum %"
+            "Complete Agreement": [
+                "Tam Uyum"
             ],
             "Complete agreement requires all raters to agree on a case. Pairwise agreement counts matching pairs of ratings and can be higher with more than two raters.": [
                 "Tam uyum için tüm değerlendiricilerin aynı olguda aynı kararı vermesi gerekir. İkili uyum aynı kararı veren çiftleri sayar ve ikiden fazla değerlendirici olduğunda daha yüksek olabilir."
@@ -3521,6 +3521,9 @@
             "Copy-ready report sentences": [
                 "Rapora hazır cümleler"
             ],
+            "Core Agreement Analysis": [
+                "Temel Uyum Analizi"
+            ],
             "Correlation": [
                 "Korelasyon"
             ],
@@ -3611,8 +3614,8 @@
             "Custom time": [
                 "Özel zaman"
             ],
-            "CV (%)": [
-                "CV (%)"
+            "CV": [
+                "CV"
             ],
             "CV (coefficient of variation):": [
                 "CV (varyasyon katsayısı):"
@@ -3686,9 +3689,6 @@
             "Data Type Mismatch": [
                 "Veri Türü Uyuşmazlığı"
             ],
-            "Data Validation Error": [
-                "Veri Doğrulama Hatası"
-            ],
             "Data validation failed.": [
                 "Veri doğrulaması başarısız oldu."
             ],
@@ -3736,9 +3736,6 @@
             ],
             "DCR": [
                 "HKO"
-            ],
-            "DCR (%)": [
-                "HKO (%)"
             ],
             "DCR (Disease Control Rate - Unconfirmed):": [
                 "DCR (Hastalık Kontrol Oranı - Doğrulanmamış):"
@@ -3836,6 +3833,9 @@
             "Detail": [
                 "Ayrıntı"
             ],
+            "Detailed Analysis (pairwise, bias, trends)": [
+                "Ayrıntılı Analiz (ikili, yanlılık, eğilimler)"
+            ],
             "determinate": [
                 "değerlendirilebilir"
             ],
@@ -3881,20 +3881,14 @@
             "Diagnostic Patterns by Style Group": [
                 "Stil Grubuna Göre Tanısal Örüntüler"
             ],
+            "Diagnostic Style Clustering (Usubutun method)": [
+                "Tanısal Stil Kümelemesi (Usubütün yöntemi)"
+            ],
             "Diagnostic Style Clustering Results": [
                 "Tanısal Stil Kümeleme Sonuçları"
             ],
             "Diagnostic Style Dendrogram": [
                 "Tanısal Stil Dendrogramı"
-            ],
-            "Diagnostic Style Group Summary": [
-                "Tanısal Stil Grubu Özeti"
-            ],
-            "Diagnostic Style Groups Summary": [
-                "Tanısal Stil Grupları Özeti"
-            ],
-            "Diagnostic Style Heatmap": [
-                "Tanısal Stil Isı Haritası"
             ],
             "Diagnostic Test Meta-Analysis": [
                 "Tanısal Test Meta-Analizi"
@@ -4172,12 +4166,6 @@
             "Enter baseline and comparison modalities. Available: {modalities}": [
                 "Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: {modalities}"
             ],
-            "Enter both baseline and comparison reader column names to see ordinal transitions.": [
-                "Sıralı geçişleri görmek için başlangıç ve karşılaştırma değerlendiricilerinin sütun adlarını girin."
-            ],
-            "Enter both selected reader column names.": [
-                "Seçilen iki değerlendirici sütununun adını da girin."
-            ],
             "Enter one burden value per patient per visit. If you record individual target lesions, sum their diameters for each patient and visit before analysis. This module cannot evaluate lesion selection or non-target disease.": [
                 "Her hasta için her ziyarette tek bir tümör yükü değeri girin. Hedef lezyonları tek tek kaydediyorsanız analizden önce çaplarını hasta ve ziyaret bazında toplayın. Bu modül lezyon seçimini veya hedef dışı hastalığı değerlendiremez."
             ],
@@ -4199,9 +4187,6 @@
             "Equal/linear": [
                 "Eşit/doğrusal"
             ],
-            "Error": [
-                "Hata"
-            ],
             "Error calculating Gwet's coefficients: {error}. Ensure the ratings have adequate variability and complete cases.": [
                 "Gwet katsayıları hesaplanırken hata oluştu: {error}. Değerlendirmelerin yeterli değişkenliğe sahip olduğundan ve tam olguların bulunduğundan emin olun."
             ],
@@ -4222,9 +4207,6 @@
             ],
             "Error in stability analysis: {error}. Ensure enough complete cases are available for bootstrap resampling.": [
                 "Kararlılık analizinde hata: {error}. Bootstrap yeniden örneklemesi için yeterli tam olgu bulunduğundan emin olun."
-            ],
-            "Error in Swimmer Plot Analysis": [
-                "Yüzücü Grafiği Analizinde Hata"
             ],
             "Error in trend analysis: {error}. Ensure the rows are in the intended case order and contain enough complete ratings.": [
                 "Trend analizinde hata: {error}. Satırların amaçlanan olgu sırasında olduğundan ve yeterli tam değerlendirme içerdiğinden emin olun."
@@ -4361,8 +4343,8 @@
             "Every share depends on how much the cases differ from one another, and the share labels are descriptive cut-offs, not clinical sizes: judge how much the measurements disagree from the within-case CV, and a systematic offset from the Sampling Bias Analysis table.": [
                 "Her pay, vakaların birbirinden ne kadar farklı olduğuna bağlıdır ve pay etiketleri klinik büyüklükler değil betimleyici kesim noktalarıdır: ölçümlerin ne kadar uyuşmadığını vaka içi CV'den, sistematik bir sapmayı ise Örnekleme Yanlılığı Analizi tablosundan değerlendirin."
             ],
-            "Exact agreement %": [
-                "Tam uyum %"
+            "Exact agreement": [
+                "Tam uyum"
             ],
             "Exact binomial": [
                 "Kesin binom"
@@ -4532,8 +4514,11 @@
             "First rater against the reference standard": [
                 "Referans standarda göre ilk değerlendirici"
             ],
-            "First reader column name": [
-                "Birinci değerlendirici sütun adı"
+            "First reader of the pair": [
+                "Çiftin birinci değerlendiricisi"
+            ],
+            "First Reader of the Pair": [
+                "Çiftin Birinci Değerlendiricisi"
             ],
             "Fisher exact test has cells with counts below 5 (minimum cell count = %d). The test remains valid, but interpret p-values cautiously with small cell counts. Consider grouping categories or collecting more data.": [
                 "Fisher kesin testi 5'in altında sayımlara sahip hücreler içermektedir (minimum hücre sayısı = %d). Test geçerliliğini korur, ancak küçük hücre sayılarıyla p-değerlerini dikkatle yorumlayın. Kategorileri gruplandırmayı veya daha fazla veri toplamayı değerlendirin."
@@ -4672,9 +4657,6 @@
             ],
             "Fractional counts: %d study/studies.": [
                 "Kesirli sayımlar: %d çalışma."
-            ],
-            "Frequencies by Rater 2": [
-                "Değerlendirici 2'ye Göre Frekanslar"
             ],
             "Frequency": [
                 "Frekans"
@@ -4871,9 +4853,6 @@
             "Hierarchical Clustering Dendrogram ({groups} groups)": [
                 "Hiyerarşik Kümeleme Dendrogramı ({groups} grup)"
             ],
-            "Hierarchical Clustering Heatmap (Raters by Cases)": [
-                "Hiyerarşik Kümeleme Isı Haritası (Değerlendiriciler × Olgular)"
-            ],
             "Hierarchical clustering of {count} pathologists": [
                 "{count} patoloğun hiyerarşik kümelemesi"
             ],
@@ -4903,12 +4882,6 @@
             ],
             "High variability": [
                 "Yüksek değişkenlik"
-            ],
-            "High-disagreement cases": [
-                "Yüksek uyumsuzluk gösteren olgular"
-            ],
-            "High-Disagreement Cases Between Style Groups": [
-                "Stil Grupları Arasında Yüksek Uyumsuzluk Gösteren Olgular"
             ],
             "Higher": [
                 "Daha yüksek"
@@ -4943,8 +4916,8 @@
             "I[[SUP2]] Statistic Interpretation:": [
                 "I[[SUP2]] istatistiğinin yorumu:"
             ],
-            "I² (%)": [
-                "I² (%)"
+            "I²": [
+                "I²"
             ],
             "I² is not reported here: a univariate I² ignores the between-study correlation between sensitivity and specificity (the threshold effect) and does not describe the bivariate model (Cochrane DTA Handbook, chapter 10). The Heterogeneity Assessment table reports Q, tau-squared and a univariate I² computed SEPARATELY for sensitivity and for specificity - read those as descriptive summaries of each margin, not as the heterogeneity of the bivariate model.": [
                 "Burada I² bildirilmez: tek değişkenli I², duyarlılık ile özgüllük arasındaki çalışmalar arası korelasyonu (eşik etkisi) göz ardı eder ve iki değişkenli modeli tanımlamaz (Cochrane DTA El Kitabı, bölüm 10). Heterojenlik değerlendirme tablosu duyarlılık ve özgüllük için Q, tau-kare ve tek değişkenli I²'yi AYRI hesaplar; bunları iki değişkenli modelin heterojenliği olarak değil her marjın betimleyici özeti olarak okuyun."
@@ -5059,9 +5032,6 @@
             ],
             "Important Considerations for Regulatory Documentation": [
                 "Ruhsatlandırma Dokümantasyonu için Önemli Değerlendirmeler"
-            ],
-            "Important Information": [
-                "Önemli Bilgi"
             ],
             "Important Note": [
                 "Önemli Not"
@@ -5348,9 +5318,6 @@
             "Kappa vs Comparator": [
                 "Karşılaştırıcıya Göre Kappa"
             ],
-            "Kappa vs Gold Standard": [
-                "Altın Standarda Göre Kappa"
-            ],
             "Kappa vs Reference": [
                 "Referansa Göre Kappa"
             ],
@@ -5555,23 +5522,23 @@
             "Lower than %s (95%% CIs do not overlap)": [
                 "%s ile karşılaştırıldığında daha düşük (%%95 GA'lar örtüşmüyor)"
             ],
-            "Macro NPA %": [
-                "Makro NPA %"
+            "Macro NPA": [
+                "Makro NPA"
             ],
-            "Macro NPV %": [
-                "Makro NPV %"
+            "Macro NPV": [
+                "Makro NPV"
             ],
-            "Macro PPA %": [
-                "Makro PPA %"
+            "Macro PPA": [
+                "Makro PPA"
             ],
-            "Macro PPV %": [
-                "Makro PPV %"
+            "Macro PPV": [
+                "Makro PPV"
             ],
-            "Macro sensitivity %": [
-                "Makro duyarlılık %"
+            "Macro sensitivity": [
+                "Makro duyarlılık"
             ],
-            "Macro specificity %": [
-                "Makro özgüllük %"
+            "Macro specificity": [
+                "Makro özgüllük"
             ],
             "mada package is not available": [
                 "mada paketi mevcut değil"
@@ -5810,6 +5777,9 @@
             "Members": [
                 "Üyeler"
             ],
+            "META_ rows in the dataset describe the raters": [
+                "Veri setindeki META_ satırları değerlendiricileri tanımlar"
+            ],
             "Meta-Analysis": [
                 "Meta-Analiz"
             ],
@@ -5857,12 +5827,6 @@
             ],
             "Meta-regression skipped": [
                 "Meta-regresyon atlandı"
-            ],
-            "Metadata rows in the dataset (see guide below)": [
-                "Veri setindeki üstveri satırları (aşağıdaki kılavuza bakın)"
-            ],
-            "Metadata Rows Method Guide:\n\nSelect the case ID column before enabling metadata rows. Use the following format so these rows can be excluded from case counts.\n\n1. Add rows at the bottom of your data\n2. Set case_id to: META_experience, META_specialty,\n   META_institution, or META_volume\n3. Fill rater columns with corresponding values\n\nExample:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN": [
-                "Üst veri satırları kılavuzu:\n\nÜst veri satırlarını etkinleştirmeden önce olgu kimliği sütununu seçin. Bu satırların olgu sayısına katılmaması için aşağıdaki biçimi kullanın.\n\n1. Veri kümesinin sonuna satırlar ekleyin\n2. case_id alanına META_experience, META_specialty,\n   META_institution veya META_volume yazın\n3. Okuyucu sütunlarına ilgili değerleri girin\n\nÖrnek:\ncase_id          | Rater_A | Rater_B | Rater_C\n1                | EIN     | Benign  | EIN\n2                | Benign  | Benign  | Adenoca\nMETA_experience  | 25      | 13      | 8\nMETA_specialty   | GYN     | GYN     | GEN"
             ],
             "Metadata rows removed": [
                 "Çıkarılan üstveri satırları"
@@ -6242,9 +6206,6 @@
             "Natural-language summary of heterogeneity analysis results": [
                 "Heterojenlik analizi sonuçlarının doğal dildeki özeti"
             ],
-            "Near": [
-                "Yakın"
-            ],
             "Near cutoff": [
                 "Eşiğe yakın"
             ],
@@ -6395,8 +6356,8 @@
             "No eligible readings": [
                 "Uygun okuma yok"
             ],
-            "No evaluable patients: response rates cannot be reported. See the Important Information panel for why patients were not evaluable.": [
-                "Değerlendirilebilir hasta yok: yanıt oranları raporlanamaz. Hastaların neden değerlendirilemediğini görmek için Önemli Bilgiler paneline bakın."
+            "No evaluable patients: response rates cannot be reported. The notices above say why patients were not evaluable.": [
+                "Değerlendirilebilir hasta yok: yanıt oranları raporlanamaz. Hastaların neden değerlendirilemediği yukarıdaki bildirimlerde açıklanır."
             ],
             "No event markers to summarize: none of the event times could be converted to a time on this timeline.": [
                 "Özetlenecek olay işareti yok: olay zamanlarından hiçbiri bu çizelgede bir zamana dönüştürülemedi."
@@ -6761,9 +6722,6 @@
             "Not stated (5 mm rule not applied)": [
                 "Belirtilmedi (5 mm kuralı uygulanmaz)"
             ],
-            "Note": [
-                "Not"
-            ],
             "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
                 "Not: logit yanlış pozitif oranı için tau-kare (%.3f), birleştirilmiş ortalamanın varyansını aşmaktadır."
             ],
@@ -6778,9 +6736,6 @@
             ],
             "Nothing selected to display": [
                 "Gösterim için hiçbir şey seçilmedi"
-            ],
-            "Notices": [
-                "Bildirimler"
             ],
             "NPA": [
                 "NPA"
@@ -6962,6 +6917,9 @@
             "Optional variable indicating confirmation status (e.g., Confirmed vs Unconfirmed). A distinct marker is drawn at each bar tip per level; ORR and DCR are not changed (use the category override for that).": [
                 "Doğrulama durumunu belirten isteğe bağlı değişken (örn. Doğrulanmış / Doğrulanmamış). Her düzey için çubuk ucuna ayrı bir işaretçi çizilir; ORR ve DCR değişmez (bunun için kategori geçersiz kılmayı kullanın)."
             ],
+            "Optional: rater characteristics from META_ rows": [
+                "İsteğe bağlı: META_ satırlarından değerlendirici özellikleri"
+            ],
             "Optional. Variables shown as colored annotation rows under the waterfall, aligned with each patient's bar.": [
                 "İsteğe bağlı. Şelalenin altında her hastanın çubuğuyla hizalanmış renkli ek açıklama satırları olarak gösterilen değişkenler."
             ],
@@ -7028,9 +6986,6 @@
             "ORR": [
                 "ORR"
             ],
-            "ORR (%)": [
-                "ORR (%)"
-            ],
             "ORR (Objective Response Rate - Unconfirmed):": [
                 "ORR (Objektif Yanıt Oranı - Doğrulanmamış):"
             ],
@@ -7051,6 +7006,9 @@
             ],
             "ORR/DCR confidence-interval table": [
                 "ORR/DCR güven aralığı tablosu"
+            ],
+            "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)": [
+                "Diğer Uyum Katsayıları (Krippendorff, ICC, Gwet, PABAK)"
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
                 "Hiçbir kategoriye atanmamış sonlanım düzeyleri: {unmapped}. '{outcomeName}' değişkeninin her düzeyini şunlardan birine atayın: {titles}. Atanmamış düzeyler aksi halde analizden çıkarılır."
@@ -7373,9 +7331,6 @@
             "Percentage": [
                 "Yüzde"
             ],
-            "Percentage (%)": [
-                "Yüzde (%)"
-            ],
             "Percentage achieving threshold-based response or stable disease (CR + PR + SD) without confirmation. Exploratory endpoint only.": [
                 "Doğrulama olmaksızın eşik tabanlı yanıt veya kararlı hastalık (CR + PR + SD) elde edenlerin yüzdesi. Yalnızca keşif amaçlı bir sonlanım noktasıdır."
             ],
@@ -7468,9 +7423,6 @@
             ],
             "Planning ICC 0.90 (lower limit of excellent reliability)": [
                 "Planlanan ICC 0.90 (mükemmel güvenilirliğin alt sınırı)"
-            ],
-            "Planning: Study Design and Sample Size": [
-                "Planlama: Çalışma Tasarımı ve Örneklem Büyüklüğü"
             ],
             "Plasma (purple-pink)": [
                 "Plasma (mor-pembe)"
@@ -7886,6 +7838,9 @@
             "Rater {rater} used only 1 category. Results for metrics requiring category variation may be unreliable.": [
                 "Değerlendirici {rater} yalnızca 1 kategori kullandı. Kategori değişkenliği gerektiren ölçütlerin sonuçları güvenilir olmayabilir."
             ],
+            "Rater 1": [
+                "Değerlendirici 1"
+            ],
             "Rater Agreement Heatmap": [
                 "Değerlendirici Uyum Isı Haritası"
             ],
@@ -7901,14 +7856,8 @@
             "Rater characteristics (optional, for association testing)": [
                 "Değerlendirici özellikleri (isteğe bağlı, ilişki testi için)"
             ],
-            "Rater characteristics are read from META_ rows in the dataset (see guide below).": [
-                "Değerlendirici özellikleri veri setindeki META_ satırlarından okunur (aşağıdaki kılavuza bakın)."
-            ],
             "Rater clustering (diagnostic styles)": [
                 "Değerlendirici kümeleme (tanısal stiller)"
-            ],
-            "Rater Clustering Dendrogram": [
-                "Değerlendirici Kümeleme Dendrogramı"
             ],
             "Rater Clustering Heatmap": [
                 "Değerlendirici Kümeleme Isı Haritası"
@@ -7921,6 +7870,12 @@
             ],
             "Rater clustering needs at least 5 cases, so it was skipped.": [
                 "Değerlendirici kümelemesi en az 5 olgu gerektirdiğinden atlandı."
+            ],
+            "Rater Dendrogram, Colored by Style Group": [
+                "Değerlendirici Dendrogramı, Stil Grubuna Göre Renkli"
+            ],
+            "Rater Dendrogram, Style Groups Boxed": [
+                "Değerlendirici Dendrogramı, Stil Grupları Çerçeveli"
             ],
             "Rater disagreement with consensus": [
                 "Değerlendiricinin uzlaşıyla uyumsuzluğu"
@@ -8023,6 +7978,12 @@
             ],
             "Reader data: {message}": [
                 "Değerlendirici verisi: {message}"
+            ],
+            "Reader for balanced accuracy": [
+                "Dengeli doğruluk için değerlendirici"
+            ],
+            "Reader for Balanced Accuracy": [
+                "Dengeli Doğruluk İçin Değerlendirici"
             ],
             "Reader ID": [
                 "Değerlendirici Kimliği"
@@ -8183,11 +8144,11 @@
             "Reference-conditioned rates require a reference/comparator variable.": [
                 "Referansa koşullu oranlar bir referans/karşılaştırıcı değişken gerektirir."
             ],
-            "Reference-negative among negative calls %": [
-                "Negatif kararlar içinde referans-negatif %"
+            "Reference-negative among negative calls": [
+                "Negatif kararlar içinde referans-negatif"
             ],
-            "Reference-positive among positive calls %": [
-                "Pozitif kararlar içinde referans-pozitif %"
+            "Reference-positive among positive calls": [
+                "Pozitif kararlar içinde referans-pozitif"
             ],
             "Reference/Expert Standard (optional)": [
                 "Referans/Uzman Standardı (isteğe bağlı)"
@@ -8365,12 +8326,6 @@
             ],
             "Reproducibility Metric": [
                 "Tekrarlanabilirlik Metriği"
-            ],
-            "Reproducible reader R code": [
-                "Yeniden üretilebilir değerlendirici R kodu"
-            ],
-            "Reproducible Reader R Code": [
-                "Yeniden Üretilebilir Değerlendirici R Kodu"
             ],
             "Required Action": [
                 "Gerekli Eylem"
@@ -8702,11 +8657,11 @@
             "Scope:": [
                 "Kapsam:"
             ],
-            "Score1": [
-                "Puan1"
+            "Score (reader 1)": [
+                "Puan (değerlendirici 1)"
             ],
-            "Score2": [
-                "Puan2"
+            "Score (reader 2)": [
+                "Puan (değerlendirici 2)"
             ],
             "SD (Stable Disease - Threshold):": [
                 "SD (Kararlı Hastalık - Eşik):"
@@ -8729,8 +8684,11 @@
             "Second positive": [
                 "İkinci pozitif"
             ],
-            "Second reader column name": [
-                "İkinci değerlendirici sütun adı"
+            "Second reader of the pair": [
+                "Çiftin ikinci değerlendiricisi"
+            ],
+            "Second Reader of the Pair": [
+                "Çiftin İkinci Değerlendiricisi"
             ],
             "See the Clinical Assessment.": [
                 "Klinik Değerlendirme bölümüne bakınız."
@@ -8746,9 +8704,6 @@
             ],
             "Select a reference or comparator for per-rater comparisons.": [
                 "Değerlendirici bazında karşılaştırmalar için bir referans veya karşılaştırıcı seçin."
-            ],
-            "Select at least 2 raters.": [
-                "En az 2 değerlendirici seçin."
             ],
             "Select at least one regional measurement (Regional Measurement 1 to 4, or Additional Regional Measurements).": [
                 "En az bir bölgesel ölçüm seçiniz (Bölgesel Ölçüm 1 ile 4 arası veya Ek Bölgesel Ölçümler)."
@@ -8810,9 +8765,6 @@
             "sensitivity": [
                 "duyarlılık"
             ],
-            "Sensitivity (%)": [
-                "Duyarlılık (%)"
-            ],
             "Sensitivity and specificity are test characteristics; predictive values depend on disease prevalence. Values are plug-in estimates from pooled sensitivity (%s%%) and specificity (%s%%) without propagating uncertainty or establishing local calibration.": [
                 "Duyarlılık ve özgüllük test özellikleridir; öngörü değerleri hastalık prevalansına bağlıdır. Değerler, belirsizlik yayılmadan veya yerel kalibrasyon kurulmadan birleştirilmiş duyarlılık (%%%s) ve özgüllükten (%%%s) elde edilen yerine koyma (plug-in) tahminleridir."
             ],
@@ -8855,8 +8807,14 @@
             "Share of cases differing from the other raters": [
                 "Diğer değerlendiricilerden farklı olan olguların payı"
             ],
+            "Share of patients": [
+                "Hastaların payı"
+            ],
             "Share of raters differing from the modal rating, {cases} cases": [
                 "Modal değerlendirmeden farklı olan değerlendiricilerin payı, {cases} olgu"
+            ],
+            "Share of time": [
+                "Sürenin payı"
             ],
             "shared": [
                 "ortak"
@@ -9104,9 +9062,6 @@
             "specificity": [
                 "özgüllük"
             ],
-            "Specificity (%)": [
-                "Özgüllük (%)"
-            ],
             "Specificity heterogeneity model failed": [
                 "Özgüllük heterojenlik modeli başarısız oldu"
             ],
@@ -9311,15 +9266,6 @@
             "Std. Error": [
                 "Std. Hata"
             ],
-            "Step 1: Core Agreement Analysis": [
-                "Adım 1: Temel Uyum Analizi"
-            ],
-            "Step 2: Clinical Output and Interpretation": [
-                "Adım 2: Klinik Çıktı ve Yorumlama"
-            ],
-            "Step 3: Visualization (optional)": [
-                "Adım 3: Görselleştirme (isteğe bağlı)"
-            ],
             "Step-by-Step Progress:": [
                 "Adım Adım İlerleme:"
             ],
@@ -9335,9 +9281,6 @@
             "Strong evidence FOR disease when test positive": [
                 "Test pozitifken hastalık LEHİNE güçlü kanıt"
             ],
-            "Strong warning": [
-                "Güçlü uyarı"
-            ],
             "Studies (circles), chance line (dot-dash)": [
                 "Çalışmalar (daire), şans çizgisi (nokta-çizgi)"
             ],
@@ -9352,6 +9295,9 @@
             ],
             "Study": [
                 "Çalışma"
+            ],
+            "Study Design and Sample Size": [
+                "Çalışma Tasarımı ve Örneklem Büyüklüğü"
             ],
             "Study Design:": [
                 "Çalışma Tasarımı:"
@@ -9380,6 +9326,9 @@
             "Style {group}: {rating}": [
                 "Stil {group}: {rating}"
             ],
+            "Style clustering can compare the groups by experience, training, specialty, institution or volume. Add one row per characteristic below the cases, write META_ and its name in the case ID column, and put each rater's value in that rater's column. Then select the case ID variable and tick the META_ rows checkbox, so these rows are not counted as cases.": [
+                "Stil kümelemesi, grupları deneyim, eğitim, uzmanlık, kurum veya iş hacmine göre karşılaştırabilir. Olguların altına her özellik için bir satır ekleyin, olgu kimliği sütununa META_ ve özelliğin adını yazın, her değerlendiricinin değerini o değerlendiricinin sütununa girin. Ardından olgu kimliği değişkenini seçin ve META_ satırları kutusunu işaretleyin; böylece bu satırlar olgu olarak sayılmaz."
+            ],
             "Style Distance Metric": [
                 "Stil Uzaklık Ölçütü"
             ],
@@ -9397,6 +9346,12 @@
             ],
             "Style Group Diagnostic Patterns": [
                 "Stil Grubu Tanısal Örüntüleri"
+            ],
+            "Style Groups: Members and Shared Characteristics": [
+                "Stil Grupları: Üyeler ve Ortak Özellikler"
+            ],
+            "Style Groups: Separation and Cluster Quality": [
+                "Stil Grupları: Ayrışma ve Küme Kalitesi"
             ],
             "Style Interpretation": [
                 "Stil Yorumu"
@@ -9538,9 +9493,6 @@
             ],
             "Target precision must be positive and smaller than both the target kappa and 1 minus the target kappa, so the requested confidence interval stays within 0 to 1.": [
                 "Hedef kesinlik pozitif olmalı ve hem hedef kappadan hem de 1 eksi hedef kappadan küçük olmalıdır; böylece istenen güven aralığı 0 ile 1 arasında kalır."
-            ],
-            "Technical: System Options": [
-                "Teknik: Sistem Seçenekleri"
             ],
             "Tentative conclusions only (0.667 to below 0.80)": [
                 "Yalnızca geçici sonuçlar (0.667 ile 0.80'in altı)"
@@ -10766,9 +10718,6 @@
             "Valid": [
                 "Geçerli"
             ],
-            "Validation Messages": [
-                "Doğrulama Mesajları"
-            ],
             "Validation:": [
                 "Doğrulama:"
             ],
@@ -10909,9 +10858,6 @@
             ],
             "Ward's method (minimize variance)": [
                 "Ward yöntemi (varyansı en aza indirme)"
-            ],
-            "Warning": [
-                "Uyarı"
             ],
             "Warning: %d missing response values found. Those rows take no part in best response; a patient with no value at all is excluded unless a response category is supplied for them.": [
                 "Uyarı: %d eksik yanıt değeri bulundu. Bu satırlar en iyi yanıta katılmaz; hiç değeri olmayan bir hasta, kendisi için bir yanıt kategorisi verilmedikçe analiz dışı bırakılır."
@@ -11165,8 +11111,8 @@
             "Within-compartment spread of absolute deviations is zero (distinct constant spreads across compartments), so the F-test is undefined.": [
                 "Kompartmanlar içinde mutlak sapmaların yayılımı sıfırdır (kompartmanlar arasında farklı sabit yayılımlar), bu nedenle F-testi tanımlı değildir."
             ],
-            "Within-Group Agreement %": [
-                "Grup İçi Uyum %"
+            "Within-Group Agreement": [
+                "Grup İçi Uyum"
             ],
             "Without a reference every pair of regions is compared, and each difference is a percentage of the mean of the two regions; the regions are judged to agree only when every pair is ruled out.": [
                 "Referans olmadığında her bölge çifti karşılaştırılır ve her fark iki bölgenin ortalamasının yüzdesi olarak ifade edilir; bölgeler ancak her çift dışlandığında uyumlu kabul edilir."

@@ -1,3 +1,48 @@
+# OncoPath 1.2.3 (2026-12-30)
+
+## If you use saved analyses or R scripts
+
+No statistic, default or cutoff changed. Re-run saved analyses so that their tables and
+messages take the new form. Scripts that read results may need these changes:
+
+- **Percentages are proportions.** Table columns that held a percentage, such as 82.5, now hold
+  0.825 and show it as a percentage, with the number format chosen in jamovi's settings. This
+  affects Pathology Interrater Reliability, Diagnostic Test Meta-Analysis (study results and I²),
+  IHC Heterogeneity Analysis (variance share and spatial CV) and the waterfall plot (rates with
+  confidence intervals, person-time shares, group comparison). Tables that mix percentages with
+  other quantities in one column still hold 82.5.
+- **Cross-tabulation.** `crosstabTable` in Pathology Interrater Reliability has one integer column
+  per category of the second reader, named `n_<category>`. The text column `frequencies` is gone.
+- **Reader R code.** The *Reader R code* option (`readerCode`) and its output are removed, so an R
+  call that names it stops with an error. jamovi's syntax mode shows the same code for the whole
+  analysis.
+- **Messages.** Errors, warnings and notes are now jamovi's own notices at the top of the results.
+  The results no longer contain a `notices`, `warnings` or (in `waterfall`) `todo2` element to read.
+- **Waterfall.** In the group comparison, `orr_ci` and `dcr_ci` are split into lower and upper
+  limits (`orr_ci_lower`, `orr_ci_upper`, `dcr_ci_lower`, `dcr_ci_upper`).
+
+## Pathology Interrater Reliability
+
+- Choose the readers of a pair, the reader for balanced accuracy, and the baseline and comparison
+  readers by dragging them into boxes; their names no longer have to be typed. Analyses saved with
+  the old text boxes still open, and R calls are written as before.
+- The two-rater cross-tabulation is a grid with both readers named, so the diagonal can be read at
+  a glance and the counts paste into Word or Excel as numbers.
+- The reader accuracy and cutoff sections come after the standard agreement sections, and section
+  names no longer start with "Step 1", "Step 2". The metadata rows example is a table in Getting
+  Started.
+- Column titles are written out: balanced accuracy, score and call of each reader, near cutoff, and
+  kappa vs reference.
+- The clustering plots and tables have titles that say how each differs from the next.
+- Saved files are smaller. Each plot stores only what it draws instead of a copy of all ratings.
+- Case lists are built faster in datasets with several hundred cases.
+
+## Other analyses
+
+- Number formats that jamovi ignored were removed, so those columns follow the format chosen in
+  jamovi's settings.
+- When a swimmer plot cannot be drawn, the reason appears once, in jamovi's error message.
+
 # OncoPath 1.2.2 (2026-12-27)
 
 - Synchronized package and jamovi module release metadata to version `1.2.2` (`2026-12-27`) across the ClinicoPath module suite. No changes to analysis methods, defaults, or clinical cutoffs since `1.2.0`.

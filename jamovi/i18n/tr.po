@@ -177,6 +177,10 @@ msgstr ""
 msgid "{response} Rate ({n}/{N})"
 msgstr "{response} oranı ({n}/{N})"
 
+#: R/utils-native-notices.R
+msgid "{title}: {detail}"
+msgstr "{title}: {detail}"
+
 #: R/utils-followup.R
 msgid "{txt} ({v1}% CI {ciLower} to {ciUpper})"
 msgstr "{txt} (%{v1} GA {ciLower} - {ciUpper})"
@@ -184,14 +188,6 @@ msgstr "{txt} (%{v1} GA {ciLower} - {ciUpper})"
 #: diagnosticmeta/ui[2][0]/confidence_level.suffix
 msgid "%"
 msgstr "%"
-
-#: waterfall/results/personTimeTable.columns.title
-msgid "% Patients"
-msgstr "% Hasta"
-
-#: waterfall/results/personTimeTable.columns.title
-msgid "% Time"
-msgstr "% Zaman"
 
 #: R/swimmerplot.b.R
 msgid "%.1f %s (95%% CI %s)"
@@ -2958,10 +2954,6 @@ msgstr ""
 "<p style='margin: 0;'>Minimum gereksinimler karşılandı. Analiz otomatik "
 "olarak başlayacak.</p>"
 
-#: R/swimmerplot.b.R
-msgid "<p><strong>Error:</strong> {message}</p>"
-msgstr "<p><strong>Hata:</strong> {message}</p>"
-
 #: R/pathagreement.b.R
 msgid ""
 "<p><strong>High within-group agreement</strong> suggests a consistent "
@@ -4432,7 +4424,7 @@ msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
 #: swimmerplot/results/advancedMetrics.columns.title
-#: waterfall/results/groupComparisonTable.columns.title
+#: waterfall/results/groupComparisonTable.columns.superTitle
 msgid "95% CI"
 msgstr "%95 GA"
 
@@ -5081,7 +5073,7 @@ msgstr "Yüzücü Grafiği Analizi Hakkında"
 msgid "About This Analysis"
 msgstr "Bu Analiz Hakkında"
 
-#: pathagreement/ui[5][1]/showAboutAnalysis.label
+#: pathagreement/ui[3][1]/showAboutAnalysis.label
 #: swimmerplot/options/showAbout.title
 #: waterfall/options/showAboutAnalysis.title
 msgid "About this analysis"
@@ -5109,8 +5101,8 @@ msgstr "Duyarlılık ile özgüllük arasındaki korelasyonu dikkate alır"
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Accuracy %"
-msgstr "Doğruluk %"
+msgid "Accuracy"
+msgstr "Doğruluk"
 
 #: pathagreement/options/readerPopulation.title
 msgid "Accuracy case population"
@@ -5120,10 +5112,6 @@ msgstr "Doğruluk olgu popülasyonu"
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Accuracy Level"
 msgstr "Doğruluk Düzeyi"
-
-#: pathagreement/options/compositeReader.title
-msgid "Accuracy reader column name"
-msgstr "Doğruluk değerlendiricisi sütun adı"
 
 #: R/swimmerplot-html.R
 msgid "Actual calendar dates with multiple format support"
@@ -5164,6 +5152,10 @@ msgstr "Her hasta için zaman=0 ölçümleri ekleyin VEYA"
 msgid "Additional Analyses"
 msgstr "Ek Analizler"
 
+#: pathagreement/ui[12].label
+msgid "Additional Output"
+msgstr "Ek Çıktı"
+
 #: pathagreement/ui[12][0][0].label
 msgid "Additional output"
 msgstr "Ek çıktı"
@@ -5192,34 +5184,15 @@ msgstr "Gelişmiş Klinik Metrikler"
 msgid "Advanced Options"
 msgstr "Gelişmiş Seçenekler"
 
-#: pathagreement/ui[7].label
-msgid "Advanced: Consensus Analysis"
-msgstr "Gelişmiş: Uzlaşı Analizi"
-
-#: pathagreement/ui[10].label
-msgid "Advanced: Detailed Analysis (pairwise, bias, trends)"
-msgstr "Gelişmiş: Ayrıntılı Analiz (ikili, yanlılık, eğilimler)"
-
-#: pathagreement/ui[9].label
-msgid "Advanced: Diagnostic Style Clustering (Usubutun method)"
-msgstr "Gelişmiş: Tanısal Stil Kümelemesi (Usubütün yöntemi)"
-
-#: pathagreement/ui[8].label
-msgid "Advanced: Statistical Methods (Krippendorff, ICC, Gwet, etc.)"
-msgstr "Gelişmiş: İstatistiksel Yöntemler (Krippendorff, ICC, Gwet vb.)"
-
 #: R/pathagreement.b.R
 #: package/analyses/pathagreement.menuSubgroup
 #: pathagreement/options.menuSubgroup
-msgid "Agreement"
-msgstr "Uyum"
-
 #: pathagreement/results/pairwiseTable.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/agreementTrendTable.columns.title
 #: pathagreement/results/referenceComparison.columns.title
-msgid "Agreement %"
-msgstr "Uyum %"
+msgid "Agreement"
+msgstr "Uyum"
 
 #: R/pathagreement.b.R
 msgid "Agreement Across Sequential Case Groups"
@@ -5277,11 +5250,12 @@ msgstr ""
 "gereksinimlerini gözden geçirin."
 
 #: pathagreement/options/heatmap.title
+#: pathagreement/ui[4].label
 #: pathagreement/results/heatmapPlot.title
 msgid "Agreement Heatmap"
 msgstr "Uyum Isı Haritası"
 
-#: pathagreement/ui[6][0]/heatmap.label
+#: pathagreement/ui[4][0]/heatmap.label
 msgid "Agreement heatmap"
 msgstr "Uyum ısı haritası"
 
@@ -5327,7 +5301,7 @@ msgstr "Kategorik ve Sıralı Verilerde Uyum"
 msgid "Agreement Score"
 msgstr "Uyum Puanı"
 
-#: pathagreement/ui[10][2]/agreementStabilityAnalysis.label
+#: pathagreement/ui[8][2]/agreementStabilityAnalysis.label
 msgid "Agreement stability (bootstrap)"
 msgstr "Uyum kararlılığı (bootstrap)"
 
@@ -5349,7 +5323,7 @@ msgstr "Uyum eşikleri karşılandı:"
 msgid "Agreement Trend Analysis"
 msgstr "Uyum Trend Analizi"
 
-#: pathagreement/ui[10][0]/agreementTrendAnalysis.label
+#: pathagreement/ui[8][0]/agreementTrendAnalysis.label
 msgid "Agreement trend over case sequence"
 msgstr "Olgu sırası boyunca uyum eğilimi"
 
@@ -5357,7 +5331,7 @@ msgstr "Olgu sırası boyunca uyum eğilimi"
 msgid "Agreement Trend Plot"
 msgstr "Uyum Trend Grafiği"
 
-#: pathagreement/ui[6][0][0].label
+#: pathagreement/ui[4][0][0].label
 msgid "Agreement visualization"
 msgstr "Uyum görselleştirmesi"
 
@@ -5536,7 +5510,7 @@ msgstr "Neredeyse mükemmel uyum"
 msgid "Alpha"
 msgstr "Alfa"
 
-#: pathagreement/ui[8][0][0].label
+#: pathagreement/ui[6][0][0].label
 msgid "Alternative agreement coefficients"
 msgstr "Alternatif uyum katsayıları"
 
@@ -5612,10 +5586,6 @@ msgstr ""
 #: R/swimmerplot.b.R
 msgid "Analysis Information"
 msgstr "Analiz Bilgisi"
-
-#: pathagreement/results/warnings.title
-msgid "Analysis Messages"
-msgstr "Analiz Mesajları"
 
 #: R/diagnosticmeta.b.R
 msgid "Analysis Methods"
@@ -5720,7 +5690,7 @@ msgstr "İlişki test edilemedi"
 msgid "Association Interpretation"
 msgstr "İlişki Yorumu"
 
-#: pathagreement/ui[9][5]/raterCharacteristics.label
+#: pathagreement/ui[7][5]/raterCharacteristics.label
 msgid "Association with rater characteristics"
 msgstr "Değerlendirici özellikleriyle ilişki"
 
@@ -5733,7 +5703,7 @@ msgstr "Varsayımlar"
 msgid "Assumptions & Caveats"
 msgstr "Varsayımlar ve Uyarılar"
 
-#: pathagreement/ui[5][1]/showAssumptions.label
+#: pathagreement/ui[3][1]/showAssumptions.label
 msgid "Assumptions and caveats"
 msgstr "Varsayımlar ve uyarılar"
 
@@ -5884,15 +5854,12 @@ msgid "Average silhouette width: {width}"
 msgstr "Ortalama siluet genişliği: {width}"
 
 #: pathagreement/results/styleSummaryTable.columns.title
-msgid "Avg Within-Group Agreement %"
-msgstr "Ort. Grup İçi Uyum %"
-
-#: R/pathagreement.b.R
-#: pathagreement/results/kappaBalancedTable.columns.title
-msgid "Ba"
-msgstr "Ba"
+msgid "Average Within-Group Agreement"
+msgstr "Ortalama Grup İçi Uyum"
 
 #: R/pathagreement-reader-report.R
+#: R/pathagreement.b.R
+#: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Balanced accuracy"
 msgstr "Dengeli doğruluk"
 
@@ -5937,9 +5904,13 @@ msgstr "Başlangıç modalitesi etiketi"
 msgid "Baseline not at time 0"
 msgstr "Başlangıç zaman 0 noktasında değil"
 
+#: pathagreement/ui[0][12].label
+msgid "Baseline Reader (transitions)"
+msgstr "Başlangıç Değerlendiricisi (geçişler)"
+
 #: pathagreement/options/transitionBaseline.title
-msgid "Baseline reader column name (wide input)"
-msgstr "Başlangıç değerlendiricisi sütun adı (geniş girdi)"
+msgid "Baseline reader (wide input)"
+msgstr "Başlangıç değerlendiricisi (geniş girdi)"
 
 #: pathagreement/results/readerTransitionMatrix.columns.title
 msgid "Baseline Status"
@@ -6041,8 +6012,8 @@ msgid "Between-Case Variance"
 msgstr "Vakalar Arası Varyans"
 
 #: pathagreement/results/styleGroupSummary.columns.title
-msgid "Between-Group Agreement %"
-msgstr "Gruplar Arası Uyum %"
+msgid "Between-Group Agreement"
+msgstr "Gruplar Arası Uyum"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -6178,7 +6149,7 @@ msgstr "İki değişkenli rastgele etkiler modeli"
 msgid "Blue-white-red"
 msgstr "Mavi-beyaz-kırmızı"
 
-#: pathagreement/ui[8][1][0].label
+#: pathagreement/ui[6][1][0].label
 msgid "Bootstrap analysis"
 msgstr "Bootstrap analizi"
 
@@ -6198,7 +6169,7 @@ msgstr "Bootstrap GA kararlılığı"
 msgid "Bootstrap Confidence Intervals"
 msgstr "Bootstrap Güven Aralıkları"
 
-#: pathagreement/ui[8][1]/bootstrap.label
+#: pathagreement/ui[6][1]/bootstrap.label
 msgid "Bootstrap confidence intervals"
 msgstr "Bootstrap güven aralıkları"
 
@@ -6231,7 +6202,7 @@ msgstr "Bootstrap istendi"
 msgid "Bootstrap Samples"
 msgstr "Bootstrap Örnek Sayısı"
 
-#: pathagreement/ui[8][1]/bootstrapSamples.label
+#: pathagreement/ui[6][1]/bootstrapSamples.label
 msgid "Bootstrap samples (100-5000)"
 msgstr "Bootstrap örnek sayısı (100-5000)"
 
@@ -6345,12 +6316,12 @@ msgid "Call"
 msgstr "Test sonucu"
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Call1"
-msgstr "Karar1"
+msgid "Call (reader 1)"
+msgstr "Karar (değerlendirici 1)"
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Call2"
-msgstr "Karar2"
+msgid "Call (reader 2)"
+msgstr "Karar (değerlendirici 2)"
 
 #: R/diagnosticmeta.b.R
 msgid "Cannot access coefficients: %s"
@@ -6385,7 +6356,7 @@ msgstr "Olgu kümelemesi atlandı."
 msgid "Case Difficulty"
 msgstr "Olgu Zorluğu"
 
-#: pathagreement/ui[10][1]/caseDifficultyScoring.label
+#: pathagreement/ui[8][1]/caseDifficultyScoring.label
 msgid "Case difficulty"
 msgstr "Olgu zorluğu"
 
@@ -6439,11 +6410,11 @@ msgstr "Vaka ortalaması (biyobelirteç değeri)"
 msgid "Case rows"
 msgstr "Olgu satırları"
 
-#: pathagreement/ui[7][0]/show_consensus_table.label
+#: pathagreement/ui[5][0]/show_consensus_table.label
 msgid "Case-by-case consensus results"
 msgstr "Olgu bazında uzlaşı sonuçları"
 
-#: pathagreement/ui[10][1][0].label
+#: pathagreement/ui[8][1][0].label
 msgid "Case-level analysis"
 msgstr "Olgu düzeyinde analiz"
 
@@ -6463,6 +6434,14 @@ msgstr "Olgu"
 #: R/pathagreement.b.R
 msgid "Cases {start}-{end}"
 msgstr "Olgular {start}-{end}"
+
+#: pathagreement/ui[7][3]/identifyDiscordant.label
+msgid "Cases above a cross-group disagreement threshold"
+msgstr "Gruplar arası uyumsuzluk eşiğinin üzerindeki olgular"
+
+#: pathagreement/results/discordantCasesCluster.title
+msgid "Cases Above the Cross-Group Disagreement Threshold"
+msgstr "Gruplar Arası Uyumsuzluk Eşiğinin Üzerindeki Olgular"
 
 #: R/pathagreement.b.R
 msgid ""
@@ -6491,14 +6470,6 @@ msgstr ""
 "Cohen kappa satırlarının her biri, çiftteki iki değerlendiricinin de "
 "değerlendirdiği tüm olguları kullanır (çift büyüklükleri Kappa "
 "İstatistikleri altında listelenmiştir)."
-
-#: pathagreement/results/discordantCasesTable.title
-msgid "Cases Distinguishing Diagnostic Styles"
-msgstr "Tanısal Stilleri Ayırt Eden Olgular"
-
-#: pathagreement/ui[9][3]/identifyDiscordantCases.label
-msgid "Cases distinguishing diagnostic styles"
-msgstr "Tanısal stilleri ayırt eden olgular"
 
 #: ihcheterogeneity/results/samplesizetable.columns.superTitle
 msgid "Cases Needed"
@@ -6536,6 +6507,14 @@ msgstr ""
 "olgular çıkarıldı); Spearman trend korelasyonu eşit sıra değerlerini dikkate "
 "alır."
 
+#: pathagreement/ui[7][3]/identifyDiscordantCases.label
+msgid "Cases where groups differ in their most common diagnosis"
+msgstr "Grupların en sık tanısının farklı olduğu olgular"
+
+#: pathagreement/results/discordantCasesTable.title
+msgid "Cases Where Style Groups Differ in Their Most Common Diagnosis"
+msgstr "Stil Gruplarının En Sık Tanısının Farklı Olduğu Olgular"
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Cases with a defined CV out of all cases in each affected compartment: %s. "
@@ -6565,7 +6544,7 @@ msgstr "Farklı Klinik Kararlar Verilen Olgular"
 msgid "Cases with Poor Agreement"
 msgstr "Uyumu Zayıf Olgular"
 
-#: pathagreement/ui[10][1]/outlierAnalysis.label
+#: pathagreement/ui[8][1]/outlierAnalysis.label
 msgid "Cases with poor agreement"
 msgstr "Uyumu zayıf olgular"
 
@@ -6587,7 +6566,6 @@ msgstr ""
 
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
-#: pathagreement/results/crosstabTable.columns.title
 #: waterfall/results/summaryTable.columns.title
 msgid "Category"
 msgstr "Kategori"
@@ -6610,12 +6588,12 @@ msgstr "Kategori kappası"
 
 #: R/pathagreement.b.R
 msgid ""
-"Category kappa and Agreement % collapse ratings to “this category vs. all "
+"Category kappa and Agreement collapse ratings to “this category vs. all "
 "others” (one-vs-rest exact agreement is high for rare categories). Frequency "
 "counts cases in which at least one rater used the category. Sensitivity and "
 "specificity (or PPA/NPA) are shown as proportions (0 to 1)."
 msgstr ""
-"Kategori kappası ve Uyum %, değerlendirmeleri “bu kategori ve diğer tüm "
+"Kategori kappası ve Uyum, değerlendirmeleri “bu kategori ve diğer tüm "
 "kategoriler” biçiminde ikiye indirger (bire karşı diğerleri yaklaşımında "
 "kesin uyum, nadir kategoriler için yüksektir). Sıklık, en az bir "
 "değerlendiricinin kategoriyi kullandığı olguları sayar. Duyarlılık ve "
@@ -6634,7 +6612,7 @@ msgstr "Diğer okuyuculara göre kategori kullanımı"
 msgid "Category-Specific Agreement"
 msgstr "Kategoriye Özgü Uyum"
 
-#: pathagreement/ui[10][1]/categoryAnalysis.label
+#: pathagreement/ui[8][1]/categoryAnalysis.label
 msgid "Category-specific agreement"
 msgstr "Kategoriye özgü uyum"
 
@@ -6818,15 +6796,25 @@ msgstr "TP, FP, FN ve TN için ayrı birer sütun seçin."
 msgid "Choose a reader workflow."
 msgstr "Bir değerlendirici iş akışı seçin."
 
+#: R/pathagreement-reader-data.R
+msgid "Choose both readers of the selected pair."
+msgstr "Seçilen değerlendirici çiftinin iki değerlendiricisini de seçin."
+
 #: R/waterfall.b.R
 msgid "Choose Input type"
 msgstr "Giriş Türünü Seçin"
+
+#: R/pathagreement-reader-report.R
+msgid "Choose the baseline and comparison readers to see ordinal transitions."
+msgstr ""
+"Sıralı geçişleri görmek için başlangıç ve karşılaştırma değerlendiricilerini "
+"seçin."
 
 #: R/swimmerplot.b.R
 msgid "Choose the censoring coding"
 msgstr "Sansürleme kodlamasını seçin"
 
-#: pathagreement/ui[9][2]/autoSelectGroups.label
+#: pathagreement/ui[7][2]/autoSelectGroups.label
 msgid "Choose the number of groups automatically (silhouette)"
 msgstr "Grup sayısını otomatik seç (silüet)"
 
@@ -6912,7 +6900,7 @@ msgstr "Klinik Uygulamalar"
 msgid "Clinical Assessment:"
 msgstr "Klinik Değerlendirme:"
 
-#: pathagreement/ui[10][2][0].label
+#: pathagreement/ui[8][2][0].label
 msgid "Clinical context analysis"
 msgstr "Klinik bağlam analizi"
 
@@ -6997,6 +6985,10 @@ msgstr "Klinik Metrikler"
 msgid "Clinical Milestones"
 msgstr "Klinik Kilometre Taşları"
 
+#: pathagreement/ui[3].label
+msgid "Clinical Output and Interpretation"
+msgstr "Klinik Çıktı ve Yorumlama"
+
 #: ihcheterogeneity/options/generate_recommendations.title
 #: ihcheterogeneity/ui[5]/generate_recommendations.label
 msgid "Clinical recommendations"
@@ -7014,7 +7006,7 @@ msgstr ""
 msgid "Clinical Reporting Options"
 msgstr "Klinik Raporlama Seçenekleri"
 
-#: pathagreement/ui[5][0][0].label
+#: pathagreement/ui[3][0][0].label
 msgid "Clinical reports"
 msgstr "Klinik raporlar"
 
@@ -7041,7 +7033,7 @@ msgstr "Klinik anlamlılık bağlamı ve sözlük"
 msgid "Clinical Summary"
 msgstr "Klinik Özet"
 
-#: pathagreement/ui[5][0]/showClinicalSummary.label
+#: pathagreement/ui[3][0]/showClinicalSummary.label
 #: waterfall/options/showClinicalSummary.title
 msgid "Clinical summary"
 msgstr "Klinik özet"
@@ -7081,15 +7073,23 @@ msgstr "Küme Kalitesi (Silüet Grafiği)"
 msgid "Cluster: {column}"
 msgstr "Küme: {column}"
 
+#: pathagreement/results/diagnosticStyleHeatmap.title
+msgid "Clustered Heatmap, Cases in Rows"
+msgstr "Kümelenmiş Isı Haritası, Olgular Satırlarda"
+
+#: pathagreement/results/clusteringHeatmap.title
+msgid "Clustered Heatmap, Raters in Rows"
+msgstr "Kümelenmiş Isı Haritası, Değerlendiriciler Satırlarda"
+
 #: pathagreement/results/clusteringInterpretation.title
 msgid "Clustering Analysis Interpretation Guide"
 msgstr "Kümeleme Analizi Yorum Kılavuzu"
 
-#: pathagreement/ui[9][4]/showClusteringHeatmap.label
+#: pathagreement/ui[7][4]/showClusteringHeatmap.label
 msgid "Clustering heatmap"
 msgstr "Kümeleme ısı haritası"
 
-#: pathagreement/ui[9][4]/showClusteringInterpretation.label
+#: pathagreement/ui[7][4]/showClusteringInterpretation.label
 msgid "Clustering interpretation guide"
 msgstr "Kümeleme yorum kılavuzu"
 
@@ -7101,7 +7101,7 @@ msgstr "Kümeleme Bağlantı Yöntemi"
 msgid "Clustering requires at least 3 raters."
 msgstr "Kümeleme için en az 3 değerlendirici gerekir."
 
-#: pathagreement/ui[9][1][0].label
+#: pathagreement/ui[7][1][0].label
 msgid "Clustering settings"
 msgstr "Kümeleme ayarları"
 
@@ -7183,7 +7183,7 @@ msgstr ""
 "'jamovi (genel ayarı izle)', jamovi tercihlerindeki paleti kullanarak "
 "grafiğin belgedeki diğer grafiklerle uyumlu olmasını sağlar."
 
-#: pathagreement/ui[6][0]/heatmapTheme.label
+#: pathagreement/ui[4][0]/heatmapTheme.label
 msgid "Color theme"
 msgstr "Renk teması"
 
@@ -7355,9 +7355,13 @@ msgstr ""
 msgid "Comparison modality label"
 msgstr "Karşılaştırma modalitesi etiketi"
 
+#: pathagreement/ui[0][13].label
+msgid "Comparison Reader (transitions)"
+msgstr "Karşılaştırma Değerlendiricisi (geçişler)"
+
 #: pathagreement/options/transitionComparison.title
-msgid "Comparison reader column name (wide input)"
-msgstr "Karşılaştırma değerlendiricisi sütun adı (geniş girdi)"
+msgid "Comparison reader (wide input)"
+msgstr "Karşılaştırma değerlendiricisi (geniş girdi)"
 
 #: pathagreement/results/readerTransitionMatrix.columns.title
 msgid "Comparison Status"
@@ -7417,8 +7421,8 @@ msgid "competing risks"
 msgstr "yarışan riskler"
 
 #: pathagreement/results/overviewTable.columns.title
-msgid "Complete Agreement %"
-msgstr "Tam Uyum %"
+msgid "Complete Agreement"
+msgstr "Tam Uyum"
 
 #: R/pathagreement.b.R
 msgid ""
@@ -7488,7 +7492,7 @@ msgstr "Koşullu GA Üst Sınırı"
 msgid "Confidence interval"
 msgstr "Güven aralığı"
 
-#: pathagreement/ui[4][2]/fleissCI.label
+#: pathagreement/ui[2][2]/fleissCI.label
 msgid "Confidence intervals (recommended)"
 msgstr "Güven aralıkları (önerilir)"
 
@@ -7612,7 +7616,7 @@ msgstr "Karışıklık Matrisi"
 msgid "Conger's exact kappa (3 or more raters)"
 msgstr "Conger kesin kappası (3 veya daha fazla değerlendirici)"
 
-#: pathagreement/ui[4][2]/exct.label
+#: pathagreement/ui[2][2]/exct.label
 msgid "Conger's exact kappa (rater-specific marginals)"
 msgstr "Conger kesin kappası (değerlendiriciye özgü marjinaller)"
 
@@ -7645,6 +7649,7 @@ msgid "Consensus Achieved"
 msgstr "Uzlaşı Sağlandı"
 
 #: pathagreement/options/consensus.title
+#: pathagreement/ui[5].label
 msgid "Consensus Analysis"
 msgstr "Uzlaşı Analizi"
 
@@ -7656,7 +7661,7 @@ msgstr "Uzlaşı Yöntemi"
 msgid "Consensus Score"
 msgstr "Uzlaşı Puanı"
 
-#: pathagreement/ui[7][0]/consensus.label
+#: pathagreement/ui[5][0]/consensus.label
 msgid "Consensus scoring"
 msgstr "Uzlaşı puanlaması"
 
@@ -7668,7 +7673,7 @@ msgstr "Uzlaşı Puanlaması Sonuçları"
 msgid "Consensus Summary Statistics"
 msgstr "Uzlaşı Özet İstatistikleri"
 
-#: pathagreement/ui[7][0]/consensus_method.label
+#: pathagreement/ui[5][0]/consensus_method.label
 msgid "Consensus threshold"
 msgstr "Uzlaşı eşiği"
 
@@ -7762,6 +7767,10 @@ msgstr "Rapora Hazır Cümleler"
 #: ihcheterogeneity/ui[5]/showReportSentences.label
 msgid "Copy-ready report sentences"
 msgstr "Rapora hazır cümleler"
+
+#: pathagreement/ui[2].label
+msgid "Core Agreement Analysis"
+msgstr "Temel Uyum Analizi"
 
 #: R/ihcheterogeneity.b.R
 msgid "Correlation"
@@ -7923,8 +7932,8 @@ msgid "Custom time"
 msgstr "Özel zaman"
 
 #: ihcheterogeneity/results/spatialanalysistable.columns.title
-msgid "CV (%)"
-msgstr "CV (%)"
+msgid "CV"
+msgstr "CV"
 
 #: R/ihcheterogeneity.b.R
 msgid "CV (coefficient of variation):"
@@ -7999,7 +8008,7 @@ msgstr "Veri Giriş Seçenekleri:"
 msgid "Data input type"
 msgstr "Veri giriş türü"
 
-#: pathagreement/ui[8][0]/krippMethod.label
+#: pathagreement/ui[6][0]/krippMethod.label
 msgid "Data measurement level"
 msgstr "Veri ölçüm düzeyi"
 
@@ -8023,7 +8032,7 @@ msgstr "Veri Gereksinimleri:"
 msgid "Data Type"
 msgstr "Veri Türü"
 
-#: pathagreement/ui[4][1][0].label
+#: pathagreement/ui[2][1][0].label
 msgid "Data type and weighting"
 msgstr "Veri türü ve ağırlıklandırma"
 
@@ -8038,10 +8047,6 @@ msgstr "Veri Türü Kılavuzu"
 #: R/swimmerplot-html.R
 msgid "Data Type Mismatch"
 msgstr "Veri Türü Uyuşmazlığı"
-
-#: R/swimmerplot.b.R
-msgid "Data Validation Error"
-msgstr "Veri Doğrulama Hatası"
 
 #: R/waterfall.b.R
 msgid "Data validation failed."
@@ -8116,12 +8121,9 @@ msgid "Days, weeks, months, years"
 msgstr "Gün, hafta, ay, yıl"
 
 #: R/waterfall.b.R
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "DCR"
 msgstr "HKO"
-
-#: waterfall/results/groupComparisonTable.columns.title
-msgid "DCR (%)"
-msgstr "HKO (%)"
 
 #: R/waterfall.b.R
 msgid "DCR (Disease Control Rate - Unconfirmed):"
@@ -8354,6 +8356,10 @@ msgstr "Tanımlayıcı, az sayıda uç vakaya karşı dayanıklı; derecelendiri
 msgid "Detail"
 msgstr "Ayrıntı"
 
+#: pathagreement/ui[8].label
+msgid "Detailed Analysis (pairwise, bias, trends)"
+msgstr "Ayrıntılı Analiz (ikili, yanlılık, eğilimler)"
+
 #: R/pathagreement-reader-report.R
 msgid "determinate"
 msgstr "değerlendirilebilir"
@@ -8387,7 +8393,7 @@ msgstr "sd2"
 msgid "Diagnosis"
 msgstr "Tanı"
 
-#: pathagreement/ui[10][2]/pathologyContext.label
+#: pathagreement/ui[8][2]/pathologyContext.label
 msgid "Diagnostic accuracy metrics (requires reference standard)"
 msgstr "Tanısal doğruluk ölçütleri (referans standart gerektirir)"
 
@@ -8415,26 +8421,17 @@ msgstr "Tanısal odds oranı (DOR)"
 msgid "Diagnostic Patterns by Style Group"
 msgstr "Stil Grubuna Göre Tanısal Örüntüler"
 
+#: pathagreement/ui[7].label
+msgid "Diagnostic Style Clustering (Usubutun method)"
+msgstr "Tanısal Stil Kümelemesi (Usubütün yöntemi)"
+
 #: pathagreement/results/diagnosticStyleTable.title
 msgid "Diagnostic Style Clustering Results"
 msgstr "Tanısal Stil Kümeleme Sonuçları"
 
 #: R/pathagreement.b.R
-#: pathagreement/results/diagnosticStyleDendrogram.title
 msgid "Diagnostic Style Dendrogram"
 msgstr "Tanısal Stil Dendrogramı"
-
-#: pathagreement/results/styleSummaryTable.title
-msgid "Diagnostic Style Group Summary"
-msgstr "Tanısal Stil Grubu Özeti"
-
-#: pathagreement/results/styleGroupSummary.title
-msgid "Diagnostic Style Groups Summary"
-msgstr "Tanısal Stil Grupları Özeti"
-
-#: pathagreement/results/diagnosticStyleHeatmap.title
-msgid "Diagnostic Style Heatmap"
-msgstr "Tanısal Stil Isı Haritası"
 
 #: package/datasets/DiagnosticTestMeta-Analysis.name
 msgid "Diagnostic Test Meta-Analysis"
@@ -8522,7 +8519,7 @@ msgstr "Uyumsuzluk Örüntüsü"
 msgid "Disagreement Score"
 msgstr "Uyumsuzluk Puanı"
 
-#: pathagreement/ui[9][3]/discordantThreshold.label
+#: pathagreement/ui[7][3]/discordantThreshold.label
 msgid "Disagreement threshold (0.2-0.8)"
 msgstr "Uyumsuzluk eşiği (0.2-0.8)"
 
@@ -8550,7 +8547,7 @@ msgstr "Uyumsuzluk Skoru"
 msgid "Discordance"
 msgstr "Uyumsuzluk"
 
-#: pathagreement/ui[9][3][0].label
+#: pathagreement/ui[7][3][0].label
 msgid "Discordant case analysis"
 msgstr "Uyumsuz olgu analizi"
 
@@ -8636,7 +8633,7 @@ msgstr "Her hasta için en iyi yanıtı gösteren şelale grafiğini görüntül
 msgid "Distance"
 msgstr "Uzaklık"
 
-#: pathagreement/ui[9][1]/styleDistanceMetric.label
+#: pathagreement/ui[7][1]/styleDistanceMetric.label
 msgid "Distance metric"
 msgstr "Uzaklık metriği"
 
@@ -8866,7 +8863,7 @@ msgstr "Kolay"
 msgid "Easy (high consensus)"
 msgstr "Kolay (yüksek uzlaşı)"
 
-#: pathagreement/ui[5][1][0].label
+#: pathagreement/ui[3][1][0].label
 msgid "Educational content"
 msgstr "Eğitim içeriği"
 
@@ -8966,18 +8963,6 @@ msgstr ""
 "Başlangıç ve karşılaştırma modalitelerini girin. Mevcut modaliteler: "
 "{modalities}"
 
-#: R/pathagreement-reader-report.R
-msgid ""
-"Enter both baseline and comparison reader column names to see ordinal "
-"transitions."
-msgstr ""
-"Sıralı geçişleri görmek için başlangıç ve karşılaştırma "
-"değerlendiricilerinin sütun adlarını girin."
-
-#: R/pathagreement-reader-data.R
-msgid "Enter both selected reader column names."
-msgstr "Seçilen iki değerlendirici sütununun adını da girin."
-
 #: R/waterfall.b.R
 msgid ""
 "Enter one burden value per patient per visit. If you record individual "
@@ -9012,10 +8997,6 @@ msgstr "Epidemiyolojik metrikler ve takip analizi"
 #: pathagreement/options/wght/equal.title
 msgid "Equal/linear"
 msgstr "Eşit/doğrusal"
-
-#: R/utils-notices.R
-msgid "Error"
-msgstr "Hata"
 
 #: R/pathagreement.b.R
 msgid ""
@@ -9069,10 +9050,6 @@ msgid ""
 msgstr ""
 "Kararlılık analizinde hata: {error}. Bootstrap yeniden örneklemesi için "
 "yeterli tam olgu bulunduğundan emin olun."
-
-#: R/swimmerplot.b.R
-msgid "Error in Swimmer Plot Analysis"
-msgstr "Yüzücü Grafiği Analizinde Hata"
 
 #: R/pathagreement.b.R
 msgid ""
@@ -9357,8 +9334,8 @@ msgstr ""
 "Örnekleme Yanlılığı Analizi tablosundan değerlendirin."
 
 #: R/pathagreement.b.R
-msgid "Exact agreement %"
-msgstr "Tam uyum %"
+msgid "Exact agreement"
+msgstr "Tam uyum"
 
 #: R/pathagreement-reader-report.R
 msgid "Exact binomial"
@@ -9618,8 +9595,12 @@ msgid "First rater against the reference standard"
 msgstr "Referans standarda göre ilk değerlendirici"
 
 #: pathagreement/options/readerPair1.title
-msgid "First reader column name"
-msgstr "Birinci değerlendirici sütun adı"
+msgid "First reader of the pair"
+msgstr "Çiftin birinci değerlendiricisi"
+
+#: pathagreement/ui[0][9].label
+msgid "First Reader of the Pair"
+msgstr "Çiftin Birinci Değerlendiricisi"
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -9903,10 +9884,6 @@ msgstr "FP"
 msgid "Fractional counts: %d study/studies."
 msgstr "Kesirli sayımlar: %d çalışma."
 
-#: pathagreement/results/crosstabTable.columns.title
-msgid "Frequencies by Rater 2"
-msgstr "Değerlendirici 2'ye Göre Frekanslar"
-
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
 #: pathagreement/results/styleGroupProfiles.columns.title
@@ -9921,7 +9898,7 @@ msgstr "Frekans Dağılımı"
 msgid "Frequency Tables"
 msgstr "Frekans Tabloları"
 
-#: pathagreement/ui[5][0]/sft.label
+#: pathagreement/ui[3][0]/sft.label
 msgid "Frequency tables for each rater"
 msgstr "Her değerlendirici için frekans tabloları"
 
@@ -9982,7 +9959,7 @@ msgstr "ggswim (koyu)"
 msgid "ggswim (light)"
 msgstr "ggswim (açık)"
 
-#: pathagreement/ui[5][1]/showStatisticalGlossary.label
+#: pathagreement/ui[3][1]/showStatisticalGlossary.label
 msgid "Glossary of statistical terms"
 msgstr "İstatistiksel terimler sözlüğü"
 
@@ -10116,7 +10093,7 @@ msgstr "Kılavuzlu Analiz Adımları"
 msgid "Gwet's AC1"
 msgstr "Gwet AC1"
 
-#: pathagreement/ui[8][0]/gwetAC.label
+#: pathagreement/ui[6][0]/gwetAC.label
 msgid "Gwet's AC1/AC2 coefficients (prevalence-robust)"
 msgstr "Gwet AC1/AC2 katsayıları (prevalansa dirençli)"
 
@@ -10137,7 +10114,7 @@ msgstr "Gwet Uyum Katsayıları"
 msgid "H-score:"
 msgstr "H-score:"
 
-#: pathagreement/ui[7][0]/tie_breaking.label
+#: pathagreement/ui[5][0]/tie_breaking.label
 msgid "Handle ties by"
 msgstr "Eşitlikleri şöyle ele al"
 
@@ -10145,7 +10122,7 @@ msgstr "Eşitlikleri şöyle ele al"
 msgid "Heatmap Color Scheme"
 msgstr "Isı Haritası Renk Şeması"
 
-#: pathagreement/ui[9][4]/heatmapColorScheme.label
+#: pathagreement/ui[7][4]/heatmapColorScheme.label
 msgid "Heatmap color scheme"
 msgstr "Isı haritası renk şeması"
 
@@ -10206,10 +10183,6 @@ msgstr "Heterojenlik Metriği"
 msgid "Hierarchical Clustering Dendrogram ({groups} groups)"
 msgstr "Hiyerarşik Kümeleme Dendrogramı ({groups} grup)"
 
-#: pathagreement/results/clusteringHeatmap.title
-msgid "Hierarchical Clustering Heatmap (Raters by Cases)"
-msgstr "Hiyerarşik Kümeleme Isı Haritası (Değerlendiriciler × Olgular)"
-
 #: R/pathagreement.b.R
 msgid "Hierarchical clustering of {count} pathologists"
 msgstr "{count} patoloğun hiyerarşik kümelemesi"
@@ -10266,14 +10239,6 @@ msgstr ""
 #: R/ihcheterogeneity.b.R
 msgid "High variability"
 msgstr "Yüksek değişkenlik"
-
-#: pathagreement/ui[9][3]/identifyDiscordant.label
-msgid "High-disagreement cases"
-msgstr "Yüksek uyumsuzluk gösteren olgular"
-
-#: pathagreement/results/discordantCasesCluster.title
-msgid "High-Disagreement Cases Between Style Groups"
-msgstr "Stil Grupları Arasında Yüksek Uyumsuzluk Gösteren Olgular"
 
 #: R/pathagreement.b.R
 msgid "Higher"
@@ -10346,8 +10311,8 @@ msgid "I[[SUP2]] Statistic Interpretation:"
 msgstr "I[[SUP2]] istatistiğinin yorumu:"
 
 #: diagnosticmeta/results/heterogeneity.columns.title
-msgid "I² (%)"
-msgstr "I² (%)"
+msgid "I²"
+msgstr "I²"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -10432,7 +10397,7 @@ msgstr ""
 msgid "Identify baseline measurements (time = 0)"
 msgstr "Başlangıç ölçümlerini tanımlayın (zaman = 0)"
 
-#: pathagreement/ui[9][0][0].label
+#: pathagreement/ui[7][0][0].label
 msgid ""
 "Identify diagnostic style groups (e.g., conservative vs. aggressive)\n"
 "among raters based on their diagnosis patterns.\n"
@@ -10581,11 +10546,6 @@ msgstr "Akla yatkın olmayan takip süresi"
 #: R/swimmerplot-html.R
 msgid "Important Considerations for Regulatory Documentation"
 msgstr "Ruhsatlandırma Dokümantasyonu için Önemli Değerlendirmeler"
-
-#: swimmerplot/results/notices.title
-#: waterfall/results/notices.title
-msgid "Important Information"
-msgstr "Önemli Bilgi"
 
 #: R/swimmerplot-html.R
 msgid "Important Note"
@@ -10985,7 +10945,7 @@ msgstr "Aralık (Interval)"
 msgid "interval"
 msgstr "aralık (interval)"
 
-#: pathagreement/ui[8][1]/bootstrapCIType.label
+#: pathagreement/ui[6][1]/bootstrapCIType.label
 msgid "Interval method"
 msgstr "Aralık yöntemi"
 
@@ -11029,7 +10989,7 @@ msgstr "Aralıklar istenmedi"
 msgid "Intraclass Correlation Coefficient"
 msgstr "Sınıf İçi Korelasyon Katsayısı"
 
-#: pathagreement/ui[8][0]/icc.label
+#: pathagreement/ui[6][0]/icc.label
 msgid "Intraclass correlation coefficient (ICC)"
 msgstr "Sınıf içi korelasyon katsayısı (ICC)"
 
@@ -11193,9 +11153,6 @@ msgstr "Karşılaştırıcıya Göre Kappa"
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Kappa vs Gold Standard"
-msgstr "Altın Standarda Göre Kappa"
-
 #: pathagreement/results/referenceComparison.columns.title
 msgid "Kappa vs Reference"
 msgstr "Referansa Göre Kappa"
@@ -11268,7 +11225,7 @@ msgstr "Krippendorff alfası"
 msgid "Krippendorff's Alpha ({level})"
 msgstr "Krippendorff Alfası ({level})"
 
-#: pathagreement/ui[8][0]/kripp.label
+#: pathagreement/ui[6][0]/kripp.label
 msgid "Krippendorff's alpha (allows partial ratings)"
 msgstr "Krippendorff alfası (kısmi derecelendirmelere izin verir)"
 
@@ -11464,7 +11421,7 @@ msgstr "Doğrusal/eşit ağırlıklandırma"
 msgid "Linear/equal weighting ({status})"
 msgstr "Doğrusal/eşit ağırlıklandırma ({status})"
 
-#: pathagreement/ui[9][1]/clusteringMethod.label
+#: pathagreement/ui[7][1]/clusteringMethod.label
 msgid "Linkage method"
 msgstr "Bağlantı yöntemi"
 
@@ -11520,6 +11477,7 @@ msgstr "Düşük değişkenlik"
 #: R/pathagreement.b.R
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "Lower"
 msgstr "Alt"
 
@@ -11536,32 +11494,32 @@ msgid "Lower than %s (95%% CIs do not overlap)"
 msgstr "%s ile karşılaştırıldığında daha düşük (%%95 GA'lar örtüşmüyor)"
 
 #: R/pathagreement.b.R
-msgid "Macro NPA %"
-msgstr "Makro NPA %"
+msgid "Macro NPA"
+msgstr "Makro NPA"
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro NPV %"
-msgstr "Makro NPV %"
+msgid "Macro NPV"
+msgstr "Makro NPV"
 
 #: R/pathagreement.b.R
-msgid "Macro PPA %"
-msgstr "Makro PPA %"
-
-#: R/pathagreement.b.R
-#: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro PPV %"
-msgstr "Makro PPV %"
+msgid "Macro PPA"
+msgstr "Makro PPA"
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro sensitivity %"
-msgstr "Makro duyarlılık %"
+msgid "Macro PPV"
+msgstr "Makro PPV"
 
 #: R/pathagreement.b.R
 #: pathagreement/results/diagnosticAccuracyTable.columns.title
-msgid "Macro specificity %"
-msgstr "Makro özgüllük %"
+msgid "Macro sensitivity"
+msgstr "Makro duyarlılık"
+
+#: R/pathagreement.b.R
+#: pathagreement/results/diagnosticAccuracyTable.columns.title
+msgid "Macro specificity"
+msgstr "Makro özgüllük"
 
 #: R/diagnosticmeta.b.R
 msgid "mada package is not available"
@@ -11972,6 +11930,10 @@ msgstr "Üye Adları"
 msgid "Members"
 msgstr "Üyeler"
 
+#: pathagreement/ui[7][5]/useMetadataRows.label
+msgid "META_ rows in the dataset describe the raters"
+msgstr "Veri setindeki META_ satırları değerlendiricileri tanımlar"
+
 #: package/analyses/diagnosticmeta.menuSubgroup
 #: diagnosticmeta/options.menuSubgroup
 msgid "Meta-Analysis"
@@ -12048,46 +12010,6 @@ msgstr "Meta-Regresyon Sonuçları"
 #: R/diagnosticmeta.b.R
 msgid "Meta-regression skipped"
 msgstr "Meta-regresyon atlandı"
-
-#: pathagreement/ui[9][5]/useMetadataRows.label
-msgid "Metadata rows in the dataset (see guide below)"
-msgstr "Veri setindeki üstveri satırları (aşağıdaki kılavuza bakın)"
-
-#: pathagreement/ui[9][6][0].label
-msgid ""
-"Metadata Rows Method Guide:\n"
-"\n"
-"Select the case ID column before enabling metadata rows. Use the following "
-"format so these rows can be excluded from case counts.\n"
-"\n"
-"1. Add rows at the bottom of your data\n"
-"2. Set case_id to: META_experience, META_specialty,\n"
-"   META_institution, or META_volume\n"
-"3. Fill rater columns with corresponding values\n"
-"\n"
-"Example:\n"
-"case_id          | Rater_A | Rater_B | Rater_C\n"
-"1                | EIN     | Benign  | EIN\n"
-"2                | Benign  | Benign  | Adenoca\n"
-"META_experience  | 25      | 13      | 8\n"
-"META_specialty   | GYN     | GYN     | GEN"
-msgstr ""
-"Üst veri satırları kılavuzu:\n"
-"\n"
-"Üst veri satırlarını etkinleştirmeden önce olgu kimliği sütununu seçin. Bu "
-"satırların olgu sayısına katılmaması için aşağıdaki biçimi kullanın.\n"
-"\n"
-"1. Veri kümesinin sonuna satırlar ekleyin\n"
-"2. case_id alanına META_experience, META_specialty,\n"
-"   META_institution veya META_volume yazın\n"
-"3. Okuyucu sütunlarına ilgili değerleri girin\n"
-"\n"
-"Örnek:\n"
-"case_id          | Rater_A | Rater_B | Rater_C\n"
-"1                | EIN     | Benign  | EIN\n"
-"2                | Benign  | Benign  | Adenoca\n"
-"META_experience  | 25      | 13      | 8\n"
-"META_specialty   | GYN     | GYN     | GEN"
 
 #: R/pathagreement-reader-report.R
 msgid "Metadata rows removed"
@@ -12714,11 +12636,8 @@ msgstr "N=%d hasta | Medyan süre: %.1f %s | Toplam kişi-zamanı: %.1f %s"
 msgid "Natural-language summary of heterogeneity analysis results"
 msgstr "Heterojenlik analizi sonuçlarının doğal dildeki özeti"
 
-#: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Near"
-msgstr "Yakın"
-
 #: R/pathagreement-reader-report.R
+#: pathagreement/results/cutoffDisagreementCases.columns.title
 msgid "Near cutoff"
 msgstr "Eşiğe yakın"
 
@@ -12991,11 +12910,11 @@ msgstr "Uygun okuma yok"
 
 #: R/waterfall.b.R
 msgid ""
-"No evaluable patients: response rates cannot be reported. See the Important "
-"Information panel for why patients were not evaluable."
+"No evaluable patients: response rates cannot be reported. The notices above "
+"say why patients were not evaluable."
 msgstr ""
 "Değerlendirilebilir hasta yok: yanıt oranları raporlanamaz. Hastaların neden "
-"değerlendirilemediğini görmek için Önemli Bilgiler paneline bakın."
+"değerlendirilemediği yukarıdaki bildirimlerde açıklanır."
 
 #: R/swimmerplot.b.R
 msgid ""
@@ -13793,10 +13712,6 @@ msgstr "Belirtilmedi; yorum tanımlanmalıdır"
 msgid "Not stated (5 mm rule not applied)"
 msgstr "Belirtilmedi (5 mm kuralı uygulanmaz)"
 
-#: R/utils-notices.R
-msgid "Note"
-msgstr "Not"
-
 #: R/diagnosticmeta.b.R
 msgid ""
 "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance "
@@ -13835,11 +13750,6 @@ msgstr ""
 msgid "Nothing selected to display"
 msgstr "Gösterim için hiçbir şey seçilmedi"
 
-#: diagnosticmeta/results/notices.title
-#: ihcheterogeneity/results/notices.title
-msgid "Notices"
-msgstr "Bildirimler"
-
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
 msgid "NPA"
@@ -13853,7 +13763,7 @@ msgstr "NPV"
 msgid "NR"
 msgstr "NR"
 
-#: pathagreement/ui[9][2]/nStyleGroups.label
+#: pathagreement/ui[7][2]/nStyleGroups.label
 msgid "Number of groups (if manual, 2-10)"
 msgstr "Grup sayısı (manuel ise, 2-10)"
 
@@ -13882,7 +13792,7 @@ msgstr "Değerlendirici Sayısı"
 msgid "Number of Style Groups"
 msgstr "Stil Grubu Sayısı"
 
-#: pathagreement/ui[9][2][0].label
+#: pathagreement/ui[7][2][0].label
 msgid "Number of style groups"
 msgstr "Stil grubu sayısı"
 
@@ -14255,6 +14165,10 @@ msgstr ""
 "Doğrulanmamış). Her düzey için çubuk ucuna ayrı bir işaretçi çizilir; ORR ve "
 "DCR değişmez (bunun için kategori geçersiz kılmayı kullanın)."
 
+#: R/pathagreement.b.R
+msgid "Optional: rater characteristics from META_ rows"
+msgstr "İsteğe bağlı: META_ satırlarından değerlendirici özellikleri"
+
 #: waterfall/options/annotationVars.description.jamovi
 msgid ""
 "Optional. Variables shown as colored annotation rows under the waterfall, "
@@ -14396,12 +14310,9 @@ msgid "Original Value"
 msgstr "Özgün değer"
 
 #: R/waterfall.b.R
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "ORR"
 msgstr "ORR"
-
-#: waterfall/results/groupComparisonTable.columns.title
-msgid "ORR (%)"
-msgstr "ORR (%)"
 
 #: R/waterfall.b.R
 msgid "ORR (Objective Response Rate - Unconfirmed):"
@@ -14452,6 +14363,10 @@ msgstr ""
 #: waterfall/options/showConfidenceIntervals.title
 msgid "ORR/DCR confidence-interval table"
 msgstr "ORR/DCR güven aralığı tablosu"
+
+#: pathagreement/ui[6].label
+msgid "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)"
+msgstr "Diğer Uyum Katsayıları (Krippendorff, ICC, Gwet, PABAK)"
 
 #: R/utils-eventindicator.R
 msgid ""
@@ -14650,7 +14565,7 @@ msgstr ""
 msgid "PABAK"
 msgstr "PABAK"
 
-#: pathagreement/ui[8][0]/pabak.label
+#: pathagreement/ui[6][0]/pabak.label
 msgid "PABAK (prevalence- and bias-adjusted kappa)"
 msgstr "PABAK (prevalans ve yanlılığa göre düzeltilmiş kappa)"
 
@@ -14827,7 +14742,7 @@ msgstr "İkili Değerlendirici Uyumları"
 msgid "Pairwise Rater Analysis"
 msgstr "İkili Değerlendirici Analizi"
 
-#: pathagreement/ui[10][0]/pairwiseAnalysis.label
+#: pathagreement/ui[8][0]/pairwiseAnalysis.label
 msgid "Pairwise rater comparisons"
 msgstr "İkili değerlendirici karşılaştırmaları"
 
@@ -15105,6 +15020,7 @@ msgstr "Yüzde değişim oran gibi görünüyor"
 msgid "Percent change looks multiplied by 100"
 msgstr "Yüzde değişim 100 ile çarpılmış gibi görünüyor"
 
+#: ihcheterogeneity/results/variancetable.columns.title
 #: pathagreement/results/consensusSummary.columns.title
 #: pathagreement/results/raterFrequencyTables/frequencyTable.columns.title
 #: pathagreement/results/styleGroupProfiles.columns.title
@@ -15112,10 +15028,6 @@ msgstr "Yüzde değişim 100 ile çarpılmış gibi görünüyor"
 #: waterfall/results/summaryTable.columns.title
 msgid "Percentage"
 msgstr "Yüzde"
-
-#: ihcheterogeneity/results/variancetable.columns.title
-msgid "Percentage (%)"
-msgstr "Yüzde (%)"
 
 #: R/waterfall.b.R
 msgid ""
@@ -15312,10 +15224,6 @@ msgstr "Planlanan ICC 0.75 (iyi güvenilirliğin alt sınırı)"
 #: R/ihcheterogeneity.b.R
 msgid "Planning ICC 0.90 (lower limit of excellent reliability)"
 msgstr "Planlanan ICC 0.90 (mükemmel güvenilirliğin alt sınırı)"
-
-#: pathagreement/ui[11].label
-msgid "Planning: Study Design and Sample Size"
-msgstr "Planlama: Çalışma Tasarımı ve Örneklem Büyüklüğü"
 
 #: diagnosticmeta/options/color_palette/plasma.title
 msgid "Plasma (purple-pink)"
@@ -15659,7 +15567,7 @@ msgstr "Önceden belirlenmiş sayısal eşik"
 msgid "Prevalence"
 msgstr "Prevalans"
 
-#: pathagreement/ui[4][0]/multiraterMethod.label
+#: pathagreement/ui[2][0]/multiraterMethod.label
 msgid "Primary analysis method"
 msgstr "Birincil analiz yöntemi"
 
@@ -15993,7 +15901,7 @@ msgid "Random sampling"
 msgstr "Rastgele örnekleme"
 
 #: pathagreement/options/seed.title
-#: pathagreement/ui[8][1]/seed.label
+#: pathagreement/ui[6][1]/seed.label
 #: waterfall/options/seed.title
 #: waterfall/ui[2][1][1]/seed.label
 msgid "Random seed"
@@ -16066,6 +15974,10 @@ msgstr ""
 "Değerlendirici {rater} yalnızca 1 kategori kullandı. Kategori değişkenliği "
 "gerektiren ölçütlerin sonuçları güvenilir olmayabilir."
 
+#: pathagreement/results/crosstabTable.columns.title
+msgid "Rater 1"
+msgstr "Değerlendirici 1"
+
 #: R/pathagreement.b.R
 msgid "Rater Agreement Heatmap"
 msgstr "Değerlendirici Uyum Isı Haritası"
@@ -16082,25 +15994,13 @@ msgstr "Değerlendirici yanlılığı bu veriler için hesaplanamadı."
 msgid "Rater Characteristic"
 msgstr "Değerlendirici Özelliği"
 
-#: pathagreement/ui[9][5][0].label
+#: pathagreement/ui[7][5][0].label
 msgid "Rater characteristics (optional, for association testing)"
 msgstr "Değerlendirici özellikleri (isteğe bağlı, ilişki testi için)"
 
-#: pathagreement/ui[9][5][2].label
-msgid ""
-"Rater characteristics are read from META_ rows in the dataset (see guide "
-"below)."
-msgstr ""
-"Değerlendirici özellikleri veri setindeki META_ satırlarından okunur "
-"(aşağıdaki kılavuza bakın)."
-
-#: pathagreement/ui[9][0]/performClustering.label
+#: pathagreement/ui[7][0]/performClustering.label
 msgid "Rater clustering (diagnostic styles)"
 msgstr "Değerlendirici kümeleme (tanısal stiller)"
-
-#: pathagreement/results/clusterDendrogram.title
-msgid "Rater Clustering Dendrogram"
-msgstr "Değerlendirici Kümeleme Dendrogramı"
 
 #: R/pathagreement.b.R
 msgid "Rater Clustering Heatmap"
@@ -16118,8 +16018,16 @@ msgstr "Değerlendirici kümelemesi en az 3 değerlendirici gerektirdiğinden at
 msgid "Rater clustering needs at least 5 cases, so it was skipped."
 msgstr "Değerlendirici kümelemesi en az 5 olgu gerektirdiğinden atlandı."
 
+#: pathagreement/results/diagnosticStyleDendrogram.title
+msgid "Rater Dendrogram, Colored by Style Group"
+msgstr "Değerlendirici Dendrogramı, Stil Grubuna Göre Renkli"
+
+#: pathagreement/results/clusterDendrogram.title
+msgid "Rater Dendrogram, Style Groups Boxed"
+msgstr "Değerlendirici Dendrogramı, Stil Grupları Çerçeveli"
+
 #: pathagreement/options/raterBiasAnalysis.title
-#: pathagreement/ui[10][0]/raterBiasAnalysis.label
+#: pathagreement/ui[8][0]/raterBiasAnalysis.label
 msgid "Rater disagreement with consensus"
 msgstr "Değerlendiricinin uzlaşıyla uyumsuzluğu"
 
@@ -16136,7 +16044,7 @@ msgstr "Değerlendirici uzaklığı"
 msgid "Rater Pair"
 msgstr "Değerlendirici Çifti"
 
-#: pathagreement/ui[10][0][0].label
+#: pathagreement/ui[8][0][0].label
 msgid "Rater-level analysis"
 msgstr "Değerlendirici düzeyinde analiz"
 
@@ -16251,7 +16159,7 @@ msgstr "Değerlendirici"
 msgid "Reader accuracy against reference"
 msgstr "Referansa göre değerlendirici doğruluğu"
 
-#: pathagreement/ui[3].label
+#: pathagreement/ui[11].label
 msgid "Reader Accuracy and Cutoff Agreement"
 msgstr "Değerlendirici Doğruluğu ve Eşik Uyumu"
 
@@ -16282,6 +16190,14 @@ msgstr "Değerlendirici Verileri ve Dışlamalar"
 #: R/pathagreement.b.R
 msgid "Reader data: {message}"
 msgstr "Değerlendirici verisi: {message}"
+
+#: pathagreement/options/compositeReader.title
+msgid "Reader for balanced accuracy"
+msgstr "Dengeli doğruluk için değerlendirici"
+
+#: pathagreement/ui[0][11].label
+msgid "Reader for Balanced Accuracy"
+msgstr "Dengeli Doğruluk İçin Değerlendirici"
 
 #: pathagreement/options/readerID.title
 msgid "Reader ID"
@@ -16449,7 +16365,7 @@ msgstr "Referans açıklaması"
 msgid "Reference interpretation"
 msgstr "Referans yorumu"
 
-#: pathagreement/ui[2].label
+#: pathagreement/ui[10].label
 msgid "Reference Interpretation and Reader Study Design"
 msgstr "Referans Yorumlama ve Değerlendirici Çalışma Tasarımı"
 
@@ -16518,12 +16434,12 @@ msgid "Reference-conditioned rates require a reference/comparator variable."
 msgstr "Referansa koşullu oranlar bir referans/karşılaştırıcı değişken gerektirir."
 
 #: R/pathagreement.b.R
-msgid "Reference-negative among negative calls %"
-msgstr "Negatif kararlar içinde referans-negatif %"
+msgid "Reference-negative among negative calls"
+msgstr "Negatif kararlar içinde referans-negatif"
 
 #: R/pathagreement.b.R
-msgid "Reference-positive among positive calls %"
-msgstr "Pozitif kararlar içinde referans-pozitif %"
+msgid "Reference-positive among positive calls"
+msgstr "Pozitif kararlar içinde referans-pozitif"
 
 #: pathagreement/options/referenceStandard.title
 #: pathagreement/ui[0][2].label
@@ -16877,14 +16793,6 @@ msgstr "Tekrarlanabilirlik Değerlendirmesi"
 #: ihcheterogeneity/results/reproducibilitytable.columns.title
 msgid "Reproducibility Metric"
 msgstr "Tekrarlanabilirlik Metriği"
-
-#: pathagreement/options/readerCode.title
-msgid "Reproducible reader R code"
-msgstr "Yeniden üretilebilir değerlendirici R kodu"
-
-#: pathagreement/results/readerRCode.title
-msgid "Reproducible Reader R Code"
-msgstr "Yeniden Üretilebilir Değerlendirici R Kodu"
 
 #: R/swimmerplot-html.R
 msgid "Required Action"
@@ -17403,7 +17311,7 @@ msgstr "ICC Kesinliği için Örneklem Büyüklüğü"
 msgid "Sample Size Planning"
 msgstr "Örneklem Büyüklüğü Planlaması"
 
-#: pathagreement/ui[11][0]/sampleSizePlanning.label
+#: pathagreement/ui[9][0]/sampleSizePlanning.label
 msgid "Sample size planning"
 msgstr "Örneklem büyüklüğü planlaması"
 
@@ -17525,12 +17433,12 @@ msgid "Scope:"
 msgstr "Kapsam:"
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Score1"
-msgstr "Puan1"
+msgid "Score (reader 1)"
+msgstr "Puan (değerlendirici 1)"
 
 #: pathagreement/results/cutoffDisagreementCases.columns.title
-msgid "Score2"
-msgstr "Puan2"
+msgid "Score (reader 2)"
+msgstr "Puan (değerlendirici 2)"
 
 #: R/waterfall.b.R
 msgid "SD (Stable Disease - Threshold):"
@@ -17578,8 +17486,12 @@ msgid "Second positive"
 msgstr "İkinci pozitif"
 
 #: pathagreement/options/readerPair2.title
-msgid "Second reader column name"
-msgstr "İkinci değerlendirici sütun adı"
+msgid "Second reader of the pair"
+msgstr "Çiftin ikinci değerlendiricisi"
+
+#: pathagreement/ui[0][10].label
+msgid "Second Reader of the Pair"
+msgstr "Çiftin İkinci Değerlendiricisi"
 
 #: R/ihcheterogeneity.b.R
 msgid "See the Clinical Assessment."
@@ -17606,10 +17518,6 @@ msgid "Select a reference or comparator for per-rater comparisons."
 msgstr ""
 "Değerlendirici bazında karşılaştırmalar için bir referans veya "
 "karşılaştırıcı seçin."
-
-#: R/pathagreement.b.R
-msgid "Select at least 2 raters."
-msgstr "En az 2 değerlendirici seçin."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -17713,6 +17621,7 @@ msgstr ""
 #: R/diagnosticmeta.b.R
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
+#: diagnosticmeta/results/individualstudies.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Sensitivity"
@@ -17721,10 +17630,6 @@ msgstr "Duyarlılık"
 #: R/diagnosticmeta.b.R
 msgid "sensitivity"
 msgstr "duyarlılık"
-
-#: diagnosticmeta/results/individualstudies.columns.title
-msgid "Sensitivity (%)"
-msgstr "Duyarlılık (%)"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -17823,9 +17728,17 @@ msgstr "Hasta başına birden fazla satır"
 msgid "Share of cases differing from the other raters"
 msgstr "Diğer değerlendiricilerden farklı olan olguların payı"
 
+#: waterfall/results/personTimeTable.columns.title
+msgid "Share of patients"
+msgstr "Hastaların payı"
+
 #: R/pathagreement.b.R
 msgid "Share of raters differing from the modal rating, {cases} cases"
 msgstr "Modal değerlendirmeden farklı olan değerlendiricilerin payı, {cases} olgu"
+
+#: waterfall/results/personTimeTable.columns.title
+msgid "Share of time"
+msgstr "Sürenin payı"
 
 #: R/pathagreement-reader-report.R
 msgid "shared"
@@ -18295,6 +18208,7 @@ msgstr "Tedavi sırasında meydana gelen belirli olaylar"
 #: R/diagnosticmeta.b.R
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
+#: diagnosticmeta/results/individualstudies.columns.title
 #: pathagreement/results/categoryTable.columns.title
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Specificity"
@@ -18303,10 +18217,6 @@ msgstr "Özgüllük"
 #: R/diagnosticmeta.b.R
 msgid "specificity"
 msgstr "özgüllük"
-
-#: diagnosticmeta/results/individualstudies.columns.title
-msgid "Specificity (%)"
-msgstr "Özgüllük (%)"
 
 #: R/diagnosticmeta.b.R
 msgid "Specificity heterogeneity model failed"
@@ -18544,7 +18454,7 @@ msgstr ""
 "Kompartmanlar arasında heterojenlik metriklerinin istatistiksel "
 "karşılaştırması"
 
-#: pathagreement/ui[6][0]/heatmapDetails.label
+#: pathagreement/ui[4][0]/heatmapDetails.label
 msgid "Statistical details in heatmap"
 msgstr "Isı haritasında istatistiksel ayrıntılar"
 
@@ -18561,7 +18471,7 @@ msgstr "İstatistiksel sözlük"
 msgid "Statistical Interpretation:"
 msgstr "İstatistiksel Yorum:"
 
-#: pathagreement/ui[4][0][0].label
+#: pathagreement/ui[2][0][0].label
 msgid "Statistical method selection"
 msgstr "İstatistiksel yöntem seçimi"
 
@@ -18569,7 +18479,7 @@ msgstr "İstatistiksel yöntem seçimi"
 msgid "Statistical Method Selection Guide"
 msgstr "İstatistiksel yöntem seçimi kılavuzu"
 
-#: pathagreement/ui[4][2][0].label
+#: pathagreement/ui[2][2][0].label
 msgid "Statistical options"
 msgstr "İstatistiksel seçenekler"
 
@@ -18669,18 +18579,6 @@ msgstr "Durum Okları:"
 msgid "Std. Error"
 msgstr "Std. Hata"
 
-#: pathagreement/ui[4].label
-msgid "Step 1: Core Agreement Analysis"
-msgstr "Adım 1: Temel Uyum Analizi"
-
-#: pathagreement/ui[5].label
-msgid "Step 2: Clinical Output and Interpretation"
-msgstr "Adım 2: Klinik Çıktı ve Yorumlama"
-
-#: pathagreement/ui[6].label
-msgid "Step 3: Visualization (optional)"
-msgstr "Adım 3: Görselleştirme (isteğe bağlı)"
-
 #: R/waterfall.b.R
 msgid "Step-by-Step Progress:"
 msgstr "Adım Adım İlerleme:"
@@ -18700,10 +18598,6 @@ msgstr "Test negatifken hastalık ALEYHİNE güçlü kanıt"
 #: R/diagnosticmeta.b.R
 msgid "Strong evidence FOR disease when test positive"
 msgstr "Test pozitifken hastalık LEHİNE güçlü kanıt"
-
-#: R/utils-notices.R
-msgid "Strong warning"
-msgstr "Güçlü uyarı"
 
 #: R/diagnosticmeta.b.R
 msgid "Studies (circles), chance line (dot-dash)"
@@ -18725,6 +18619,10 @@ msgstr "Çalışmalar aynı testi ve hedef durumu değerlendirmelidir"
 #: diagnosticmeta/results/individualstudies.columns.title
 msgid "Study"
 msgstr "Çalışma"
+
+#: pathagreement/ui[9].label
+msgid "Study Design and Sample Size"
+msgstr "Çalışma Tasarımı ve Örneklem Büyüklüğü"
 
 #: R/ihcheterogeneity.b.R
 msgid "Study Design:"
@@ -18766,6 +18664,21 @@ msgstr "Stil {group}"
 msgid "Style {group}: {rating}"
 msgstr "Stil {group}: {rating}"
 
+#: R/pathagreement.b.R
+msgid ""
+"Style clustering can compare the groups by experience, training, specialty, "
+"institution or volume. Add one row per characteristic below the cases, write "
+"META_ and its name in the case ID column, and put each rater's value in that "
+"rater's column. Then select the case ID variable and tick the META_ rows "
+"checkbox, so these rows are not counted as cases."
+msgstr ""
+"Stil kümelemesi, grupları deneyim, eğitim, uzmanlık, kurum veya iş hacmine "
+"göre karşılaştırabilir. Olguların altına her özellik için bir satır ekleyin, "
+"olgu kimliği sütununa META_ ve özelliğin adını yazın, her değerlendiricinin "
+"değerini o değerlendiricinin sütununa girin. Ardından olgu kimliği "
+"değişkenini seçin ve META_ satırları kutusunu işaretleyin; böylece bu "
+"satırlar olgu olarak sayılmaz."
+
 #: pathagreement/options/styleDistanceMetric.title
 msgid "Style Distance Metric"
 msgstr "Stil Uzaklık Ölçütü"
@@ -18793,6 +18706,14 @@ msgstr "Stil Grubu Tanıları"
 #: pathagreement/results/discordantCasesCluster.columns.title
 msgid "Style Group Diagnostic Patterns"
 msgstr "Stil Grubu Tanısal Örüntüleri"
+
+#: pathagreement/results/styleSummaryTable.title
+msgid "Style Groups: Members and Shared Characteristics"
+msgstr "Stil Grupları: Üyeler ve Ortak Özellikler"
+
+#: pathagreement/results/styleGroupSummary.title
+msgid "Style Groups: Separation and Cluster Quality"
+msgstr "Stil Grupları: Ayrışma ve Küme Kalitesi"
 
 #: pathagreement/results/styleGroupSummary.columns.title
 msgid "Style Interpretation"
@@ -19086,11 +19007,11 @@ msgstr ""
 msgid "Target Kappa Value"
 msgstr "Hedef Kappa Değeri"
 
-#: pathagreement/ui[11][0]/targetKappa.label
+#: pathagreement/ui[9][0]/targetKappa.label
 msgid "Target kappa value (0.02-0.98)"
 msgstr "Hedef kappa değeri (0.02-0.98)"
 
-#: pathagreement/ui[11][0]/targetPrecision.label
+#: pathagreement/ui[9][0]/targetPrecision.label
 msgid "Target precision (95% CI half-width, e.g., 0.1)"
 msgstr "Hedef kesinlik (%95 GA yarı genişliği, ör. 0.1)"
 
@@ -19107,10 +19028,6 @@ msgstr ""
 "Hedef kesinlik pozitif olmalı ve hem hedef kappadan hem de 1 eksi hedef "
 "kappadan küçük olmalıdır; böylece istenen güven aralığı 0 ile 1 arasında "
 "kalır."
-
-#: pathagreement/ui[12].label
-msgid "Technical: System Options"
-msgstr "Teknik: Sistem Seçenekleri"
 
 #: R/pathagreement.b.R
 msgid "Tentative conclusions only (0.667 to below 0.80)"
@@ -22059,6 +21976,7 @@ msgstr "Veriyi Güncelle"
 
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
 msgstr "Üst"
 
@@ -22197,10 +22115,6 @@ msgstr ""
 #: pathagreement/results/kappaBalancedTable.columns.title
 msgid "Valid"
 msgstr "Geçerli"
-
-#: waterfall/results/todo2.title
-msgid "Validation Messages"
-msgstr "Doğrulama Mesajları"
 
 #: R/ihcheterogeneity.b.R
 msgid "Validation:"
@@ -22421,7 +22335,7 @@ msgstr "Çok geniş güven aralığı"
 msgid "Viridis (blue-purple)"
 msgstr "Viridis (mavi-mor)"
 
-#: pathagreement/ui[9][4][0].label
+#: pathagreement/ui[7][4][0].label
 #: waterfall/ui[2][1][0].label
 msgid "Visualization"
 msgstr "Görselleştirme"
@@ -22450,10 +22364,6 @@ msgstr "BEKLİYOR"
 #: pathagreement/options/clusteringMethod/ward.title
 msgid "Ward's method (minimize variance)"
 msgstr "Ward yöntemi (varyansı en aza indirme)"
-
-#: R/utils-notices.R
-msgid "Warning"
-msgstr "Uyarı"
 
 #: R/waterfall.b.R
 msgid ""
@@ -22650,7 +22560,7 @@ msgstr "Ağırlıklı Kappa (karesel ağırlıklar): {first} - {second}"
 msgid "Weighted Kappa Guide"
 msgstr "Ağırlıklı Kappa Kılavuzu"
 
-#: pathagreement/ui[5][1]/showWeightedKappaGuide.label
+#: pathagreement/ui[3][1]/showWeightedKappaGuide.label
 msgid "Weighted kappa guide"
 msgstr "Ağırlıklı kappa kılavuzu"
 
@@ -22680,7 +22590,7 @@ msgstr ""
 "Ağırlıklı kappa, aynı kategori düzeylerine aynı sırada sahip sıralı "
 "faktörler gerektirir. Analiz ağırlıksız kappaya döndürüldü."
 
-#: pathagreement/ui[4][1]/wght.label
+#: pathagreement/ui[2][1]/wght.label
 msgid "Weighting scheme"
 msgstr "Ağırlıklandırma şeması"
 
@@ -23021,8 +22931,8 @@ msgstr ""
 
 #: pathagreement/results/diagnosticStyleTable.columns.title
 #: pathagreement/results/styleGroupSummary.columns.title
-msgid "Within-Group Agreement %"
-msgstr "Grup İçi Uyum %"
+msgid "Within-Group Agreement"
+msgstr "Grup İçi Uyum"
 
 #: R/ihcheterogeneity.b.R
 msgid ""

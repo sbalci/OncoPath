@@ -234,10 +234,10 @@ mean and spread across the measurement range. [Bland and Altman (1999)](https://
 
 ```
                        component variance percentage                   contribution
-           Between-Case Variance   196.65       65.8              Major contributor
- Within-Case Variance (Sampling)   102.19       34.2  Large share of total variance
-                 Method Variance     0.00        0.0  Small share of total variance
-                  Total Variance   298.84      100.0 Sum of all variance components
+           Between-Case Variance   196.65      0.658              Major contributor
+ Within-Case Variance (Sampling)   102.19      0.342  Large share of total variance
+                 Method Variance     0.00      0.000  Small share of total variance
+                  Total Variance   298.84      1.000 Sum of all variance components
 ```
 
 **34.2% of the total variance is within-case** in this fitted model. (`Method Variance = 0.00`

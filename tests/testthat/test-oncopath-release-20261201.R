@@ -8,7 +8,7 @@ test_that("swimmer follow-up status belongs to the latest episode end", {
   # Reverse KM: D's tied endpoint is an event (reversed censoring at 6).
   # B and C are the two known censored patients, at 7 and 11.
   expect_equal(result$advancedMetrics$asDF$metric_value[1], 9)
-  expect_match(result$notices$content, "1 of 4 patients have no censoring/event value", fixed = TRUE)
+  expect_match(.native_notice_text(result), "1 of 4 patients have no censoring/event value", fixed = TRUE)
   expect_setequal(as.character(result$plot$state$arrow_data$patient_id), c("B", "C"))
 })
 
