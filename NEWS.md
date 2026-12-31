@@ -41,6 +41,11 @@ messages take the new form. Scripts that read results may need these changes:
 
 - Number formats that jamovi ignored were removed, so those columns follow the format chosen in
   jamovi's settings.
+- After an input error, all five analyses keep the previous results on screen, greyed, below the
+  error message. Before, the results disappeared. jamovi still removes tables and plots that depend
+  on the setting you changed.
+- When Diagnostic Meta-Analysis has too few studies left to run, the error message says how many
+  studies were left out and why.
 - When a swimmer plot cannot be drawn, the reason appears once, in jamovi's error message.
 
 # OncoPath 1.2.2 (2026-12-27)
