@@ -21,6 +21,19 @@ messages take the new form. Scripts that read results may need these changes:
 - **Waterfall.** In the group comparison, `orr_ci` and `dcr_ci` are split into lower and upper
   limits (`orr_ci_lower`, `orr_ci_upper`, `dcr_ci_lower`, `dcr_ci_upper`).
 
+## Tables, notices and number formats
+
+- **Rows stay in place.** In IHC Heterogeneity Analysis, a compartment with too few cases keeps its
+  rows, left blank with a footnote that gives the reason. The swimmer plot summary lists every
+  response level, with 0 where no patient has it. In R, the row names of these tables changed, and
+  a script that counts rows may find more of them.
+- IHC Heterogeneity Analysis shows a plot whenever its option is on. When the data cannot fill it,
+  a notice says why.
+- Cautions in Diagnostic Test Meta-Analysis and IHC Heterogeneity Analysis are notices or table
+  notes. Explanatory text no longer uses amber or red boxes.
+- Means, differences, odds ratios and test statistics follow the number format chosen in jamovi's
+  settings.
+
 ## Pathology Interrater Reliability
 
 - Choose the readers of a pair, the reader for balanced accuracy, and the baseline and comparison

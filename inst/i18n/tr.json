@@ -686,9 +686,6 @@
             "<em>Note:</em> These are simple averages, not meta-analytic pooled estimates.": [
                 "<em>Not:</em> Bunlar meta-analitik birleştirilmiş tahminler değil, basit ortalamalardır."
             ],
-            "<em>Note:</em> Zero-cell corrections can introduce bias, especially in large studies. Results should be interpreted with caution.": [
-                "<em>Not:</em> Sıfır hücre düzeltmeleri, özellikle büyük çalışmalarda yanlılığa neden olabilir. Sonuçlar dikkatle yorumlanmalıdır."
-            ],
             "<em>The bands below are Higgins' conventional cut-points from intervention meta-analysis. They are not established thresholds for diagnostic accuracy, where a high I[[SUP2]] commonly reflects studies using different positivity thresholds - the situation the SROC curve exists to model - rather than a reason to abandon the analysis. Treat them as rough orientation, and prefer the prediction region.</em>": [
                 "<em>Aşağıdaki aralıklar Higgins'in müdahale meta-analizleri için geleneksel eşikleridir. Tanısal doğruluk için doğrulanmış eşikler değildir; burada yüksek I[[SUP2]], sıklıkla çalışmalarda farklı pozitiflik eşikleri kullanılmasını yansıtır. Bu durum analizi bırakma gerekçesi olmaktan çok SROC eğrisinin modellediği durumdur. Aralıkları kabaca yol gösterici kabul edin ve öngörü bölgesine öncelik verin.</em>"
             ],
@@ -1382,9 +1379,6 @@
             "<strong>Method of Moments:</strong> Classical moment-based estimation method, useful for comparison with older meta-analyses or when computational resources are limited.": [
                 "<strong>Momentler yöntemi:</strong> Eski meta-analizlerle karşılaştırmada veya hesaplama kaynakları sınırlıyken yararlı klasik moment tabanlı tahmin yöntemidir."
             ],
-            "<strong>Method:</strong> %s": [
-                "<strong>Yöntem:</strong> %s"
-            ],
             "<strong>Methodological:</strong> Reference standards, blinding, cut-off thresholds": [
                 "<strong>Yöntemsel:</strong> Referans standartları, körleme, kesim eşikleri"
             ],
@@ -1579,9 +1573,6 @@
             ],
             "<strong>Step 5:</strong> Interpret in your clinical context": [
                 "<strong>Adım 5:</strong> Klinik bağlamınızda yorumlayın"
-            ],
-            "<strong>Studies corrected:</strong> %d of %d (%s)": [
-                "<strong>Düzeltilen çalışmalar:</strong> %d / %d (%s)"
             ],
             "<strong>Study identifier:</strong> Unique name or ID for each study (e.g., 'Smith_2020', 'Study_1')": [
                 "<strong>Çalışma tanımlayıcısı:</strong> Her çalışma için benzersiz ad veya kimlik (örneğin 'Smith_2020', 'Study_1')"
@@ -3298,12 +3289,6 @@
             ],
             "Compartment tests were omitted because the measurements appear ordinal or coarsely binned. Compare category distributions or agreement instead.": [
                 "Ölçümler sıralı veya geniş aralıklara gruplanmış göründüğü için kompartıman testleri yapılmadı. Kategori dağılımlarını veya uyumu karşılaştırın."
-            ],
-            "Compartments with fewer than %d cases are not analyzed: %s.": [
-                "%d vakadan az olan kompartmanlar analiz edilmez: %s."
-            ],
-            "Compartments with fewer than %d cases are not compared: %s.": [
-                "%d vakadan az olan kompartmanlar karşılaştırılmaz: %s."
             ],
             "Compartments with fewer than %d cases are not tested: %s.": [
                 "%d vakadan az olan kompartmanlar test edilmez: %s."
@@ -6287,6 +6272,9 @@
             "No case has a CV above your %s%% threshold.": [
                 "Hiçbir vakanın CV'si %%%s eşiğinizin üzerinde değil."
             ],
+            "No case in this compartment has a computable coefficient of variation.": [
+                "Bu kompartmandaki hiçbir vaka için varyasyon katsayısı hesaplanamıyor."
+            ],
             "No case is complete across all selected raters. Requested analyses that support partially observed ratings used the available data; analyses requiring jointly complete rows were skipped.": [
                 "Seçilen değerlendiricilerin tümünde eksiksiz olan hiçbir olgu yoktur. Kısmen gözlenen puanları destekleyen istenmiş analizler kullanılabilir veriyi kullandı; birlikte eksiksiz satırlar gerektiren analizler atlandı."
             ],
@@ -6571,6 +6559,12 @@
             ],
             "Not adequate for substitution:": [
                 "Birbirinin yerine kullanılmaya uygun değil:"
+            ],
+            "Not analyzed: {n} usable case(s), fewer than the minimum of {min_n}.": [
+                "Analiz edilmedi: {n} kullanılabilir vaka var; en az {min_n} vaka gerekir."
+            ],
+            "Not analyzed: no other compartment has enough cases to compare with.": [
+                "Analiz edilmedi: karşılaştırma için yeterli vakası olan başka kompartman yok."
             ],
             "Not applicable to long input": [
                 "Uzun biçimdeki verilere uygulanmaz"
@@ -9011,6 +9005,9 @@
             "Spatial ID variable '%s' not found in data.": [
                 "'%s' Uzamsal Kimlik değişkeni veride bulunamadı."
             ],
+            "Spatial plot not drawn": [
+                "Uzamsal grafik çizilmedi"
+            ],
             "Spatial Region": [
                 "Uzamsal Bölge"
             ],
@@ -11185,9 +11182,6 @@
             ],
             "Zero-cell correction applied": [
                 "Sıfır hücre düzeltmesi uygulandı"
-            ],
-            "Zero-Cell Correction Applied": [
-                "Sıfır Hücre Düzeltmesi Uygulandı"
             ],
             "Zero-cell correction applied (%s) to %d of %d studies (%s). Results should be interpreted with caution as corrections can introduce bias, especially in large studies.": [
                 "%2$d / %3$d çalışmaya (%4$s) sıfır hücre düzeltmesi (%1$s) uygulandı. Düzeltmeler özellikle büyük çalışmalarda yanlılığa yol açabileceğinden sonuçlar dikkatle yorumlanmalıdır."

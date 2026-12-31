@@ -1746,14 +1746,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<em>Note:</em> Zero-cell corrections can introduce bias, especially in large "
-"studies. Results should be interpreted with caution."
-msgstr ""
-"<em>Not:</em> Sıfır hücre düzeltmeleri, özellikle büyük çalışmalarda "
-"yanlılığa neden olabilir. Sonuçlar dikkatle yorumlanmalıdır."
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "<em>The bands below are Higgins' conventional cut-points from intervention "
 "meta-analysis. They are not established thresholds for diagnostic accuracy, "
 "where a high I[[SUP2]] commonly reflects studies using different positivity "
@@ -3462,10 +3454,6 @@ msgstr ""
 "yöntemidir."
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>Method:</strong> %s"
-msgstr "<strong>Yöntem:</strong> %s"
-
-#: R/diagnosticmeta.b.R
 msgid ""
 "<strong>Methodological:</strong> Reference standards, blinding, cut-off "
 "thresholds"
@@ -3966,10 +3954,6 @@ msgstr "<strong>Adım 4:</strong> Birleştirilmiş tahminleri ve heterojenliği 
 #: R/diagnosticmeta.b.R
 msgid "<strong>Step 5:</strong> Interpret in your clinical context"
 msgstr "<strong>Adım 5:</strong> Klinik bağlamınızda yorumlayın"
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>Studies corrected:</strong> %d of %d (%s)"
-msgstr "<strong>Düzeltilen çalışmalar:</strong> %d / %d (%s)"
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -7391,14 +7375,6 @@ msgid ""
 msgstr ""
 "Ölçümler sıralı veya geniş aralıklara gruplanmış göründüğü için kompartıman "
 "testleri yapılmadı. Kategori dağılımlarını veya uyumu karşılaştırın."
-
-#: R/ihcheterogeneity.b.R
-msgid "Compartments with fewer than %d cases are not analyzed: %s."
-msgstr "%d vakadan az olan kompartmanlar analiz edilmez: %s."
-
-#: R/ihcheterogeneity.b.R
-msgid "Compartments with fewer than %d cases are not compared: %s."
-msgstr "%d vakadan az olan kompartmanlar karşılaştırılmaz: %s."
 
 #: R/ihcheterogeneity.b.R
 msgid "Compartments with fewer than %d cases are not tested: %s."
@@ -12764,6 +12740,10 @@ msgstr ""
 msgid "No case has a CV above your %s%% threshold."
 msgstr "Hiçbir vakanın CV'si %%%s eşiğinizin üzerinde değil."
 
+#: R/ihcheterogeneity.b.R
+msgid "No case in this compartment has a computable coefficient of variation."
+msgstr "Bu kompartmandaki hiçbir vaka için varyasyon katsayısı hesaplanamıyor."
+
 #: R/pathagreement.b.R
 msgid ""
 "No case is complete across all selected raters. Requested analyses that "
@@ -13464,6 +13444,14 @@ msgstr "Normalleştirilmiş Entropi"
 #: R/ihcheterogeneity.b.R
 msgid "Not adequate for substitution:"
 msgstr "Birbirinin yerine kullanılmaya uygun değil:"
+
+#: R/ihcheterogeneity.b.R
+msgid "Not analyzed: {n} usable case(s), fewer than the minimum of {min_n}."
+msgstr "Analiz edilmedi: {n} kullanılabilir vaka var; en az {min_n} vaka gerekir."
+
+#: R/ihcheterogeneity.b.R
+msgid "Not analyzed: no other compartment has enough cases to compare with."
+msgstr "Analiz edilmedi: karşılaştırma için yeterli vakası olan başka kompartman yok."
 
 #: R/pathagreement-reader-report.R
 msgid "Not applicable to long input"
@@ -18133,6 +18121,10 @@ msgstr "Uzamsal heterojenlik:"
 #: R/ihcheterogeneity.b.R
 msgid "Spatial ID variable '%s' not found in data."
 msgstr "'%s' Uzamsal Kimlik değişkeni veride bulunamadı."
+
+#: R/ihcheterogeneity.b.R
+msgid "Spatial plot not drawn"
+msgstr "Uzamsal grafik çizilmedi"
 
 #: R/ihcheterogeneity.b.R
 #: ihcheterogeneity/results/spatialanalysistable.columns.title
@@ -23068,10 +23060,6 @@ msgstr "Sıfır hücre düzeltmesi"
 #: R/diagnosticmeta.b.R
 msgid "Zero-cell correction applied"
 msgstr "Sıfır hücre düzeltmesi uygulandı"
-
-#: R/diagnosticmeta.b.R
-msgid "Zero-Cell Correction Applied"
-msgstr "Sıfır Hücre Düzeltmesi Uygulandı"
 
 #: R/diagnosticmeta.b.R
 msgid ""

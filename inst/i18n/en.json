@@ -686,9 +686,6 @@
             "<em>Note:</em> These are simple averages, not meta-analytic pooled estimates.": [
                 ""
             ],
-            "<em>Note:</em> Zero-cell corrections can introduce bias, especially in large studies. Results should be interpreted with caution.": [
-                ""
-            ],
             "<em>The bands below are Higgins' conventional cut-points from intervention meta-analysis. They are not established thresholds for diagnostic accuracy, where a high I[[SUP2]] commonly reflects studies using different positivity thresholds - the situation the SROC curve exists to model - rather than a reason to abandon the analysis. Treat them as rough orientation, and prefer the prediction region.</em>": [
                 ""
             ],
@@ -1382,9 +1379,6 @@
             "<strong>Method of Moments:</strong> Classical moment-based estimation method, useful for comparison with older meta-analyses or when computational resources are limited.": [
                 ""
             ],
-            "<strong>Method:</strong> %s": [
-                ""
-            ],
             "<strong>Methodological:</strong> Reference standards, blinding, cut-off thresholds": [
                 ""
             ],
@@ -1578,9 +1572,6 @@
                 ""
             ],
             "<strong>Step 5:</strong> Interpret in your clinical context": [
-                ""
-            ],
-            "<strong>Studies corrected:</strong> %d of %d (%s)": [
                 ""
             ],
             "<strong>Study identifier:</strong> Unique name or ID for each study (e.g., 'Smith_2020', 'Study_1')": [
@@ -3297,12 +3288,6 @@
                 ""
             ],
             "Compartment tests were omitted because the measurements appear ordinal or coarsely binned. Compare category distributions or agreement instead.": [
-                ""
-            ],
-            "Compartments with fewer than %d cases are not analyzed: %s.": [
-                ""
-            ],
-            "Compartments with fewer than %d cases are not compared: %s.": [
                 ""
             ],
             "Compartments with fewer than %d cases are not tested: %s.": [
@@ -6287,6 +6272,9 @@
             "No case has a CV above your %s%% threshold.": [
                 ""
             ],
+            "No case in this compartment has a computable coefficient of variation.": [
+                ""
+            ],
             "No case is complete across all selected raters. Requested analyses that support partially observed ratings used the available data; analyses requiring jointly complete rows were skipped.": [
                 ""
             ],
@@ -6570,6 +6558,12 @@
                 ""
             ],
             "Not adequate for substitution:": [
+                ""
+            ],
+            "Not analyzed: {n} usable case(s), fewer than the minimum of {min_n}.": [
+                ""
+            ],
+            "Not analyzed: no other compartment has enough cases to compare with.": [
                 ""
             ],
             "Not applicable to long input": [
@@ -9011,6 +9005,9 @@
             "Spatial ID variable '%s' not found in data.": [
                 ""
             ],
+            "Spatial plot not drawn": [
+                ""
+            ],
             "Spatial Region": [
                 ""
             ],
@@ -11184,9 +11181,6 @@
                 ""
             ],
             "Zero-cell correction applied": [
-                ""
-            ],
-            "Zero-Cell Correction Applied": [
                 ""
             ],
             "Zero-cell correction applied (%s) to %d of %d studies (%s). Results should be interpreted with caution as corrections can introduce bias, especially in large studies.": [

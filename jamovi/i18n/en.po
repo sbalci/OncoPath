@@ -1317,12 +1317,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid ""
-"<em>Note:</em> Zero-cell corrections can introduce bias, especially in large "
-"studies. Results should be interpreted with caution."
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid ""
 "<em>The bands below are Higgins' conventional cut-points from intervention "
 "meta-analysis. They are not established thresholds for diagnostic accuracy, "
 "where a high I[[SUP2]] commonly reflects studies using different positivity "
@@ -2638,10 +2632,6 @@ msgid ""
 msgstr ""
 
 #: R/diagnosticmeta.b.R
-msgid "<strong>Method:</strong> %s"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
 msgid ""
 "<strong>Methodological:</strong> Reference standards, blinding, cut-off "
 "thresholds"
@@ -3014,10 +3004,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "<strong>Step 5:</strong> Interpret in your clinical context"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "<strong>Studies corrected:</strong> %d of %d (%s)"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
@@ -5918,14 +5904,6 @@ msgstr ""
 msgid ""
 "Compartment tests were omitted because the measurements appear ordinal or "
 "coarsely binned. Compare category distributions or agreement instead."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid "Compartments with fewer than %d cases are not analyzed: %s."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid "Compartments with fewer than %d cases are not compared: %s."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -10655,6 +10633,10 @@ msgstr ""
 msgid "No case has a CV above your %s%% threshold."
 msgstr ""
 
+#: R/ihcheterogeneity.b.R
+msgid "No case in this compartment has a computable coefficient of variation."
+msgstr ""
+
 #: R/pathagreement.b.R
 msgid ""
 "No case is complete across all selected raters. Requested analyses that "
@@ -11196,6 +11178,14 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Not adequate for substitution:"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "Not analyzed: {n} usable case(s), fewer than the minimum of {min_n}."
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid "Not analyzed: no other compartment has enough cases to compare with."
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -15202,6 +15192,10 @@ msgid "Spatial ID variable '%s' not found in data."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
+msgid "Spatial plot not drawn"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
 #: ihcheterogeneity/results/spatialanalysistable.columns.title
 msgid "Spatial Region"
 msgstr ""
@@ -19149,10 +19143,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Zero-cell correction applied"
-msgstr ""
-
-#: R/diagnosticmeta.b.R
-msgid "Zero-Cell Correction Applied"
 msgstr ""
 
 #: R/diagnosticmeta.b.R
