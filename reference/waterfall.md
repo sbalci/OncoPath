@@ -318,8 +318,6 @@ A results object containing:
 |-----------------------------------|-----|-----|-----|-----|-----------|
 | `results$guidedAnalysis`          |     |     |     |     | a html    |
 | `results$todo`                    |     |     |     |     | a html    |
-| `results$todo2`                   |     |     |     |     | a html    |
-| `results$notices`                 |     |     |     |     | a html    |
 | `results$clinicalSummary`         |     |     |     |     | a html    |
 | `results$aboutAnalysis`           |     |     |     |     | a html    |
 | `results$summaryTable`            |     |     |     |     | a table   |

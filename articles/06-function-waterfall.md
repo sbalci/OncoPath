@@ -85,9 +85,9 @@ res$summaryTable$asDF[, c("category", "n")]
 #> "recist_SD"       SD 9
 #> "recist_PD"       PD 4
 res$enhancedClinicalMetrics$asDF[, c("metric", "value", "ci_lower", "ci_upper")]
-#>                          metric value ci_lower ci_upper
-#> 1 Objective Response Rate (ORR) 35.0%     15.4     59.2
-#> 2    Disease Control Rate (DCR) 80.0%     56.3     94.3
+#>                          metric value  ci_lower  ci_upper
+#> 1 Objective Response Rate (ORR)  0.35 0.1539092 0.5921885
+#> 2    Disease Control Rate (DCR)  0.80 0.5633860 0.9426660
 ```
 
 One complete response (CR) and six partial responses among 20 patients
@@ -196,20 +196,20 @@ res_spider <- waterfall(
   showResponseDuration = TRUE       # time-to-response and duration-of-response table
 )
 res_spider$clinicalMetrics$asDF
-#>                                                                          metric
-#> "metric_01"                                                  Evaluable Patients
-#> "metric_02"                                     Objective Response Rate (CR+PR)
-#> "metric_03"                                     Disease Control Rate (CR+PR+SD)
-#> "metric_04"                                       Median Time to First Response
-#> "metric_05"                          Median duration of response (Kaplan-Meier)
-#> "metric_06" Time in response per 100 person-time units (DoR-based, exploratory)
-#>                                                   value
-#> "metric_01"                                          15
-#> "metric_02"                   73.3% (95% CI 44.9-92.2%)
-#> "metric_03"                 100.0% (95% CI 78.2-100.0%)
-#> "metric_04"                4.0 months (n=11 responders)
-#> "metric_05" not reached (0 of 11 responders progressed)
-#> "metric_06"                                       28.89
+#>                                                                                 metric
+#> "evaluable"                                                         Evaluable Patients
+#> "orr"                                                  Objective Response Rate (CR+PR)
+#> "dcr"                                                  Disease Control Rate (CR+PR+SD)
+#> "ttr"                                                    Median Time to First Response
+#> "dor"                                       Median duration of response (Kaplan-Meier)
+#> "time_in_response" Time in response per 100 person-time units (DoR-based, exploratory)
+#>                                                          value
+#> "evaluable"                                                 15
+#> "orr"                                73.3% (95% CI 44.9-92.2%)
+#> "dcr"                              100.0% (95% CI 78.2-100.0%)
+#> "ttr"                             4.0 months (n=11 responders)
+#> "dor"              not reached (0 of 11 responders progressed)
+#> "time_in_response"                                       28.89
 ```
 
 The R example has 1 CR, 10 PR, 4 SD and 0 PD. ORR is 73.3% (95% CI

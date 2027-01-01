@@ -18,6 +18,8 @@ used internally by the jamovi analysis wrapper and not called directly.
 
 ### Public methods
 
+- [`pathagreementClass$new()`](#method-pathagreementClass-initialize)
+
 - [`pathagreementClass$clone()`](#method-pathagreementClass-clone)
 
 Inherited methods
@@ -50,7 +52,26 @@ Inherited methods
 - [`jmvcore::Analysis$setError()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setError)
 - [`jmvcore::Analysis$setStatus()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-setStatus)
 - [`jmvcore::Analysis$translate()`](https://rdrr.io/pkg/jmvcore/man/Analysis.html#method-translate)
-- `pathagreementBase$initialize()`
+
+------------------------------------------------------------------------
+
+### `pathagreementClass$new()`
+
+Create a new `pathagreementClass` analysis instance.
+
+#### Usage
+
+    pathagreementClass$new(options, ...)
+
+#### Arguments
+
+- `options`:
+
+  A `pathagreementOptions` object specifying analysis options.
+
+- `...`:
+
+  Additional arguments passed to `super$initialize()`.
 
 ------------------------------------------------------------------------
 

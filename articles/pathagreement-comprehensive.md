@@ -175,8 +175,8 @@ res_pair$kappaTable$asDF
 #> "cohens" Weighted Kappa (quadratic weights) 0.8019189 0.04996694 0.7039855 0.8998523 7.17478 7.242333e-13 Almost Perfect
 ```
 
-Readers A and B agree exactly in 64 of 80 cases. In **Step 1: Core
-Agreement Analysis**, change **Weighting scheme** from **Squared** to
+Readers A and B agree exactly in 64 of 80 cases. In **Core Agreement
+Analysis**, change **Weighting scheme** from **Squared** to
 **Unweighted**. Kappa falls from 0.802 to 0.656 while the count of exact
 matches stays at 64. Squared weights give 0.75 credit to an
 adjacent-grade disagreement on this three-level scale, while unweighted

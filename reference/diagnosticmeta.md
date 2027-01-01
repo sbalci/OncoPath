@@ -193,7 +193,6 @@ A results object containing:
 |                                  |     |     |     |     |          |
 |----------------------------------|-----|-----|-----|-----|----------|
 | `results$instructions`           |     |     |     |     | a html   |
-| `results$notices`                |     |     |     |     | a html   |
 | `results$summary`                |     |     |     |     | a html   |
 | `results$about`                  |     |     |     |     | a html   |
 | `results$bivariateresults`       |     |     |     |     | a table  |

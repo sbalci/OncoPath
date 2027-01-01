@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,6 +41,63 @@
       <small>Source: <a href="https://github.com/sbalci/OncoPath/blob/master/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.3" id="oncopath-123-2026-12-30">OncoPath 1.2.3 (2026-12-30)<a class="anchor" aria-label="anchor" href="#oncopath-123-2026-12-30"></a></h2>
+<div class="section level3">
+<h3 id="if-you-use-saved-analyses-or-r-scripts-1-2-3">If you use saved analyses or R scripts<a class="anchor" aria-label="anchor" href="#if-you-use-saved-analyses-or-r-scripts-1-2-3"></a></h3>
+<p>No statistic, default or cutoff changed. Re-run saved analyses so that their tables and messages take the new form. Scripts that read results may need these changes:</p>
+<ul><li>
+<strong>Percentages are proportions.</strong> Table columns that held a percentage, such as 82.5, now hold 0.825 and show it as a percentage, with the number format chosen in jamovi’s settings. This affects Pathology Interrater Reliability, Diagnostic Test Meta-Analysis (study results and I²), IHC Heterogeneity Analysis (variance share and spatial CV) and the waterfall plot (rates with confidence intervals, person-time shares, group comparison). Tables that mix percentages with other quantities in one column still hold 82.5.</li>
+<li>
+<strong>Cross-tabulation.</strong> <code>crosstabTable</code> in Pathology Interrater Reliability has one integer column per category of the second reader, named <code>n_&lt;category&gt;</code>. The text column <code>frequencies</code> is gone.</li>
+<li>
+<strong>Reader R code.</strong> The <em>Reader R code</em> option (<code>readerCode</code>) and its output are removed, so an R call that names it stops with an error. jamovi’s syntax mode shows the same code for the whole analysis.</li>
+<li>
+<strong>Messages.</strong> Errors, warnings and notes are now jamovi’s own notices at the top of the results. The results no longer contain a <code>notices</code>, <code>warnings</code> or (in <code>waterfall</code>) <code>todo2</code> element to read.</li>
+<li>
+<strong>Waterfall.</strong> In the group comparison, <code>orr_ci</code> and <code>dcr_ci</code> are split into lower and upper limits (<code>orr_ci_lower</code>, <code>orr_ci_upper</code>, <code>dcr_ci_lower</code>, <code>dcr_ci_upper</code>).</li>
+<li>
+<strong>Swimmer plot.</strong> In the advanced metrics table, the text column <code>confidence_interval</code> is split into two number columns, <code>ci_lower</code> and <code>ci_upper</code>. A limit that was not reached is blank, with a note.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="tables-notices-and-number-formats-1-2-3">Tables, notices and number formats<a class="anchor" aria-label="anchor" href="#tables-notices-and-number-formats-1-2-3"></a></h3>
+<ul><li>
+<strong>Rows stay in place.</strong> In IHC Heterogeneity Analysis, a compartment with too few cases keeps its rows, left blank with a footnote that gives the reason. The swimmer plot summary lists every response level, with 0 where no patient has it. In R, the row names of these tables changed, and a script that counts rows may find more of them.</li>
+<li>
+<strong>Tables show their rows from the start.</strong> In all five analyses, rows that follow from your selections or from the levels of a variable are there before the calculation ends. A row that cannot be calculated stays, blank, with a footnote that gives the reason. A category that no reader in a style group used is listed with 0. In R, the affected tables can have more rows than before; in Pathology Interrater Reliability, the rows of the category table and of the rater characteristics table follow the order of the factor levels. Select rows by their label, not by position or row name.</li>
+<li>Pathology Interrater Reliability shows no tables or plots until two raters are selected. After that it shows only the ones you tick. A ticked table that cannot be calculated stays, and a note below it says why.</li>
+<li>IHC Heterogeneity Analysis shows a plot whenever its option is on. When the data cannot fill it, a notice says why.</li>
+<li>Cautions in Diagnostic Test Meta-Analysis and IHC Heterogeneity Analysis are notices or table notes. Explanatory text no longer uses amber or red boxes.</li>
+<li>Means, differences, odds ratios and test statistics follow the number format chosen in jamovi’s settings.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="pathology-interrater-reliability-1-2-3">Pathology Interrater Reliability<a class="anchor" aria-label="anchor" href="#pathology-interrater-reliability-1-2-3"></a></h3>
+<ul><li>Choose the readers of a pair, the reader for balanced accuracy, and the baseline and comparison readers by dragging them into boxes; their names no longer have to be typed. Analyses saved with the old text boxes still open, and R calls are written as before.</li>
+<li>The two-rater cross-tabulation is a grid with both readers named, so the diagonal can be read at a glance and the counts paste into Word or Excel as numbers.</li>
+<li>The reader accuracy and cutoff sections come after the standard agreement sections, and section names no longer start with “Step 1”, “Step 2”. The metadata rows example is a table in Getting Started.</li>
+<li>Column titles are written out: balanced accuracy, score and call of each reader, near cutoff, and kappa vs reference.</li>
+<li>The clustering plots and tables have titles that say how each differs from the next.</li>
+<li>Saved files are smaller. Each plot stores only what it draws instead of a copy of all ratings.</li>
+<li>Case lists are built faster in datasets with several hundred cases.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-analyses-1-2-3">Other analyses<a class="anchor" aria-label="anchor" href="#other-analyses-1-2-3"></a></h3>
+<ul><li>Number formats that jamovi ignored were removed, so those columns follow the format chosen in jamovi’s settings.</li>
+<li>After an input error, all five analyses keep the previous results on screen, greyed, below the error message. Before, the results disappeared. jamovi still removes tables and plots that depend on the setting you changed.</li>
+<li>When Diagnostic Meta-Analysis has too few studies left to run, the error message says how many studies were left out and why.</li>
+<li>When a swimmer plot cannot be drawn, the reason appears once, in jamovi’s error message.</li>
+<li>Pathology Interrater Reliability no longer stops when a reference standard is chosen and no case was rated by every reader.</li>
+<li>Notes from an earlier run no longer stay below a table after the data are edited, in Pathology Interrater Reliability and Swimmer Plot.</li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.2" id="oncopath-122-2026-12-27">OncoPath 1.2.2 (2026-12-27)<a class="anchor" aria-label="anchor" href="#oncopath-122-2026-12-27"></a></h2>
+<ul><li>Synchronized package and jamovi module release metadata to version <code>1.2.2</code> (<code>2026-12-27</code>) across the ClinicoPath module suite. No changes to analysis methods, defaults, or clinical cutoffs since <code>1.2.0</code>.</li>
+</ul></div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.2.1" id="oncopath-121-2026-12-27">OncoPath 1.2.1 (2026-12-27)<a class="anchor" aria-label="anchor" href="#oncopath-121-2026-12-27"></a></h2>
+<ul><li>Updated package and jamovi module release metadata and release date to version <code>1.2.1</code> (<code>2026-12-27</code>). No changes to analysis behavior since <code>1.2.0</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="oncopath-120-2026-12-23">OncoPath 1.2.0 (2026-12-23)<a class="anchor" aria-label="anchor" href="#oncopath-120-2026-12-23"></a></h2>
 <div class="section level3">

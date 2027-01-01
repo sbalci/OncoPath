@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/swimmerplot-unified-comprehensive.Rmd" class="external-link"><code>vignettes/swimmerplot-unified-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>swimmerplot-unified-comprehensive.Rmd</code></div>
@@ -162,7 +162,7 @@ the true times.</p>
 <span>  responseVar <span class="op">=</span> <span class="st">"Response"</span>,</span>
 <span>  timeUnit    <span class="op">=</span> <span class="st">"months"</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">res</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"confidence_interval"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">res</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                                                                             metric_name</span></span>
 <span><span class="co">#&gt; "median_followup"  Median Follow-up Time (observed durations; no censoring information)</span></span>
 <span><span class="co">#&gt; "iqr"                                          Interquartile Range (observed durations)</span></span>
@@ -170,13 +170,13 @@ the true times.</p>
 <span><span class="co">#&gt; "followup_density"                                                    Follow-up Density</span></span>
 <span><span class="co">#&gt; "orr"                                                     Objective Response Rate (ORR)</span></span>
 <span><span class="co">#&gt; "dcr"                                                        Disease Control Rate (DCR)</span></span>
-<span><span class="co">#&gt;                    metric_value confidence_interval</span></span>
-<span><span class="co">#&gt; "median_followup"        19.500                &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; "iqr"                     7.500                &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; "person_time"           391.000                &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; "followup_density"        5.115                &lt;NA&gt;</span></span>
-<span><span class="co">#&gt; "orr"                    55.000         31.5 - 76.9</span></span>
-<span><span class="co">#&gt; "dcr"                    85.000         62.1 - 96.8</span></span></code></pre></div>
+<span><span class="co">#&gt;                    metric_value ci_lower ci_upper</span></span>
+<span><span class="co">#&gt; "median_followup"        19.500       NA       NA</span></span>
+<span><span class="co">#&gt; "iqr"                     7.500       NA       NA</span></span>
+<span><span class="co">#&gt; "person_time"           391.000       NA       NA</span></span>
+<span><span class="co">#&gt; "followup_density"        5.115       NA       NA</span></span>
+<span><span class="co">#&gt; "orr"                    55.000 31.52781 76.94221</span></span>
+<span><span class="co">#&gt; "dcr"                    85.000 62.10732 96.79291</span></span></code></pre></div>
 <p>The 20 patients contribute 391 person-months. Five complete responses
 (CR) plus six partial responses (PR) give an ORR of 11/20 or 55% (95% CI
 31.5–76.9%). Adding six stable disease (SD) cases gives a DCR of 17/20
@@ -220,11 +220,11 @@ defaults to the variable’s own name.</p>
 <span>  showGlossary <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res_ms</span><span class="op">$</span><span class="va">milestoneTable</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;        milestone_name n_events median_time    time_range</span></span>
-<span><span class="co">#&gt; 1         Progression        9          14 9 - 18 months</span></span>
-<span><span class="co">#&gt; 2 Response assessment       20           6  6 - 8 months</span></span>
-<span><span class="co">#&gt; 3             Surgery       20           2  1 - 3 months</span></span>
-<span><span class="co">#&gt; 4     Treatment start       20           3  2 - 4 months</span></span></code></pre></div>
+<span><span class="co">#&gt;                            milestone_name n_events median_time    time_range</span></span>
+<span><span class="co">#&gt; "Progression"                 Progression        9          14 9 - 18 months</span></span>
+<span><span class="co">#&gt; "Response assessment" Response assessment       20           6  6 - 8 months</span></span>
+<span><span class="co">#&gt; "Surgery"                         Surgery       20           2  1 - 3 months</span></span>
+<span><span class="co">#&gt; "Treatment start"         Treatment start       20           3  2 - 4 months</span></span></code></pre></div>
 <p>Event markers (<code>showEventMarkers = TRUE</code>, with
 <code>eventVar</code> for the event type and <code>eventTimeVar</code>
 for its time) add a point per event to the lanes.</p>
@@ -311,11 +311,11 @@ column. Recreate its coding as follows.</p>
 <span>  eventTimeVar <span class="op">=</span> <span class="st">"EventTime"</span>,</span>
 <span>  showCopyReady <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">res_cens</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"confidence_interval"</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">res_cens</span><span class="op">$</span><span class="va">advancedMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span><span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric_name"</span>, <span class="st">"metric_value"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="co">#&gt;                                                    metric_name metric_value</span></span>
 <span><span class="co">#&gt; "median_followup" Median Follow-up Time (reverse Kaplan-Meier)           23</span></span>
-<span><span class="co">#&gt;                   confidence_interval</span></span>
-<span><span class="co">#&gt; "median_followup"          20.00 - NR</span></span></code></pre></div>
+<span><span class="co">#&gt;                   ci_lower ci_upper</span></span>
+<span><span class="co">#&gt; "median_followup"       20       NA</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="groups-dates-and-display">Groups, Dates and Display<a class="anchor" aria-label="anchor" href="#groups-dates-and-display"></a>

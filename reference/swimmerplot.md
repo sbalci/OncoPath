@@ -303,7 +303,6 @@ A results object containing:
 
 |                               |     |     |     |     |          |
 |-------------------------------|-----|-----|-----|-----|----------|
-| `results$notices`             |     |     |     |     | a html   |
 | `results$instructions`        |     |     |     |     | a html   |
 | `results$plot`                |     |     |     |     | an image |
 | `results$summary`             |     |     |     |     | a table  |

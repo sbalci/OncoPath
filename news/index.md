@@ -1,5 +1,114 @@
 # Changelog
 
+## OncoPath 1.2.3 (2026-12-30)
+
+### If you use saved analyses or R scripts
+
+No statistic, default or cutoff changed. Re-run saved analyses so that
+their tables and messages take the new form. Scripts that read results
+may need these changes:
+
+- **Percentages are proportions.** Table columns that held a percentage,
+  such as 82.5, now hold 0.825 and show it as a percentage, with the
+  number format chosen in jamovi’s settings. This affects Pathology
+  Interrater Reliability, Diagnostic Test Meta-Analysis (study results
+  and I²), IHC Heterogeneity Analysis (variance share and spatial CV)
+  and the waterfall plot (rates with confidence intervals, person-time
+  shares, group comparison). Tables that mix percentages with other
+  quantities in one column still hold 82.5.
+- **Cross-tabulation.** `crosstabTable` in Pathology Interrater
+  Reliability has one integer column per category of the second reader,
+  named `n_<category>`. The text column `frequencies` is gone.
+- **Reader R code.** The *Reader R code* option (`readerCode`) and its
+  output are removed, so an R call that names it stops with an error.
+  jamovi’s syntax mode shows the same code for the whole analysis.
+- **Messages.** Errors, warnings and notes are now jamovi’s own notices
+  at the top of the results. The results no longer contain a `notices`,
+  `warnings` or (in `waterfall`) `todo2` element to read.
+- **Waterfall.** In the group comparison, `orr_ci` and `dcr_ci` are
+  split into lower and upper limits (`orr_ci_lower`, `orr_ci_upper`,
+  `dcr_ci_lower`, `dcr_ci_upper`).
+- **Swimmer plot.** In the advanced metrics table, the text column
+  `confidence_interval` is split into two number columns, `ci_lower` and
+  `ci_upper`. A limit that was not reached is blank, with a note.
+
+### Tables, notices and number formats
+
+- **Rows stay in place.** In IHC Heterogeneity Analysis, a compartment
+  with too few cases keeps its rows, left blank with a footnote that
+  gives the reason. The swimmer plot summary lists every response level,
+  with 0 where no patient has it. In R, the row names of these tables
+  changed, and a script that counts rows may find more of them.
+- **Tables show their rows from the start.** In all five analyses, rows
+  that follow from your selections or from the levels of a variable are
+  there before the calculation ends. A row that cannot be calculated
+  stays, blank, with a footnote that gives the reason. A category that
+  no reader in a style group used is listed with 0. In R, the affected
+  tables can have more rows than before; in Pathology Interrater
+  Reliability, the rows of the category table and of the rater
+  characteristics table follow the order of the factor levels. Select
+  rows by their label, not by position or row name.
+- Pathology Interrater Reliability shows no tables or plots until two
+  raters are selected. After that it shows only the ones you tick. A
+  ticked table that cannot be calculated stays, and a note below it says
+  why.
+- IHC Heterogeneity Analysis shows a plot whenever its option is on.
+  When the data cannot fill it, a notice says why.
+- Cautions in Diagnostic Test Meta-Analysis and IHC Heterogeneity
+  Analysis are notices or table notes. Explanatory text no longer uses
+  amber or red boxes.
+- Means, differences, odds ratios and test statistics follow the number
+  format chosen in jamovi’s settings.
+
+### Pathology Interrater Reliability
+
+- Choose the readers of a pair, the reader for balanced accuracy, and
+  the baseline and comparison readers by dragging them into boxes; their
+  names no longer have to be typed. Analyses saved with the old text
+  boxes still open, and R calls are written as before.
+- The two-rater cross-tabulation is a grid with both readers named, so
+  the diagonal can be read at a glance and the counts paste into Word or
+  Excel as numbers.
+- The reader accuracy and cutoff sections come after the standard
+  agreement sections, and section names no longer start with “Step 1”,
+  “Step 2”. The metadata rows example is a table in Getting Started.
+- Column titles are written out: balanced accuracy, score and call of
+  each reader, near cutoff, and kappa vs reference.
+- The clustering plots and tables have titles that say how each differs
+  from the next.
+- Saved files are smaller. Each plot stores only what it draws instead
+  of a copy of all ratings.
+- Case lists are built faster in datasets with several hundred cases.
+
+### Other analyses
+
+- Number formats that jamovi ignored were removed, so those columns
+  follow the format chosen in jamovi’s settings.
+- After an input error, all five analyses keep the previous results on
+  screen, greyed, below the error message. Before, the results
+  disappeared. jamovi still removes tables and plots that depend on the
+  setting you changed.
+- When Diagnostic Meta-Analysis has too few studies left to run, the
+  error message says how many studies were left out and why.
+- When a swimmer plot cannot be drawn, the reason appears once, in
+  jamovi’s error message.
+- Pathology Interrater Reliability no longer stops when a reference
+  standard is chosen and no case was rated by every reader.
+- Notes from an earlier run no longer stay below a table after the data
+  are edited, in Pathology Interrater Reliability and Swimmer Plot.
+
+## OncoPath 1.2.2 (2026-12-27)
+
+- Synchronized package and jamovi module release metadata to version
+  `1.2.2` (`2026-12-27`) across the ClinicoPath module suite. No changes
+  to analysis methods, defaults, or clinical cutoffs since `1.2.0`.
+
+## OncoPath 1.2.1 (2026-12-27)
+
+- Updated package and jamovi module release metadata and release date to
+  version `1.2.1` (`2026-12-27`). No changes to analysis behavior since
+  `1.2.0`.
+
 ## OncoPath 1.2.0 (2026-12-23)
 
 ### Recalculating results after the release review

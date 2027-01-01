@@ -217,7 +217,6 @@ A results object containing:
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
 | `results$welcome` |  |  |  |  | Welcome screen shown when no variables selected |
-| `results$notices` |  |  |  |  | a html |
 | `results$interpretation` |  |  |  |  | a html |
 | `results$report_sentences` |  |  |  |  | Pre-formatted sentences ready for clinical reports and publications |
 | `results$assumptions` |  |  |  |  | Analysis assumptions, data requirements, and methodological considerations |

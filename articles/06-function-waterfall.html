@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/06-function-waterfall.Rmd" class="external-link"><code>vignettes/06-function-waterfall.Rmd</code></a></small>
       <div class="d-none name"><code>06-function-waterfall.Rmd</code></div>
@@ -154,9 +154,9 @@ moves the bars without changing the counts or confidence limits.</p>
 <span><span class="co">#&gt; "recist_SD"       SD 9</span></span>
 <span><span class="co">#&gt; "recist_PD"       PD 4</span></span>
 <span><span class="va">res</span><span class="op">$</span><span class="va">enhancedClinicalMetrics</span><span class="op">$</span><span class="va">asDF</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"metric"</span>, <span class="st">"value"</span>, <span class="st">"ci_lower"</span>, <span class="st">"ci_upper"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt;                          metric value ci_lower ci_upper</span></span>
-<span><span class="co">#&gt; 1 Objective Response Rate (ORR) 35.0%     15.4     59.2</span></span>
-<span><span class="co">#&gt; 2    Disease Control Rate (DCR) 80.0%     56.3     94.3</span></span></code></pre></div>
+<span><span class="co">#&gt;                          metric value  ci_lower  ci_upper</span></span>
+<span><span class="co">#&gt; 1 Objective Response Rate (ORR)  0.35 0.1539092 0.5921885</span></span>
+<span><span class="co">#&gt; 2    Disease Control Rate (DCR)  0.80 0.5633860 0.9426660</span></span></code></pre></div>
 <p>One complete response (CR) and six partial responses among 20
 patients give the objective response rate (ORR) of 7/20. Adding nine
 patients with stable disease (SD) gives the disease control rate (DCR)
@@ -263,20 +263,20 @@ workbook.</p>
 <span>  showResponseDuration <span class="op">=</span> <span class="cn">TRUE</span>       <span class="co"># time-to-response and duration-of-response table</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">res_spider</span><span class="op">$</span><span class="va">clinicalMetrics</span><span class="op">$</span><span class="va">asDF</span></span>
-<span><span class="co">#&gt;                                                                          metric</span></span>
-<span><span class="co">#&gt; "metric_01"                                                  Evaluable Patients</span></span>
-<span><span class="co">#&gt; "metric_02"                                     Objective Response Rate (CR+PR)</span></span>
-<span><span class="co">#&gt; "metric_03"                                     Disease Control Rate (CR+PR+SD)</span></span>
-<span><span class="co">#&gt; "metric_04"                                       Median Time to First Response</span></span>
-<span><span class="co">#&gt; "metric_05"                          Median duration of response (Kaplan-Meier)</span></span>
-<span><span class="co">#&gt; "metric_06" Time in response per 100 person-time units (DoR-based, exploratory)</span></span>
-<span><span class="co">#&gt;                                                   value</span></span>
-<span><span class="co">#&gt; "metric_01"                                          15</span></span>
-<span><span class="co">#&gt; "metric_02"                   73.3% (95% CI 44.9-92.2%)</span></span>
-<span><span class="co">#&gt; "metric_03"                 100.0% (95% CI 78.2-100.0%)</span></span>
-<span><span class="co">#&gt; "metric_04"                4.0 months (n=11 responders)</span></span>
-<span><span class="co">#&gt; "metric_05" not reached (0 of 11 responders progressed)</span></span>
-<span><span class="co">#&gt; "metric_06"                                       28.89</span></span></code></pre></div>
+<span><span class="co">#&gt;                                                                                 metric</span></span>
+<span><span class="co">#&gt; "evaluable"                                                         Evaluable Patients</span></span>
+<span><span class="co">#&gt; "orr"                                                  Objective Response Rate (CR+PR)</span></span>
+<span><span class="co">#&gt; "dcr"                                                  Disease Control Rate (CR+PR+SD)</span></span>
+<span><span class="co">#&gt; "ttr"                                                    Median Time to First Response</span></span>
+<span><span class="co">#&gt; "dor"                                       Median duration of response (Kaplan-Meier)</span></span>
+<span><span class="co">#&gt; "time_in_response" Time in response per 100 person-time units (DoR-based, exploratory)</span></span>
+<span><span class="co">#&gt;                                                          value</span></span>
+<span><span class="co">#&gt; "evaluable"                                                 15</span></span>
+<span><span class="co">#&gt; "orr"                                73.3% (95% CI 44.9-92.2%)</span></span>
+<span><span class="co">#&gt; "dcr"                              100.0% (95% CI 78.2-100.0%)</span></span>
+<span><span class="co">#&gt; "ttr"                             4.0 months (n=11 responders)</span></span>
+<span><span class="co">#&gt; "dor"              not reached (0 of 11 responders progressed)</span></span>
+<span><span class="co">#&gt; "time_in_response"                                       28.89</span></span></code></pre></div>
 <p>The R example has 1 CR, 10 PR, 4 SD and 0 PD. ORR is 73.3% (95% CI
 44.9–92.2%) and DCR is 100% (95% CI 78.2–100%). Median time to first
 response is four months. No responder progressed by month 6, so the

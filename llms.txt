@@ -93,7 +93,7 @@ the saved setups and what to change first.
 | **Diagnostic Test Meta-Analysis** | Read the methodology for the 95% random-effects model, then change the 90% fixed-effects fit to 95%. Holding the model fixed isolates the effect of the confidence level. |
 | **IHC Heterogeneity** | Compare four biopsies with the whole section. Then open the region-only analysis and see which pairs the summary compares. |
 | **Pathology Interrater Style Clustering** | Compare unanimity, majority consensus and pairwise agreement across 12 readers. For readers A and B, switch from quadratic weights to unweighted kappa. |
-| **IHC Reader Reproducibility (Clinical Cutoff)** | Inspect the generated R code for the numeric, ordinal and binary workflows. Narrow the numeric band from 5 to 2 and check the near-cutoff sample size. For binary calls distinguish a recorded indeterminate result from a missing reading. |
+| **IHC Reader Reproducibility (Clinical Cutoff)** | Compare the numeric, ordinal and binary workflows. Narrow the numeric band from 5 to 2 and check the near-cutoff sample size. For binary calls distinguish a recorded indeterminate result from a missing reading. |
 
 ## Examples in R
 
@@ -332,7 +332,7 @@ pa_cutoff <- pathagreement(
   referenceStandard = "reference", referenceType = "disease",
   referencePositive = "Present", referenceNegative = "Absent",
   readerPopulation = "both", caseID = "case_id", readerCluster = "patient_id",
-  readerBootstrap = TRUE, bootstrapSamples = 500, seed = 42, readerCode = TRUE
+  readerBootstrap = TRUE, bootstrapSamples = 500, seed = 42
 )
 accuracy <- pa_cutoff$readerAccuracyTable$asDF
 score1_sensitivity <- accuracy[

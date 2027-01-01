@@ -83,16 +83,15 @@ pathagreement(
   ordinalCutoff = "",
   nearCutoffLevels = "",
   readerPairs = "all",
-  readerPair1 = "",
-  readerPair2 = "",
+  readerPair1 = NULL,
+  readerPair2 = NULL,
   readerCaseLimit = 50,
   readerCluster = NULL,
   readerIntervals = TRUE,
   readerBootstrap = FALSE,
   readerConfidence = 0.95,
   showKappaBalanced = FALSE,
-  compositeReader = "",
-  readerCode = FALSE,
+  compositeReader = NULL,
   referenceType = "legacy",
   referenceDescription = "",
   targetDefinition = "",
@@ -108,8 +107,8 @@ pathagreement(
   readerModalityComparison = FALSE,
   modalityPopulation = "determinate",
   readerTransitions = FALSE,
-  transitionBaseline = "",
-  transitionComparison = ""
+  transitionBaseline = NULL,
+  transitionComparison = NULL
 )
 ```
 
@@ -502,11 +501,12 @@ pathagreement(
 
 - readerPair1:
 
-  Exact name of the first selected reader column.
+  First reader of the selected pair, one of the selected reader columns.
 
 - readerPair2:
 
-  Exact name of the second selected reader column.
+  Second reader of the selected pair, one of the selected reader
+  columns.
 
 - readerCaseLimit:
 
@@ -542,11 +542,6 @@ pathagreement(
 
   Which member of the selected pair supplies balanced accuracy for the
   exploratory score.
-
-- readerCode:
-
-  Display the selected options as an R call using a data frame named
-  your_data.
 
 - referenceType:
 
@@ -614,11 +609,13 @@ pathagreement(
 
 - transitionBaseline:
 
-  .
+  Reader column that supplies the first reading of an ordered category
+  transition.
 
 - transitionComparison:
 
-  .
+  Reader column that supplies the second reading of an ordered category
+  transition.
 
 ## Value
 
@@ -627,7 +624,6 @@ A results object containing:
 |  |  |  |  |  |  |
 |----|----|----|----|----|----|
 | `results$todo` |  |  |  |  | a html |
-| `results$warnings` |  |  |  |  | a html |
 | `results$overviewTable` |  |  |  |  | a table |
 | `results$kappaTable` |  |  |  |  | a table |
 | `results$iccTable` |  |  |  |  | a table |
@@ -683,7 +679,6 @@ A results object containing:
 | `results$readerOriginalAgreement` |  |  |  |  | a table |
 | `results$cutoffDisagreementCases` |  |  |  |  | a table |
 | `results$kappaBalancedTable` |  |  |  |  | a table |
-| `results$readerRCode` |  |  |  |  | a preformatted |
 | `results$readerAvailability` |  |  |  |  | a table |
 | `results$readerMapping` |  |  |  |  | a table |
 | `results$readerObservedAgreement` |  |  |  |  | a table |

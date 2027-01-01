@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,7 +64,7 @@
                         <h4 data-toc-skip class="author">Serdar
 Balci</h4>
             
-            <h4 data-toc-skip class="date">2026-12-27</h4>
+            <h4 data-toc-skip class="date">2027-01-01</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/sbalci/OncoPath/blob/master/vignettes/pathagreement-comprehensive.Rmd" class="external-link"><code>vignettes/pathagreement-comprehensive.Rmd</code></a></small>
       <div class="d-none name"><code>pathagreement-comprehensive.Rmd</code></div>
@@ -272,13 +272,12 @@ correct distance between <code>0</code> and <code>2+</code>.</p>
 <span><span class="va">res_pair</span><span class="op">$</span><span class="va">kappaTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="co">#&gt;                                     method     kappa         se  ci_lower  ci_upper       z            p interpretation</span></span>
 <span><span class="co">#&gt; "cohens" Weighted Kappa (quadratic weights) 0.8019189 0.04996694 0.7039855 0.8998523 7.17478 7.242333e-13 Almost Perfect</span></span></code></pre></div>
-<p>Readers A and B agree exactly in 64 of 80 cases. In <strong>Step 1:
-Core Agreement Analysis</strong>, change <strong>Weighting
-scheme</strong> from <strong>Squared</strong> to
-<strong>Unweighted</strong>. Kappa falls from 0.802 to 0.656 while the
-count of exact matches stays at 64. Squared weights give 0.75 credit to
-an adjacent-grade disagreement on this three-level scale, while
-unweighted kappa gives it zero.</p>
+<p>Readers A and B agree exactly in 64 of 80 cases. In <strong>Core
+Agreement Analysis</strong>, change <strong>Weighting scheme</strong>
+from <strong>Squared</strong> to <strong>Unweighted</strong>. Kappa
+falls from 0.802 to 0.656 while the count of exact matches stays at 64.
+Squared weights give 0.75 credit to an adjacent-grade disagreement on
+this three-level scale, while unweighted kappa gives it zero.</p>
 <p>The method label and a table note name the weights actually applied.
 If a rater never used a category (one column holds only the levels that
 occur in it, as jamovi columns do), ordered columns are placed on one

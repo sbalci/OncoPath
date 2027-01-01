@@ -89,7 +89,7 @@ res <- swimmerplot(
   responseVar = "Response",
   timeUnit    = "months"
 )
-res$advancedMetrics$asDF[, c("metric_name", "metric_value", "confidence_interval")]
+res$advancedMetrics$asDF[, c("metric_name", "metric_value", "ci_lower", "ci_upper")]
 #>                                                                             metric_name
 #> "median_followup"  Median Follow-up Time (observed durations; no censoring information)
 #> "iqr"                                          Interquartile Range (observed durations)
@@ -97,13 +97,13 @@ res$advancedMetrics$asDF[, c("metric_name", "metric_value", "confidence_interval
 #> "followup_density"                                                    Follow-up Density
 #> "orr"                                                     Objective Response Rate (ORR)
 #> "dcr"                                                        Disease Control Rate (DCR)
-#>                    metric_value confidence_interval
-#> "median_followup"        19.500                <NA>
-#> "iqr"                     7.500                <NA>
-#> "person_time"           391.000                <NA>
-#> "followup_density"        5.115                <NA>
-#> "orr"                    55.000         31.5 - 76.9
-#> "dcr"                    85.000         62.1 - 96.8
+#>                    metric_value ci_lower ci_upper
+#> "median_followup"        19.500       NA       NA
+#> "iqr"                     7.500       NA       NA
+#> "person_time"           391.000       NA       NA
+#> "followup_density"        5.115       NA       NA
+#> "orr"                    55.000 31.52781 76.94221
+#> "dcr"                    85.000 62.10732 96.79291
 ```
 
 The 20 patients contribute 391 person-months. Five complete responses
@@ -151,11 +151,11 @@ res_ms <- swimmerplot(
   showGlossary = TRUE
 )
 res_ms$milestoneTable$asDF
-#>        milestone_name n_events median_time    time_range
-#> 1         Progression        9          14 9 - 18 months
-#> 2 Response assessment       20           6  6 - 8 months
-#> 3             Surgery       20           2  1 - 3 months
-#> 4     Treatment start       20           3  2 - 4 months
+#>                            milestone_name n_events median_time    time_range
+#> "Progression"                 Progression        9          14 9 - 18 months
+#> "Response assessment" Response assessment       20           6  6 - 8 months
+#> "Surgery"                         Surgery       20           2  1 - 3 months
+#> "Treatment start"         Treatment start       20           3  2 - 4 months
 ```
 
 Event markers (`showEventMarkers = TRUE`, with `eventVar` for the event
@@ -220,11 +220,11 @@ res_cens <- swimmerplot(
   eventTimeVar = "EventTime",
   showCopyReady = TRUE
 )
-res_cens$advancedMetrics$asDF[1, c("metric_name", "metric_value", "confidence_interval")]
+res_cens$advancedMetrics$asDF[1, c("metric_name", "metric_value", "ci_lower", "ci_upper")]
 #>                                                    metric_name metric_value
 #> "median_followup" Median Follow-up Time (reverse Kaplan-Meier)           23
-#>                   confidence_interval
-#> "median_followup"          20.00 - NR
+#>                   ci_lower ci_upper
+#> "median_followup"       20       NA
 ```
 
 ## Groups, Dates and Display

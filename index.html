@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -182,7 +182,7 @@
 </tr>
 <tr>
 <td><strong>IHC Reader Reproducibility (Clinical Cutoff)</strong></td>
-<td>Inspect the generated R code for the numeric, ordinal and binary workflows. Narrow the numeric band from 5 to 2 and check the near-cutoff sample size. For binary calls distinguish a recorded indeterminate result from a missing reading.</td>
+<td>Compare the numeric, ordinal and binary workflows. Narrow the numeric band from 5 to 2 and check the near-cutoff sample size. For binary calls distinguish a recorded indeterminate result from a missing reading.</td>
 </tr>
 </tbody>
 </table>
@@ -333,7 +333,7 @@
 <span>  referenceStandard <span class="op">=</span> <span class="st">"reference"</span>, referenceType <span class="op">=</span> <span class="st">"disease"</span>,</span>
 <span>  referencePositive <span class="op">=</span> <span class="st">"Present"</span>, referenceNegative <span class="op">=</span> <span class="st">"Absent"</span>,</span>
 <span>  readerPopulation <span class="op">=</span> <span class="st">"both"</span>, caseID <span class="op">=</span> <span class="st">"case_id"</span>, readerCluster <span class="op">=</span> <span class="st">"patient_id"</span>,</span>
-<span>  readerBootstrap <span class="op">=</span> <span class="cn">TRUE</span>, bootstrapSamples <span class="op">=</span> <span class="fl">500</span>, seed <span class="op">=</span> <span class="fl">42</span>, readerCode <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  readerBootstrap <span class="op">=</span> <span class="cn">TRUE</span>, bootstrapSamples <span class="op">=</span> <span class="fl">500</span>, seed <span class="op">=</span> <span class="fl">42</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">accuracy</span> <span class="op">&lt;-</span> <span class="va">pa_cutoff</span><span class="op">$</span><span class="va">readerAccuracyTable</span><span class="op">$</span><span class="va">asDF</span></span>
 <span><span class="va">score1_sensitivity</span> <span class="op">&lt;-</span> <span class="va">accuracy</span><span class="op">[</span></span>
