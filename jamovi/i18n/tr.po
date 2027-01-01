@@ -4407,7 +4407,7 @@ msgstr ""
 "örneklenmesinden kaynaklanan belirsizliği içermez."
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-#: swimmerplot/results/advancedMetrics.columns.title
+#: swimmerplot/results/advancedMetrics.columns.superTitle
 #: waterfall/results/groupComparisonTable.columns.superTitle
 msgid "95% CI"
 msgstr "%95 GA"
@@ -11460,6 +11460,7 @@ msgstr "Düşük değişkenlik"
 #: R/pathagreement.b.R
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: swimmerplot/results/advancedMetrics.columns.title
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Lower"
 msgstr "Alt"
@@ -13533,7 +13534,9 @@ msgstr ""
 
 #: R/waterfall.b.R
 msgid "Not computed: no evaluable patient has the times that person-time needs."
-msgstr "Hesaplanmadı: değerlendirilebilir hiçbir hastada kişi-zamanı için gereken zaman bilgisi yok."
+msgstr ""
+"Hesaplanmadı: değerlendirilebilir hiçbir hastada kişi-zamanı için gereken "
+"zaman bilgisi yok."
 
 #: R/pathagreement-reader-report.R
 msgid "Not declared"
@@ -13643,17 +13646,23 @@ msgstr "Hesaplanamıyor. Regresyon doğrusunun etrafında artık değişkenlik y
 msgid ""
 "Not estimated: a measurement with the same value in every paired case has no "
 "correlation."
-msgstr "Tahmin edilmedi: eşleştirilen her olguda aynı değeri alan bir ölçümün korelasyonu yoktur."
+msgstr ""
+"Tahmin edilmedi: eşleştirilen her olguda aynı değeri alan bir ölçümün "
+"korelasyonu yoktur."
 
 #: R/diagnosticmeta.b.R
 msgid ""
 "Not estimated: fewer levels of the covariate have studies than the variable "
 "defines."
-msgstr "Tahmin edilmedi: ortak değişkenin tanımlı düzeylerinin bazılarında çalışma yok."
+msgstr ""
+"Tahmin edilmedi: ortak değişkenin tanımlı düzeylerinin bazılarında çalışma "
+"yok."
 
 #: R/ihcheterogeneity.b.R
 msgid "Not estimated: fewer than %d cases have both measurements."
-msgstr "Tahmin edilmedi: her iki ölçümün de bulunduğu olgu sayısı %d sayısının altında."
+msgstr ""
+"Tahmin edilmedi: her iki ölçümün de bulunduğu olgu sayısı %d sayısının "
+"altında."
 
 #: R/ihcheterogeneity.b.R
 msgid "Not estimated: no pair of regions has a computable correlation."
@@ -13673,7 +13682,9 @@ msgstr "Tahmin edilmedi: yanıt veren hiçbir hastanın yanıt başlangıcı bil
 
 #: R/diagnosticmeta.b.R
 msgid "Not estimated: no study in this model has this level of the covariate."
-msgstr "Tahmin edilmedi: bu modeldeki hiçbir çalışma ortak değişkenin bu düzeyinde değil."
+msgstr ""
+"Tahmin edilmedi: bu modeldeki hiçbir çalışma ortak değişkenin bu düzeyinde "
+"değil."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -13777,7 +13788,9 @@ msgstr "Belirtilmedi (5 mm kuralı uygulanmaz)"
 msgid ""
 "Not tested: the test needs at least two different values of the "
 "characteristic, known for raters in at least two style groups."
-msgstr "Test edilmedi: test için özelliğin en az iki farklı değeri gerekir ve bu değerler en az iki stil grubundaki değerlendiriciler için bilinmelidir."
+msgstr ""
+"Test edilmedi: test için özelliğin en az iki farklı değeri gerekir ve bu "
+"değerler en az iki stil grubundaki değerlendiriciler için bilinmelidir."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -15218,7 +15231,9 @@ msgstr "Kişi-zamanı Analizi:"
 msgid ""
 "Person-time metrics could not be computed (%s). The rows of the Person-Time "
 "Analysis table are left blank."
-msgstr "Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosunun satırları boş bırakıldı."
+msgstr ""
+"Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosunun "
+"satırları boş bırakıldı."
 
 #: R/waterfall.b.R
 msgid ""
@@ -19742,7 +19757,10 @@ msgid ""
 "The disease-control row is blank because every patient in the comparison had "
 "the same disease-control status, so Fisher's exact test has nothing to "
 "compare on that outcome."
-msgstr "Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan hastalık kontrol satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
+msgstr ""
+"Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan "
+"hastalık kontrol satırı boştur; Fisher kesin testinin bu sonuçta "
+"karşılaştıracağı fark bulunmaz."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -20157,6 +20175,12 @@ msgstr ""
 "%s bölge çiftlerinin korelasyonlarının %%95 alt güven sınırları, nokta "
 "tahminleri %s eşiğini karşılasa da bu eşiğin altındadır."
 
+#: R/swimmerplot.b.R
+msgid ""
+"The lower confidence limit of the median follow-up time could not be "
+"estimated."
+msgstr "Medyan takip süresinin alt güven sınırı kestirilemedi."
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "The mada package is not available, so the proportional-hazards SROC model "
@@ -20353,7 +20377,10 @@ msgid ""
 "The objective-response row is blank because every patient in the comparison "
 "had the same response status - all responders or none - so Fisher's exact "
 "test has nothing to compare on that outcome."
-msgstr "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
+msgstr ""
+"Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya "
+"hiçbiri) olduğundan objektif yanıt satırı boştur; Fisher kesin testinin bu "
+"sonuçta karşılaştıracağı fark bulunmaz."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -21014,6 +21041,10 @@ msgstr ""
 "kadar geçen süre ile yanıt süresi satırlarını etiketler; değerleriniz "
 "yeniden ölçeklenmez."
 
+#: R/swimmerplot.b.R
+msgid "The upper confidence limit of the median follow-up time was not reached."
+msgstr "Medyan takip süresinin üst güven sınırına ulaşılamadı."
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "The weakest pair of regions, '%s', correlated %s, shown to be below your %s "
@@ -21214,7 +21245,9 @@ msgstr "Bu, uydurulan modelin referans düzeyidir; bu nedenle katsayısı yoktur
 
 #: R/swimmerplot.b.R
 msgid "This milestone has no usable time for any patient in the analysis."
-msgstr "Bu kilometre taşı için analizdeki hiçbir hastada kullanılabilir bir zaman yok."
+msgstr ""
+"Bu kilometre taşı için analizdeki hiçbir hastada kullanılabilir bir zaman "
+"yok."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -22047,6 +22080,7 @@ msgstr "Veriyi Güncelle"
 
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: swimmerplot/results/advancedMetrics.columns.title
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
 msgstr "Üst"

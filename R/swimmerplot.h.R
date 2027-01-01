@@ -826,9 +826,15 @@ swimmerplotResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class
                         `title`="Value", 
                         `type`="number"),
                     list(
-                        `name`="confidence_interval", 
-                        `title`="95% CI", 
-                        `type`="text"),
+                        `name`="ci_lower", 
+                        `title`="Lower", 
+                        `superTitle`="95% CI", 
+                        `type`="number"),
+                    list(
+                        `name`="ci_upper", 
+                        `title`="Upper", 
+                        `superTitle`="95% CI", 
+                        `type`="number"),
                     list(
                         `name`="metric_unit", 
                         `title`="Unit", 

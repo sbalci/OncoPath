@@ -9902,6 +9902,9 @@
             "The lower 95%% confidence limits of the correlations of the region pairs %s are below the %s threshold, although the point estimates meet it.": [
                 "%s bölge çiftlerinin korelasyonlarının %%95 alt güven sınırları, nokta tahminleri %s eşiğini karşılasa da bu eşiğin altındadır."
             ],
+            "The lower confidence limit of the median follow-up time could not be estimated.": [
+                "Medyan takip süresinin alt güven sınırı kestirilemedi."
+            ],
             "The mada package is not available, so the proportional-hazards SROC model could not be fitted.": [
                 "mada paketi mevcut olmadığından orantılı tehlikeler SROC modeli uyarlanamadı."
             ],
@@ -10195,6 +10198,9 @@
             ],
             "The unit your time variable is recorded in. It labels the spider plot axis and the time to response and duration of response rows; your values are not rescaled.": [
                 "Zaman değişkeninizin kaydedildiği birim. Örümcek grafiği eksenini ve yanıta kadar geçen süre ile yanıt süresi satırlarını etiketler; değerleriniz yeniden ölçeklenmez."
+            ],
+            "The upper confidence limit of the median follow-up time was not reached.": [
+                "Medyan takip süresinin üst güven sınırına ulaşılamadı."
             ],
             "The weakest pair of regions, '%s', correlated %s, shown to be below your %s threshold; the average was %s.": [
                 "En zayıf bölge çifti '%s', %s korelasyon gösterdi ve %s eşiğinizin altında olduğu gösterildi; ortalama %s idi."

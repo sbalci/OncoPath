@@ -85,7 +85,7 @@ res <- swimmerplot(
   responseVar = "Response",
   timeUnit    = "months"
 )
-res$advancedMetrics$asDF[, c("metric_name", "metric_value", "confidence_interval")]
+res$advancedMetrics$asDF[, c("metric_name", "metric_value", "ci_lower", "ci_upper")]
 ```
 
 The 20 patients contribute 391 person-months. Five complete responses (CR) plus six partial
@@ -181,7 +181,7 @@ res_cens <- swimmerplot(
   eventTimeVar = "EventTime",
   showCopyReady = TRUE
 )
-res_cens$advancedMetrics$asDF[1, c("metric_name", "metric_value", "confidence_interval")]
+res_cens$advancedMetrics$asDF[1, c("metric_name", "metric_value", "ci_lower", "ci_upper")]
 ```
 
 ## Groups, Dates and Display

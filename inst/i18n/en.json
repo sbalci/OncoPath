@@ -9902,6 +9902,9 @@
             "The lower 95%% confidence limits of the correlations of the region pairs %s are below the %s threshold, although the point estimates meet it.": [
                 ""
             ],
+            "The lower confidence limit of the median follow-up time could not be estimated.": [
+                ""
+            ],
             "The mada package is not available, so the proportional-hazards SROC model could not be fitted.": [
                 ""
             ],
@@ -10194,6 +10197,9 @@
                 ""
             ],
             "The unit your time variable is recorded in. It labels the spider plot axis and the time to response and duration of response rows; your values are not rescaled.": [
+                ""
+            ],
+            "The upper confidence limit of the median follow-up time was not reached.": [
                 ""
             ],
             "The weakest pair of regions, '%s', correlated %s, shown to be below your %s threshold; the average was %s.": [

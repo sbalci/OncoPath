@@ -20,6 +20,8 @@ messages take the new form. Scripts that read results may need these changes:
   The results no longer contain a `notices`, `warnings` or (in `waterfall`) `todo2` element to read.
 - **Waterfall.** In the group comparison, `orr_ci` and `dcr_ci` are split into lower and upper
   limits (`orr_ci_lower`, `orr_ci_upper`, `dcr_ci_lower`, `dcr_ci_upper`).
+- **Swimmer plot.** In the advanced metrics table, the text column `confidence_interval` is split into
+  two number columns, `ci_lower` and `ci_upper`. A limit that was not reached is blank, with a note.
 
 ## Tables, notices and number formats
 

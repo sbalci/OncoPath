@@ -3341,7 +3341,7 @@ msgid ""
 msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-#: swimmerplot/results/advancedMetrics.columns.title
+#: swimmerplot/results/advancedMetrics.columns.superTitle
 #: waterfall/results/groupComparisonTable.columns.superTitle
 msgid "95% CI"
 msgstr ""
@@ -9461,6 +9461,7 @@ msgstr ""
 #: R/pathagreement.b.R
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: swimmerplot/results/advancedMetrics.columns.title
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Lower"
 msgstr ""
@@ -16837,6 +16838,12 @@ msgid ""
 "are below the %s threshold, although the point estimates meet it."
 msgstr ""
 
+#: R/swimmerplot.b.R
+msgid ""
+"The lower confidence limit of the median follow-up time could not be "
+"estimated."
+msgstr ""
+
 #: R/diagnosticmeta.b.R
 msgid ""
 "The mada package is not available, so the proportional-hazards SROC model "
@@ -17457,6 +17464,10 @@ msgid ""
 "The unit your time variable is recorded in. It labels the spider plot axis "
 "and the time to response and duration of response rows; your values are not "
 "rescaled."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "The upper confidence limit of the median follow-up time was not reached."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -18329,6 +18340,7 @@ msgstr ""
 
 #: diagnosticmeta/results/metaregression.columns.title
 #: ihcheterogeneity/results/samplingbiastable.columns.title
+#: swimmerplot/results/advancedMetrics.columns.title
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
 msgstr ""
