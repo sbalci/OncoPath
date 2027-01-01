@@ -8,6 +8,12 @@
                 "lang": "tr",
                 "plural_forms": "nplurals=2; plural=(n != 1)"
             },
+            "-/-": [
+                ""
+            ],
+            "-/+": [
+                ""
+            ],
             "-30% or less": [
                 "-%30 veya daha az"
             ],
@@ -595,6 +601,12 @@
             ],
             "• Use complementary agreement measures when their assumptions match the data": [
                 "• Varsayımları verilere uyduğunda tamamlayıcı uyum ölçütleri kullanın"
+            ],
+            "+/-": [
+                ""
+            ],
+            "+/+": [
+                ""
             ],
             "+%d%% from baseline": [
                 "başlangıca göre +%%%d"
@@ -1754,12 +1766,6 @@
             "95% CI Lower": [
                 "%95 GA Alt"
             ],
-            "95% CI of Lower Limit": [
-                "Alt Sınırın %95 GA'sı"
-            ],
-            "95% CI of Upper Limit": [
-                "Üst Sınırın %95 GA'sı"
-            ],
             "95% CI overlaps all other available intervals": [
                 "%95 güven aralığı, hesaplanabilen diğer tüm aralıklarla örtüşüyor"
             ],
@@ -1769,8 +1775,8 @@
             "95% CI; dotted lines: Landis & Koch cutoffs": [
                 "%95 GA; noktalı çizgiler: Landis ve Koch eşikleri"
             ],
-            "95% Limits of Agreement": [
-                "%95 Uyum Sınırları"
+            "95% LoA": [
+                ""
             ],
             "95%% CI (Median): (%.1f%%, %.1f%%)": [
                 "%%95 GA (Medyan): (%%%.1f, %%%.1f)"
@@ -3797,6 +3803,9 @@
             "Dendrogram showing hierarchical relationships between raters": [
                 "Değerlendiriciler arasındaki hiyerarşik ilişkileri gösteren dendrogram"
             ],
+            "Denom.": [
+                ""
+            ],
             "Denominator": [
                 "Payda"
             ],
@@ -4583,6 +4592,12 @@
             "Follow-up Density:": [
                 "Takip Yoğunluğu:"
             ],
+            "Follow-up density. {detail}": [
+                ""
+            ],
+            "Follow-up. {detail}": [
+                ""
+            ],
             "For %d of %d comparisons with constant paired differences, the raw mean difference is descriptive. Its paired test, confidence interval and limits of agreement are unavailable.": [
                 "%2$d karşılaştırmanın %1$d tanesinde eşleştirilmiş farklar sabittir. Bunlarda ham ortalama fark betimleyicidir. Eşleştirilmiş test, güven aralığı ve uyum sınırları hesaplanamaz."
             ],
@@ -4811,8 +4826,11 @@
             "Heatmap showing diagnostic patterns with dual dendrograms (raters and cases)": [
                 "Çift dendrogramlı (değerlendiriciler ve olgular) tanısal örüntüleri gösteren ısı haritası"
             ],
-            "Hedges' g (paired)": [
-                "Hedges' g (eşleştirilmiş)"
+            "Hedges' g": [
+                "Hedges' g"
+            ],
+            "Hedges' g uses paired measurements. Confidence intervals for the limits of agreement (LoA) use the approximate standard error of Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))). They are wide in small samples.": [
+                ""
             ],
             "Heterogeneity analysis": [
                 "Heterojenlik analizi"
@@ -5507,6 +5525,9 @@
             "Lower CV band than %s": [
                 "%s ile karşılaştırıldığında daha düşük CV kategorisi"
             ],
+            "Lower LoA, 95% CI": [
+                ""
+            ],
             "Lower than %s (95%% CIs do not overlap)": [
                 "%s ile karşılaştırıldığında daha düşük (%%95 GA'lar örtüşmüyor)"
             ],
@@ -5726,8 +5747,14 @@
             "median observed time (the reverse Kaplan-Meier median follow-up could not be estimated, so this is not the length of follow-up)": [
                 "gözlenen medyan süre (ters Kaplan-Meier medyan izlem süresi tahmin edilemedi; bu nedenle bu değer izlem süresi değildir)"
             ],
+            "Median observed time for all patients, including those with no recorded status": [
+                ""
+            ],
             "median observed time to event (all patients had the event; reverse Kaplan-Meier follow-up is undefined)": [
                 "ortanca gözlenen olaya kadar geçen süre (tüm hastalarda olay görüldü; ters Kaplan-Meier izlemi tanımlı değil)"
+            ],
+            "Median observed time to event or censoring. See the follow-up note.": [
+                ""
             ],
             "Median per-case CV (%)": [
                 "Vaka başına medyan CV (%)"
@@ -5740,6 +5767,9 @@
             ],
             "Median time to best response": [
                 "En iyi yanıta kadar geçen medyan süre"
+            ],
+            "Median time to event because no patient was censored": [
+                ""
             ],
             "Median Time to First Response": [
                 "İlk Yanıta Kadar Geçen Medyan Süre"
@@ -6229,9 +6259,6 @@
             ],
             "Negative LR": [
                 "Negatif LR"
-            ],
-            "Negative match": [
-                "Negatif eşleşme"
             ],
             "Negative specific agreement": [
                 "Negatife özgü uyum"
@@ -6791,6 +6818,9 @@
             "NR": [
                 "NR"
             ],
+            "Num.": [
+                ""
+            ],
             "Number of groups (if manual, 2-10)": [
                 "Grup sayısı (manuel ise, 2-10)"
             ],
@@ -7054,6 +7084,9 @@
             ],
             "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)": [
                 "Diğer Uyum Katsayıları (Krippendorff, ICC, Gwet, PABAK)"
+            ],
+            "Outcome level(s) not assigned to any category: {unmapped}. All four event categories are already assigned; recode or filter extra levels of '{outcomeName}' before running a multi-event survival analysis.": [
+                ""
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
                 "Hiçbir kategoriye atanmamış sonlanım düzeyleri: {unmapped}. '{outcomeName}' değişkeninin her düzeyini şunlardan birine atayın: {titles}. Atanmamış düzeyler aksi halde analizden çıkarılır."
@@ -7325,6 +7358,9 @@
             "Patients excluded from the group comparison": [
                 "Grup karşılaştırmasından dışlanan hastalar"
             ],
+            "Patients per 100 units of person-time. Do not interpret as an event rate.": [
+                ""
+            ],
             "PD (Progressive Disease - Threshold):": [
                 "PD (İlerleyen Hastalık - Eşik):"
             ],
@@ -7583,9 +7619,6 @@
             "Positive LR": [
                 "Pozitif LR"
             ],
-            "Positive match": [
-                "Pozitif eşleşme"
-            ],
             "Positive specific agreement": [
                 "Pozitife özgü uyum"
             ],
@@ -7603,6 +7636,9 @@
             ],
             "Possible causes: (1) Data entry errors; (2) Multi-lesion summation issues; (3) New lesions added during followup; (4) Measurement variability. Verify raw data before interpreting results. Extreme values can distort plot scaling and statistical summaries.": [
                 "Olası nedenler: (1) Veri girişi hataları; (2) Çoklu lezyon toplama sorunları; (3) Takip sırasında eklenen yeni lezyonlar; (4) Ölçüm değişkenliği. Sonuçları yorumlamadan önce ham verileri doğrulayın. Uç değerler grafik ölçeklendirmesini ve istatistiksel özetleri bozabilir."
+            ],
+            "Potential follow-up with event and censoring roles reversed": [
+                ""
             ],
             "PPA": [
                 "PPA"
@@ -8120,6 +8156,9 @@
             "Reference": [
                 "Referans"
             ],
+            "Reference / reader": [
+                ""
+            ],
             "Reference accuracy is off or no reference was selected.": [
                 "Referans doğruluğu kapalı veya referans seçilmedi."
             ],
@@ -8165,9 +8204,6 @@
             "Reference negative label": [
                 "Referans negatif etiketi"
             ],
-            "Reference negative, reader positive": [
-                "Referans negatif, değerlendirici pozitif"
-            ],
             "Reference not assessed": [
                 "Referans değerlendirilmedi"
             ],
@@ -8176,9 +8212,6 @@
             ],
             "Reference positive label": [
                 "Referans pozitif etiketi"
-            ],
-            "Reference positive, reader negative": [
-                "Referans pozitif, değerlendirici negatif"
             ],
             "Reference standard": [
                 "Referans standart"
@@ -9674,9 +9707,6 @@
             "The censoring variable '%s' was read with the chosen Censoring coding: %s as the event (follow-up completed); %s as censored (still at risk).": [
                 "'%s' sansür değişkeni seçilen Sansürleme kodlamasıyla okundu: %s olay (takip tamamlandı); %s sansürlü (hâlâ risk altında) olarak."
             ],
-            "The CIs of the limits of agreement use the approximate standard error of Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))); they are wide in small samples.": [
-                "Uyum sınırlarının GA'ları Bland & Altman (1999) yaklaşık standart hatasını kullanır, SD x sqrt(1/n + 1.96^2 / (2(n - 1))); küçük örneklemlerde geniştir."
-            ],
             "The CIs of the percentage difference are Fieller intervals for the ratio of means, which allow for the uncertainty in the comparison mean.": [
                 "Yüzde farkın GA'ları, ortalamaların oranı için Fieller aralıklarıdır; karşılaştırma ortalamasındaki belirsizliği hesaba katarlar."
             ],
@@ -9829,6 +9859,9 @@
             ],
             "The following variables are not factors: {}. Please convert them to factors before analysis.": [
                 "Şu değişkenler faktör değil: {}. Lütfen analizden önce bunları faktöre dönüştürün."
+            ],
+            "The four counts show the reference first and the reader second. + means positive and - means negative. For example, +/- counts a positive reference with a negative reading. Num. and Denom. are the numerator and denominator of the metric.": [
+                ""
             ],
             "the ggswim package is not installed": [
                 "ggswim paketi yüklü değil"
@@ -10726,6 +10759,9 @@
             ],
             "Upper": [
                 "Üst"
+            ],
+            "Upper LoA, 95% CI": [
+                ""
             ],
             "Usable": [
                 "Kullanılabilir"

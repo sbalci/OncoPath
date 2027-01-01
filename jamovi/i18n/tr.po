@@ -11,6 +11,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "-/-"
+msgstr ""
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "-/+"
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "-30% or less"
 msgstr "-%30 veya daha az"
@@ -1469,6 +1477,14 @@ msgstr "• Çalışma protokolü gerektirdiğinde kalibrasyon oturumları kulla
 #: R/pathagreement.b.R
 msgid "• Use complementary agreement measures when their assumptions match the data"
 msgstr "• Varsayımları verilere uyduğunda tamamlayıcı uyum ölçütleri kullanın"
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "+/-"
+msgstr ""
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "+/+"
+msgstr ""
 
 #: R/waterfall.b.R
 msgid "+%d%% from baseline"
@@ -4427,14 +4443,6 @@ msgstr "Kappa {kappa} için %95 GA: {lower} ile {upper}; kategori oranları {pro
 msgid "95% CI Lower"
 msgstr "%95 GA Alt"
 
-#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% CI of Lower Limit"
-msgstr "Alt Sınırın %95 GA'sı"
-
-#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% CI of Upper Limit"
-msgstr "Üst Sınırın %95 GA'sı"
-
 #: R/ihcheterogeneity.b.R
 msgid "95% CI overlaps all other available intervals"
 msgstr "%95 güven aralığı, hesaplanabilen diğer tüm aralıklarla örtüşüyor"
@@ -4450,8 +4458,8 @@ msgid "95% CI; dotted lines: Landis & Koch cutoffs"
 msgstr "%95 GA; noktalı çizgiler: Landis ve Koch eşikleri"
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% Limits of Agreement"
-msgstr "%95 Uyum Sınırları"
+msgid "95% LoA"
+msgstr ""
 
 #: R/waterfall.b.R
 msgid "95%% CI (Median): (%.1f%%, %.1f%%)"
@@ -8274,6 +8282,9 @@ msgid "Dendrogram showing hierarchical relationships between raters"
 msgstr "Değerlendiriciler arasındaki hiyerarşik ilişkileri gösteren dendrogram"
 
 #: pathagreement/results/readerAccuracyTable.columns.title
+msgid "Denom."
+msgstr ""
+
 #: pathagreement/results/readerObservedAgreement.columns.title
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerTransitionsTable.columns.title
@@ -9731,6 +9742,14 @@ msgstr ""
 msgid "Follow-up Density:"
 msgstr "Takip Yoğunluğu:"
 
+#: R/swimmerplot.b.R
+msgid "Follow-up density. {detail}"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Follow-up. {detail}"
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "For %d of %d comparisons with constant paired differences, the raw mean "
@@ -10120,8 +10139,15 @@ msgstr ""
 "ısı haritası"
 
 #: ihcheterogeneity/results/samplingbiastable.columns.title
-msgid "Hedges' g (paired)"
-msgstr "Hedges' g (eşleştirilmiş)"
+msgid "Hedges' g"
+msgstr "Hedges' g"
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Hedges' g uses paired measurements. Confidence intervals for the limits of "
+"agreement (LoA) use the approximate standard error of Bland & Altman (1999), "
+"SD x sqrt(1/n + 1.96^2 / (2(n - 1))). They are wide in small samples."
+msgstr ""
 
 #: diagnosticmeta/options/heterogeneity_analysis.title
 msgid "Heterogeneity analysis"
@@ -11473,6 +11499,10 @@ msgstr "Daha düşük kategori"
 msgid "Lower CV band than %s"
 msgstr "%s ile karşılaştırıldığında daha düşük CV kategorisi"
 
+#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
+msgid "Lower LoA, 95% CI"
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid "Lower than %s (95%% CIs do not overlap)"
 msgstr "%s ile karşılaştırıldığında daha düşük (%%95 GA'lar örtüşmüyor)"
@@ -11853,11 +11883,21 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
+"Median observed time for all patients, including those with no recorded "
+"status"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid ""
 "median observed time to event (all patients had the event; reverse "
 "Kaplan-Meier follow-up is undefined)"
 msgstr ""
 "ortanca gözlenen olaya kadar geçen süre (tüm hastalarda olay görüldü; ters "
 "Kaplan-Meier izlemi tanımlı değil)"
+
+#: R/swimmerplot.b.R
+msgid "Median observed time to event or censoring. See the follow-up note."
+msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid "Median per-case CV (%)"
@@ -11875,6 +11915,10 @@ msgstr "Başlangıçtan itibaren medyan süre"
 #: waterfall/results/personTimeTable.columns.title
 msgid "Median time to best response"
 msgstr "En iyi yanıta kadar geçen medyan süre"
+
+#: R/swimmerplot.b.R
+msgid "Median time to event because no patient was censored"
+msgstr ""
 
 #: R/waterfall.b.R
 msgid "Median Time to First Response"
@@ -12669,10 +12713,6 @@ msgstr "Negatif Olabilirlik Oranı"
 #: R/diagnosticmeta.b.R
 msgid "Negative LR"
 msgstr "Negatif LR"
-
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Negative match"
-msgstr "Negatif eşleşme"
 
 #: R/pathagreement-reader-report.R
 msgid "Negative specific agreement"
@@ -13843,6 +13883,10 @@ msgstr "NPV"
 msgid "NR"
 msgstr "NR"
 
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "Num."
+msgstr ""
+
 #: pathagreement/ui[7][2]/nStyleGroups.label
 msgid "Number of groups (if manual, 2-10)"
 msgstr "Grup sayısı (manuel ise, 2-10)"
@@ -13876,7 +13920,6 @@ msgstr "Stil Grubu Sayısı"
 msgid "Number of style groups"
 msgstr "Stil grubu sayısı"
 
-#: pathagreement/results/readerAccuracyTable.columns.title
 #: pathagreement/results/readerObservedAgreement.columns.title
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerTransitionsTable.columns.title
@@ -14450,6 +14493,13 @@ msgstr "Diğer Uyum Katsayıları (Krippendorff, ICC, Gwet, PABAK)"
 
 #: R/utils-eventindicator.R
 msgid ""
+"Outcome level(s) not assigned to any category: {unmapped}. All four event "
+"categories are already assigned; recode or filter extra levels of "
+"'{outcomeName}' before running a multi-event survival analysis."
+msgstr ""
+
+#: R/utils-eventindicator.R
+msgid ""
 "Outcome level(s) not assigned to any category: {unmapped}. Assign every "
 "level of '{outcomeName}' to one of: {titles}. Unassigned levels would "
 "otherwise be dropped from the analysis."
@@ -14988,6 +15038,10 @@ msgstr "Hariç tutulan hastalar"
 msgid "Patients excluded from the group comparison"
 msgstr "Grup karşılaştırmasından dışlanan hastalar"
 
+#: R/swimmerplot.b.R
+msgid "Patients per 100 units of person-time. Do not interpret as an event rate."
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "PD (Progressive Disease - Threshold):"
 msgstr "PD (İlerleyen Hastalık - Eşik):"
@@ -15524,10 +15578,6 @@ msgstr "Pozitif Olabilirlik Oranı"
 msgid "Positive LR"
 msgstr "Pozitif LR"
 
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Positive match"
-msgstr "Pozitif eşleşme"
-
 #: R/pathagreement-reader-report.R
 msgid "Positive specific agreement"
 msgstr "Pozitife özgü uyum"
@@ -15559,6 +15609,10 @@ msgstr ""
 "sorunları; (3) Takip sırasında eklenen yeni lezyonlar; (4) Ölçüm "
 "değişkenliği. Sonuçları yorumlamadan önce ham verileri doğrulayın. Uç "
 "değerler grafik ölçeklendirmesini ve istatistiksel özetleri bozabilir."
+
+#: R/swimmerplot.b.R
+msgid "Potential follow-up with event and censoring roles reversed"
+msgstr ""
 
 #: R/pathagreement-reader-report.R
 #: R/pathagreement.b.R
@@ -16411,6 +16465,10 @@ msgstr ""
 msgid "Reference"
 msgstr "Referans"
 
+#: pathagreement/results/readerAccuracyTable.columns.superTitle
+msgid "Reference / reader"
+msgstr ""
+
 #: R/pathagreement-reader-data.R
 msgid "Reference accuracy is off or no reference was selected."
 msgstr "Referans doğruluğu kapalı veya referans seçilmedi."
@@ -16481,10 +16539,6 @@ msgstr "Referans, eksiklik durumu dahil, her olgu içinde tutarlı olmalıdır."
 msgid "Reference negative label"
 msgstr "Referans negatif etiketi"
 
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Reference negative, reader positive"
-msgstr "Referans negatif, değerlendirici pozitif"
-
 #: R/pathagreement-reader-status.R
 msgid "Reference not assessed"
 msgstr "Referans değerlendirilmedi"
@@ -16496,10 +16550,6 @@ msgstr "Pozitif ve negatif referans etiketleri farklı olmalıdır."
 #: pathagreement/options/referencePositive.title
 msgid "Reference positive label"
 msgstr "Referans pozitif etiketi"
-
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Reference positive, reader negative"
-msgstr "Referans pozitif, değerlendirici negatif"
 
 #: R/pathagreement.b.R
 msgid "Reference standard"
@@ -19469,15 +19519,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The CIs of the limits of agreement use the approximate standard error of "
-"Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))); they are wide "
-"in small samples."
-msgstr ""
-"Uyum sınırlarının GA'ları Bland & Altman (1999) yaklaşık standart hatasını "
-"kullanır, SD x sqrt(1/n + 1.96^2 / (2(n - 1))); küçük örneklemlerde geniştir."
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "The CIs of the percentage difference are Fieller intervals for the ratio of "
 "means, which allow for the uncertainty in the comparison mean."
 msgstr ""
@@ -19935,6 +19976,14 @@ msgid ""
 msgstr ""
 "Şu değişkenler faktör değil: {}. Lütfen analizden önce bunları faktöre "
 "dönüştürün."
+
+#: R/pathagreement.b.R
+msgid ""
+"The four counts show the reference first and the reader second. + means "
+"positive and - means negative. For example, +/- counts a positive reference "
+"with a negative reading. Num. and Denom. are the numerator and denominator "
+"of the metric."
+msgstr ""
 
 #: R/swimmerplot.b.R
 msgid "the ggswim package is not installed"
@@ -22084,6 +22133,10 @@ msgstr "Veriyi Güncelle"
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
 msgstr "Üst"
+
+#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
+msgid "Upper LoA, 95% CI"
+msgstr ""
 
 #: pathagreement/results/readerDataSummary.columns.title
 msgid "Usable"

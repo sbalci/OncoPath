@@ -11,6 +11,14 @@ msgstr ""
 "Language: c\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
 
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "-/-"
+msgstr ""
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "-/+"
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "-30% or less"
 msgstr ""
@@ -1115,6 +1123,14 @@ msgstr ""
 
 #: R/pathagreement.b.R
 msgid "• Use complementary agreement measures when their assumptions match the data"
+msgstr ""
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "+/-"
+msgstr ""
+
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "+/+"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -3361,14 +3377,6 @@ msgstr ""
 msgid "95% CI Lower"
 msgstr ""
 
-#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% CI of Lower Limit"
-msgstr ""
-
-#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% CI of Upper Limit"
-msgstr ""
-
 #: R/ihcheterogeneity.b.R
 msgid "95% CI overlaps all other available intervals"
 msgstr ""
@@ -3384,7 +3392,7 @@ msgid "95% CI; dotted lines: Landis & Koch cutoffs"
 msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.columns.superTitle
-msgid "95% Limits of Agreement"
+msgid "95% LoA"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -6698,6 +6706,9 @@ msgid "Dendrogram showing hierarchical relationships between raters"
 msgstr ""
 
 #: pathagreement/results/readerAccuracyTable.columns.title
+msgid "Denom."
+msgstr ""
+
 #: pathagreement/results/readerObservedAgreement.columns.title
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerTransitionsTable.columns.title
@@ -7966,6 +7977,14 @@ msgstr ""
 msgid "Follow-up Density:"
 msgstr ""
 
+#: R/swimmerplot.b.R
+msgid "Follow-up density. {detail}"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Follow-up. {detail}"
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "For %d of %d comparisons with constant paired differences, the raw mean "
@@ -8314,7 +8333,14 @@ msgid "Heatmap showing diagnostic patterns with dual dendrograms (raters and cas
 msgstr ""
 
 #: ihcheterogeneity/results/samplingbiastable.columns.title
-msgid "Hedges' g (paired)"
+msgid "Hedges' g"
+msgstr ""
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Hedges' g uses paired measurements. Confidence intervals for the limits of "
+"agreement (LoA) use the approximate standard error of Bland & Altman (1999), "
+"SD x sqrt(1/n + 1.96^2 / (2(n - 1))). They are wide in small samples."
 msgstr ""
 
 #: diagnosticmeta/options/heterogeneity_analysis.title
@@ -9474,6 +9500,10 @@ msgstr ""
 msgid "Lower CV band than %s"
 msgstr ""
 
+#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
+msgid "Lower LoA, 95% CI"
+msgstr ""
+
 #: R/ihcheterogeneity.b.R
 msgid "Lower than %s (95%% CIs do not overlap)"
 msgstr ""
@@ -9814,8 +9844,18 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
+"Median observed time for all patients, including those with no recorded "
+"status"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid ""
 "median observed time to event (all patients had the event; reverse "
 "Kaplan-Meier follow-up is undefined)"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Median observed time to event or censoring. See the follow-up note."
 msgstr ""
 
 #: R/ihcheterogeneity.b.R
@@ -9833,6 +9873,10 @@ msgstr ""
 
 #: waterfall/results/personTimeTable.columns.title
 msgid "Median time to best response"
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Median time to event because no patient was censored"
 msgstr ""
 
 #: R/waterfall.b.R
@@ -10570,10 +10614,6 @@ msgstr ""
 
 #: R/diagnosticmeta.b.R
 msgid "Negative LR"
-msgstr ""
-
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Negative match"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -11525,6 +11565,10 @@ msgstr ""
 msgid "NR"
 msgstr ""
 
+#: pathagreement/results/readerAccuracyTable.columns.title
+msgid "Num."
+msgstr ""
+
 #: pathagreement/ui[7][2]/nStyleGroups.label
 msgid "Number of groups (if manual, 2-10)"
 msgstr ""
@@ -11554,7 +11598,6 @@ msgstr ""
 msgid "Number of style groups"
 msgstr ""
 
-#: pathagreement/results/readerAccuracyTable.columns.title
 #: pathagreement/results/readerObservedAgreement.columns.title
 #: pathagreement/results/readerModalitySummary.columns.title
 #: pathagreement/results/readerTransitionsTable.columns.title
@@ -12007,6 +12050,13 @@ msgstr ""
 
 #: pathagreement/ui[6].label
 msgid "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)"
+msgstr ""
+
+#: R/utils-eventindicator.R
+msgid ""
+"Outcome level(s) not assigned to any category: {unmapped}. All four event "
+"categories are already assigned; recode or filter extra levels of "
+"'{outcomeName}' before running a multi-event survival analysis."
 msgstr ""
 
 #: R/utils-eventindicator.R
@@ -12477,6 +12527,10 @@ msgstr ""
 msgid "Patients excluded from the group comparison"
 msgstr ""
 
+#: R/swimmerplot.b.R
+msgid "Patients per 100 units of person-time. Do not interpret as an event rate."
+msgstr ""
+
 #: R/waterfall.b.R
 msgid "PD (Progressive Disease - Threshold):"
 msgstr ""
@@ -12921,10 +12975,6 @@ msgstr ""
 msgid "Positive LR"
 msgstr ""
 
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Positive match"
-msgstr ""
-
 #: R/pathagreement-reader-report.R
 msgid "Positive specific agreement"
 msgstr ""
@@ -12951,6 +13001,10 @@ msgid ""
 "(3) New lesions added during followup; (4) Measurement variability. Verify "
 "raw data before interpreting results. Extreme values can distort plot "
 "scaling and statistical summaries."
+msgstr ""
+
+#: R/swimmerplot.b.R
+msgid "Potential follow-up with event and censoring roles reversed"
 msgstr ""
 
 #: R/pathagreement-reader-report.R
@@ -13733,6 +13787,10 @@ msgstr ""
 msgid "Reference"
 msgstr ""
 
+#: pathagreement/results/readerAccuracyTable.columns.superTitle
+msgid "Reference / reader"
+msgstr ""
+
 #: R/pathagreement-reader-data.R
 msgid "Reference accuracy is off or no reference was selected."
 msgstr ""
@@ -13799,10 +13857,6 @@ msgstr ""
 msgid "Reference negative label"
 msgstr ""
 
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Reference negative, reader positive"
-msgstr ""
-
 #: R/pathagreement-reader-status.R
 msgid "Reference not assessed"
 msgstr ""
@@ -13813,10 +13867,6 @@ msgstr ""
 
 #: pathagreement/options/referencePositive.title
 msgid "Reference positive label"
-msgstr ""
-
-#: pathagreement/results/readerAccuracyTable.columns.title
-msgid "Reference positive, reader negative"
 msgstr ""
 
 #: R/pathagreement.b.R
@@ -16313,13 +16363,6 @@ msgstr ""
 
 #: R/ihcheterogeneity.b.R
 msgid ""
-"The CIs of the limits of agreement use the approximate standard error of "
-"Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))); they are wide "
-"in small samples."
-msgstr ""
-
-#: R/ihcheterogeneity.b.R
-msgid ""
 "The CIs of the percentage difference are Fieller intervals for the ratio of "
 "means, which allow for the uncertainty in the comparison mean."
 msgstr ""
@@ -16647,6 +16690,14 @@ msgstr ""
 msgid ""
 "The following variables are not factors: {}. Please convert them to factors "
 "before analysis."
+msgstr ""
+
+#: R/pathagreement.b.R
+msgid ""
+"The four counts show the reference first and the reader second. + means "
+"positive and - means negative. For example, +/- counts a positive reference "
+"with a negative reading. Num. and Denom. are the numerator and denominator "
+"of the metric."
 msgstr ""
 
 #: R/swimmerplot.b.R
@@ -18324,6 +18375,10 @@ msgstr ""
 #: swimmerplot/results/advancedMetrics.columns.title
 #: waterfall/results/groupComparisonTable.columns.title
 msgid "Upper"
+msgstr ""
+
+#: ihcheterogeneity/results/samplingbiastable.columns.superTitle
+msgid "Upper LoA, 95% CI"
 msgstr ""
 
 #: pathagreement/results/readerDataSummary.columns.title

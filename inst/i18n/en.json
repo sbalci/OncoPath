@@ -8,6 +8,12 @@
                 "lang": "en",
                 "plural_forms": "nplurals=2; plural=(n != 1)"
             },
+            "-/-": [
+                ""
+            ],
+            "-/+": [
+                ""
+            ],
             "-30% or less": [
                 ""
             ],
@@ -594,6 +600,12 @@
                 ""
             ],
             "• Use complementary agreement measures when their assumptions match the data": [
+                ""
+            ],
+            "+/-": [
+                ""
+            ],
+            "+/+": [
                 ""
             ],
             "+%d%% from baseline": [
@@ -1754,12 +1766,6 @@
             "95% CI Lower": [
                 ""
             ],
-            "95% CI of Lower Limit": [
-                ""
-            ],
-            "95% CI of Upper Limit": [
-                ""
-            ],
             "95% CI overlaps all other available intervals": [
                 ""
             ],
@@ -1769,7 +1775,7 @@
             "95% CI; dotted lines: Landis & Koch cutoffs": [
                 ""
             ],
-            "95% Limits of Agreement": [
+            "95% LoA": [
                 ""
             ],
             "95%% CI (Median): (%.1f%%, %.1f%%)": [
@@ -3797,6 +3803,9 @@
             "Dendrogram showing hierarchical relationships between raters": [
                 ""
             ],
+            "Denom.": [
+                ""
+            ],
             "Denominator": [
                 ""
             ],
@@ -4583,6 +4592,12 @@
             "Follow-up Density:": [
                 ""
             ],
+            "Follow-up density. {detail}": [
+                ""
+            ],
+            "Follow-up. {detail}": [
+                ""
+            ],
             "For %d of %d comparisons with constant paired differences, the raw mean difference is descriptive. Its paired test, confidence interval and limits of agreement are unavailable.": [
                 ""
             ],
@@ -4811,7 +4826,10 @@
             "Heatmap showing diagnostic patterns with dual dendrograms (raters and cases)": [
                 ""
             ],
-            "Hedges' g (paired)": [
+            "Hedges' g": [
+                ""
+            ],
+            "Hedges' g uses paired measurements. Confidence intervals for the limits of agreement (LoA) use the approximate standard error of Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))). They are wide in small samples.": [
                 ""
             ],
             "Heterogeneity analysis": [
@@ -5507,6 +5525,9 @@
             "Lower CV band than %s": [
                 ""
             ],
+            "Lower LoA, 95% CI": [
+                ""
+            ],
             "Lower than %s (95%% CIs do not overlap)": [
                 ""
             ],
@@ -5726,7 +5747,13 @@
             "median observed time (the reverse Kaplan-Meier median follow-up could not be estimated, so this is not the length of follow-up)": [
                 ""
             ],
+            "Median observed time for all patients, including those with no recorded status": [
+                ""
+            ],
             "median observed time to event (all patients had the event; reverse Kaplan-Meier follow-up is undefined)": [
+                ""
+            ],
+            "Median observed time to event or censoring. See the follow-up note.": [
                 ""
             ],
             "Median per-case CV (%)": [
@@ -5739,6 +5766,9 @@
                 ""
             ],
             "Median time to best response": [
+                ""
+            ],
+            "Median time to event because no patient was censored": [
                 ""
             ],
             "Median Time to First Response": [
@@ -6228,9 +6258,6 @@
                 ""
             ],
             "Negative LR": [
-                ""
-            ],
-            "Negative match": [
                 ""
             ],
             "Negative specific agreement": [
@@ -6791,6 +6818,9 @@
             "NR": [
                 ""
             ],
+            "Num.": [
+                ""
+            ],
             "Number of groups (if manual, 2-10)": [
                 ""
             ],
@@ -7053,6 +7083,9 @@
                 ""
             ],
             "Other Agreement Coefficients (Krippendorff, ICC, Gwet, PABAK)": [
+                ""
+            ],
+            "Outcome level(s) not assigned to any category: {unmapped}. All four event categories are already assigned; recode or filter extra levels of '{outcomeName}' before running a multi-event survival analysis.": [
                 ""
             ],
             "Outcome level(s) not assigned to any category: {unmapped}. Assign every level of '{outcomeName}' to one of: {titles}. Unassigned levels would otherwise be dropped from the analysis.": [
@@ -7325,6 +7358,9 @@
             "Patients excluded from the group comparison": [
                 ""
             ],
+            "Patients per 100 units of person-time. Do not interpret as an event rate.": [
+                ""
+            ],
             "PD (Progressive Disease - Threshold):": [
                 ""
             ],
@@ -7583,9 +7619,6 @@
             "Positive LR": [
                 ""
             ],
-            "Positive match": [
-                ""
-            ],
             "Positive specific agreement": [
                 ""
             ],
@@ -7602,6 +7635,9 @@
                 ""
             ],
             "Possible causes: (1) Data entry errors; (2) Multi-lesion summation issues; (3) New lesions added during followup; (4) Measurement variability. Verify raw data before interpreting results. Extreme values can distort plot scaling and statistical summaries.": [
+                ""
+            ],
+            "Potential follow-up with event and censoring roles reversed": [
                 ""
             ],
             "PPA": [
@@ -8120,6 +8156,9 @@
             "Reference": [
                 ""
             ],
+            "Reference / reader": [
+                ""
+            ],
             "Reference accuracy is off or no reference was selected.": [
                 ""
             ],
@@ -8165,9 +8204,6 @@
             "Reference negative label": [
                 "Reference negative label"
             ],
-            "Reference negative, reader positive": [
-                ""
-            ],
             "Reference not assessed": [
                 ""
             ],
@@ -8176,9 +8212,6 @@
             ],
             "Reference positive label": [
                 "Reference positive label"
-            ],
-            "Reference positive, reader negative": [
-                ""
             ],
             "Reference standard": [
                 ""
@@ -9674,9 +9707,6 @@
             "The censoring variable '%s' was read with the chosen Censoring coding: %s as the event (follow-up completed); %s as censored (still at risk).": [
                 ""
             ],
-            "The CIs of the limits of agreement use the approximate standard error of Bland & Altman (1999), SD x sqrt(1/n + 1.96^2 / (2(n - 1))); they are wide in small samples.": [
-                ""
-            ],
             "The CIs of the percentage difference are Fieller intervals for the ratio of means, which allow for the uncertainty in the comparison mean.": [
                 ""
             ],
@@ -9828,6 +9858,9 @@
                 ""
             ],
             "The following variables are not factors: {}. Please convert them to factors before analysis.": [
+                ""
+            ],
+            "The four counts show the reference first and the reader second. + means positive and - means negative. For example, +/- counts a positive reference with a negative reading. Num. and Denom. are the numerator and denominator of the metric.": [
                 ""
             ],
             "the ggswim package is not installed": [
@@ -10725,6 +10758,9 @@
                 ""
             ],
             "Upper": [
+                ""
+            ],
+            "Upper LoA, 95% CI": [
                 ""
             ],
             "Usable": [
