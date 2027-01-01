@@ -4511,6 +4511,9 @@
             "Fisher's exact test": [
                 ""
             ],
+            "Fisher's exact test could not be computed; the notes and notices give the reason.": [
+                ""
+            ],
             "Fisher's exact test for %s could not be computed: %s. No p-value is reported. Review the group counts or combine groups only when clinically justified.": [
                 ""
             ],
@@ -6272,6 +6275,9 @@
             "No case has a CV above your %s%% threshold.": [
                 ""
             ],
+            "No case in this analysis was rated with this category.": [
+                ""
+            ],
             "No case in this compartment has a computable coefficient of variation.": [
                 ""
             ],
@@ -6353,6 +6359,9 @@
             "No event markers to summarize. Either no event type/time variable is selected, or none of the events falls inside a patient's timeline - see the notices above.": [
                 ""
             ],
+            "No event of this type falls inside a patient's timeline.": [
+                ""
+            ],
             "No group comparison": [
                 ""
             ],
@@ -6396,6 +6405,9 @@
                 ""
             ],
             "No patient has a recorded value in the response variable, so Objective Response Rate and Disease Control Rate are not reported.": [
+                ""
+            ],
+            "No patient in the analysis has this category as best response.": [
                 ""
             ],
             "No patient reached a response (PR or better, <= -30%) after baseline, so time to response and duration of response are not estimable.": [
@@ -6599,7 +6611,13 @@
             "Not available.": [
                 ""
             ],
+            "Not calculated; the notices give the reason.": [
+                ""
+            ],
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
+                ""
+            ],
+            "Not computed: no evaluable patient has the times that person-time needs.": [
                 ""
             ],
             "Not declared": [
@@ -6665,6 +6683,36 @@
             "Not estimable: the fitted line has no residual variation": [
                 ""
             ],
+            "Not estimated: a measurement with the same value in every paired case has no correlation.": [
+                ""
+            ],
+            "Not estimated: fewer levels of the covariate have studies than the variable defines.": [
+                ""
+            ],
+            "Not estimated: fewer than %d cases have both measurements.": [
+                ""
+            ],
+            "Not estimated: no pair of regions has a computable correlation.": [
+                ""
+            ],
+            "Not estimated: no patient in this group is evaluable for response.": [
+                ""
+            ],
+            "Not estimated: no patient is evaluable for response.": [
+                ""
+            ],
+            "Not estimated: no responder has a known response onset.": [
+                ""
+            ],
+            "Not estimated: no study in this model has this level of the covariate.": [
+                ""
+            ],
+            "Not estimated: the observed ICC(3,1) is not available or does not lie between 0 and 1.": [
+                ""
+            ],
+            "Not estimated: this meta-regression model was not run or could not be fitted.": [
+                ""
+            ],
             "Not evaluable by supplied category": [
                 ""
             ],
@@ -6714,6 +6762,9 @@
                 ""
             ],
             "Not stated (5 mm rule not applied)": [
+                ""
+            ],
+            "Not tested: the test needs at least two different values of the characteristic, known for raters in at least two style groups.": [
                 ""
             ],
             "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
@@ -7388,7 +7439,7 @@
             "Person-time Analysis:": [
                 ""
             ],
-            "Person-time metrics could not be computed (%s). The Person-Time Analysis table is omitted.": [
+            "Person-time metrics could not be computed (%s). The rows of the Person-Time Analysis table are left blank.": [
                 ""
             ],
             "Person-time metrics summarize the total time patients spend in response relative to total follow-up, reported here as response time per 100 person-time units.": [
@@ -9719,7 +9770,7 @@
             "The differences within the region pairs %s were not ruled out either.": [
                 ""
             ],
-            "The disease-control row is absent because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
+            "The disease-control row is blank because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
             "The dotted prediction region on the SROC plot is the joint two-dimensional version of this interval, drawn at the large-sample radius mada uses (%.3f), while this interval uses t on %d df (%.3f). With this many studies the printed interval is therefore the wider of the two. Read them as two views of the same quantity rather than matching one to the other.": [
@@ -9923,7 +9974,7 @@
             "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
                 ""
             ],
-            "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
+            "The objective-response row is blank because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
                 ""
             ],
             "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
@@ -10200,6 +10251,12 @@
                 ""
             ],
             "This is not a RECIST v1.1 assessment: there was no target-lesion summation and no new-lesion or non-target assessment, and threshold-derived categories were not confirmed. Response rates were computed over evaluable patients with exact (Clopper-Pearson) 95% confidence intervals.": [
+                ""
+            ],
+            "This is the reference level of the fitted model, so it has no coefficient.": [
+                ""
+            ],
+            "This milestone has no usable time for any patient in the analysis.": [
                 ""
             ],
             "This model provides no prediction interval and no SROC prediction region, so it offers no model-consistent statement of how much studies differ.": [

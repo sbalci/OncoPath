@@ -4511,6 +4511,9 @@
             "Fisher's exact test": [
                 "Fisher kesin testi"
             ],
+            "Fisher's exact test could not be computed; the notes and notices give the reason.": [
+                "Fisher kesin testi hesaplanamadı; nedeni notlarda ve bildirimlerde yazılıdır."
+            ],
             "Fisher's exact test for %s could not be computed: %s. No p-value is reported. Review the group counts or combine groups only when clinically justified.": [
                 "%s için Fisher kesin testi hesaplanamadı: %s. P-değeri bildirilmez. Grup sayılarını inceleyin veya yalnızca klinik gerekçeyle grupları birleştirin."
             ],
@@ -6272,6 +6275,9 @@
             "No case has a CV above your %s%% threshold.": [
                 "Hiçbir vakanın CV'si %%%s eşiğinizin üzerinde değil."
             ],
+            "No case in this analysis was rated with this category.": [
+                "Bu analizde hiçbir olgu bu kategoriyle değerlendirilmedi."
+            ],
             "No case in this compartment has a computable coefficient of variation.": [
                 "Bu kompartmandaki hiçbir vaka için varyasyon katsayısı hesaplanamıyor."
             ],
@@ -6353,6 +6359,9 @@
             "No event markers to summarize. Either no event type/time variable is selected, or none of the events falls inside a patient's timeline - see the notices above.": [
                 "Özetlenecek olay işareti yok. Olay türü/zaman değişkeni seçilmemiş veya hiçbir olay hastanın zaman çizelgesi içine düşmemiştir; yukarıdaki bildirimlere bakın."
             ],
+            "No event of this type falls inside a patient's timeline.": [
+                "Bu türden hiçbir olay bir hastanın zaman çizelgesinin içinde yer almıyor."
+            ],
             "No group comparison": [
                 "Grup karşılaştırması yok"
             ],
@@ -6397,6 +6406,9 @@
             ],
             "No patient has a recorded value in the response variable, so Objective Response Rate and Disease Control Rate are not reported.": [
                 "Yanıt değişkeninde hiçbir hastanın kayıtlı değeri yok; bu yüzden Objektif Yanıt Oranı ve Hastalık Kontrol Oranı bildirilmez."
+            ],
+            "No patient in the analysis has this category as best response.": [
+                "Analizdeki hiçbir hastanın en iyi yanıtı bu kategoride değil."
             ],
             "No patient reached a response (PR or better, <= -30%) after baseline, so time to response and duration of response are not estimable.": [
                 "Başlangıçtan sonra hiçbir hasta yanıta ulaşmadı (PR veya daha iyisi, <= -%30), bu nedenle yanıta kadar geçen süre ve yanıt süresi tahmin edilemez."
@@ -6599,8 +6611,14 @@
             "Not available.": [
                 "Mevcut değil."
             ],
+            "Not calculated; the notices give the reason.": [
+                "Hesaplanmadı; nedeni bildirimlerde yazılıdır."
+            ],
             "Not checked for a difference that changes with the level (too few cases or distinct values): %s.": [
                 "Düzeye göre değişen bir fark açısından kontrol edilmedi (vaka veya farklı değer sayısı çok az): %s."
+            ],
+            "Not computed: no evaluable patient has the times that person-time needs.": [
+                "Hesaplanmadı: değerlendirilebilir hiçbir hastada kişi-zamanı için gereken zaman bilgisi yok."
             ],
             "Not declared": [
                 "Tanımlanmadı"
@@ -6665,6 +6683,36 @@
             "Not estimable: the fitted line has no residual variation": [
                 "Hesaplanamıyor. Regresyon doğrusunun etrafında artık değişkenlik yok."
             ],
+            "Not estimated: a measurement with the same value in every paired case has no correlation.": [
+                "Tahmin edilmedi: eşleştirilen her olguda aynı değeri alan bir ölçümün korelasyonu yoktur."
+            ],
+            "Not estimated: fewer levels of the covariate have studies than the variable defines.": [
+                "Tahmin edilmedi: ortak değişkenin tanımlı düzeylerinin bazılarında çalışma yok."
+            ],
+            "Not estimated: fewer than %d cases have both measurements.": [
+                "Tahmin edilmedi: her iki ölçümün de bulunduğu olgu sayısı %d sayısının altında."
+            ],
+            "Not estimated: no pair of regions has a computable correlation.": [
+                "Tahmin edilmedi: hiçbir bölge çiftinin korelasyonu hesaplanamıyor."
+            ],
+            "Not estimated: no patient in this group is evaluable for response.": [
+                "Tahmin edilmedi: bu grupta yanıt açısından değerlendirilebilir hasta yok."
+            ],
+            "Not estimated: no patient is evaluable for response.": [
+                "Tahmin edilmedi: yanıt açısından değerlendirilebilir hasta yok."
+            ],
+            "Not estimated: no responder has a known response onset.": [
+                "Tahmin edilmedi: yanıt veren hiçbir hastanın yanıt başlangıcı bilinmiyor."
+            ],
+            "Not estimated: no study in this model has this level of the covariate.": [
+                "Tahmin edilmedi: bu modeldeki hiçbir çalışma ortak değişkenin bu düzeyinde değil."
+            ],
+            "Not estimated: the observed ICC(3,1) is not available or does not lie between 0 and 1.": [
+                "Tahmin edilmedi: gözlenen ICC(3,1) yok veya 0 ile 1 arasında değil."
+            ],
+            "Not estimated: this meta-regression model was not run or could not be fitted.": [
+                "Tahmin edilmedi: bu meta-regresyon modeli çalıştırılmadı veya uydurulamadı."
+            ],
             "Not evaluable by supplied category": [
                 "Verilen kategoriye göre değerlendirilemez"
             ],
@@ -6715,6 +6763,9 @@
             ],
             "Not stated (5 mm rule not applied)": [
                 "Belirtilmedi (5 mm kuralı uygulanmaz)"
+            ],
+            "Not tested: the test needs at least two different values of the characteristic, known for raters in at least two style groups.": [
+                "Test edilmedi: test için özelliğin en az iki farklı değeri gerekir ve bu değerler en az iki stil grubundaki değerlendiriciler için bilinmelidir."
             ],
             "Note: for logit false-positive rate, tau-squared (%.3f) exceeds the variance of the pooled mean.": [
                 "Not: logit yanlış pozitif oranı için tau-kare (%.3f), birleştirilmiş ortalamanın varyansını aşmaktadır."
@@ -7388,8 +7439,8 @@
             "Person-time Analysis:": [
                 "Kişi-zamanı Analizi:"
             ],
-            "Person-time metrics could not be computed (%s). The Person-Time Analysis table is omitted.": [
-                "Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosu atlandı."
+            "Person-time metrics could not be computed (%s). The rows of the Person-Time Analysis table are left blank.": [
+                "Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosunun satırları boş bırakıldı."
             ],
             "Person-time metrics summarize the total time patients spend in response relative to total follow-up, reported here as response time per 100 person-time units.": [
                 "Kişi-zamanı metrikleri, hastaların yanıtta geçirdikleri toplam süreyi toplam takibe göre özetler ve burada 100 kişi-zamanı birimi başına yanıt süresi olarak raporlanır."
@@ -9719,8 +9770,8 @@
             "The differences within the region pairs %s were not ruled out either.": [
                 "%s bölge çiftleri içindeki farklar da dışlanamadı."
             ],
-            "The disease-control row is absent because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
-                "Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan hastalık kontrol satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
+            "The disease-control row is blank because every patient in the comparison had the same disease-control status, so Fisher's exact test has nothing to compare on that outcome.": [
+                "Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan hastalık kontrol satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
             "The dotted prediction region on the SROC plot is the joint two-dimensional version of this interval, drawn at the large-sample radius mada uses (%.3f), while this interval uses t on %d df (%.3f). With this many studies the printed interval is therefore the wider of the two. Read them as two views of the same quantity rather than matching one to the other.": [
                 "SROC grafiğindeki noktalı öngörü bölgesi bu aralığın iki boyutlu ortak karşılığıdır ve mada'nın büyük örneklem yarıçapıyla (%.3f) çizilir; bu aralık ise %d serbestlik dereceli t kullanır (%.3f). Bu çalışma sayısında yazılı aralık bu nedenle ikisinden daha geniştir. Birbirine eşitlemek yerine aynı niceliğin iki görünümü olarak okuyun."
@@ -9923,8 +9974,8 @@
             "The nondiagnostic label must match a level of the reader columns. Available: {levels}": [
                 "Tanısal olmayan etiket, değerlendirici sütunlarının bir düzeyiyle eşleşmelidir. Mevcut düzeyler: {levels}"
             ],
-            "The objective-response row is absent because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
-                "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
+            "The objective-response row is blank because every patient in the comparison had the same response status - all responders or none - so Fisher's exact test has nothing to compare on that outcome.": [
+                "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
             ],
             "The percentage confidence interval is unavailable when the comparison mean cannot be distinguished from zero or the paired ratio has no residual variability. Such a difference is inconclusive.": [
                 "Karşılaştırma ortalaması sıfırdan ayırt edilemediğinde veya eşleştirilmiş oranda artık değişkenlik bulunmadığında yüzde fark için güven aralığı hesaplanamaz. Böyle bir fark hakkında kesin sonuca varılamaz."
@@ -10201,6 +10252,12 @@
             ],
             "This is not a RECIST v1.1 assessment: there was no target-lesion summation and no new-lesion or non-target assessment, and threshold-derived categories were not confirmed. Response rates were computed over evaluable patients with exact (Clopper-Pearson) 95% confidence intervals.": [
                 "Bu bir RECIST v1.1 değerlendirmesi değildir: hedef lezyon toplaması ve yeni lezyon veya hedef dışı lezyon değerlendirmesi yapılmadı ve eşiklerden türetilen kategoriler doğrulanmadı. Yanıt oranları değerlendirilebilir hastalar üzerinden kesin (Clopper-Pearson) %95 güven aralıklarıyla hesaplandı."
+            ],
+            "This is the reference level of the fitted model, so it has no coefficient.": [
+                "Bu, uydurulan modelin referans düzeyidir; bu nedenle katsayısı yoktur."
+            ],
+            "This milestone has no usable time for any patient in the analysis.": [
+                "Bu kilometre taşı için analizdeki hiçbir hastada kullanılabilir bir zaman yok."
             ],
             "This model provides no prediction interval and no SROC prediction region, so it offers no model-consistent statement of how much studies differ.": [
                 "Bu model öngörü aralığı veya SROC öngörü bölgesi sağlamaz; çalışmaların ne kadar farklılaştığına ilişkin modelle uyumlu açıklama sunmaz."

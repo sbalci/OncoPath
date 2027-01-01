@@ -9597,6 +9597,13 @@ msgstr "Fisher kesin testi"
 #: R/swimmerplot.b.R
 #: R/waterfall.b.R
 msgid ""
+"Fisher's exact test could not be computed; the notes and notices give the "
+"reason."
+msgstr "Fisher kesin testi hesaplanamadı; nedeni notlarda ve bildirimlerde yazılıdır."
+
+#: R/swimmerplot.b.R
+#: R/waterfall.b.R
+msgid ""
 "Fisher's exact test for %s could not be computed: %s. No p-value is "
 "reported. Review the group counts or combine groups only when clinically "
 "justified."
@@ -12740,6 +12747,10 @@ msgstr ""
 msgid "No case has a CV above your %s%% threshold."
 msgstr "Hiçbir vakanın CV'si %%%s eşiğinizin üzerinde değil."
 
+#: R/pathagreement.b.R
+msgid "No case in this analysis was rated with this category."
+msgstr "Bu analizde hiçbir olgu bu kategoriyle değerlendirilmedi."
+
 #: R/ihcheterogeneity.b.R
 msgid "No case in this compartment has a computable coefficient of variation."
 msgstr "Bu kompartmandaki hiçbir vaka için varyasyon katsayısı hesaplanamıyor."
@@ -12914,6 +12925,10 @@ msgstr ""
 "hiçbir olay hastanın zaman çizelgesi içine düşmemiştir; yukarıdaki "
 "bildirimlere bakın."
 
+#: R/swimmerplot.b.R
+msgid "No event of this type falls inside a patient's timeline."
+msgstr "Bu türden hiçbir olay bir hastanın zaman çizelgesinin içinde yer almıyor."
+
 #: R/waterfall.b.R
 msgid "No group comparison"
 msgstr "Grup karşılaştırması yok"
@@ -13018,6 +13033,10 @@ msgid ""
 msgstr ""
 "Yanıt değişkeninde hiçbir hastanın kayıtlı değeri yok; bu yüzden Objektif "
 "Yanıt Oranı ve Hastalık Kontrol Oranı bildirilmez."
+
+#: R/swimmerplot.b.R
+msgid "No patient in the analysis has this category as best response."
+msgstr "Analizdeki hiçbir hastanın en iyi yanıtı bu kategoride değil."
 
 #: R/waterfall.b.R
 msgid ""
@@ -13500,6 +13519,10 @@ msgstr "Mevcut değil - değişkenliği tahmin etmek için yetersiz veri."
 msgid "Not available."
 msgstr "Mevcut değil."
 
+#: R/pathagreement.b.R
+msgid "Not calculated; the notices give the reason."
+msgstr "Hesaplanmadı; nedeni bildirimlerde yazılıdır."
+
 #: R/ihcheterogeneity.b.R
 msgid ""
 "Not checked for a difference that changes with the level (too few cases or "
@@ -13507,6 +13530,10 @@ msgid ""
 msgstr ""
 "Düzeye göre değişen bir fark açısından kontrol edilmedi (vaka veya farklı "
 "değer sayısı çok az): %s."
+
+#: R/waterfall.b.R
+msgid "Not computed: no evaluable patient has the times that person-time needs."
+msgstr "Hesaplanmadı: değerlendirilebilir hiçbir hastada kişi-zamanı için gereken zaman bilgisi yok."
 
 #: R/pathagreement-reader-report.R
 msgid "Not declared"
@@ -13612,6 +13639,52 @@ msgstr "Tahmin edilemiyor: regresyon standart hatası sıfır veya tanımsız"
 msgid "Not estimable: the fitted line has no residual variation"
 msgstr "Hesaplanamıyor. Regresyon doğrusunun etrafında artık değişkenlik yok."
 
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Not estimated: a measurement with the same value in every paired case has no "
+"correlation."
+msgstr "Tahmin edilmedi: eşleştirilen her olguda aynı değeri alan bir ölçümün korelasyonu yoktur."
+
+#: R/diagnosticmeta.b.R
+msgid ""
+"Not estimated: fewer levels of the covariate have studies than the variable "
+"defines."
+msgstr "Tahmin edilmedi: ortak değişkenin tanımlı düzeylerinin bazılarında çalışma yok."
+
+#: R/ihcheterogeneity.b.R
+msgid "Not estimated: fewer than %d cases have both measurements."
+msgstr "Tahmin edilmedi: her iki ölçümün de bulunduğu olgu sayısı %d sayısının altında."
+
+#: R/ihcheterogeneity.b.R
+msgid "Not estimated: no pair of regions has a computable correlation."
+msgstr "Tahmin edilmedi: hiçbir bölge çiftinin korelasyonu hesaplanamıyor."
+
+#: R/waterfall.b.R
+msgid "Not estimated: no patient in this group is evaluable for response."
+msgstr "Tahmin edilmedi: bu grupta yanıt açısından değerlendirilebilir hasta yok."
+
+#: R/waterfall.b.R
+msgid "Not estimated: no patient is evaluable for response."
+msgstr "Tahmin edilmedi: yanıt açısından değerlendirilebilir hasta yok."
+
+#: R/waterfall.b.R
+msgid "Not estimated: no responder has a known response onset."
+msgstr "Tahmin edilmedi: yanıt veren hiçbir hastanın yanıt başlangıcı bilinmiyor."
+
+#: R/diagnosticmeta.b.R
+msgid "Not estimated: no study in this model has this level of the covariate."
+msgstr "Tahmin edilmedi: bu modeldeki hiçbir çalışma ortak değişkenin bu düzeyinde değil."
+
+#: R/ihcheterogeneity.b.R
+msgid ""
+"Not estimated: the observed ICC(3,1) is not available or does not lie "
+"between 0 and 1."
+msgstr "Tahmin edilmedi: gözlenen ICC(3,1) yok veya 0 ile 1 arasında değil."
+
+#: R/diagnosticmeta.b.R
+msgid "Not estimated: this meta-regression model was not run or could not be fitted."
+msgstr "Tahmin edilmedi: bu meta-regresyon modeli çalıştırılmadı veya uydurulamadı."
+
 #: R/waterfall.b.R
 msgid "Not evaluable by supplied category"
 msgstr "Verilen kategoriye göre değerlendirilemez"
@@ -13699,6 +13772,12 @@ msgstr "Belirtilmedi; yorum tanımlanmalıdır"
 #: waterfall/options/measurementUnit/unspecified.title
 msgid "Not stated (5 mm rule not applied)"
 msgstr "Belirtilmedi (5 mm kuralı uygulanmaz)"
+
+#: R/pathagreement.b.R
+msgid ""
+"Not tested: the test needs at least two different values of the "
+"characteristic, known for raters in at least two style groups."
+msgstr "Test edilmedi: test için özelliğin en az iki farklı değeri gerekir ve bu değerler en az iki stil grubundaki değerlendiriciler için bilinmelidir."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -15137,11 +15216,9 @@ msgstr "Kişi-zamanı Analizi:"
 
 #: R/waterfall.b.R
 msgid ""
-"Person-time metrics could not be computed (%s). The Person-Time Analysis "
-"table is omitted."
-msgstr ""
-"Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosu "
-"atlandı."
+"Person-time metrics could not be computed (%s). The rows of the Person-Time "
+"Analysis table are left blank."
+msgstr "Kişi-zamanı metrikleri hesaplanamadı (%s). Kişi-Zamanı Analizi tablosunun satırları boş bırakıldı."
 
 #: R/waterfall.b.R
 msgid ""
@@ -19662,13 +19739,10 @@ msgstr "%s bölge çiftleri içindeki farklar da dışlanamadı."
 
 #: R/swimmerplot.b.R
 msgid ""
-"The disease-control row is absent because every patient in the comparison "
-"had the same disease-control status, so Fisher's exact test has nothing to "
+"The disease-control row is blank because every patient in the comparison had "
+"the same disease-control status, so Fisher's exact test has nothing to "
 "compare on that outcome."
-msgstr ""
-"Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan "
-"hastalık kontrol satırı yoktur; Fisher kesin testinin bu sonuçta "
-"karşılaştıracağı fark bulunmaz."
+msgstr "Karşılaştırmadaki tüm hastaların hastalık kontrol durumu aynı olduğundan hastalık kontrol satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
 
 #: R/diagnosticmeta.b.R
 msgid ""
@@ -20276,13 +20350,10 @@ msgstr ""
 
 #: R/swimmerplot.b.R
 msgid ""
-"The objective-response row is absent because every patient in the comparison "
+"The objective-response row is blank because every patient in the comparison "
 "had the same response status - all responders or none - so Fisher's exact "
 "test has nothing to compare on that outcome."
-msgstr ""
-"Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya "
-"hiçbiri) olduğundan objektif yanıt satırı yoktur; Fisher kesin testinin bu "
-"sonuçta karşılaştıracağı fark bulunmaz."
+msgstr "Karşılaştırmadaki tüm hastaların yanıt durumu aynı (tümü yanıt veren veya hiçbiri) olduğundan objektif yanıt satırı boştur; Fisher kesin testinin bu sonuçta karşılaştıracağı fark bulunmaz."
 
 #: R/ihcheterogeneity.b.R
 msgid ""
@@ -21136,6 +21207,14 @@ msgstr ""
 "türetilen kategoriler doğrulanmadı. Yanıt oranları değerlendirilebilir "
 "hastalar üzerinden kesin (Clopper-Pearson) %95 güven aralıklarıyla "
 "hesaplandı."
+
+#: R/diagnosticmeta.b.R
+msgid "This is the reference level of the fitted model, so it has no coefficient."
+msgstr "Bu, uydurulan modelin referans düzeyidir; bu nedenle katsayısı yoktur."
+
+#: R/swimmerplot.b.R
+msgid "This milestone has no usable time for any patient in the analysis."
+msgstr "Bu kilometre taşı için analizdeki hiçbir hastada kullanılabilir bir zaman yok."
 
 #: R/diagnosticmeta.b.R
 msgid ""

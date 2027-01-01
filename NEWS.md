@@ -27,6 +27,16 @@ messages take the new form. Scripts that read results may need these changes:
   rows, left blank with a footnote that gives the reason. The swimmer plot summary lists every
   response level, with 0 where no patient has it. In R, the row names of these tables changed, and
   a script that counts rows may find more of them.
+- **Tables show their rows from the start.** In all five analyses, rows that follow from your
+  selections or from the levels of a variable are there before the calculation ends. A row that
+  cannot be calculated stays, blank, with a footnote that gives the reason. A category that no
+  reader in a style group used is listed with 0. In R, the affected tables can have more rows
+  than before; in Pathology Interrater Reliability, the rows of the category table and of the
+  rater characteristics table follow the order of the factor levels. Select rows by their label, not
+  by position or row name.
+- Pathology Interrater Reliability shows no tables or plots until two raters are selected. After
+  that it shows only the ones you tick. A ticked table that cannot be calculated stays, and a note
+  below it says why.
 - IHC Heterogeneity Analysis shows a plot whenever its option is on. When the data cannot fill it,
   a notice says why.
 - Cautions in Diagnostic Test Meta-Analysis and IHC Heterogeneity Analysis are notices or table
@@ -60,6 +70,10 @@ messages take the new form. Scripts that read results may need these changes:
 - When Diagnostic Meta-Analysis has too few studies left to run, the error message says how many
   studies were left out and why.
 - When a swimmer plot cannot be drawn, the reason appears once, in jamovi's error message.
+- Pathology Interrater Reliability no longer stops when a reference standard is chosen and no case
+  was rated by every reader.
+- Notes from an earlier run no longer stay below a table after the data are edited, in Pathology
+  Interrater Reliability and Swimmer Plot.
 
 # OncoPath 1.2.2 (2026-12-27)
 

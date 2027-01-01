@@ -17,8 +17,8 @@
 # (which attaches magrittr) both hide it; jamovi's engine reads neither. Verify
 # with Rscript --vanilla.
 #
-# library-audit 2026-09-22 OncoPath [LOW] DONE: stringr removed from Imports and zzz_imports.R
-#   after ihcheterogeneity rework eliminated its last str_to_title call (guide section 10)
+# Stringr removed from Imports and zzz_imports.R after ihcheterogeneity rework eliminated its last str_to_title
+# call
 #' @importFrom cluster silhouette
 #' @importFrom ggdendro dendro_data
 #' @importFrom ggrepel geom_text_repel
