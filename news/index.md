@@ -1,5 +1,17 @@
 # Changelog
 
+## OncoPath 1.2.4 (2027-01-01)
+
+- Path Agreement hides conditional limits when bootstrap is off and
+  leaves unavailable estimates blank. The reference exclusions table
+  appears only when there are exclusions.
+- The reader counts now have a key. For panels of four or more readers,
+  the consensus table groups readers who gave the same rating.
+  Individual ratings are unchanged.
+- Swimmer Plot explains follow-up methods below the metrics table. IHC
+  Heterogeneity uses shorter headings for limits of agreement. The
+  teaching examples reflect these changes.
+
 ## OncoPath 1.2.3 (2026-12-30)
 
 ### If you use saved analyses or R scripts

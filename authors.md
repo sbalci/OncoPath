@@ -11,13 +11,13 @@ Source:
 [`DESCRIPTION`](https://github.com/sbalci/OncoPath/blob/master/DESCRIPTION)
 
 Balci S (2027). *OncoPath: OncoPath Functions for Clinicopathological
-Research*. R package version 1.2.3,
+Research*. R package version 1.2.4,
 <https://www.serdarbalci.com/OncoPath/>.
 
     @Manual{,
       title = {OncoPath: OncoPath Functions for Clinicopathological Research},
       author = {Serdar Balci},
       year = {2027},
-      note = {R package version 1.2.3},
+      note = {R package version 1.2.4},
       url = {https://www.serdarbalci.com/OncoPath/},
     }

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="index.html">OncoPath</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.3</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.4</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -74,17 +74,18 @@
 <div class="section level2">
 <h2 id="pathology-interrater-style-clustering"><a href="https://github.com/sbalci/OncoPath/raw/master/data/pathagreement_clustering.omv" class="external-link">Pathology Interrater Style Clustering</a><a class="anchor" aria-label="anchor" href="#pathology-interrater-style-clustering"></a></h2>
 <p>A majority agrees on 79/80 cases. All 12 readers agree on just 11/80. Compare Gwet’s AC1 and PABAK with Fleiss’ kappa. The style groups are exploratory. In <strong>Rater disagreement with consensus</strong>, find a category a reader uses more or less often than peers. This comparison alone cannot determine which reader is correct.</p>
-<p>For readers A and B, check the order <strong>Benign → EIN → Adenocarcinoma</strong>. Switch quadratic weights to <strong>Unweighted</strong>. Kappa falls from 0.802 to 0.656 because adjacent disagreements now carry the full penalty.</p>
+<p>In <strong>Style Group Agreement with Reference Standard</strong>, compare the three kappa estimates with their conditional intervals. The 1,000 bootstrap draws resample cases while keeping the observed readers and their group assignments fixed.</p>
+<p>For readers A and B, check the order <strong>Benign → EIN → Adenocarcinoma</strong>. The nine cells in <strong>Cross-tabulation Matrix</strong> account for all 80 cases. Switch quadratic weights to <strong>Unweighted</strong>. Kappa falls from 0.802 to 0.656 because adjacent disagreements now carry the full penalty.</p>
 </div>
 <div class="section level2">
 <h2 id="ihc-reader-reproducibility-clinical-cutoff"><a href="https://github.com/sbalci/OncoPath/raw/master/data/ihc_reader_reproducibility.omv" class="external-link">IHC Reader Reproducibility (Clinical Cutoff)</a><a class="anchor" aria-label="anchor" href="#ihc-reader-reproducibility-clinical-cutoff"></a></h2>
-<p>The 180 specimens come from 90 patients. In each analysis, 500 bootstrap draws resample whole patients and keep the readers fixed. Inspect the saved R code.</p>
+<p>The 180 specimens come from 90 patients. In each analysis, 500 bootstrap draws resample whole patients and keep the readers fixed. Open each analysis to inspect its settings. To see the corresponding R command, turn on <strong>Syntax mode</strong> in jamovi.</p>
 <ul><li>
 <strong>Numeric</strong> uses scores ≥50 as positive. Under <strong>Both populations</strong>, compare 174 available specimens for reader 1 with 162 shared by all three readers. Scores 1 and 2 have 55 pairs with either score in 45–55 inclusive. Narrow the width from 5 to 2 and recount.</li>
 <li>
 <strong>Ordinal</strong> starts positive calls at Moderate. Check which pairs include Weak or Moderate, the two grades nearest the cutoff.</li>
 <li>
-<strong>Binary</strong> includes two recorded Indeterminate calls and five blanks for reader 1. Compare the determinate and all-observed tables. Blanks remain missing in both. Turn off <strong>Reader accuracy against reference</strong>. The availability table now shows <strong>Reference not assessed</strong>. Restore the option to recover the reference groups.</li>
+<strong>Binary</strong> includes two recorded Indeterminate calls and five blanks for reader 1. Compare the determinate and all-observed tables. Blanks remain missing in both. All 180 specimens have a reference classification, so the <strong>Unavailable Reference Classifications</strong> table stays hidden. Turn off <strong>Reader accuracy against reference</strong>. The availability table now shows <strong>Reference not assessed</strong>. Restore the option to recover the reference groups.</li>
 </ul></div>
 </div>
 
