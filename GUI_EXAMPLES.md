@@ -73,14 +73,20 @@ Compare Gwet’s AC1 and PABAK with Fleiss’ kappa. The style groups are explor
 In **Rater disagreement with consensus**, find a category a reader uses more or less
 often than peers. This comparison alone cannot determine which reader is correct.
 
+In **Style Group Agreement with Reference Standard**, compare the three kappa
+estimates with their conditional intervals. The 1,000 bootstrap draws resample
+cases while keeping the observed readers and their group assignments fixed.
+
 For readers A and B, check the order **Benign → EIN → Adenocarcinoma**.
+The nine cells in **Cross-tabulation Matrix** account for all 80 cases.
 Switch quadratic weights to **Unweighted**. Kappa falls from 0.802 to 0.656
 because adjacent disagreements now carry the full penalty.
 
 ## [IHC Reader Reproducibility (Clinical Cutoff)](https://github.com/sbalci/OncoPath/raw/master/data/ihc_reader_reproducibility.omv)
 
 The 180 specimens come from 90 patients. In each analysis, 500 bootstrap draws
-resample whole patients and keep the readers fixed. Inspect the saved R code.
+resample whole patients and keep the readers fixed. Open each analysis to inspect
+its settings. To see the corresponding R command, turn on **Syntax mode** in jamovi.
 
 - **Numeric** uses scores ≥50 as positive. Under **Both populations**, compare
   174 available specimens for reader 1 with 162 shared by all three readers.
@@ -90,5 +96,7 @@ resample whole patients and keep the readers fixed. Inspect the saved R code.
   or Moderate, the two grades nearest the cutoff.
 - **Binary** includes two recorded Indeterminate calls and five blanks for reader 1.
   Compare the determinate and all-observed tables. Blanks remain missing in both.
+  All 180 specimens have a reference classification, so the **Unavailable Reference
+  Classifications** table stays hidden.
   Turn off **Reader accuracy against reference**. The availability table now shows
   **Reference not assessed**. Restore the option to recover the reference groups.

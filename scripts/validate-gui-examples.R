@@ -36,11 +36,12 @@ meta <- function(...) setup(..., study = "study", true_positives = "true_positiv
 ihc <- function(...) setup(..., biopsy1 = "biopsy1", biopsy2 = "biopsy2", biopsy3 = "biopsy3",
                            biopsy4 = "biopsy4", bias_margin = 5, showReportSentences = TRUE)
 reader <- function(heading, tables, ...) {
-  setup(heading, character(), c("readerAccuracyTable", "cutoffAgreementTable", tables),
+  setup(heading, character(), c("readerSettings", "readerDataSummary",
+                                "readerAccuracyTable", "cutoffAgreementTable", tables),
         caseID = "case_id", readerCluster = "patient_id", referenceStandard = "reference",
         referencePositive = "Present", referenceNegative = "Absent", referenceType = "disease",
         readerIntervals = TRUE, readerBootstrap = TRUE, bootstrapSamples = 500,
-        seed = 42, readerCode = TRUE, ...)
+        seed = 42, referenceAccuracy = TRUE, ...)
 }
 examples <- list(
   waterfall_percentage_basic = book("waterfall", 20, c("PT07", "PT17", "7/20", "16/20"),
@@ -83,11 +84,12 @@ examples <- list(
           vars = LETTERS[1:12], caseID = "Case_ID", referenceStandard = "Reference",
           referenceType = "consensus", consensus = TRUE, consensus_method = "majority",
           show_consensus_table = TRUE, performClustering = TRUE, nStyleGroups = 3,
+          bootstrap = TRUE,
           kripp = TRUE, krippMethod = "nominal", raterBiasAnalysis = TRUE,
           preferred = list(gwetAC = TRUE, pabak = TRUE, agreementTrendAnalysis = FALSE)),
     setup("Two readers", "pairwisePlot", c("kappaTable", "pairwiseTable"),
           vars = c("A", "B"), wght = "squared", pairwiseAnalysis = TRUE,
-          showWeightedKappaGuide = TRUE)),
+          showWeightedKappaGuide = TRUE, sft = TRUE)),
   ihc_reader_reproducibility = book("pathagreement", 180,
     c("45 to 55", "Moderate", "Indeterminate", "patient_id", "500"),
     reader("Numeric cutoff", character(), readerWorkflow = "numeric_cutoff",
@@ -175,6 +177,15 @@ check_analysis <- function(a, spec, tag, files, folder, columns) {
   for (field in fields) {
     if (!field$type %in% c("Variable", "Variables")) next
     vars <- unlist(opts[[field$name]], use.names = FALSE)
+    # Older workbooks use "" for unassigned reader boxes. Check every active selection.
+    if (a$name == "pathagreement" && identical(vars, "")) {
+      inactive <- switch(field$name,
+        readerPair1 = , readerPair2 = identical(opts$readerPairs, "all"),
+        compositeReader = identical(opts$showKappaBalanced, FALSE),
+        transitionBaseline = , transitionComparison = identical(opts$readerTransitions, FALSE),
+        FALSE)
+      if (inactive) next
+    }
     check(all(vars %in% columns), paste(tag, field$name, "references missing data columns"))
   }
   elements <- a$results$group$elements
@@ -213,7 +224,7 @@ check_analysis <- function(a, spec, tag, files, folder, columns) {
     diagnosticmeta = c(show_methodology = "about", show_analysis_summary = "summary"),
     ihcheterogeneity = c(showGlossary = "glossary", showSummary = "summary",
                          showReportSentences = "report_sentences"),
-    pathagreement = c(showWeightedKappaGuide = "weightedKappaGuide", readerCode = "readerRCode")
+    pathagreement = c(showWeightedKappaGuide = "weightedKappaGuide")
   )
   for (key in names(guides)) {
     if (isTRUE(opts[[key]])) check(guides[key] %in% notes, paste(tag, "missing", guides[key]))
@@ -222,10 +233,98 @@ check_analysis <- function(a, spec, tag, files, folder, columns) {
   for (key in spec$plots) check(key %in% names(plots), paste(tag, "missing plot", key))
   if (isTRUE(opts$gwetAC)) check("gwetACTable" %in% tables, paste(tag, "no Gwet table"))
   if (isTRUE(opts$pabak)) check("pabakTable" %in% tables, paste(tag, "no PABAK table"))
+  # Check the table structures that replaced text cells and legacy R-code output.
+  column <- function(table, field) {
+    cols <- elements[[table]]$table$columns
+    matches <- Filter(function(x) x$name == field, cols)
+    if (length(matches) != 1L) stop(tag, " missing column ", table, "/", field)
+    matches[[1L]]
+  }
+  values <- function(table, field, percentage = FALSE) {
+    col <- column(table, field)
+    if (percentage) check("pc" %in% strsplit(col$format, ",", fixed = TRUE)[[1]],
+                          paste(tag, table, field, "missing percentage format"))
+    vapply(col$cells, function(cell) {
+      if (cell$has("d")) cell$d else if (cell$has("i")) cell$i else NA_real_
+    }, numeric(1))
+  }
+  if (a$name == "waterfall") {
+    n <- values("summaryTable", "n")
+    shares <- values("summaryTable", "percent", TRUE)
+    check(isTRUE(all.equal(shares, n / sum(n))), paste(tag, "response shares"))
+    rates <- values("enhancedClinicalMetrics", "value", TRUE)
+    expected <- if (opts$inputType == "percentage") 7 / 20 else 12 / 15
+    check(isTRUE(all.equal(rates[1], expected)), paste(tag, "response rate"))
+    if (opts$inputType == "percentage") {
+      check(isTRUE(all.equal(rates[2], 16 / 20)), paste(tag, "disease control rate"))
+      for (key in c("orr", "dcr")) {
+        rate <- values("groupComparisonTable", key, TRUE)
+        lower <- values("groupComparisonTable", paste0(key, "_ci_lower"), TRUE)
+        upper <- values("groupComparisonTable", paste0(key, "_ci_upper"), TRUE)
+        check(length(rate) == 2L && all(0 <= lower & lower <= rate & rate <= upper & upper <= 1),
+              paste(tag, key, "incorrect group intervals"))
+      }
+    }
+  }
+  if (a$name == "swimmerplot") {
+    check("advancedMetrics" %in% tables, paste(tag, "missing advanced metrics"))
+    for (key in c("ci_lower", "ci_upper")) {
+      check(column("advancedMetrics", key)$type == "number", paste(tag, key, "not numeric"))
+    }
+  }
+  if (a$name == "ihcheterogeneity") {
+    shares <- values("variancetable", "percentage", TRUE)
+    variance <- values("variancetable", "variance")
+    check(length(shares) == 4L && isTRUE(all.equal(shares, variance / variance[4L])),
+          paste(tag, "incorrect variance shares"))
+    if (isTRUE(opts$compareCompartments)) {
+      cv <- values("spatialanalysistable", "cv_percent", TRUE)
+      check(length(cv) == 3L && all(is.finite(cv) & cv >= 0), paste(tag, "missing spatial CV"))
+    }
+  }
+  if (a$name == "diagnosticmeta") {
+    ids <- vapply(column("individualstudies", "study")$cells, function(cell) cell$s, "")
+    row <- match("Study_1", ids)
+    sens <- values("individualstudies", "sensitivity", TRUE)
+    specificity <- values("individualstudies", "specificity", TRUE)
+    check(isTRUE(all.equal(c(sens[row], specificity[row]), c(81 / 111, 153 / 163))),
+          paste(tag, "unexpected Study_1 proportions"))
+  }
+  if (a$name == "pathagreement") {
+    check(!"readerRCode" %in% names(elements), paste(tag, "obsolete reader R-code output"))
+    if (isTRUE(opts$performClustering) && isTRUE(opts$bootstrap)) {
+      check("referenceComparison" %in% tables, paste(tag, "missing reference comparison"))
+      estimate <- values("referenceComparison", "kappa_vs_reference")
+      lower <- values("referenceComparison", "ci_lower")
+      upper <- values("referenceComparison", "ci_upper")
+      check(all(lengths(list(lower, estimate, upper)) == 3L) &&
+              all(-1 <= lower & lower <= estimate & estimate <= upper & upper <= 1),
+            paste(tag, "invalid style group confidence intervals"))
+    }
+    if (isTRUE(opts$sft) && length(opts$vars) == 2L) {
+      check("crosstabTable" %in% tables, paste(tag, "missing reader cross-tabulation"))
+      fields <- vapply(elements$crosstabTable$table$columns, function(x) x$name, "")
+      keys <- grep("^n_", fields, value = TRUE)
+      total <- sum(vapply(keys, function(k) sum(values("crosstabTable", k)), numeric(1)))
+      check(length(keys) == 3L && total == 80, paste(tag, "two-reader cross-tabulation"))
+    }
+    if (opts$readerWorkflow != "off") {
+      exclusions <- elements$readerReferenceExclusions
+      check(is.null(exclusions) || !exclusions$visible %in% c(0, 2),
+            paste(tag, "all references classified but the exclusions table is visible"))
+      draws <- values("readerAccuracyTable", "attempted")
+      check(length(draws) >= 9L && all(draws == 500), paste(tag, "reader bootstrap draws"))
+    }
+  }
   if (identical(opts$readerPopulation, "both")) {
     pop <- Filter(function(x) x$name == "population", elements$readerAccuracyTable$table$columns)
     saved <- vapply(pop[[1]]$cells, function(cell) cell$s, character(1))
     check(all(c("available", "shared") %in% saved), paste(tag, "missing reader population"))
+    readers <- vapply(column("readerAccuracyTable", "reader")$cells, function(x) x$s, "")
+    counts <- values("readerAccuracyTable", "n")
+    score1 <- counts[readers == "score1" & saved == "available"]
+    check(length(score1) == 3L && all(score1 == 174) && all(counts[saved == "shared"] == 162),
+          paste(tag, "incorrect reader sample sizes"))
   }
   unname(plots)
 }
@@ -343,7 +442,20 @@ if (length(args)) {
   check(shipped[1L, "Version"] == manifest$version && pin(shipped) == expected,
         "Bundled OncoPath version or dependency pin differs from source")
   dep <- bundled_dcf("ggswim")
-  sha <- if ("RemoteSha" %in% colnames(dep)) dep[1L, "RemoteSha"] else "<missing>"
+  # URL installs record the pin in the source archive URL instead of RemoteSha.
+  url_install <- "RemoteType" %in% colnames(dep) && dep[1L, "RemoteType"] == "url"
+  if (url_install) {
+    url <- paste0("https://github.com/CHOP-CGTInformatics/ggswim/archive/", expected, ".tar.gz")
+    check("RemoteUrl" %in% colnames(dep) && trimws(dep[1L, "RemoteUrl"]) == url,
+          "Bundled ggswim archive URL differs from the pinned source")
+  }
+  sha <- if ("RemoteSha" %in% colnames(dep)) {
+    dep[1L, "RemoteSha"]
+  } else if (url_install && "RemoteUrl" %in% colnames(dep)) {
+    sub("[.]tar[.]gz$", "", basename(trimws(dep[1L, "RemoteUrl"])))
+  } else {
+    "<missing>"
+  }
   check(dep[1L, "Package"] == "ggswim" && sha == expected,
         paste("ggswim commit mismatch. Expected", expected, "found", sha))
   cat("Bundled ggswim", dep[1L, "Version"], sha, "\n")
@@ -352,10 +464,15 @@ if (length(args)) {
     check(info$name == manifest$name && info$version == manifest$version &&
             identical(catalog(info), titles), paste(path, "catalog or version differs from source"))
   }
-  required <- c(paste0("OncoPath/data/", books), paste0("OncoPath/R/OncoPath/data/", books),
-                paste0("OncoPath/R/OncoPath/extdata/", copies))
+  required <- c(paste0("OncoPath/data/", books), paste0("OncoPath/R/OncoPath/extdata/", copies))
   paths <- grep("^OncoPath/(R/OncoPath/)?(extdata|data)/.*[.]omv$", names(bundle), value = TRUE)
+  # Some compilers strip the R package's data directory. Check the complete
+  # extra set whenever it is shipped, in addition to the Data Library copies.
+  if (any(startsWith(paths, "OncoPath/R/OncoPath/data/"))) {
+    required <- c(required, paste0("OncoPath/R/OncoPath/data/", books))
+  }
   for (path in setdiff(required, paths)) check(FALSE, paste("Missing archive member", path))
+  for (path in setdiff(paths, required)) check(FALSE, paste("Unexpected archive member", path))
   for (path in paths) {
     check(identical(bundle[[path]], source_bytes[[basename(path)]]),
           paste(path, "does not match the validated workbook"))
